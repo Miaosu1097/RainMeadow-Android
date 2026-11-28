@@ -1,13 +1,13 @@
 {
   "notice": {
-    "version": "12",
+    "version": "13",
     "title": "雨甸联机模组更新",
     "title_en": "Rain Meadow Update",
-    "updated": "2026-11-28 22:45",
+    "updated": "2026-11-29 00:40",
     "fps": 8,
     "message": "本次更新内容：\n\n1. 修复无法显示聊天以及无法说话的问题\n\n点击下方按钮自动下载并更新，完成后游戏会自动关闭，重新打开即可。",
     "message_en": "What's new:\n\n1. Fixed chat messages not showing and the chat input being unusable.\n\nTap the button to download and update automatically. The game closes itself when done; just reopen it.",
-    "image": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/assets/notice-v12.png",
+    "image": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/merge/notice-into-delta/assets/notice-v13.png",
     "buttons": [
       {
         "text": "前往下载",
@@ -20,13 +20,13 @@
     "latest": "0.1.16.3",
     "androidBuild": 5,
     "androidTag": "v0.1.16.3-android.5",
-    "noticeVersion": "12",
+    "noticeVersion": "13",
     "force": true,
-    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-android.5.dll",
+    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/merge/notice-into-delta/dist/RainMeadow-android-0.1.16.3-android.5.dll",
     "targets": [
       {
         "path": "plugins/Rain Meadow.dll",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-android.5.dll",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/merge/notice-into-delta/dist/RainMeadow-android-0.1.16.3-android.5.dll",
         "sha256": "8ed49404f56f5da38d04bce594cadfaea668ecdeeb27b8cd88ece98458ef2227"
       }
     ]
