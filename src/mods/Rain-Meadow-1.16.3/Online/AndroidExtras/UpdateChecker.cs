@@ -26,7 +26,7 @@ namespace RainMeadow
     ///   If the fetch fails, show a dialog and retry every 20 seconds.
     ///   Retry immediately when network reachability changes to online.
     /// </summary>
-    internal static class UpdateChecker
+    internal static partial class UpdateChecker
     {
         /// <summary>
         /// Try the manifest sources in order and use the first valid JSON response.
@@ -707,7 +707,7 @@ namespace RainMeadow
                     return;
                 }
 
-                var dlg = new AnnoncementDialog(pm, title, subtitle, body, versionLine, buttons, BeginDownload, OnDismiss);
+                var dlg = new AnnoncementDialog(pm, title, subtitle, body, versionLine, buttons, BeginUpdate, OnDismiss);
                 pm.ShowDialog(dlg);
 
                 if (!dlg.Build())
@@ -755,7 +755,7 @@ namespace RainMeadow
             try
             {
                 var dlg = new AnnoncementDialog(pm, title, subtitle, body, versionLine,
-                                                buttons, BeginDownload, OnDismiss, textures, noticeFps);
+                                                buttons, BeginUpdate, OnDismiss, textures, noticeFps);
                 pm.ShowDialog(dlg);
 
                 if (!dlg.Build())
@@ -866,7 +866,18 @@ namespace RainMeadow
             downloadingText = "";
         }
 
-        private static void BeginDownload()
+        /// <summary>
+        /// Entry point for the dialog update button. Prefers the differential plan when
+        /// the release check produced one, otherwise falls back to manifest targets.
+        /// </summary>
+        private static void BeginUpdate()
+        {
+            if (updatePlan != null) { BeginDownload(); return; }
+            BeginManifestDownload();
+        }
+
+        /// <summary>Downloads the files listed in version.json targets.</summary>
+        private static void BeginManifestDownload()
         {
             if (string.IsNullOrEmpty(relDownload)) { OpenUrl(RepoUrl); return; }
             if (host == null) { OpenUrl(relDownload); return; }
