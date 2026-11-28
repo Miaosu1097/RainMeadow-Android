@@ -1,26 +1,23 @@
 {
-  "notice": {
-    "version": "11",
-    "title": "安卓版雨甸联机模组正式发布",
-    "title_en": "Rain Meadow Android - Official Release",
-    "updated": "2026-11-26 13:37",
-    "fps": 8,
-    "message": "如你所见，你可以登录你的 Steam 账号进行远程联机。\n\n如果出现报错或者其他意外情况，\n那大概是你网有问题。\n请检查网络后进行。\n\n来自潮生造物 工作室",
-    "message_en": "As you can see, you can now log into your Steam account and play online.\n\nIf you run into any errors or unexpected issues,\nit is most likely a network problem.\nPlease check your connection and try again.\n\nFrom Chaosheng Studio",
-    "image": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/453a544eb37fe13834401f430c093c01d3b9d42c/assets/notice-v9.png",
-    "buttons": [
-      {
-        "text": "我知道了",
-        "text_en": "Got it"
-      }
-    ]
-  },
   "release": {
     "latest": "0.1.16.3",
-    "force": false,
-    "title": "",
-    "notes": "",
-    "download": "",
-    "targets": []
+    "version": "12",
+    "force": true,
+    "title": "雨甸联机模组更新",
+    "title_en": "Rain Meadow Update",
+    "updated": "2026-11-28 22:15",
+    "fps": 8,
+    "image": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/assets/notice-v12.png",
+    "notes": "本次更新内容：\n\n1. 修复无法显示聊天以及无法说话的问题\n\n点击下方按钮即可自动下载并更新，更新完成后请完全退出并重启游戏。",
+    "notes_en": "What's new:\n\n1. Fixed chat messages not showing and the chat input being unusable.\n\nTap the button below to download and apply the update. Fully quit and restart the game afterwards.",
+    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-chatfix.dll",
+    "targets": [
+      {
+        "path": "plugins/Rain Meadow.dll",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-chatfix.dll",
+        "sha256": "84f9bdac73ccd025f937bd5a13ae06026ce275b178d0d3b12a12f516b55847c9"
+      }
+    ],
+    "buttons": []
   }
 }

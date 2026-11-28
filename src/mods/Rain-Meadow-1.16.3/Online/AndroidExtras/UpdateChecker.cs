@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -71,6 +71,19 @@ namespace RainMeadow
         private static string relNotes;
         private static string relDownload;
         private static bool relForce;
+        /// <summary>Announcement id carried by the release block. Empty when unset.</summary>
+        private static string relVersionId;
+        /// <summary>
+        /// True when a forced update is pending. The dialog then offers no persistent
+        /// close; a session-only escape is granted after repeated download failures.
+        /// </summary>
+        private static bool hardUpdate;
+        /// <summary>Set when the player chose a session-only close. Reset on every launch.</summary>
+        private static bool noticeDismissedThisSession;
+        /// <summary>Consecutive failed download attempts for the pending update.</summary>
+        private static int downloadFailStreak;
+        /// <summary>Shows the update button on an announcement that has no newer version.</summary>
+        private static bool noticeWantsUpdate;
         /// <summary>A file to replace in an update. See ParseTargets for supported formats.</summary>
         private sealed class TargetSpec
         {
@@ -195,7 +208,7 @@ namespace RainMeadow
                         break;
 
                     case Phase.Done:
-                        if ((hasNotice || hasRelease) && !contentDialogShown)
+                        if ((hasNotice || hasRelease) && !contentDialogShown && !noticeDismissedThisSession)
                         {
                             contentDialogShown = true;
                             ShowContent(self);
@@ -318,8 +331,13 @@ namespace RainMeadow
                 yield break;
             }
 
-            ParseNotice(root.Value<JObject>("notice"));
-            ParseRelease(root.Value<JObject>("release"));
+            var relObj = root.Value<JObject>("release");
+            // release is parsed first so an announcement carried there can reuse the
+            // targets it declares. A legacy notice block, when present, wins for text.
+            ParseRelease(relObj);
+            var noticeObj = root.Value<JObject>("notice");
+            if (noticeObj != null) ParseNotice(noticeObj);
+            else ParseNotice(relObj, fromRelease: true);
 
             phase = Phase.Done;
             UnityEngine.Debug.Log("[AndroidExtras] done via " + usedUrl
@@ -363,11 +381,17 @@ namespace RainMeadow
             return o.Value<string>(key);
         }
 
-        private static void ParseNotice(JObject o)
+        /// <summary>
+        /// Parses an announcement. Accepts both the legacy top-level notice block and
+        /// the release block; release uses notes/notes_en where notice uses message/message_en.
+        /// </summary>
+        private static void ParseNotice(JObject o, bool fromRelease = false)
         {
             if (o == null) return;
 
+            // release carries the announcement id in version; notice always did.
             string v = o.Value<string>("version");
+            if (string.IsNullOrWhiteSpace(v) && fromRelease) v = o.Value<string>("noticeVersion");
             if (string.IsNullOrWhiteSpace(v)) return;
             bool en = PreferEnglish();
             string readKey = v + (en ? ":en" : ":zh");
@@ -377,7 +401,9 @@ namespace RainMeadow
             noticeReadKey = readKey;
             noticeVersion = v;
             noticeTitle = PickLang(o, "title", "title_en", en) ?? (en ? "Notice" : "公告");
-            noticeMessage = PickLang(o, "message", "message_en", en) ?? "";
+            string bodyText = PickLang(o, "message", "message_en", en);
+            if (string.IsNullOrWhiteSpace(bodyText)) bodyText = PickLang(o, "notes", "notes_en", en);
+            noticeMessage = bodyText ?? "";
             string updated = o.Value<string>("updated") ?? "";
             noticeSubtitle = (en ? "Notice #" : "公告 #") + v + (string.IsNullOrEmpty(updated) ? "" : "    " + updated);
 
@@ -392,6 +418,7 @@ namespace RainMeadow
                     {
                         text = PickLang(b, "text", "text_en", en) ?? (en ? "Link" : "链接"),
                         url = b.Value<string>("url"),
+                        action = b.Value<string>("action"),
                     });
                 }
             }
@@ -416,25 +443,77 @@ namespace RainMeadow
             hasNotice = true;
         }
 
+        /// <summary>
+        /// True when every target already on disk matches the sha256 declared in the
+        /// manifest. Used to suppress a prompt after the fix has been installed.
+        /// </summary>
+        private static bool LocalTargetsMatch()
+        {
+            try
+            {
+                string root = ModRoot();
+                if (string.IsNullOrEmpty(root)) return false;
+                int checkedCount = 0;
+                foreach (var spec in relTargets)
+                {
+                    if (string.IsNullOrWhiteSpace(spec.sha256)) continue;
+                    string full = Path.Combine(root, spec.path.Replace('/', Path.DirectorySeparatorChar));
+                    if (!File.Exists(full)) return false;
+                    if (!string.Equals(Sha256Hex(File.ReadAllBytes(full)), spec.sha256.Trim(),
+                                       StringComparison.OrdinalIgnoreCase)) return false;
+                    checkedCount++;
+                }
+                if (checkedCount > 0)
+                {
+                    UnityEngine.Debug.Log("[AndroidExtras] local targets already match manifest (" + checkedCount + ")");
+                    return true;
+                }
+            }
+            catch (Exception e)
+            {
+                UnityEngine.Debug.LogWarning("[AndroidExtras] local target check failed: " + e.Message);
+            }
+            return false;
+        }
+
         private static void ParseRelease(JObject o)
         {
             if (o == null) return;
 
             string v = o.Value<string>("latest");
             if (string.IsNullOrWhiteSpace(v)) return;
-            if (!global::RainMeadow.RainMeadow.IsNewerVersion(v, global::RainMeadow.RainMeadow.MeadowVersionStr)) return;
-            if (ReadState("release") == v) return;
 
+            // Targets, download and force are always parsed so an announcement can drive a
+            // file update without bumping latest above the running build. Only the
+            // new-version prompt depends on the version comparison.
+            bool newer = global::RainMeadow.RainMeadow.IsNewerVersion(v, global::RainMeadow.RainMeadow.MeadowVersionStr);
             relLatest = v;
             relTitle = o.Value<string>("title") ?? "";
             relNotes = o.Value<string>("notes") ?? "";
             relDownload = o.Value<string>("download") ?? "";
             relForce = o.Value<bool?>("force") ?? false;
+            relVersionId = o.Value<string>("version");
 
             ParseTargets(o.Value<JArray>("targets"));
 
-            hasRelease = true;
-            UnityEngine.Debug.Log("[AndroidExtras] release " + v + " force=" + relForce + " targets=" + relTargets.Count);
+            // A newer latest still honours the already-prompted marker; an announcement
+            // driven update is de-duplicated by its own version id instead.
+            if (newer && ReadState("release") == v) return;
+
+            bool hasTargets = relTargets.Count > 0;
+
+            // A target whose local file already matches its sha256 means this build
+            // is current, so the prompt must not appear again.
+            if (hasTargets && LocalTargetsMatch()) return;
+
+            // force alone is enough: the manifest may keep latest unchanged and still
+            // require every client to pull a fixed file.
+            if (relForce) hardUpdate = true;
+            hasRelease = hasTargets && (newer || relForce);
+
+            UnityEngine.Debug.Log("[AndroidExtras] release " + v + " newer=" + newer
+                                  + " force=" + relForce + " hard=" + hardUpdate
+                                  + " targets=" + relTargets.Count);
         }
 
         /// <summary>
@@ -550,16 +629,44 @@ namespace RainMeadow
                     body = relNotes;
                 }
 
-                if (hasRelease)
+                // An announcement can also drive the download when the manifest asks for it.
+                bool wantUpdate = hasRelease || (hasNotice && noticeWantsUpdate && relTargets.Count > 0);
+                if (wantUpdate)
                 {
                     buttons.Add(new AnnoncementDialog.ButtonSpec
                     {
-                        text = relForce ? (en ? "Update now" : "立即更新") : (en ? "Update" : "更新"),
+                        text = hardUpdate ? (en ? "Update now" : "立即更新") : (en ? "Update" : "更新"),
                         isUpdate = true,
                     });
                 }
 
-                buttons.Add(new AnnoncementDialog.ButtonSpec { text = PreferEnglish() ? "Close" : "关闭" });
+                // A forced update intentionally offers no way out. The single exception is
+                // the session escape granted after repeated download failures.
+                if (!hardUpdate && downloadFailStreak < 3)
+                {
+                    if (wantUpdate)
+                        buttons.Add(new AnnoncementDialog.ButtonSpec
+                        {
+                            text = en ? "Ignore" : "忽略",
+                            action = "close",
+                        });
+                    buttons.Add(new AnnoncementDialog.ButtonSpec
+                    {
+                        text = en ? "Don't show again" : "不再提示",
+                        action = "close",
+                    });
+                }
+                else
+                {
+                    // Reached either for a forced update after three failures, or for a
+                    // normal announcement whose download keeps failing.
+                    buttons.Add(new AnnoncementDialog.ButtonSpec
+                    {
+                        text = hardUpdate ? (en ? "Continue (offline)" : "离线继续")
+                                          : (en ? "Continue without updating" : "暂不更新"),
+                        action = "close_session",
+                    });
+                }
 
                 string versionLine = (PreferEnglish() ? "Rain Meadow " : "雨甸 ")
                                             + global::RainMeadow.RainMeadow.MeadowVersionStr;
@@ -576,7 +683,7 @@ namespace RainMeadow
                     return;
                 }
 
-                var dlg = new AnnoncementDialog(pm, title, subtitle, body, versionLine, buttons, BeginDownload);
+                var dlg = new AnnoncementDialog(pm, title, subtitle, body, versionLine, buttons, BeginDownload, OnDismiss);
                 pm.ShowDialog(dlg);
 
                 if (!dlg.Build())
@@ -585,9 +692,9 @@ namespace RainMeadow
                     return;
                 }
 
-                if (hasNotice) WriteState("notice", noticeReadKey);
-                if (hasRelease && !relForce) WriteState("release", relLatest);
-                UnityEngine.Debug.Log("[AndroidExtras] notice marked read: " + noticeVersion);
+                // The read marker is written by the button the player actually presses,
+                // so a session-only close can leave the announcement pending.
+                UnityEngine.Debug.Log("[AndroidExtras] dialog shown: " + noticeVersion);
             }
             catch (Exception e)
             {
@@ -624,7 +731,7 @@ namespace RainMeadow
             try
             {
                 var dlg = new AnnoncementDialog(pm, title, subtitle, body, versionLine,
-                                                buttons, BeginDownload, textures, noticeFps);
+                                                buttons, BeginDownload, OnDismiss, textures, noticeFps);
                 pm.ShowDialog(dlg);
 
                 if (!dlg.Build())
@@ -635,13 +742,11 @@ namespace RainMeadow
 
                 if (hasNotice)
                 {
-                    // When all image downloads fail, leave the notice unread so a later launch can retry.
-                    // After three failed attempts, record it as read to avoid repeating the text-only notice indefinitely.
+                    // Track image failures so a broken image URL cannot pin the dialog forever.
                     bool imgWanted = noticeImages.Count > 0;
                     bool imgGot = textures.Count > 0;
                     if (!imgWanted || imgGot)
                     {
-                        WriteState("notice", noticeReadKey);
                         WriteState("notice_img_fail", "0");
                     }
                     else
@@ -650,18 +755,10 @@ namespace RainMeadow
                         int.TryParse(ReadState("notice_img_fail"), out fails);
                         fails++;
                         WriteState("notice_img_fail", fails.ToString());
-                        UnityEngine.Debug.LogWarning("[AndroidExtras] notice image missing, NOT marked read (fail="
-                                                     + fails + "/3)");
-                        if (fails >= 3)
-                        {
-                            WriteState("notice", noticeReadKey);
-                            WriteState("notice_img_fail", "0");
-                            UnityEngine.Debug.LogWarning("[AndroidExtras] notice image retry exhausted, marked read without image");
-                        }
+                        UnityEngine.Debug.LogWarning("[AndroidExtras] notice image missing (fail=" + fails + "/3)");
                     }
                 }
-                if (hasRelease && !relForce) WriteState("release", relLatest);
-                UnityEngine.Debug.Log("[AndroidExtras] notice marked read (with images): " + noticeVersion);
+                UnityEngine.Debug.Log("[AndroidExtras] dialog shown (with images): " + noticeVersion);
             }
             catch (Exception e)
             {
@@ -670,6 +767,28 @@ namespace RainMeadow
         }
 
         // ============ Download targets ============
+
+        /// <summary>
+        /// Handles a non-link, non-update button press.
+        /// A persistent close records the announcement as read; a session close only
+        /// suppresses the dialog until the next launch.
+        /// </summary>
+        private static void OnDismiss(string action)
+        {
+            bool session = string.Equals(action, "close_session", StringComparison.OrdinalIgnoreCase);
+            if (session)
+            {
+                noticeDismissedThisSession = true;
+                UnityEngine.Debug.Log("[AndroidExtras] dismissed for this session");
+                return;
+            }
+
+            // Persistent dismissal.
+            noticeDismissedThisSession = true;
+            if (hasNotice && !string.IsNullOrEmpty(noticeReadKey)) WriteState("notice", noticeReadKey);
+            if (hasRelease && !relForce) WriteState("release", relLatest);
+            UnityEngine.Debug.Log("[AndroidExtras] dismissed permanently: " + noticeVersion);
+        }
 
         private static void BeginDownload()
         {
@@ -740,10 +859,17 @@ namespace RainMeadow
 
             if (ok == 0)
             {
-                OpenUrl(relDownload);
+                // Nothing downloaded. Count the failure so a forced update can grant a
+                // session escape after three attempts, and let the prompt reappear.
+                downloadFailStreak++;
+                contentDialogShown = false;
+                UnityEngine.Debug.LogWarning("[AndroidExtras] download failed, streak=" + downloadFailStreak);
+                if (downloadFailStreak < 3) OpenUrl(relDownload);
                 yield break;
             }
 
+            // At least one file staged: clear the streak so the next launch starts fresh.
+            downloadFailStreak = 0;
             ShowRestart(ok, fail);
         }
 

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Menu;
 using UnityEngine;
@@ -62,6 +62,7 @@ namespace RainMeadow
         private readonly string bodyRich;
         private readonly string versionLine;
         private readonly Action onUpdate;
+        private readonly Action<string> onDismiss;
         private readonly List<ButtonSpec> buttons;
 
         // Optional image frames played at the configured frame rate.
@@ -100,6 +101,7 @@ namespace RainMeadow
                                    string versionLine,
                                    List<ButtonSpec> buttons,
                                    Action onUpdate,
+                                   Action<string> onDismiss = null,
                                    List<Texture2D> frames = null,
                                    float fps = 8f)
             : base("", CalcSize(), manager)
@@ -110,6 +112,7 @@ namespace RainMeadow
             this.versionLine = versionLine ?? "";
             this.buttons = buttons ?? new List<ButtonSpec>();
             this.onUpdate = onUpdate;
+            this.onDismiss = onDismiss;
             this.frames = frames ?? new List<Texture2D>();
             this.fps = fps <= 0f ? 8f : fps;
         }
@@ -119,6 +122,7 @@ namespace RainMeadow
             internal string text;
             internal string url;      // Opens the URL in a browser when set.
             internal bool isUpdate;   // Starts the update download when true.
+            internal string action;   // "close" persists the read marker; "close_session" only hides for this launch.
         }
 
         // ============ Build ============
@@ -603,7 +607,9 @@ namespace RainMeadow
                         return;   // Keep the dialog open so the player can follow other links.
                     }
 
+                    // A close button: let the owner persist or scope the dismissal.
                     CloseSelf();
+                    if (onDismiss != null) onDismiss(spec.action ?? "close");
                     return;
                 }
             }
