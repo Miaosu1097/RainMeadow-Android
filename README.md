@@ -125,3 +125,9 @@ Harmony / MonoMod 补丁依赖 IL 结构，游戏一更新就可能锚不住。
 <div align="center">
 <sub>本项目与 Videocult / Rain World 官方无关，为非官方社区移植。</sub>
 </div>
+
+---
+
+</div>
+
+<p align="center"><i>This is a vibe-coded project.</i></p>
