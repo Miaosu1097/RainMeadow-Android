@@ -82,6 +82,8 @@ namespace RainMeadow
         private static bool noticeDismissedThisSession;
         /// <summary>Consecutive failed download attempts for the pending update.</summary>
         private static int downloadFailStreak;
+        /// <summary>Set once the staged files were applied so the dialog can offer a quit.</summary>
+        private static bool updateApplied;
         /// <summary>Shows the update button on an announcement that has no newer version.</summary>
         private static bool noticeWantsUpdate;
         /// <summary>Dedicated announcement id (noticeVersion) so it can be bumped without touching release.latest.</summary>
@@ -454,6 +456,9 @@ namespace RainMeadow
         /// True when every target already on disk matches the sha256 declared in the
         /// manifest. Used to suppress a prompt after the fix has been installed.
         /// </summary>
+        /// <summary>Matches the language suffix used by the announcement read key.</summary>
+        private static string ModuleSuffix() => PreferEnglish() ? ":en" : ":zh";
+
         private static bool LocalTargetsMatch()
         {
             try
@@ -509,9 +514,15 @@ namespace RainMeadow
 
             bool hasTargets = relTargets.Count > 0;
 
-            // A target whose local file already matches its sha256 means this build
-            // is current, so the prompt must not appear again.
-            if (hasTargets && LocalTargetsMatch()) return;
+            // A target whose local file already matches its sha256 means this build is
+            // current. Record the announcement as handled so nothing re-prompts on the
+            // next launch even though the dialog was never shown this session.
+            if (hasTargets && LocalTargetsMatch())
+            {
+                if (!string.IsNullOrEmpty(relVersionId)) WriteState("notice", relVersionId + ModuleSuffix());
+                WriteState("release", relLatest);
+                return;
+            }
 
             // force alone is enough: the manifest may keep latest unchanged and still
             // require every client to pull a fixed file.
@@ -803,10 +814,68 @@ namespace RainMeadow
             UnityEngine.Debug.Log("[AndroidExtras] dismissed permanently: " + noticeVersion);
         }
 
+        private static DialogNotify downloadingNotice;
+        private static string downloadingText = "";
+
+        /// <summary>
+        /// Keeps a "downloading" notice on screen with the current percentage.
+        /// The dialog is created once and its label refreshed as the transfer advances.
+        /// </summary>
+        private static void ShowDownloading(float ratio, int index, int total)
+        {
+            try
+            {
+                if (host == null) return;
+                var pm = host.processManager;
+                if (pm == null) return;
+                bool en = PreferEnglish();
+                int pct = Mathf.RoundToInt(Mathf.Clamp01(ratio) * 100f);
+                string text = en
+                    ? "Downloading update " + index + "/" + total + "  " + pct + "%"
+                    : "正在下载更新 " + index + "/" + total + "  " + pct + "%";
+                if (text == downloadingText) return;
+                downloadingText = text;
+
+                // DialogNotify exposes no label handle, so replace it when the percentage
+                // changes. Steps are coarse to keep dialog churn low.
+                if (downloadingNotice != null)
+                {
+                    try { pm.StopSideProcess(downloadingNotice); } catch { }
+                    downloadingNotice = null;
+                }
+                downloadingNotice = new DialogNotify(text, NoticeSize, pm, () => { });
+                pm.ShowDialog(downloadingNotice);
+            }
+            catch (Exception e)
+            {
+                UnityEngine.Debug.LogError("[AndroidExtras] downloading notice: " + e.Message);
+            }
+        }
+
+        private static void CloseDownloading()
+        {
+            try
+            {
+                if (downloadingNotice != null)
+                {
+                    host?.processManager?.StopSideProcess(downloadingNotice);
+                }
+            }
+            catch { }
+            downloadingNotice = null;
+            downloadingText = "";
+        }
+
         private static void BeginDownload()
         {
             if (string.IsNullOrEmpty(relDownload)) { OpenUrl(RepoUrl); return; }
             if (host == null) { OpenUrl(relDownload); return; }
+
+            // The player chose to update: record the announcement as handled now so a
+            // failed or slow download cannot make the prompt reappear on every launch.
+            if (hasNotice && !string.IsNullOrEmpty(noticeReadKey)) WriteState("notice", noticeReadKey);
+            WriteState("release", relLatest);
+
             host.StartCoroutine(Download());
         }
 
@@ -818,8 +887,10 @@ namespace RainMeadow
             int ok = 0;
             int fail = 0;
 
+            int index = 0;
             foreach (var spec in relTargets)
             {
+                index++;
                 string url = string.IsNullOrWhiteSpace(spec.url) ? relDownload : spec.url;
                 if (string.IsNullOrWhiteSpace(url))
                 {
@@ -832,7 +903,13 @@ namespace RainMeadow
                 using (var req = UnityWebRequest.Get(Proxyify(url)))
                 {
                     req.timeout = 180;
-                    yield return req.SendWebRequest();
+                    var op = req.SendWebRequest();
+                    // Keep the loading notice fresh while the transfer runs.
+                    while (!op.isDone)
+                    {
+                        ShowDownloading(req.downloadProgress, index, relTargets.Count);
+                        yield return null;
+                    }
                     if (req.result == UnityWebRequest.Result.Success)
                         data = req.downloadHandler.data;
                     else
@@ -905,19 +982,31 @@ namespace RainMeadow
         {
             try
             {
+                CloseDownloading();
                 var pm = host?.processManager;
                 if (pm == null) return;
-
                 bool en = PreferEnglish();
                 string body = en
                     ? "Downloaded " + ok + " file(s)"
-                    : "已下载 " + ok + " 个文件";
-                if (fail > 0) body += en ? (", " + fail + " failed") : ("，" + fail + " 个失败");
+                    : "\u5df2\u4e0b\u8f7d " + ok + " \u4e2a\u6587\u4ef6";
+                if (fail > 0) body += en ? (", " + fail + " failed") : ("\uff0c" + fail + " \u4e2a\u5931\u8d25");
                 body += en
-                    ? ".\n\nPlease fully quit and restart the game; the update is applied on next launch."
-                    : "。\n\n请完全退出并重新启动游戏，更新会在启动时自动应用。";
+                    ? ".\n\nThe game will now close so the update can be applied.\nOpen the game again to finish."
+                    : "\u3002\n\n\u6e38\u620f\u5c06\u81ea\u52a8\u5173\u95ed\u4ee5\u5e94\u7528\u66f4\u65b0\u3002\n\u8bf7\u91cd\u65b0\u6253\u5f00\u6e38\u620f\u5b8c\u6210\u66f4\u65b0\u3002";
 
-                pm.ShowDialog(new DialogNotify(body, NoticeSize, pm, () => { }));
+                // Quitting from the dialog callback applies the staged files on relaunch.
+                pm.ShowDialog(new DialogNotify(body, NoticeSize, pm, () =>
+                {
+                    try
+                    {
+                        UnityEngine.Debug.Log("[AndroidExtras] quitting to apply update");
+                        Application.Quit();
+                    }
+                    catch (Exception e)
+                    {
+                        UnityEngine.Debug.LogError("[AndroidExtras] quit failed: " + e.Message);
+                    }
+                }));
             }
             catch (Exception e) { UnityEngine.Debug.LogError("[AndroidExtras] restart: " + e.Message); }
         }
