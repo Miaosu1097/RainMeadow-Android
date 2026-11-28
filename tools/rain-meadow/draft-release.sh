@@ -29,6 +29,9 @@ if [ "$tag_commit" != "$commit" ]; then
     exit 1
 fi
 if [ "$1" = check ]; then
+    if [ -n "${GITHUB_ENV:-}" ]; then
+        printf 'RAIN_MEADOW_RELEASE_TAG=%s\n' "$tag" >> "$GITHUB_ENV"
+    fi
     exit 0
 fi
 
@@ -36,6 +39,11 @@ revision=$3
 zip=${RAIN_MEADOW_RELEASE_ZIP:-release/Rain-Meadow/$revision/RainMeadow-android.zip}
 file=$(basename -- "$zip")
 (cd "$(dirname -- "$zip")" && sha256sum "$file" > "$file.sha256")
+if draft=$(gh release view "$tag" --repo "$repository" --json isDraft --jq .isDraft 2>/dev/null); then
+    test "$draft" = true
+    gh release upload "$tag" "$zip" "$zip.sha256" --repo "$repository" --clobber
+    exit 0
+fi
 notes=$(printf 'Rain Meadow Android ARM64 build for game snapshot %s.\n\nSource commit `%s`.\n' "$revision" "$commit")
 gh release create --repo "$repository" --draft --verify-tag --title "$tag" --notes "$notes" \
     -- "$tag" "$zip" "$zip.sha256"

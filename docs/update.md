@@ -1,41 +1,34 @@
 # 游戏内公告与更新
 
-[version.json](../version.json) 中的 `notice` 用于玩家公告，`release` 用于完整包的版本提示。公告可以使用现有的镜像。差分更新由官方 GitHub 仓库的 `delta` 字段启用，可与公告出现在同一个弹窗。
+带正式标签构建的安卓客户端从已公开的 GitHub Release 检查更新。Release 标题和正文作为游戏内更新说明，玩家可以关闭弹窗，也可以下载并安装。完整安装包始终随正式 Release 提供。
 
-## 公告
+## 版本号
 
-| 字段 | 用途 |
-|:--|:--|
-| `version` | 公告编号。有新内容时换一个编号。 |
-| `updated` | 可选的公告日期。 |
-| `title` / `title_en` | 中文／英文标题。 |
-| `message` / `message_en` | 中文／英文正文。 |
-| `buttons` | 可选链接按钮，每项包含 `text`、可选的 `text_en` 和 `url`。 |
-| `image` / `images` | 可选的单张或多帧图片。多帧以 `fps` 播放，默认 8。 |
+标签格式为 `v<Meadow 版本>-android.<安卓构建号>`。例如，仓库已有标签 `v0.1.16.3-android.5`，其中安卓构建号为 `5`。CI 从实际发布标签将构建号和游戏快照写进 DLL 的程序集元数据。每个游戏快照的安卓构建号递增，客户端按整数比较。`MeadowVersionStr` 仍用于 PC 联机匹配。
 
-`release.latest` 高于客户端 Rain Meadow 版本时显示完整包提示。可填写 `title`、`notes` 和下载地址 `download`。差分检查使用完整包的文件哈希识别基线，同一个 Rain Meadow 版本号的多次 Android 发布也可以更新。
+未传入正式标签的调试构建继续读取旧公告。切换版发布后，可以在旧客户端读取的 `version.json` 公告里提供正式 Release 链接。旧玩家安装一次包含新更新器的完整包，就能使用跨版本更新。
 
-## 差分更新
+## Release 附件
 
-CI 按文件内容比较上一份已公开发布、且游戏快照相同的完整 ZIP。差分 ZIP 包含新增和有改动的文件。清单列出基线与目标版本的文件哈希，安装时以此识别应删除的旧文件。两个版本相同或找不到公开的基线时，CI 只生成完整包草稿。
+- `RainMeadow-android.zip` 是最新版完整包。`RainMeadow-android.zip.sha256` 是完整包的校验文件。
+- `RainMeadow-android-update-<游戏快照>.json` 记录目标标签、文件哈希、完整包大小和上一版的差分信息。
+- `RainMeadow-android-delta.zip` 只包含相对于上一份同游戏快照公开完整包的新增和修改文件。删除记录由相邻两版的文件清单得出。找不到基线或文件结构变化时，CI 发布完整包和更新清单。
 
-游戏在菜单中检查官方清单。匹配基线时，玩家可选择下载差分，再选择「安装并退出」。校验或安装失败时可以打开目标完整包页面。不能匹配的安装，例如改过 DLL 的调试包，也使用完整包。模组目录中未列入正式包的额外文件会保留。
+CI 按发布标签和快照清单选择基线。Release 的标题和正文可以直接编辑。公开草稿后，客户端会识别这次发布。
 
-游戏校验清单、差分 ZIP、待写入的文件和本地基线的 SHA-256。安装前备份受影响的文件，最后替换主 DLL。安装中断时，下次启动尝试恢复旧文件或确认目标文件已全部安装。使用旧版更新器的玩家需要先手动安装一份支持差分的完整包。
+## 跨版本更新
 
-## 发布流程
+客户端找到同一游戏快照的最新构建后，沿各版清单的上一版链接找到当前安装版本。它按构建顺序合并新增、修改和删除，用最新完整文件清单校验结果。只有最终要用的文件来源对应的差分 ZIP 才会下载。比如上一版更新了图片，最新版只更新了 DLL，跨版本时会取到两者。最新版也更新了图片时，会只用最新版的图片。
 
-1. 按 [CI 发布流程](ci.md#github-release) 创建正式构建。完整 ZIP 和 SHA-256 仍在原来的 Release 草稿里。存在差分时，CI 另外创建 `<目标标签>-delta-<游戏快照>` 草稿。
-2. 检查并发布完整 Release。再发布差分 Release，保留其预发行标记。差分 Release 包含 ZIP、哈希清单和 `RainMeadow-android-update.json`。
-3. 将 `RainMeadow-android-update.json` 中的顶层 `delta` 字段合入主分支的 `version.json`。公告可独立更新。
+安装器先校验本地基线、下载到的 ZIP 和准备替换的文件。玩家确认后，所有变更一次应用，最后替换主 DLL 并退出游戏。安装中途退出后，下次启动会核对结果或回滚。差分历史缺失、当前安装被修改、校验失败或需要下载的差分合计不比完整包小时，客户端会提供最新 Release 的完整包入口。
 
-## 本地验证
+## 本地检查
+
+用两个已知标签和对应的完整安装包生成差分。例如可以用正式发布的两个连续构建检查输出。
 
 ```sh
-python3 -IB tools/rain-meadow/delta.py create work/base.zip work/target.zip \
-  work/delta 1.10 base-tag target-tag
-python3 -IB tools/rain-meadow/delta.py verify work/base.zip \
-  work/delta/RainMeadow-android-delta.zip work/delta/RainMeadow-android-delta.json work/target.zip
+python3 -IB tools/rain-meadow/delta.py create "$base_zip" "$target_zip" \
+  work/delta 1.10 "$base_tag" "$target_tag"
+python3 -IB tools/rain-meadow/delta.py verify "$base_zip" \
+  work/delta/RainMeadow-android-delta.zip work/delta/RainMeadow-android-update-1.10.json "$target_zip"
 ```
-
-校验过程按清单重建目标文件集合，逐个核对内容。大小写重命名和文件与目录互换时使用完整 ZIP。

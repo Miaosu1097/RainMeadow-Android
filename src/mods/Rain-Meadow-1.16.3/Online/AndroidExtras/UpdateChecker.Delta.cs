@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
-using System.Text;
+using System.Linq;
 using System.Threading.Tasks;
-using Menu;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -17,105 +17,157 @@ namespace RainMeadow
             "https://api.github.com/repos/Miaosu1097/RainMeadow-Android/contents/version.json";
         private const string VersionRawUrl =
             "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/version.json";
-        private const string ReleaseRoot =
-            "https://github.com/Miaosu1097/RainMeadow-Android/releases";
+        private const string ReleaseApiUrl =
+            "https://api.github.com/repos/Miaosu1097/RainMeadow-Android/releases";
+        private const string ReleaseRoot = "https://github.com/Miaosu1097/RainMeadow-Android/releases";
 
-        private static DeltaPackage? delta;
-        private static JObject? deltaManifest;
-        private static string? deltaUrl;
-        private static string? fullReleaseUrl;
-        private static bool deltaCanApply;
+        private sealed class PublishedRelease
+        {
+            internal string Tag { get; }
+            internal int Build { get; }
+            internal string Title { get; }
+            internal string Notes { get; }
+            internal string Page => ReleaseRoot + "/tag/" + Tag;
+
+            internal PublishedRelease(JObject entry, string tag, int build)
+            {
+                Tag = tag;
+                Build = build;
+                Title = entry.Value<string>("name") ?? "";
+                Notes = entry.Value<string>("body") ?? "";
+            }
+        }
+
+        private static PublishedRelease? availableRelease;
+        private static AndroidUpdatePlan? updatePlan;
+        private static bool releaseCheckSucceeded;
         private static bool deltaPreparing;
         private static bool deltaConfirm;
         private static bool deltaFailed;
 
-        private static IEnumerator CheckDelta(JObject index, string source)
+        private static string ReleaseAsset(string tag, string asset) =>
+            ReleaseRoot + "/download/" + tag + "/" + Uri.EscapeDataString(asset);
+
+        private static IEnumerator CheckRelease(string installedTag, int installedBuild, string revision)
         {
-            if (Application.platform != RuntimePlatform.Android) yield break;
+            releaseCheckSucceeded = false;
+            availableRelease = null;
+            updatePlan = null;
+            string manifest = AndroidReleaseUpdate.ManifestName(revision);
+            PublishedRelease? latest = null;
 
-            // Mirrors supply announcements. Only an official copy can select a delta.
-            if (source != VersionApiUrl && source != VersionRawUrl)
+            for (int page = 1; ; page++)
             {
-                using var request = UnityWebRequest.Get(VersionApiUrl);
-                request.timeout = 5;
-                request.redirectLimit = 0;
+                using var request = UnityWebRequest.Get(ReleaseApiUrl + "?per_page=100&page=" + page.ToString(CultureInfo.InvariantCulture));
+                request.timeout = 12;
                 yield return request.SendWebRequest();
-                if (request.result != UnityWebRequest.Result.Success) yield break;
-                var official = ParseOfficialIndex(request.downloadHandler.text);
-                if (official == null) yield break;
-                index = official;
+                if (request.result != UnityWebRequest.Result.Success)
+                {
+                    UnityEngine.Debug.LogWarning("[AndroidExtras] Release lookup failed: " + request.result);
+                    yield break;
+                }
+
+                int count;
+                try
+                {
+                    var entries = JArray.Parse(request.downloadHandler.text);
+                    foreach (var entry in entries.OfType<JObject>())
+                    {
+                        if (entry.Value<bool?>("draft") != false || entry.Value<bool?>("prerelease") != false
+                            || entry.Value<string>("published_at") == null
+                            || entry.Value<string>("tag_name") is not string tag
+                            || !AndroidReleaseUpdate.TryBuild(tag, out int build) || build <= installedBuild
+                            || entry.Value<JArray>("assets") is not JArray assets)
+                            continue;
+
+                        bool hasManifest = false;
+                        bool hasFullZip = false;
+                        foreach (var asset in assets.OfType<JObject>())
+                        {
+                            string? name = asset.Value<string>("name");
+                            hasManifest |= name == manifest;
+                            hasFullZip |= name == AndroidReleaseUpdate.FullZip;
+                        }
+                        if (hasManifest && hasFullZip && (latest == null || build > latest.Build))
+                            latest = new PublishedRelease(entry, tag, build);
+                    }
+                    count = entries.Count;
+                }
+                catch (Exception error)
+                {
+                    UnityEngine.Debug.LogWarning("[AndroidExtras] Invalid release list: " + error.Message);
+                    yield break;
+                }
+                if (count < 100) break;
             }
 
-            if (index["delta"] is not JObject spec ||
-                spec.Value<string>("tag") is not string tag || !DeltaPackage.ValidTag(tag) ||
-                spec.Value<string>("manifest_sha256") is not string hash || !DeltaPackage.ValidHash(hash))
+            releaseCheckSucceeded = true;
+            if (latest == null) yield break;
+            availableRelease = latest;
+
+            var steps = new List<AndroidReleaseUpdate>();
+            string next = latest.Tag;
+            while (next != installedTag)
+            {
+                AndroidReleaseUpdate? step = null;
+                yield return ReadReleaseIndex(next, revision, value => step = value);
+                if (step?.PreviousTag is not string previous || !AndroidReleaseUpdate.TryBuild(previous, out int previousBuild)
+                    || previousBuild < installedBuild)
+                    yield break;
+
+                steps.Add(step);
+                next = previous;
+            }
+
+            string root = ModRoot();
+            if (string.IsNullOrEmpty(root)) yield break;
+            var plan = Task.Run(() =>
+            {
+                steps.Reverse();
+                var candidate = new AndroidUpdatePlan(installedTag, revision, steps);
+                return candidate.DownloadSize < steps[steps.Count - 1].FullSize && candidate.CanInstall(root)
+                    ? candidate : null;
+            });
+            while (!plan.IsCompleted) yield return null;
+            if (plan.IsFaulted)
+            {
+                UnityEngine.Debug.LogWarning("[AndroidExtras] Could not build the update plan: " + plan.Exception?.GetBaseException().Message);
                 yield break;
-
-            string download = ReleaseRoot + "/download/" + tag + "/";
-            byte[] data;
-            using (var request = UnityWebRequest.Get(download + DeltaPackage.ManifestName))
-            {
-                request.timeout = 8;
-                yield return request.SendWebRequest();
-                if (request.result != UnityWebRequest.Result.Success) yield break;
-                data = request.downloadHandler.data;
             }
+            updatePlan = plan.Result;
+        }
 
-            var root = ModRoot();
-            if (root == null || data == null || data.Length > 1024 * 1024) yield break;
-            JObject? manifest = null;
-            DeltaPackage? candidate = null;
+        private static IEnumerator ReadReleaseIndex(string tag, string revision, Action<AndroidReleaseUpdate> receive)
+        {
+            using var request = UnityWebRequest.Get(ReleaseAsset(tag, AndroidReleaseUpdate.ManifestName(revision)));
+            request.timeout = 12;
+            yield return request.SendWebRequest();
+            if (request.result != UnityWebRequest.Result.Success || request.downloadedBytes > 1024 * 1024)
+            {
+                UnityEngine.Debug.LogWarning("[AndroidExtras] Could not read the update manifest for " + tag);
+                yield break;
+            }
             try
             {
-                using var stream = new MemoryStream(data);
-                if (DeltaPackage.Digest(stream) == hash)
-                {
-                    manifest = JObject.Parse(Encoding.UTF8.GetString(data));
-                    var parsed = new DeltaPackage(manifest);
-                    if (tag == parsed.TargetTag + "-delta-" + manifest.Value<string>("game_revision"))
-                        candidate = parsed;
-                }
+                receive(new AndroidReleaseUpdate(JObject.Parse(request.downloadHandler.text), tag, revision));
             }
             catch (Exception error)
             {
-                UnityEngine.Debug.LogWarning("[AndroidExtras] Invalid delta manifest: " + error.Message);
+                UnityEngine.Debug.LogWarning("[AndroidExtras] Invalid update manifest for " + tag + ": " + error.Message);
             }
-
-            if (manifest == null || candidate == null) yield break;
-            var check = Task.Run(() => (Current: candidate.IsTarget(root), Base: candidate.IsBase(root)));
-            while (!check.IsCompleted) yield return null;
-            if (check.IsFaulted)
-            {
-                UnityEngine.Debug.LogWarning("[AndroidExtras] Unable to verify the mod install: " + check.Exception);
-                yield break;
-            }
-            if (check.Result.Current) yield break;
-            delta = candidate;
-            deltaManifest = manifest;
-            deltaCanApply = check.Result.Base;
-            deltaUrl = download + DeltaPackage.ArchiveName;
-            fullReleaseUrl = ReleaseRoot + "/tag/" + candidate.TargetTag;
         }
 
-        private static JObject? ParseOfficialIndex(string body)
+        private static void BeginDownload()
         {
-            try { return JObject.Parse(Encoding.UTF8.GetString(Convert.FromBase64String(JObject.Parse(body).Value<string>("content")!))); }
-            catch (Exception) { return null; }
-        }
-
-        private static void BeginDelta()
-        {
-            if (!deltaCanApply || delta == null || deltaManifest == null || deltaUrl == null || host == null)
+            if (updatePlan == null || host == null || ModRoot() is not string root)
             {
-                OpenUrl(fullReleaseUrl ?? RepoUrl);
+                OpenUrl(availableRelease?.Page ?? RepoUrl);
                 return;
             }
 
             if (deltaPreparing || deltaConfirm) return;
-            string? root = ModRoot();
-            if (root == null) { OpenUrl(fullReleaseUrl ?? RepoUrl); return; }
-            string destination;
-            try { destination = DeltaPackage.BeginDownload(root); }
+            string work;
+            try { work = DeltaPackage.BeginDownload(root); }
             catch (Exception error)
             {
                 UnityEngine.Debug.LogWarning("[AndroidExtras] Could not start the delta download: " + error.Message);
@@ -123,37 +175,44 @@ namespace RainMeadow
                 return;
             }
             deltaPreparing = true;
-            host.StartCoroutine(PrepareDelta(root, destination, deltaUrl, delta, deltaManifest));
+            host.StartCoroutine(PrepareDelta(root, work, updatePlan));
         }
 
-        private static IEnumerator PrepareDelta(string root, string destination, string url,
-                                                DeltaPackage package, JObject manifest)
+        private static IEnumerator PrepareDelta(string root, string work, AndroidUpdatePlan plan)
         {
-            UnityWebRequest? request = null;
-            try
+            bool downloaded = true;
+            foreach (var release in plan.Downloads)
             {
-                request = new UnityWebRequest(url, "GET",
-                    new DownloadHandlerFile(destination) { removeFileOnAbort = true }, null);
-            }
-            catch (Exception error)
-            {
-                UnityEngine.Debug.LogWarning("[AndroidExtras] Could not open the delta download: " + error.Message);
-            }
-
-            bool downloaded = false;
-            if (request != null)
-            {
+                UnityWebRequest? request = null;
+                try
+                {
+                    request = new UnityWebRequest(ReleaseAsset(release.Tag, DeltaPackage.ArchiveName), "GET",
+                        new DownloadHandlerFile(AndroidUpdatePlan.DownloadPath(work, release)) { removeFileOnAbort = true }, null);
+                }
+                catch (Exception error)
+                {
+                    UnityEngine.Debug.LogWarning("[AndroidExtras] Could not open the delta download: " + error.Message);
+                }
+                if (request == null)
+                {
+                    downloaded = false;
+                    break;
+                }
                 using (request)
                 {
                     request.timeout = 180;
                     yield return request.SendWebRequest();
-                    downloaded = request.result == UnityWebRequest.Result.Success;
+                    if (request.result != UnityWebRequest.Result.Success)
+                    {
+                        downloaded = false;
+                        break;
+                    }
                 }
             }
 
             if (downloaded)
             {
-                var preparation = Task.Run(() => package.Prepare(root, manifest));
+                var preparation = Task.Run(() => plan.Prepare(root, work));
                 while (!preparation.IsCompleted) yield return null;
                 if (!preparation.IsFaulted && !preparation.IsCanceled)
                 {
@@ -184,14 +243,11 @@ namespace RainMeadow
             bool en = PreferEnglish();
             var buttons = new List<AnnoncementDialog.ButtonSpec>
             {
-                new AnnoncementDialog.ButtonSpec
-                {
-                    isUpdate = true, text = en ? "Install and quit" : "安装并退出",
-                },
+                new AnnoncementDialog.ButtonSpec { isUpdate = true, text = en ? "Install and quit" : "安装并退出" },
                 new AnnoncementDialog.ButtonSpec { text = en ? "Cancel" : "取消" },
             };
             var dialog = new AnnoncementDialog(pm, en ? "Android update ready" : "安卓更新已就绪",
-                delta?.TargetTag ?? "",
+                availableRelease?.Tag ?? "",
                 en ? "Install the verified update, then reopen the game."
                    : "安装已校验的更新后，请重新打开游戏。",
                 "", buttons, ApplyDelta);
@@ -203,9 +259,9 @@ namespace RainMeadow
         {
             try
             {
-                string? root = ModRoot();
-                if (root == null || delta == null) throw new IOException("Could not find the staged update.");
-                delta.Apply(root);
+                if (ModRoot() is not string root || updatePlan == null)
+                    throw new IOException("Could not find the staged update.");
+                updatePlan.Install(root);
                 Application.Quit();
             }
             catch (Exception error)
@@ -223,7 +279,7 @@ namespace RainMeadow
             {
                 new AnnoncementDialog.ButtonSpec
                 {
-                    url = fullReleaseUrl ?? RepoUrl,
+                    url = availableRelease?.Page ?? RepoUrl,
                     text = en ? "Full download" : "下载完整包",
                 },
                 new AnnoncementDialog.ButtonSpec { text = en ? "Close" : "关闭" },

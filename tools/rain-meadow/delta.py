@@ -1,7 +1,6 @@
 """Build and verify file-level Android mod update packages."""
 
 import argparse
-from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
@@ -17,9 +16,8 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 FULL_ZIP = "RainMeadow-android.zip"
 LEGACY_ZIP = "RainMeadow-android-steam-sdr.zip"
 DELTA_ZIP = "RainMeadow-android-delta.zip"
-DELTA_MANIFEST = "RainMeadow-android-delta.json"
-UPDATE_FRAGMENT = "RainMeadow-android-update.json"
-TAG = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*")
+RELEASE_TAG = re.compile(r"v([0-9]+(?:\.[0-9]+){2,3})-android\.([1-9][0-9]{0,9})")
+GAME_REVISION = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*")
 SHA = re.compile(r"[0-9a-f]{64}")
 REQUIRED = {"modinfo.json", "plugins/Rain Meadow.dll"}
 
@@ -84,9 +82,18 @@ def operations(base, target):
     )
 
 
-def validate_tag(tag):
-    if len(tag) > 128 or not TAG.fullmatch(tag) or ".." in tag or tag.endswith((".", ".lock")):
-        raise ValueError(f"Unsupported release tag: {tag!r}")
+def release_version(tag):
+    match = RELEASE_TAG.fullmatch(tag)
+    if match is None or int(match[2]) > 2147483647:
+        raise ValueError(f"Expected an Android release tag such as v0.1.16.3-android.5: {tag}")
+    return match[1], int(match[2])
+
+
+def manifest_name(revision):
+    if (not GAME_REVISION.fullmatch(revision) or ".." in revision
+            or revision.endswith((".", ".lock")) or len(revision) > 64):
+        raise ValueError(f"Invalid game snapshot: {revision}")
+    return f"RainMeadow-android-update-{revision}.json"
 
 
 def validate_full(archive, files):
@@ -101,64 +108,87 @@ def write_json(path, value):
                     encoding="utf-8")
 
 
-def make_delta(base_zip, target_zip, output, revision, base_tag, target_tag):
-    for tag in (revision, base_tag, target_tag):
-        validate_tag(tag)
-    diff_tag = f"{target_tag}-delta-{revision}"
-    validate_tag(diff_tag)
-    if base_tag == target_tag:
-        raise ValueError("The base and target releases must be different")
-    with ZipFile(base_zip) as before, ZipFile(target_zip) as after:
-        base = inventory(before)
+def asset_info(path):
+    return {"size": path.stat().st_size, "sha256": file_digest(path)}
+
+
+def make_update(target_zip, output, revision, target_tag, base_zip=None, base_tag=None):
+    _, target_build = release_version(target_tag)
+    manifest = output / manifest_name(revision)
+    patch = output / DELTA_ZIP
+    output.mkdir(parents=True, exist_ok=True)
+    patch.unlink(missing_ok=True)
+    with ZipFile(target_zip) as after:
         target = inventory(after)
-        validate_full(before, base)
         validate_full(after, target)
-        changed, removed = operations(base, target)
-        if not changed and not removed:
-            print("The two install ZIPs contain the same files. No update package is needed.")
-            return None
+        update = {
+            "schema": 2,
+            "tag": target_tag,
+            "game_revision": revision,
+            "files": target,
+            "full": asset_info(target_zip),
+        }
+        if base_zip is not None:
+            if base_tag is None or release_version(base_tag)[1] >= target_build:
+                raise ValueError("The previous Android build must be older than the target")
+            with ZipFile(base_zip) as before:
+                base = inventory(before)
+                validate_full(before, base)
+            try:
+                changed, removed = operations(base, target)
+            except ValueError as error:
+                print(f"{error}. Publishing the full ZIP for this build.")
+            else:
+                previous = {"tag": base_tag, "files": base}
+                if changed:
+                    with ZipFile(patch, "w") as archive:
+                        for name in changed:
+                            entry = ZipInfo(name)
+                            entry.compress_type = ZIP_STORED if name.endswith((".ogg", ".png")) else ZIP_DEFLATED
+                            entry.external_attr = 0o100644 << 16
+                            with after.open(name) as content, archive.open(entry, "w") as destination:
+                                shutil.copyfileobj(content, destination)
+                    previous["delta"] = asset_info(patch)
+                update["previous"] = previous
+                print(f"{base_tag} to {target_tag}: {len(changed)} added or changed, {len(removed)} removed.")
+    write_json(manifest, update)
+    verify_update(target_zip, manifest, base_zip, patch if patch.exists() else None)
+    return manifest
 
-        output.mkdir(parents=True, exist_ok=True)
-        patch = output / DELTA_ZIP
-        with ZipFile(patch, "w") as archive:
-            for name in changed:
-                entry = ZipInfo(name)
-                entry.compress_type = ZIP_STORED if name.endswith((".ogg", ".png")) else ZIP_DEFLATED
-                entry.external_attr = 0o100644 << 16
-                with after.open(name) as content, archive.open(entry, "w") as destination:
-                    shutil.copyfileobj(content, destination)
-    manifest = output / DELTA_MANIFEST
-    write_json(manifest, {
-        "schema": 1,
-        "game_revision": revision,
-        "base_tag": base_tag,
-        "target_tag": target_tag,
-        "archive_sha256": file_digest(patch),
-        "base_files": base,
-        "target_files": target,
-    })
-    write_json(output / UPDATE_FRAGMENT, {
-        "delta": {"tag": diff_tag, "manifest_sha256": file_digest(manifest)},
-    })
-    verify_delta(base_zip, patch, manifest, target_zip)
-    print(f"{len(changed)} added or changed, {len(removed)} removed, {patch.stat().st_size} bytes.")
-    return diff_tag
 
-
-def verify_delta(base_zip, patch_zip, manifest_file, target_zip):
+def verify_update(target_zip, manifest_file, base_zip=None, patch_zip=None):
     manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
-    if manifest.get("schema") != 1 or file_digest(patch_zip) != manifest["archive_sha256"]:
-        raise ValueError("Unsupported or corrupt update package")
-    base = manifest["base_files"]
-    target = manifest["target_files"]
+    if manifest.get("schema") != 2 or asset_info(target_zip) != manifest["full"]:
+        raise ValueError("Unsupported update manifest or corrupt full ZIP")
+    _, target_build = release_version(manifest["tag"])
+    manifest_name(manifest["game_revision"])
+    target = manifest["files"]
+    with ZipFile(target_zip) as after:
+        if inventory(after) != target:
+            raise ValueError("Update manifest does not match the target install ZIP")
+
+    previous = manifest.get("previous")
+    if previous is None:
+        if patch_zip is not None:
+            raise ValueError("A full-only release must not have a difference ZIP")
+        return
+    if base_zip is None or release_version(previous["tag"])[1] >= target_build:
+        raise ValueError("Invalid or missing previous release")
+    base = previous["files"]
     changed, removed = operations(base, target)
     if not all(SHA.fullmatch(sha) for sha in (*base.values(), *target.values())):
         raise ValueError("Invalid file hash in update manifest")
-    with ZipFile(base_zip) as before, ZipFile(patch_zip) as patch, ZipFile(target_zip) as after:
-        if inventory(before) != base or inventory(after) != target:
-            raise ValueError("Update manifest does not match the base or target install ZIP")
-        if inventory(patch) != {name: target[name] for name in changed}:
-            raise ValueError("Update ZIP is missing files or contains unexpected entries")
+    with ZipFile(base_zip) as before:
+        if inventory(before) != base:
+            raise ValueError("Update manifest does not match the previous install ZIP")
+    if changed:
+        if patch_zip is None or asset_info(patch_zip) != previous.get("delta"):
+            raise ValueError("Missing or corrupt difference ZIP")
+        with ZipFile(patch_zip) as patch:
+            if inventory(patch) != {name: target[name] for name in changed}:
+                raise ValueError("Difference ZIP is missing files or contains unexpected entries")
+    elif patch_zip is not None or previous.get("delta") is not None:
+        raise ValueError("Unexpected difference ZIP")
     reconstructed = {name: sha for name, sha in base.items() if name not in removed}
     reconstructed.update({name: target[name] for name in changed})
     if reconstructed != target:
@@ -170,52 +200,97 @@ def gh(*arguments):
 
 
 def find_base(repository, revision, target_tag):
+    _, target_build = release_version(target_tag)
+    index = manifest_name(revision)
     lines = gh("api", "--paginate", f"repos/{repository}/releases?per_page=100", "--jq",
                '.[] | select(.draft == false and .prerelease == false)')
     candidates = []
     for line in lines.splitlines():
         release = json.loads(line)
-        if (not release["published_at"] or release["tag_name"] == target_tag
-                or not (release.get("body") or "").startswith(
-                    f"Rain Meadow Android ARM64 build for game snapshot {revision}.")):
+        tag = release["tag_name"]
+        if not release["published_at"] or tag == target_tag:
+            continue
+        try:
+            meadow, build = release_version(tag)
+        except ValueError:
             continue
         names = {item["name"] for item in release["assets"]}
-        for zip_name in (FULL_ZIP, LEGACY_ZIP):
-            if {zip_name, zip_name + ".sha256"}.issubset(names):
-                candidates.append((datetime.fromisoformat(release["published_at"].replace("Z", "+00:00")),
-                                   release["tag_name"], zip_name))
+        # The first 1.10 packages predate the release manifests.
+        legacy = revision == "1.10" and meadow == "0.1.16.3" and build <= 5
+        if not (index in names or legacy):
+            continue
+        if build >= target_build:
+            raise ValueError(f"Published build {tag} already uses a build number at or above {target_tag}")
+        for filename in (FULL_ZIP, LEGACY_ZIP):
+            if {filename, filename + ".sha256"}.issubset(names):
+                candidates.append((build, tag, filename, index if index in names else None))
                 break
-    return max(candidates)[1:] if candidates else None
+    if not candidates:
+        return None
+    candidates.sort(key=lambda candidate: candidate[0], reverse=True)
+    if len(candidates) > 1 and candidates[0][0] == candidates[1][0]:
+        raise ValueError(f"Published releases reuse Android build {candidates[0][0]} for snapshot {revision}")
+    return candidates[0][1:]
 
 
-def draft_delta(repository, revision, target_tag, target_zip):
+def prepare_release(repository, revision, target_tag, target_zip, output):
     published = find_base(repository, revision, target_tag)
     if published is None:
-        print(f"No published full release for game snapshot {revision}. The full draft is ready.")
+        print(f"No previous published full release for game snapshot {revision}.")
+        make_update(target_zip, output, revision, target_tag)
         return
-    base_tag, filename = published
+
+    base_tag, filename, index = published
     work = Path("work/rain-meadow")
     work.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="delta-", dir=work) as folder:
         root = Path(folder)
+        names = [filename, filename + ".sha256"]
+        if index:
+            names.append(index)
         gh("release", "download", base_tag, "--repo", repository, "--dir", str(root),
-           "--pattern", filename, "--pattern", filename + ".sha256")
+           *(arg for name in names for arg in ("--pattern", name)))
         base = root / filename
         expected = (root / (filename + ".sha256")).read_text(encoding="utf-8").split()
         if expected != [file_digest(base), filename]:
             raise ValueError(f"Could not verify full ZIP downloaded from {base_tag}")
+        if index:
+            previous = json.loads((root / index).read_text(encoding="utf-8"))
+            if previous.get("tag") != base_tag or previous.get("game_revision") != revision:
+                raise ValueError(f"Could not verify update metadata for {base_tag}")
+            if previous.get("schema") != 2 or previous.get("full") != asset_info(base):
+                raise ValueError(f"Update metadata does not match the full ZIP from {base_tag}")
+            with ZipFile(base) as archive:
+                if inventory(archive) != previous.get("files"):
+                    raise ValueError(f"File list does not match the full ZIP from {base_tag}")
+        make_update(target_zip, output, revision, target_tag, base, base_tag)
 
-        output = root / "update"
-        tag = make_delta(base, target_zip, output, revision, base_tag, target_tag)
-        if tag is None:
-            return
-        notes = (f"Android file update for game snapshot {revision}.\n\n"
-                 f"Base full release: `{base_tag}`. Target full release: `{target_tag}`.\n")
-        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-        print(gh("release", "create", "--repo", repository, "--draft", "--prerelease",
-                 "--target", commit, "--title", f"Android delta {base_tag} to {target_tag}",
-                 "--notes", notes, "--", tag, str(output / DELTA_ZIP),
-                 str(output / DELTA_MANIFEST), str(output / UPDATE_FRAGMENT)).strip())
+
+def attach_draft_update(repository, revision, target_tag, target_zip):
+    work = Path("work/rain-meadow")
+    work.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix="release-update-", dir=work) as folder:
+        output = Path(folder)
+        prepare_release(repository, revision, target_tag, target_zip, output)
+        if gh("release", "view", target_tag, "--repo", repository, "--json", "isDraft",
+              "--jq", ".isDraft").strip() != "true":
+            raise ValueError(f"{target_tag} is not a draft release")
+        assets = [output / manifest_name(revision)]
+        if (output / DELTA_ZIP).exists():
+            assets.append(output / DELTA_ZIP)
+        gh("release", "upload", target_tag, *(str(asset) for asset in assets),
+           "--repo", repository, "--clobber")
+        print(f"Attached the update manifest and {len(assets) - 1} difference ZIP to {target_tag}.")
+
+
+def write_build_info(tag, revision, source):
+    meadow, _ = release_version(tag)
+    manifest_name(revision)
+    version = re.search(r'const string MeadowVersionStr\s*=\s*"([^"]+)"', source.read_text(encoding="utf-8-sig"))
+    if version is None or version[1] != meadow:
+        raise ValueError(f"Release tag {tag} does not match the Meadow version in {source}")
+    print(f'[assembly: System.Reflection.AssemblyMetadata("RainMeadowAndroidRelease", "{tag}")]')
+    print(f'[assembly: System.Reflection.AssemblyMetadata("RainMeadowAndroidGame", "{revision}")]')
 
 
 def main():
@@ -233,21 +308,36 @@ def main():
     verify.add_argument("patch_zip", type=Path)
     verify.add_argument("manifest", type=Path)
     verify.add_argument("target_zip", type=Path)
-    upload = commands.add_parser("draft")
-    upload.add_argument("repository")
-    upload.add_argument("revision")
-    upload.add_argument("target_tag")
-    upload.add_argument("target_zip", type=Path)
+    prepare = commands.add_parser("prepare")
+    prepare.add_argument("repository")
+    prepare.add_argument("revision")
+    prepare.add_argument("target_tag")
+    prepare.add_argument("target_zip", type=Path)
+    prepare.add_argument("output", type=Path)
+    draft = commands.add_parser("draft")
+    draft.add_argument("repository")
+    draft.add_argument("revision")
+    draft.add_argument("target_tag")
+    draft.add_argument("target_zip", type=Path)
+    info = commands.add_parser("build-info")
+    info.add_argument("tag")
+    info.add_argument("revision")
+    info.add_argument("source", type=Path)
     args = parser.parse_args()
     try:
         if args.command == "create":
-            make_delta(args.base_zip, args.target_zip, args.output, args.revision,
-                       args.base_tag, args.target_tag)
+            make_update(args.target_zip, args.output, args.revision, args.target_tag, args.base_zip, args.base_tag)
         elif args.command == "verify":
-            verify_delta(args.base_zip, args.patch_zip, args.manifest, args.target_zip)
+            verify_update(args.target_zip, args.manifest,
+                          None if args.base_zip == Path("-") else args.base_zip,
+                          None if args.patch_zip == Path("-") else args.patch_zip)
+        elif args.command == "prepare":
+            prepare_release(args.repository, args.revision, args.target_tag, args.target_zip, args.output)
+        elif args.command == "draft":
+            attach_draft_update(args.repository, args.revision, args.target_tag, args.target_zip)
         else:
-            draft_delta(args.repository, args.revision, args.target_tag, args.target_zip)
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+            write_build_info(args.tag, args.revision, args.source)
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")
 
 

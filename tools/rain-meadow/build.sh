@@ -29,7 +29,14 @@ sh tools/rain-meadow/csc.sh -target:exe -out:"$work/Publicize.exe" -reference:"$
 cp "$managed/Mono.Cecil.dll" "$work/Mono.Cecil.dll"
 MONO_PATH= mono "$work/Publicize.exe" "$managed/Assembly-CSharp.dll" "$work/refs/Assembly-CSharp.dll"
 
-python3 -IB - "$sources" "$work" "$framework" "$overlay" "$steam_probe" "$managed" <<'PY'
+release_info=
+if [ -n "${RAIN_MEADOW_RELEASE_TAG:-}" ]; then
+    release_info="$work/AndroidReleaseInfo.cs"
+    python3 -IB tools/rain-meadow/delta.py build-info "$RAIN_MEADOW_RELEASE_TAG" \
+        "$RAIN_MEADOW_GAME_REVISION" "$sources/RainMeadow.cs" > "$release_info"
+fi
+
+python3 -IB - "$sources" "$work" "$framework" "$overlay" "$steam_probe" "$managed" "$release_info" <<'PY'
 import os
 import sys
 from pathlib import Path
@@ -54,7 +61,7 @@ references.extend(
 )
 references.extend(framework / f"{name}.dll" for name in (
     "mscorlib", "System", "System.Core", "System.Configuration", "System.Drawing",
-    "System.IO.Compression", "System.Numerics", "System.Runtime.Serialization", "System.Xml", "System.Xml.Linq",
+    "System.IO.Compression", "System.IO.Compression.FileSystem", "System.Numerics", "System.Runtime.Serialization", "System.Xml", "System.Xml.Linq",
 ))
 references.append(framework / "Facades/netstandard.dll")
 if steam_probe:
@@ -94,6 +101,8 @@ flags.extend(f'-reference:"{path}"' for path in references)
 # The PC build discovers .cs files with case-insensitive ordering.
 # Rain Meadow assigns its built-in RPC IDs in metadata order.
 flags.extend(f'"{inputs[key]}"' for key in sorted(inputs, key=lambda path: (path.as_posix().casefold(), path)))
+if sys.argv[7]:
+    flags.append(f'"{sys.argv[7]}"')
 (work / "compiler.rsp").write_text("\n".join(flags) + "\n", encoding="utf-8")
 PY
 

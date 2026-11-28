@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.IO.Compression;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
@@ -12,7 +11,6 @@ namespace RainMeadow
     internal sealed class DeltaPackage
     {
         internal const string Plugin = "plugins/Rain Meadow.dll";
-        internal const string ManifestName = "RainMeadow-android-delta.json";
         internal const string ArchiveName = "RainMeadow-android-delta.zip";
         private const string WorkName = ".rainmeadow-delta";
         private const string JournalName = "journal.json";
@@ -22,22 +20,17 @@ namespace RainMeadow
         private static readonly Regex Tag = new Regex(@"\A[A-Za-z0-9][A-Za-z0-9_.-]*\z");
         private readonly Dictionary<string, string> before;
         private readonly Dictionary<string, string> after;
-        private readonly string archiveHash;
         private readonly List<string> changes;
-        internal string BaseTag { get; }
-        internal string TargetTag { get; }
 
         internal DeltaPackage(JObject manifest)
         {
             if (manifest.Value<int>("schema") != 1)
                 throw new InvalidDataException("Unsupported delta manifest format.");
-            BaseTag = manifest.Value<string>("base_tag") ?? "";
-            TargetTag = manifest.Value<string>("target_tag") ?? "";
+            string baseTag = manifest.Value<string>("base_tag") ?? "";
+            string targetTag = manifest.Value<string>("target_tag") ?? "";
             string revision = manifest.Value<string>("game_revision") ?? "";
-            if (!ValidTag(BaseTag) || !ValidTag(TargetTag) || !ValidTag(revision) || BaseTag == TargetTag)
+            if (!ValidTag(baseTag) || !ValidTag(targetTag) || !ValidTag(revision) || baseTag == targetTag)
                 throw new InvalidDataException("Invalid base or target release.");
-            archiveHash = manifest.Value<string>("archive_sha256") ?? "";
-            if (!ValidHash(archiveHash)) throw new InvalidDataException("Invalid delta archive hash.");
             before = ReadFiles(manifest.Value<JObject>("base_files"));
             after = ReadFiles(manifest.Value<JObject>("target_files"));
             var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -56,14 +49,14 @@ namespace RainMeadow
             if (changes.Count == 0) throw new InvalidDataException("Empty delta.");
         }
 
-        private static Dictionary<string, string> ReadFiles(JObject? files)
+        internal static Dictionary<string, string> ReadFiles(JObject? files)
         {
             var result = new Dictionary<string, string>(StringComparer.Ordinal);
             if (files == null) throw new InvalidDataException("Missing file hashes.");
             foreach (var property in files.Properties())
             {
-                string sha = property.Value.ToString();
-                if (!ValidPath(property.Name) || !ValidHash(sha))
+                if (property.Value.Type != JTokenType.String || property.Value.Value<string>() is not string sha
+                    || !ValidPath(property.Name) || !ValidHash(sha))
                     throw new InvalidDataException("Invalid file in delta manifest.");
                 result.Add(property.Name, sha);
             }
@@ -88,7 +81,7 @@ namespace RainMeadow
             return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
         }
 
-        private static string FileHash(string path)
+        internal static string FileHash(string path)
         {
             using var stream = File.OpenRead(path);
             return Digest(stream);
@@ -150,50 +143,35 @@ namespace RainMeadow
             if (Directory.Exists(work)) throw new IOException("An update is already staged.");
             Directory.CreateDirectory(work);
             using (File.Open(Path.Combine(work, OwnerName), FileMode.CreateNew)) { }
-            return Path.Combine(work, "archive");
+            return work;
         }
 
-        internal void Prepare(string root, JObject manifest)
+        internal void Prepare(string root, JObject manifest, Func<string, Stream> openFile)
         {
             string work = WorkPath(root);
-            string archivePath = Path.Combine(work, "archive");
-            RejectLink(archivePath);
-            if (!IsBase(root) || FileHash(archivePath) != archiveHash)
-                throw new InvalidDataException("Installed base or downloaded delta failed verification.");
+            if (!IsBase(root))
+                throw new InvalidDataException("Installed mod files changed. Use the full ZIP.");
 
-            using (var input = File.OpenRead(archivePath))
-            using (var archive = new ZipArchive(input, ZipArchiveMode.Read))
+            for (int i = 0; i < changes.Count; i++)
             {
-                var items = new Dictionary<string, ZipArchiveEntry>(StringComparer.Ordinal);
-                foreach (var entry in archive.Entries)
-                    items.Add(entry.FullName, entry);
-                int expected = 0;
-                for (int i = 0; i < changes.Count; i++)
+                string name = changes[i];
+                if (after.TryGetValue(name, out var newSha))
                 {
-                    string name = changes[i];
-                    if (after.TryGetValue(name, out string newSha))
-                    {
-                        expected++;
-                        if (!items.TryGetValue(name, out var entry))
-                            throw new InvalidDataException("Missing delta file.");
-                        string staged = Path.Combine(work, "new-" + i);
-                        using (var content = entry.Open())
-                        using (var output = File.Open(staged, FileMode.CreateNew))
-                            content.CopyTo(output);
-                        if (FileHash(staged) != newSha)
-                            throw new InvalidDataException("Delta file checksum failed.");
-                    }
-                    if (before.TryGetValue(name, out string oldSha))
-                    {
-                        string backup = Path.Combine(work, "old-" + i);
-                        File.Copy(Resolve(root, name), backup);
-                        if (FileHash(backup) != oldSha)
-                            throw new InvalidDataException("Installed file changed during download.");
-                    }
+                    string staged = Path.Combine(work, "new-" + i);
+                    using (var content = openFile(name))
+                    using (var output = File.Open(staged, FileMode.CreateNew))
+                        content.CopyTo(output);
+                    if (FileHash(staged) != newSha)
+                        throw new InvalidDataException("Delta file checksum failed.");
                 }
-                if (items.Count != expected) throw new InvalidDataException("Unexpected data in delta ZIP.");
+                if (before.TryGetValue(name, out var oldSha))
+                {
+                    string backup = Path.Combine(work, "old-" + i);
+                    File.Copy(Resolve(root, name), backup);
+                    if (FileHash(backup) != oldSha)
+                        throw new InvalidDataException("Installed file changed during download.");
+                }
             }
-            File.Delete(archivePath);
             using var journal = File.Open(Path.Combine(work, JournalName), FileMode.CreateNew);
             using var writer = new System.IO.StreamWriter(journal);
             writer.Write(manifest.ToString());
@@ -220,6 +198,7 @@ namespace RainMeadow
                     }
                     else File.Delete(target);
                 }
+                if (!IsTarget(root)) throw new InvalidDataException("The installed files do not match the target release.");
             }
             catch
             {

@@ -13,18 +13,8 @@ using UnityEngine.Networking;
 namespace RainMeadow
 {
     /// <summary>
-    /// Checks for player announcements and updates.
-    ///
-    /// Reads version.json from the repository.
-    ///
-    /// The manifest has two independent sections:
-    ///   notice: Show a notice if its identifier differs from the locally recorded one.
-    ///   release: Show an update if release.latest is newer than MeadowVersionStr.
-    ///   If both apply, combine them in one dialog.
-    ///
-    /// Recovery:
-    ///   If the fetch fails, show a dialog and retry every 20 seconds.
-    ///   Retry immediately when network reachability changes to online.
+    /// Reads published Android releases and displays their notes with the available update action.
+    /// The repository notice remains available for announcements and older or untagged builds.
     /// </summary>
     internal static partial class UpdateChecker
     {
@@ -64,13 +54,6 @@ namespace RainMeadow
 
         private static bool failureDialogShown;
         private static bool contentDialogShown;
-
-        private static bool hasRelease;
-        private static string relLatest;
-        private static string relTitle;
-        private static string relNotes;
-        private static string relDownload;
-        private static bool relForce;
 
         private static readonly List<string> noticeImages = new List<string>();
         private static float noticeFps = 8f;
@@ -166,7 +149,7 @@ namespace RainMeadow
                         break;
 
                     case Phase.Done:
-                        if ((hasNotice || hasRelease || delta != null) && !contentDialogShown)
+                        if ((hasNotice || availableRelease != null) && !contentDialogShown)
                         {
                             contentDialogShown = true;
                             ShowContent(self);
@@ -230,73 +213,64 @@ namespace RainMeadow
 
         private static IEnumerator Fetch()
         {
-            JObject root = null;
-            string usedUrl = null;
+            if (AndroidReleaseUpdate.InstalledTag is string installedTag
+                && AndroidReleaseUpdate.GameRevision is string revision
+                && AndroidReleaseUpdate.TryBuild(installedTag, out int installedBuild))
+            {
+                yield return CheckRelease(installedTag, installedBuild, revision);
+                if (!releaseCheckSucceeded)
+                {
+                    phase = Phase.Failed;
+                    nextRetryAt = Time.realtimeSinceStartup + RetrySeconds;
+                    yield break;
+                }
+                if (availableRelease != null)
+                {
+                    phase = Phase.Done;
+                    yield break;
+                }
+            }
 
-            // A source succeeds only if it returns valid JSON.
             for (int i = 0; i < VersionUrls.Length; i++)
             {
                 string url = VersionUrls[i];
-                string body = null;
-
+                string body;
                 using (var req = UnityWebRequest.Get(url))
                 {
                     req.timeout = 15;
                     yield return req.SendWebRequest();
-                    if (req.result == UnityWebRequest.Result.Success)
-                        body = req.downloadHandler.text;
-                    else
-                        UnityEngine.Debug.LogWarning("[AndroidExtras] source " + (i + 1) + "/" + VersionUrls.Length
-                                         + " failed (" + req.result + "): " + url);
+                    if (req.result != UnityWebRequest.Result.Success)
+                    {
+                        UnityEngine.Debug.LogWarning("[AndroidExtras] Notice source failed: " + req.result);
+                        continue;
+                    }
+                    body = req.downloadHandler.text;
                 }
-
-                if (string.IsNullOrEmpty(body)) continue;
 
                 try
                 {
-                    root = JObject.Parse(body);
-
-                    // The GitHub Contents API wraps files in a base64-encoded content property.
-                    // Decode that property to obtain the manifest.
-                    if (url.IndexOf("api.github.com", StringComparison.Ordinal) >= 0)
+                    var candidate = JObject.Parse(body);
+                    if (url == VersionApiUrl)
                     {
-                        var contentToken = root["content"];
-                        if (contentToken != null)
-                        {
-                            string b64 = contentToken.ToString()
-                                .Replace("\n", "").Replace("\r", "");
-                            byte[] raw = Convert.FromBase64String(b64);
-                            root = JObject.Parse(Encoding.UTF8.GetString(raw));
-                        }
+                        string encoded = candidate.Value<string>("content") ?? throw new InvalidDataException("Missing contents.");
+                        candidate = JObject.Parse(Encoding.UTF8.GetString(Convert.FromBase64String(encoded)));
                     }
 
-                    usedUrl = url;
-                    UnityEngine.Debug.Log("[AndroidExtras] source " + (i + 1) + "/" + VersionUrls.Length + " OK: " + url);
-                    break;
+                    var notice = candidate.Value<JObject>("notice");
+                    if (notice == null && candidate["release"] is not JObject)
+                        throw new InvalidDataException("Missing announcement fields.");
+                    ParseNotice(notice);
+                    phase = Phase.Done;
+                    yield break;
                 }
-                catch (Exception e)
+                catch (Exception error)
                 {
-                    UnityEngine.Debug.LogWarning("[AndroidExtras] source " + (i + 1) + "/" + VersionUrls.Length
-                                     + " bad json (" + e.Message + "): " + url);
+                    UnityEngine.Debug.LogWarning("[AndroidExtras] Invalid notice response: " + error.Message);
                 }
             }
 
-            if (root == null)
-            {
-                UnityEngine.Debug.LogError("[AndroidExtras] all " + VersionUrls.Length + " sources failed");
-                phase = Phase.Failed;
-                nextRetryAt = Time.realtimeSinceStartup + RetrySeconds;
-                yield break;
-            }
-
-            ParseNotice(root.Value<JObject>("notice"));
-            ParseRelease(root.Value<JObject>("release"));
-            yield return CheckDelta(root, usedUrl);
-
-            phase = Phase.Done;
-            UnityEngine.Debug.Log("[AndroidExtras] done via " + usedUrl
-                      + " : notice=" + hasNotice + " release=" + hasRelease
-                      + " noticeVersion=" + (hasNotice ? noticeVersion : "-"));
+            phase = releaseCheckSucceeded ? Phase.Done : Phase.Failed;
+            nextRetryAt = Time.realtimeSinceStartup + RetrySeconds;
         }
 
         /// <summary>
@@ -388,25 +362,6 @@ namespace RainMeadow
             hasNotice = true;
         }
 
-        private static void ParseRelease(JObject o)
-        {
-            if (o == null) return;
-
-            string v = o.Value<string>("latest");
-            if (string.IsNullOrWhiteSpace(v)) return;
-            if (!global::RainMeadow.RainMeadow.IsNewerVersion(v, global::RainMeadow.RainMeadow.MeadowVersionStr)) return;
-            if (ReadState("release") == v) return;
-
-            relLatest = v;
-            relTitle = o.Value<string>("title") ?? "";
-            relNotes = o.Value<string>("notes") ?? "";
-            relDownload = o.Value<string>("download") ?? "";
-            relForce = o.Value<bool?>("force") ?? false;
-
-            hasRelease = true;
-            UnityEngine.Debug.Log("[AndroidExtras] release " + v + " force=" + relForce);
-        }
-
         // ============ Dialogs ============
 
         private static void ShowFailure(RainWorld self)
@@ -453,51 +408,32 @@ namespace RainMeadow
                 var buttons = new List<AnnoncementDialog.ButtonSpec>();
                 bool en = PreferEnglish();
 
-                if (hasNotice)
+                if (availableRelease is PublishedRelease release)
+                {
+                    title = string.IsNullOrWhiteSpace(release.Title)
+                        ? (en ? "Rain Meadow Android update" : "雨甸安卓版更新") : release.Title;
+                    subtitle = release.Tag;
+                    body = string.IsNullOrWhiteSpace(release.Notes)
+                        ? (en ? "A new Android build is available." : "有新的安卓版本可用。") : release.Notes;
+                    buttons.Add(new AnnoncementDialog.ButtonSpec
+                    {
+                        text = updatePlan != null ? (en ? "Update" : "更新") : (en ? "Full download" : "下载完整包"),
+                        isUpdate = true,
+                    });
+                }
+                else
                 {
                     title = noticeTitle;
                     subtitle = noticeSubtitle;
                     body = noticeMessage;
                     buttons.AddRange(noticeButtons);
                 }
-                else if (delta != null)
-                {
-                    title = en ? "Rain Meadow Android update" : "雨甸安卓版更新";
-                    subtitle = delta.TargetTag;
-                    body = deltaCanApply
-                        ? (en ? "An update is available for the installed version." : "当前安装有可用的差分更新。")
-                        : (en ? "Download the full package for this installation." : "请使用完整安装包更新当前安装。");
-                }
-                else
-                {
-                    title = string.IsNullOrEmpty(relTitle) ? ((en ? "New version " : "新版本 ") + relLatest) : relTitle;
-                    subtitle = (en ? "Version " : "版本 ") + relLatest + "    " + DateTime.Now.ToString("yyyy-MM-dd HH:mm");
-                    body = relNotes;
-                }
 
-                if (hasRelease || delta != null)
-                {
-                    buttons.Add(new AnnoncementDialog.ButtonSpec
-                    {
-                        text = delta != null && !deltaCanApply
-                            ? (en ? "Full download" : "下载完整包")
-                            : (relForce ? (en ? "Update now" : "立即更新") : (en ? "Update" : "更新")),
-                        isUpdate = true,
-                    });
-                }
+                buttons.Add(new AnnoncementDialog.ButtonSpec { text = en ? "Close" : "关闭" });
+                string versionLine = AndroidReleaseUpdate.InstalledTag ??
+                    (en ? "Rain Meadow " : "雨甸 ") + global::RainMeadow.RainMeadow.MeadowVersionStr;
 
-                buttons.Add(new AnnoncementDialog.ButtonSpec { text = PreferEnglish() ? "Close" : "关闭" });
-
-                string versionLine = (PreferEnglish() ? "Rain Meadow " : "雨甸 ")
-                                            + global::RainMeadow.RainMeadow.MeadowVersionStr;
-
-                UnityEngine.Debug.Log("[AndroidExtras] show dialog: hasNotice=" + hasNotice
-                                      + " hasRelease=" + hasRelease
-                                      + " buttons=" + buttons.Count
-                                      + " images=" + noticeImages.Count);
-
-                // Download any images before showing the dialog and recording the read state.
-                if (noticeImages.Count > 0 && host != null && hasNotice)
+                if (availableRelease == null && noticeImages.Count > 0 && host != null)
                 {
                     host.StartCoroutine(DownloadImagesThenShow(pm, title, subtitle, body, versionLine, buttons));
                     return;
@@ -512,9 +448,7 @@ namespace RainMeadow
                     return;
                 }
 
-                if (hasNotice) WriteState("notice", noticeReadKey);
-                if (hasRelease && !relForce) WriteState("release", relLatest);
-                UnityEngine.Debug.Log("[AndroidExtras] notice marked read: " + noticeVersion);
+                if (availableRelease == null) WriteState("notice", noticeReadKey);
             }
             catch (Exception e)
             {
@@ -587,21 +521,12 @@ namespace RainMeadow
                         }
                     }
                 }
-                if (hasRelease && !relForce) WriteState("release", relLatest);
                 UnityEngine.Debug.Log("[AndroidExtras] notice marked read (with images): " + noticeVersion);
             }
             catch (Exception e)
             {
                 UnityEngine.Debug.LogError("[AndroidExtras] image dialog failed: " + e);
             }
-        }
-
-        private static void BeginDownload()
-        {
-            if (delta != null) BeginDelta();
-            else if (Uri.TryCreate(relDownload, UriKind.Absolute, out var download) &&
-                     download.Scheme == Uri.UriSchemeHttps) OpenUrl(download.AbsoluteUri);
-            else OpenUrl(RepoUrl);
         }
 
         // ============ Utilities ============
