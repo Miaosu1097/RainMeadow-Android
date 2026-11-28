@@ -84,6 +84,8 @@ namespace RainMeadow
         private static int downloadFailStreak;
         /// <summary>Shows the update button on an announcement that has no newer version.</summary>
         private static bool noticeWantsUpdate;
+        /// <summary>Dedicated announcement id (noticeVersion) so it can be bumped without touching release.latest.</summary>
+        private static string noticeOwnVersion;
         /// <summary>A file to replace in an update. See ParseTargets for supported formats.</summary>
         private sealed class TargetSpec
         {
@@ -389,14 +391,19 @@ namespace RainMeadow
         {
             if (o == null) return;
 
-            // release carries the announcement id in version; notice always did.
+            // The announcement may carry its own id (noticeVersion) so it can change
+            // independently of release.latest, which must stay pinned for networking.
             string v = o.Value<string>("version");
-            if (string.IsNullOrWhiteSpace(v) && fromRelease) v = o.Value<string>("noticeVersion");
+            string own = o.Value<string>("noticeVersion");
+            if (string.IsNullOrWhiteSpace(v) && fromRelease) v = own;
             if (string.IsNullOrWhiteSpace(v)) return;
+            if (!string.IsNullOrWhiteSpace(own)) noticeOwnVersion = own.Trim();
             bool en = PreferEnglish();
-            string readKey = v + (en ? ":en" : ":zh");
+            // De-duplicate on the dedicated id when present.
+            string dedupe = string.IsNullOrEmpty(noticeOwnVersion) ? v : noticeOwnVersion;
+            string readKey = dedupe + (en ? ":en" : ":zh");
             string seen = ReadState("notice");
-            if (seen == readKey || (en && seen == v)) return;
+            if (seen == readKey || (en && seen == dedupe)) return;
 
             noticeReadKey = readKey;
             noticeVersion = v;
@@ -630,7 +637,9 @@ namespace RainMeadow
                 }
 
                 // An announcement can also drive the download when the manifest asks for it.
-                bool wantUpdate = hasRelease || (hasNotice && noticeWantsUpdate && relTargets.Count > 0);
+                // Any parsed target means there is something to download, whether or not
+                // the build is newer and whether or not the update is forced.
+                bool wantUpdate = relTargets.Count > 0;
                 if (wantUpdate)
                 {
                     buttons.Add(new AnnoncementDialog.ButtonSpec
@@ -645,11 +654,15 @@ namespace RainMeadow
                 if (!hardUpdate && downloadFailStreak < 3)
                 {
                     if (wantUpdate)
+                    {
+                        // Ignore this launch only: the prompt returns next start.
                         buttons.Add(new AnnoncementDialog.ButtonSpec
                         {
                             text = en ? "Ignore" : "忽略",
-                            action = "close",
+                            action = "close_session",
                         });
+                    }
+                    // Stop the announcement for good.
                     buttons.Add(new AnnoncementDialog.ButtonSpec
                     {
                         text = en ? "Don't show again" : "不再提示",

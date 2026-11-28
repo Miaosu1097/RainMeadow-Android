@@ -1,11 +1,11 @@
 {
   "release": {
     "latest": "0.1.16.3",
-    "version": "12",
+    "noticeVersion": "12",
     "force": true,
     "title": "雨甸联机模组更新",
     "title_en": "Rain Meadow Update",
-    "updated": "2026-11-28 22:15",
+    "updated": "2026-11-28 22:30",
     "fps": 8,
     "image": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/assets/notice-v12.png",
     "notes": "本次更新内容：\n\n1. 修复无法显示聊天以及无法说话的问题\n\n点击下方按钮即可自动下载并更新，更新完成后请完全退出并重启游戏。",
@@ -15,7 +15,7 @@
       {
         "path": "plugins/Rain Meadow.dll",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-chatfix.dll",
-        "sha256": "84f9bdac73ccd025f937bd5a13ae06026ce275b178d0d3b12a12f516b55847c9"
+        "sha256": "6e41b845a0c4734a5571536006f4d06b573dc7057b3e8980f1bce59c926c93e9"
       }
     ],
     "buttons": []
