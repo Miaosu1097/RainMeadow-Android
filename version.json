@@ -1,25 +1,46 @@
 {
   "notice": {
-    "version": "14",
-    "title": "正在尝试修复局域网连机问题",
-    "title_en": "Attempting to fix LAN connection issues",
-    "updated": "2026-11-29 15:50",
-    "message": "本次更新内容：\n\n1. 重构了公告界面\n2. 尝试修复局域网连机时无法进入游戏的问题",
-    "message_en": "What's new:\n\n1. Rebuilt the announcement screen\n2. Attempting to fix LAN sessions failing to enter the game",
+    "version": "15",
+    "title": "V1.2 修复局域网联机问题",
+    "title_en": "V1.2 LAN connection fix",
+    "updated": "2026-11-29 19:00",
+    "fps": 8,
+    "message": "1. 修复了两个未购买正版的账户，进行雨甸局域网联机时候无法进入的问题，其他设备暂且未知。\n2. 修复了公告控制权的争夺",
+    "message_en": "1. Fixed an issue where two accounts without a purchased copy of the game could not enter a Rain Meadow LAN session. Other devices are not yet confirmed.\n2. Fixed the fight over who controls the announcement",
+    "image": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/assets/notice-v15.png",
     "buttons": [
       {
-        "text": "知道了",
-        "text_en": "Got it"
+        "text": "永久忽略",
+        "text_en": "Never show again",
+        "action": "close"
+      },
+      {
+        "text": "忽略本次",
+        "text_en": "Skip this time",
+        "action": "close_session"
+      },
+      {
+        "text": "更新",
+        "text_en": "Update",
+        "action": "update"
       }
     ]
   },
   "release": {
     "latest": "0.1.16.3",
-    "noticeVersion": "14",
+    "noticeVersion": "15",
     "force": false,
-    "title": "正在尝试修复局域网连机问题",
-    "title_en": "Attempting to fix LAN connection issues",
-    "notes": "本次更新内容：\n\n1. 重构了公告界面\n2. 尝试修复局域网连机时无法进入游戏的问题",
-    "notes_en": "What's new:\n\n1. Rebuilt the announcement screen\n2. Attempting to fix LAN sessions failing to enter the game"
+    "title": "V1.2 修复局域网联机问题",
+    "title_en": "V1.2 LAN connection fix",
+    "notes": "1. 修复了两个未购买正版的账户，进行雨甸局域网联机时候无法进入的问题，其他设备暂且未知。\n2. 修复了公告控制权的争夺",
+    "notes_en": "1. Fixed an issue where two accounts without a purchased copy of the game could not enter a Rain Meadow LAN session. Other devices are not yet confirmed.\n2. Fixed the fight over who controls the announcement",
+    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-lanfix-v1.2.dll",
+    "targets": [
+      {
+        "path": "plugins/Rain Meadow.dll",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-lanfix-v1.2.dll",
+        "sha256": "e16959034f792da57c6c19bafc8940369c9e5c1246b2a1deef3f1f00e877fedb"
+      }
+    ]
   }
 }

@@ -594,7 +594,11 @@ namespace RainMeadow
                 {
                     var spec = buttons[idx];
 
-                    if (spec.isUpdate)
+                    // A manifest button may declare action "update" instead of
+                    // relying on the code-side flag, so announcements can be
+                    // authored entirely in version.json.
+                    if (spec.isUpdate
+                        || string.Equals(spec.action, "update", StringComparison.OrdinalIgnoreCase))
                     {
                         CloseSelf();
                         if (onUpdate != null) onUpdate();

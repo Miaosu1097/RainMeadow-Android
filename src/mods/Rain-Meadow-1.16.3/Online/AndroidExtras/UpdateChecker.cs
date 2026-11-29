@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -311,6 +311,7 @@ namespace RainMeadow
                     {
                         text = PickLang(b, "text", "text_en", en) ?? (en ? "Link" : "链接"),
                         url = b.Value<string>("url"),
+                        action = b.Value<string>("action"),
                     });
                 }
             }
@@ -379,7 +380,7 @@ namespace RainMeadow
             List<AnnoncementDialog.ButtonSpec> buttons, List<Texture2D>? textures = null)
         {
             var dialog = new AnnoncementDialog(pm, noticeTitle, noticeSubtitle, noticeMessage, versionLine,
-                buttons, BeginDownload, _ => MarkNoticeRead(), textures, noticeFps);
+                buttons, BeginDownload, OnNoticeDismissed, textures, noticeFps);
             pm.ShowDialog(dialog);
             dialog.Build();
         }
@@ -415,6 +416,21 @@ namespace RainMeadow
             {
                 UnityEngine.Debug.LogError("[AndroidExtras] image dialog failed: " + error.Message);
             }
+        }
+
+        /// <summary>
+        /// Honours the button's action. close_session only hides the dialog for this
+        /// launch, close (the default for buttons without an action) records the
+        /// announcement as read so it does not come back.
+        /// </summary>
+        private static void OnNoticeDismissed(string action)
+        {
+            if (string.Equals(action, "close_session", StringComparison.OrdinalIgnoreCase))
+            {
+                UnityEngine.Debug.Log("[AndroidExtras] notice hidden for this session");
+                return;
+            }
+            MarkNoticeRead();
         }
 
         private static void MarkNoticeRead()
