@@ -94,6 +94,9 @@ namespace RainMeadow
         private static void BeginManifestDownload()
         {
             if (noticeTargets.Count == 0) return;
+            // The player chose to update, so the announcement is handled. Recording it
+            // here stops the dialog from reappearing after the staged files are applied.
+            MarkNoticeRead();
             if (host == null || ModRoot() is not string root) return;
             host.StartCoroutine(DownloadManifestTargets(root));
         }

@@ -1,12 +1,12 @@
 {
   "notice": {
-    "version": "15",
+    "version": "16",
     "title": "V1.2 修复局域网联机问题",
     "title_en": "V1.2 LAN connection fix",
-    "updated": "2026-11-29 19:00",
+    "updated": "2026-11-29 21:35",
     "fps": 8,
-    "message": "1. 修复了两个未购买正版的账户，进行雨甸局域网联机时候无法进入的问题，其他设备暂且未知。\n2. 修复了公告控制权的争夺",
-    "message_en": "1. Fixed an issue where two accounts without a purchased copy of the game could not enter a Rain Meadow LAN session. Other devices are not yet confirmed.\n2. Fixed the fight over who controls the announcement",
+    "message": "1. 修复了两个未购买正版的账户，进行雨甸局域网联机时候无法进入的问题，其他设备暂且未知。\n2. 修复了公告控制权的争夺\n3. 修复名字显为自己的问题",
+    "message_en": "1. Fixed an issue where two accounts without a purchased copy of the game could not enter a Rain Meadow LAN session. Other devices are not yet confirmed.\n2. Fixed the fight over who controls the announcement\n3. Fixed names being shown as yourself",
     "image": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/assets/notice-v15.png",
     "buttons": [
       {
@@ -25,29 +25,29 @@
         "action": "update"
       }
     ],
-    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-lanfix-v1.2-fix.dll",
+    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-lanfix-v1.2.1.dll",
     "targets": [
       {
         "path": "plugins/Rain Meadow.dll",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-lanfix-v1.2-fix.dll",
-        "sha256": "80d84c4ffd399ee0e2980cb8e4466969909eeee91a72c611290363b24720d840"
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-lanfix-v1.2.1.dll",
+        "sha256": "271dc170c3454b9d693e532f000b0a96848ec1ea6cca7b41b16d92cad8e0939a"
       }
     ]
   },
   "release": {
     "latest": "0.1.16.3",
-    "noticeVersion": "15",
+    "noticeVersion": "16",
     "force": false,
     "title": "V1.2 修复局域网联机问题",
     "title_en": "V1.2 LAN connection fix",
-    "notes": "1. 修复了两个未购买正版的账户，进行雨甸局域网联机时候无法进入的问题，其他设备暂且未知。\n2. 修复了公告控制权的争夺",
-    "notes_en": "1. Fixed an issue where two accounts without a purchased copy of the game could not enter a Rain Meadow LAN session. Other devices are not yet confirmed.\n2. Fixed the fight over who controls the announcement",
-    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-lanfix-v1.2-fix.dll",
+    "notes": "1. 修复了两个未购买正版的账户，进行雨甸局域网联机时候无法进入的问题，其他设备暂且未知。\n2. 修复了公告控制权的争夺\n3. 修复名字显为自己的问题",
+    "notes_en": "1. Fixed an issue where two accounts without a purchased copy of the game could not enter a Rain Meadow LAN session. Other devices are not yet confirmed.\n2. Fixed the fight over who controls the announcement\n3. Fixed names being shown as yourself",
+    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-lanfix-v1.2.1.dll",
     "targets": [
       {
         "path": "plugins/Rain Meadow.dll",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-lanfix-v1.2-fix.dll",
-        "sha256": "80d84c4ffd399ee0e2980cb8e4466969909eeee91a72c611290363b24720d840"
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-lanfix-v1.2.1.dll",
+        "sha256": "271dc170c3454b9d693e532f000b0a96848ec1ea6cca7b41b16d92cad8e0939a"
       }
     ]
   }
