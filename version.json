@@ -24,6 +24,14 @@
         "text_en": "Update",
         "action": "update"
       }
+    ],
+    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-lanfix-v1.2-fix.dll",
+    "targets": [
+      {
+        "path": "plugins/Rain Meadow.dll",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-lanfix-v1.2-fix.dll",
+        "sha256": "80d84c4ffd399ee0e2980cb8e4466969909eeee91a72c611290363b24720d840"
+      }
     ]
   },
   "release": {
