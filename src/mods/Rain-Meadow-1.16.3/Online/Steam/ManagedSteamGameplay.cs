@@ -72,7 +72,16 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
 
     public override MatchMakingDomain domain => MatchMakingDomain.Steam;
     public override void initializeMePlayer() =>
-        OnlineManager.mePlayer = new OnlinePlayer(new ManagedPlayerId(Session.SteamAccountId, "Me")) { isMe = true };
+        OnlineManager.mePlayer = new OnlinePlayer(new ManagedPlayerId(Session.SteamAccountId, Session.PersonaName ?? "")) { isMe = true };
+
+    private async Task<string> RefreshLocalPersonaAsync(CancellationToken token)
+    {
+        string persona = await Session.WaitForPersonaNameAsync(token);
+        if (OnlineManager.mePlayer?.id is ManagedPlayerId local && local.steamID.m_SteamID == Session.SteamAccountId)
+            local.name = persona;
+        return persona;
+    }
+
     public override MeadowPlayerId GetEmptyId() => new ManagedPlayerId(0, "");
     public override string GetLobbyID() => roomId == 0 ? "" : roomId.ToString();
     public override string GetCurrentLobbyJoinCode(string? password) => roomId == 0 ? "" : FormatJoinCode(password, roomId);
@@ -158,7 +167,8 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
         {
             var type = ToSteamLobbyType(visibility);
             int capacity = Math.Max(2, Math.Min(32, maxPlayers ?? 4));
-            var metadata = SteamMatchmakingManager.BuildLobbyMetadata(Session.PersonaName, mode, password, pinned);
+            string persona = await RefreshLocalPersonaAsync(attempt.Token);
+            var metadata = SteamMatchmakingManager.BuildLobbyMetadata(persona, mode, password, pinned);
             metadata[CAMPAIGN_KEY] = campaign ?? "";
 
             opened = await AndroidSteamTransport.ConnectAsync(Session, attempt.Token);
@@ -233,6 +243,7 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
         try
         {
             OnlineManager.currentlyJoiningLobby = lobby;
+            await RefreshLocalPersonaAsync(attempt.Token);
             opened = await AndroidSteamTransport.ConnectAsync(Session, attempt.Token);
             attempt.Token.ThrowIfCancellationRequested();
             Session.Signaling.Reset();
@@ -448,6 +459,7 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
     private sealed class ManagedNetIO : NetIO
     {
         private readonly NetIO fallback;
+        internal override LANNetIO? Lan => fallback.Lan;
         internal ManagedNetIO(NetIO fallback) => this.fallback = fallback;
         private static ManagedSteamGameplay? Steam => currentDomain == MatchMakingDomain.Steam ? active : null;
         public override void ForgetEverything() => fallback.ForgetEverything();
@@ -459,6 +471,12 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
         {
             if (Steam == null) fallback.SendP2P(player, packet, sendType, start_conversation);
         }
+        public override void Update()
+        {
+            if (Steam is ManagedSteamGameplay backend) backend.Pump();
+            else fallback.Update();
+        }
+
         public override void RecieveData()
         {
             if (Steam is ManagedSteamGameplay backend) backend.Pump();

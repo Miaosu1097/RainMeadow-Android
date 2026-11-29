@@ -18,6 +18,7 @@ namespace RainMeadow
 
         private Operation modifyOperation;
         private OnlinePlayer[] players;
+        private bool includesSender;
 
         public ModifyPlayerListPacket() : base() { }
         public ModifyPlayerListPacket(Operation modifyOperation, OnlinePlayer[] players) : base()
@@ -53,7 +54,7 @@ namespace RainMeadow
         public override void Deserialize(BinaryReader reader)
         {
             modifyOperation = (Operation)reader.ReadByte();
-            var endpoints = UDPPeerManager.DeserializeEndPoints(reader, (processingPlayer.id as LANMatchmakingManager.LANPlayerId).endPoint);
+            var endpoints = UDPPeerManager.DeserializeEndPoints(reader, (processingPlayer.id as LANMatchmakingManager.LANPlayerId).endPoint, out includesSender);
             var lanmatchmaker = (MatchmakingManager.instances[MatchmakingManager.MatchMakingDomain.LAN] as LANMatchmakingManager);
 
             if (modifyOperation == Operation.Add) {
@@ -74,10 +75,12 @@ namespace RainMeadow
             switch (modifyOperation)
             {
                 case Operation.Add:
+                    var matchmaker = (LANMatchmakingManager)MatchmakingManager.instances[MatchmakingManager.MatchMakingDomain.LAN];
+                    var recipient = matchmaker.InitialRosterLocalPlayer(processingPlayer, players, includesSender);
                     RainMeadow.Debug("Adding players...\n\t" + string.Join<OnlinePlayer>("\n\t", players));
                     for (int i = 0; i < players.Length; i++)
                     {
-                        if (((LANMatchmakingManager.LANPlayerId)players[i].id).isLoopback()) {
+                        if (ReferenceEquals(players[i], recipient) || ((LANMatchmakingManager.LANPlayerId)players[i].id).isLoopback()) {
                             // That's me
                             // Put me where I belong.
                             OnlineManager.players.Remove(OnlineManager.mePlayer);
@@ -85,7 +88,7 @@ namespace RainMeadow
                             continue;
                         }
 
-                        (MatchmakingManager.instances[MatchmakingManager.MatchMakingDomain.LAN] as LANMatchmakingManager).AcknoledgeLANPlayer(players[i]);
+                        matchmaker.AcknoledgeLANPlayer(players[i]);
                     }
                     break;
 

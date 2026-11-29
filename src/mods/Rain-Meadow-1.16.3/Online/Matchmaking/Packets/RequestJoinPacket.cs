@@ -26,6 +26,8 @@ namespace RainMeadow
 
                 // Tell everyone else about them
                 RainMeadow.Debug("Telling client they got in.");
+                if (OnlineManager.lobby.isOwner)
+                    matchmaker.SendObservedEndpoint(processingPlayer);
                 matchmaker.AcknoledgeLANPlayer(processingPlayer);
 
                 // Tell them they are in

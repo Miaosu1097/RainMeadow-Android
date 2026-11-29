@@ -194,7 +194,8 @@ namespace RainMeadow
 
                 DeathContextualizer.CreateBindings();
 
-                StartCoroutine(CheckForUpdates());
+                if (Application.platform != RuntimePlatform.Android)
+                    StartCoroutine(CheckForUpdates());
 
                 UsernameGenerator.Timestamp = DateTime.Now.Ticks;
 

@@ -337,6 +337,8 @@ namespace RainMeadow
                 var lobby = (Lobby)resource;
                 lobby.nextId = nextId;
                 lobby.meadowTimeline = timeline;
+                if (MatchmakingManager.currentInstance is LANMatchmakingManager lan)
+                    lan.ResolveLocalEndpoint(lobby, players.list);
 
                 for (int i = 0; i < players.list.Count; i++)
                 {

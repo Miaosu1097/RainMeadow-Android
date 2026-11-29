@@ -13,6 +13,7 @@ namespace RainMeadow
     
 
     public class LANNetIO : NetIO {
+        internal override LANNetIO Lan => this;
         public readonly UDPPeerManager manager;
         public LANNetIO() {
             manager = new();

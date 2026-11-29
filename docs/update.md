@@ -1,38 +1,45 @@
 # 游戏内公告与更新
 
-[version.json](../version.json) 的 `notice` 用来显示玩家公告，`release` 用来提示有可用的新版本。两项同时符合显示条件时，游戏把公告正文与更新按钮放在同一个弹窗里。
-
-## 公告
+Android 客户端在菜单中读取 main 分支的 `version.json`。文件可以用 `"notice": null` 暂停公告。更新入口由当期公告指定，玩家点击更新后才访问该 Release。
 
 | 字段 | 用途 |
 |:--|:--|
-| `version` | 公告编号。该编号已读时跳过，公告有新内容时换一个编号。 |
-| `updated` | 可选，显示在公告编号旁边的日期。 |
-| `title` / `title_en` | 中文／英文标题。 |
-| `message` / `message_en` | 中文／英文正文。 |
-| `buttons` | 可选链接按钮，每项包含 `text`、可选的 `text_en` 和 `url`。 |
-| `image` / `images` | 可选的单张图片地址或多帧图片地址。多帧的播放速度由 `fps` 设置，默认 8。 |
+| `version` | 公告编号。改公告时换一个编号，玩家关闭公告后记录已读。 |
+| `updated` | 可选，公告旁显示的日期或时间。 |
+| `title` / `title_en` | 中文和英文标题。 |
+| `message` / `message_en` | 中文和英文正文。 |
+| `buttons` | 可选链接按钮，每项有 `text`、可选的 `text_en` 和 `url`。 |
+| `image` / `images` | 可选图片或帧序列。帧率由 `fps` 设置，默认 8。 |
+| `update.tag` | 可选，公告指定的已公开正式 Release 标签。 |
+| `update.game_revision` | 有 `update` 时填写游戏快照，例如 `1.10`。 |
 
-到达菜单后，游戏异步读取公告和版本信息。所有来源都失败时，游戏显示检查失败，并在停留于菜单期间每隔 20 秒或网络恢复时重试。游戏成功构建弹窗后记录已读状态。公告图片全部加载失败时，游戏会在后续启动尝试重新加载，累计失败三次后记录为已读。
+## 发布公告
 
-## 版本更新
+1. 从 `main` 的正式构建发布 Release。确认完整包、校验文件和更新清单都能公开下载。
+2. 编辑 `version.json`，为公告设置新编号。需要游戏内更新按钮时，在 `notice` 中加入 `update`。例如：
 
-| 字段 | 用途 |
-|:--|:--|
-| `latest` | 高于客户端 Rain Meadow 版本时才触发更新提示。 |
-| `title` / `notes` | 单独展示更新提示时的标题和正文。 |
-| `force` | 默认 `false`，显示成功后记录该版本已读。设为 `true` 时，更新按钮改为“立即更新”，关闭后下次启动仍可收到提示。 |
-| `download` | 更新入口。留空时，点击更新按钮会打开项目仓库。 |
-| `targets` | 可选的逐文件更新目标。对象形式可为每个目标指定相对于模组根目录的 `path`、下载 `url` 和 SHA-256 的 `sha256`。未单独指定 `url` 时使用 `download`。字符串形式的目标也使用 `download`。启用逐文件下载时须填写 `download`。 |
+```json
+{
+  "notice": {
+    "version": "15",
+    "title": "雨甸安卓版更新",
+    "title_en": "Rain Meadow Android update",
+    "message": "查看新版更新。",
+    "message_en": "View the latest update.",
+    "update": {
+      "tag": "v0.1.16.3-android.8",
+      "game_revision": "1.10"
+    }
+  }
+}
+```
 
-逐文件更新先将下载结果写为 `*.new`。至少一个文件写入成功时，弹窗会提示完全退出游戏后重启。移植版下次初始化资源前应用暂存的文件，尽力保留同名 `*.bak` 备份。没有成功暂存任何文件时，更新按钮会打开 `download` 指向的页面。
+客户端按 DLL 中的安卓构建号比较版本，游戏快照必须一致。私密测试 DLL 不含正式构建元数据，普通公告的已读状态单独保存。
 
-## 发布流程
+## Release 附件
 
-1. 按 [CI 发布流程](ci.md#github-release) 构建 ZIP 和校验文件。验证安装包后发布 Release。
-2. 如果需要游戏内的新版提示，再填写 `release.latest` 和面向玩家的更新说明。只通知玩家手动安装时可将 `download` 留空，`targets` 保持为空数组。
-3. 单独发布玩家公告时，更新 `notice`，并更换公告编号。公告可以包含使用说明、已知联机情况和下载入口。
+- `RainMeadow-android.zip` 是完整包，`RainMeadow-android.zip.sha256` 是校验文件。
+- `RainMeadow-android-update-<游戏快照>.json` 记录包的文件哈希和上一版的信息。
+- `RainMeadow-android-delta.zip` 包含相对上一份同游戏快照正式包的新增和修改文件。首个正式基线仅发布完整包和清单。
 
-## 测试
-
-[test/testpatch.txt](../test/testpatch.txt) 是用于验证逐文件下载和重启替换的测试文件。使用开发构建、单独的测试清单和测试安装目录验证。正式的 `version.json` 用于玩家公告和发布信息。测试文件只存放在源码仓库，CI 不会将它加入安装 ZIP。
+客户端从公告指定的目标沿 Release 清单找到已安装版本，再按顺序计算新增、修改和删除。下载前校验本地基线，安装前校验差分 ZIP 与待替换文件。安装阶段先替换资源，最后替换主 DLL，出现中断时下次启动校验或回滚。差分历史缺失、本地文件被修改、校验失败或下载体积不划算时，更新窗口提供公告指定版本的完整包链接。

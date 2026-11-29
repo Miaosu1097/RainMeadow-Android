@@ -10,6 +10,10 @@ WORKSPACE_ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 . "$WORKSPACE_ROOT/tools/rain-meadow/env.sh"
 cd "$WORKSPACE_ROOT"
 
+if [ "$mode" != package ]; then
+    unset RAIN_MEADOW_RELEASE_TAG
+fi
+
 source=$RAIN_MEADOW_SOURCE
 runtime=tools/rain-meadow/runtime
 il=tools/rain-meadow/il

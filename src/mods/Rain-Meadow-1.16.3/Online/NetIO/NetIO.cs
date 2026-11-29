@@ -7,6 +7,8 @@ namespace RainMeadow
 {
     public abstract class NetIO
     {
+        internal virtual LANNetIO? Lan => null;
+
         public enum SendType : byte
         {
             Reliable,

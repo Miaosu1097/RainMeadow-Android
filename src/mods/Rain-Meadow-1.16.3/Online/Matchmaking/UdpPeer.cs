@@ -609,6 +609,13 @@ namespace RainMeadow
 
 
         static IPAddress[] interface_addresses = null;
+
+        internal static void RefreshInterfaceAddresses()
+        {
+            interface_addresses = null;
+            getInterfaceAddresses();
+        }
+
         static public IPAddress[] getInterfaceAddresses() {
             if (interface_addresses == null) {
                 var adapters = NetworkInterface.GetAllNetworkInterfaces();
@@ -813,8 +820,11 @@ namespace RainMeadow
             }
         }
 
-        public static IPEndPoint[] DeserializeEndPoints(BinaryReader reader, IPEndPoint fromWho) {
-            bool includesender = reader.ReadBoolean();
+        public static IPEndPoint[] DeserializeEndPoints(BinaryReader reader, IPEndPoint fromWho) =>
+            DeserializeEndPoints(reader, fromWho, out _);
+
+        internal static IPEndPoint[] DeserializeEndPoints(BinaryReader reader, IPEndPoint fromWho, out bool includesender) {
+            includesender = reader.ReadBoolean();
             IPEndPoint[] ret = new IPEndPoint[reader.ReadInt32() + (includesender? 1 : 0)];
             int i = 0;
             if (includesender) {

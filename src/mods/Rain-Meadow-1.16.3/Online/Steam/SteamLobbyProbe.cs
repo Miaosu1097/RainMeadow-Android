@@ -396,13 +396,29 @@ namespace RainMeadow
         internal SteamMatchmaking.Lobby? CachedRoom(ulong roomId) =>
             matchmaking.GetLobby(RainWorldAppId, new SteamID(roomId));
 
-        internal string PersonaName
+        internal string? PersonaName => client.GetHandler<SteamFriends>()?.GetPersonaName();
+
+        internal async Task<string> WaitForPersonaNameAsync(CancellationToken token)
         {
-            get
+            using var wait = CancellationTokenSource.CreateLinkedTokenSource(token);
+            wait.CancelAfter(TimeSpan.FromSeconds(5));
+            try
             {
-                string? name = client.GetHandler<SteamFriends>()?.GetPersonaName();
-                return name is { Length: > 0 } ? name : "Steam player";
+                while (IsConnected)
+                {
+                    wait.Token.ThrowIfCancellationRequested();
+                    if (PersonaName is string name && !string.IsNullOrWhiteSpace(name))
+                        return name;
+
+                    await Task.Delay(100, wait.Token).ConfigureAwait(false);
+                }
             }
+            catch (OperationCanceledException) when (!token.IsCancellationRequested)
+            {
+                throw new InvalidOperationException("Steam did not return your profile name. Please try again.");
+            }
+
+            throw new SteamLobbyProbe.SteamConnectionClosedException();
         }
 
         internal async Task<SteamMatchmaking.Lobby> CreateRoomAsync(ELobbyType type, int maxPlayers,

@@ -110,7 +110,7 @@ namespace RainMeadow
 
             public bool isLoopback()
             {
-                if (OnlineManager.netIO is LANNetIO netio)
+                if (OnlineManager.netIO?.Lan is LANNetIO netio)
                 {
                     if (netio.manager.port != endPoint?.Port) return false;
                 }
@@ -140,7 +140,7 @@ namespace RainMeadow
 
         public override void initializeMePlayer()
         {
-            if (OnlineManager.netIO is LANNetIO netio)
+            if (OnlineManager.netIO?.Lan is LANNetIO netio)
             {
 
                 OnlineManager.mePlayer = new OnlinePlayer(new LANPlayerId(new IPEndPoint(
@@ -154,16 +154,93 @@ namespace RainMeadow
         }
 
 
+        private const string ObservedEndpointPacket = "rm-lan-self-v1";
+        private IPEndPoint? localEndpointAsSeenByHost;
+        private bool initialRosterHasLocalPlayer;
+
+        private static void RefreshLocalAddress()
+        {
+            if (Application.platform != RuntimePlatform.Android || OnlineManager.lobby != null) return;
+            UDPPeerManager.RefreshInterfaceAddresses();
+            if (OnlineManager.mePlayer?.id is LANPlayerId self)
+                self.endPoint = new IPEndPoint(UDPPeerManager.getInterfaceAddresses()[0], self.endPoint.Port);
+        }
+
+        private bool IsJoiningHost(OnlinePlayer player) =>
+            OnlineManager.lobby == null && OnlineManager.currentlyJoiningLobby is LANLobbyInfo pending
+            && player.id is LANPlayerId sender && UDPPeerManager.CompareIPEndpoints(sender.endPoint, pending.endPoint);
+
+        internal void SendObservedEndpoint(OnlinePlayer joiningPlayer)
+        {
+            if (joiningPlayer.id is not LANPlayerId player) return;
+            byte[] data = new byte[6];
+            player.endPoint.Address.MapToIPv4().GetAddressBytes().CopyTo(data, 0);
+            int port = player.endPoint.Port;
+            data[4] = (byte)port;
+            data[5] = (byte)(port >> 8);
+            OnlineManager.netIO.SendP2P(joiningPlayer,
+                new CustomPacket(ObservedEndpointPacket, data, (ushort)data.Length), NetIO.SendType.Reliable);
+        }
+
+        public override void RecieveCustomPacket(OnlinePlayer player, CustomPacket packet)
+        {
+            if (packet.key != ObservedEndpointPacket)
+            {
+                base.RecieveCustomPacket(player, packet);
+                return;
+            }
+            if (!IsJoiningHost(player) || packet.data.Length != 6) return;
+
+            int port = packet.data[4] | (packet.data[5] << 8);
+            var address = new IPAddress(new byte[] { packet.data[0], packet.data[1], packet.data[2], packet.data[3] });
+            if (port != 0 && !address.Equals(IPAddress.Any) && !address.Equals(IPAddress.Broadcast))
+                localEndpointAsSeenByHost = new IPEndPoint(address, port);
+        }
+
+        internal OnlinePlayer? InitialRosterLocalPlayer(OnlinePlayer sender, OnlinePlayer[] roster, bool includesSender)
+        {
+            if (!includesSender || !IsJoiningHost(sender)) return null;
+
+            // The list's first entry is the sender. A later loopback entry is the recipient marker.
+            var markers = roster.Skip(1).Where(player => player.id is LANPlayerId lan
+                && lan.endPoint.Address.Equals(IPAddress.Loopback)).ToArray();
+            var local = markers.FirstOrDefault(player => ((LANPlayerId)player.id).endPoint.Port
+                == (localEndpointAsSeenByHost?.Port ?? OnlineManager.netIO?.Lan?.manager.port));
+            if (local == null && markers.Length == 1) local = markers[0];
+            if (local != null) initialRosterHasLocalPlayer = true;
+            return local;
+        }
+
+        internal void ResolveLocalEndpoint(Lobby lobby, List<MeadowPlayerId> members)
+        {
+            // A stock host sends no observed endpoint. Its confirmed two-player roster is unambiguous.
+            if (localEndpointAsSeenByHost != null || !initialRosterHasLocalPlayer || lobby.isOwner
+                || OnlineManager.mePlayer.inLobbyId != 0 || members.Count != 2) return;
+
+            if (members.Count(member => ReferenceEquals(GetPlayer(member), lobby.owner)) != 1) return;
+            if (members.SingleOrDefault(member => GetPlayer(member) == null) is LANPlayerId unmatched)
+                localEndpointAsSeenByHost = unmatched.endPoint;
+        }
+
+        public override OnlinePlayer GetPlayer(MeadowPlayerId id)
+        {
+            var player = base.GetPlayer(id);
+            if (player == null && id is LANPlayerId lan && localEndpointAsSeenByHost?.Equals(lan.endPoint) == true)
+                return OnlineManager.mePlayer;
+            return player;
+        }
+
         static List<LANLobbyInfo> lobbyinfo = new();
         public override void RequestLobbyList()
         {
+            RefreshLocalAddress();
             lobbyinfo.Clear();
 
             // To create a proper list, we need to send a message to the broadcast endpoint.
             // and wait for responces from possible hosts.
             for (int i = 0; i < 8; i++)
             {
-                if (OnlineManager.netIO is LANNetIO lanentio)
+                if (OnlineManager.netIO?.Lan is LANNetIO lanentio)
                 {
                     using (MemoryStream memoryStream = new())
                     using (BinaryWriter writer = new(memoryStream))
@@ -202,7 +279,7 @@ namespace RainMeadow
         {
             if (OnlineManager.lobby != null && OnlineManager.lobby.isOwner)
             {
-                if (OnlineManager.netIO is LANNetIO lannetio)
+                if (OnlineManager.netIO?.Lan != null)
                 {
                     var packet = new InformLobbyPacket(
                         maxplayercount, Utils.Translate("LAN Lobby"), OnlineManager.lobby.hasPassword,
@@ -243,6 +320,7 @@ namespace RainMeadow
         public int maxplayercount = 0;
         public override void CreateLobby(LobbyVisibility visibility, string gameMode, string? password, int? maxPlayerCount, bool pinned = false)
         {
+            RefreshLocalAddress();
             maxplayercount = maxPlayerCount ?? 0;
             OnlineManager.lobby = new Lobby(new OnlineGameMode.OnlineGameModeType(gameMode), OnlineManager.mePlayer, password);
             MatchmakingManager.OnLobbyJoinedEvent(true, "");
@@ -272,7 +350,7 @@ namespace RainMeadow
             if (OnlineManager.players.Contains(joiningPlayer)) { return; }
             OnlineManager.players.Add(joiningPlayer);
             HandleJoin(joiningPlayer);
-            (OnlineManager.netIO as LANNetIO)?.SendAcknoledgement(joiningPlayer);
+            OnlineManager.netIO?.Lan?.SendAcknoledgement(joiningPlayer);
             RainMeadow.Debug($"Added {joiningPlayer} to the lobby matchmaking player list");
 
             if (OnlineManager.lobby != null && OnlineManager.lobby.isOwner)
@@ -327,6 +405,9 @@ namespace RainMeadow
             RainMeadow.DebugMe();
             if (lobby is LANLobbyInfo lobbyinfo)
             {
+                RefreshLocalAddress();
+                localEndpointAsSeenByHost = null;
+                initialRosterHasLocalPlayer = false;
                 lobbyPassword = password ?? "";
                 OnlineManager.currentlyJoiningLobby = lobby;
                 var lobbyInfo = (LANLobbyInfo)lobby;
@@ -374,6 +455,8 @@ namespace RainMeadow
         /// <inheritdoc/>
         public override void LeaveLobby()
         {
+            localEndpointAsSeenByHost = null;
+            initialRosterHasLocalPlayer = false;
             OnLobbyLeavingEvent();
 
             if (OnlineManager.players is not null)
