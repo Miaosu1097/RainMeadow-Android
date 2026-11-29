@@ -1,3 +1,25 @@
 {
-  "notice": null
+  "notice": {
+    "version": "14",
+    "title": "正在尝试修复局域网连机问题",
+    "title_en": "Attempting to fix LAN connection issues",
+    "updated": "2026-11-29 15:50",
+    "message": "本次更新内容：\n\n1. 重构了公告界面\n2. 尝试修复局域网连机时无法进入游戏的问题",
+    "message_en": "What's new:\n\n1. Rebuilt the announcement screen\n2. Attempting to fix LAN sessions failing to enter the game",
+    "buttons": [
+      {
+        "text": "知道了",
+        "text_en": "Got it"
+      }
+    ]
+  },
+  "release": {
+    "latest": "0.1.16.3",
+    "noticeVersion": "14",
+    "force": false,
+    "title": "正在尝试修复局域网连机问题",
+    "title_en": "Attempting to fix LAN connection issues",
+    "notes": "本次更新内容：\n\n1. 重构了公告界面\n2. 尝试修复局域网连机时无法进入游戏的问题",
+    "notes_en": "What's new:\n\n1. Rebuilt the announcement screen\n2. Attempting to fix LAN sessions failing to enter the game"
+  }
 }
