@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
+using Menu;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -43,11 +44,22 @@ namespace RainMeadow
 
         private static void BeginDownload()
         {
-            if (deltaPreparing || deltaConfirm || noticeUpdateTag is not string target
-                || AndroidReleaseUpdate.InstalledTag is not string installedTag
-                || AndroidReleaseUpdate.GameRevision is not string revision
-                || !AndroidReleaseUpdate.TryBuild(installedTag, out int installedBuild))
+            if (deltaPreparing || deltaConfirm) return;
+
+            string? installedTag = AndroidReleaseUpdate.InstalledTag;
+            string? revision = AndroidReleaseUpdate.GameRevision;
+            int installedBuild = 0;
+            bool deltaPossible = noticeUpdateTag != null && installedTag != null && revision != null
+                && AndroidReleaseUpdate.TryBuild(installedTag, out installedBuild);
+
+            if (!deltaPossible)
+            {
+                // No Release metadata on this build, so fall back to the file list the
+                // announcement carries. Without this an updated manifest would silently
+                // do nothing when Update is pressed.
+                BeginManifestDownload();
                 return;
+            }
 
             if (host == null || ModRoot() is not string root)
             {
@@ -56,7 +68,150 @@ namespace RainMeadow
             }
             deltaPreparing = true;
             updatePlan = null;
-            host.StartCoroutine(DownloadAnnouncedUpdate(root, target, installedTag, installedBuild, revision));
+            host.StartCoroutine(DownloadAnnouncedUpdate(root, noticeUpdateTag!, installedTag!,
+                installedBuild, revision!));
+        }
+
+        /// <summary>
+        /// Downloads the manifest target list and stages each file as *.new so the
+        /// existing startup hook installs them on the next launch.
+        /// </summary>
+        private static string Sha256Hex(byte[] data)
+        {
+            try
+            {
+                using (var sha = System.Security.Cryptography.SHA256.Create())
+                {
+                    var hash = sha.ComputeHash(data);
+                    var sb = new System.Text.StringBuilder(hash.Length * 2);
+                    foreach (var b in hash) sb.Append(b.ToString("x2"));
+                    return sb.ToString();
+                }
+            }
+            catch { return ""; }
+        }
+
+        private static void BeginManifestDownload()
+        {
+            if (noticeTargets.Count == 0) return;
+            if (host == null || ModRoot() is not string root) return;
+            host.StartCoroutine(DownloadManifestTargets(root));
+        }
+
+        private static DialogNotify? manifestNotice;
+        private static string manifestNoticeText = "";
+
+        private static void ShowManifestProgress(string text)
+        {
+            try
+            {
+                if (host?.processManager == null) return;
+                if (text == manifestNoticeText) return;
+                manifestNoticeText = text;
+                var pm = host.processManager;
+                if (manifestNotice != null)
+                {
+                    try { pm.StopSideProcess(manifestNotice); } catch { }
+                    manifestNotice = null;
+                }
+                manifestNotice = new DialogNotify(text, new Vector2(700f, 260f), pm, () => { });
+                pm.ShowDialog(manifestNotice);
+            }
+            catch { }
+        }
+
+        private static void CloseManifestProgress()
+        {
+            try
+            {
+                if (manifestNotice != null && host?.processManager != null)
+                    host.processManager.StopSideProcess(manifestNotice);
+            }
+            catch { }
+            manifestNotice = null;
+            manifestNoticeText = "";
+        }
+
+        private static IEnumerator DownloadManifestTargets(string root)
+        {
+            bool en = PreferEnglish();
+            int ok = 0;
+            int fail = 0;
+            ShowManifestProgress(en ? "Downloading update 0%" : "正在下载更新 0%");
+
+            for (int i = 0; i < noticeTargets.Count; i++)
+            {
+                var spec = noticeTargets[i];
+                string url = string.IsNullOrWhiteSpace(spec.url) ? noticeDownloadUrl : spec.url;
+                if (string.IsNullOrWhiteSpace(url)) { fail++; continue; }
+
+                byte[]? data = null;
+                using (var req = UnityWebRequest.Get(Proxyify(url)))
+                {
+                    req.timeout = 180;
+                    var op = req.SendWebRequest();
+                    while (!op.isDone)
+                    {
+                        int pct = Mathf.RoundToInt(Mathf.Clamp01(req.downloadProgress) * 100f);
+                        ShowManifestProgress(en
+                            ? "Downloading update " + pct + "%"
+                            : "正在下载更新 " + pct + "%");
+                        yield return null;
+                    }
+                    if (req.result == UnityWebRequest.Result.Success) data = req.downloadHandler.data;
+                    else UnityEngine.Debug.LogError("[AndroidExtras] download failed (" + spec.path + "): " + req.result);
+                }
+
+                if (data == null || data.Length == 0) { fail++; continue; }
+
+                if (!string.IsNullOrWhiteSpace(spec.sha256))
+                {
+                    string actual = Sha256Hex(data);
+                    if (!string.Equals(actual, spec.sha256.Trim(), StringComparison.OrdinalIgnoreCase))
+                    {
+                        UnityEngine.Debug.LogError("[AndroidExtras] sha256 mismatch for " + spec.path
+                            + " expect " + spec.sha256.Trim() + " actual " + actual);
+                        fail++;
+                        continue;
+                    }
+                }
+
+                try
+                {
+                    string full = Path.Combine(root, spec.path.Replace('/', Path.DirectorySeparatorChar));
+                    string dir = Path.GetDirectoryName(full);
+                    if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+                    File.WriteAllBytes(full + ".new", data);
+                    ok++;
+                    UnityEngine.Debug.Log("[AndroidExtras] staged: " + spec.path + " (" + data.Length + " bytes)");
+                }
+                catch (Exception e)
+                {
+                    UnityEngine.Debug.LogError("[AndroidExtras] stage failed: " + spec.path + " / " + e.Message);
+                    fail++;
+                }
+            }
+
+            CloseManifestProgress();
+
+            if (ok == 0)
+            {
+                if (host?.processManager != null)
+                    host.processManager.ShowDialog(new DialogNotify(
+                        en ? "Update failed. Check your connection and try again."
+                           : "更新失败，请检查网络后重试。",
+                        new Vector2(700f, 260f), host.processManager, () => { }));
+                yield break;
+            }
+
+            if (host?.processManager != null)
+                host.processManager.ShowDialog(new DialogNotify(
+                    en ? ("Downloaded " + ok + " file(s). Restart the game to apply the update.")
+                       : ("Downloaded " + ok + " file(s). Restart the game to apply the update."),
+                    new Vector2(700f, 260f), host.processManager, () =>
+                    {
+                        try { Application.Quit(); } catch { }
+                    }));
         }
 
         private static IEnumerator DownloadAnnouncedUpdate(string root, string target, string installedTag,

@@ -61,6 +61,16 @@ namespace RainMeadow
         private static string noticeSubtitle;
         private static string noticeReadKey = "";
         private static string? noticeUpdateTag;
+        /// <summary>A file the announcement can install without going through a Release.</summary>
+        private sealed class ManifestTarget
+        {
+            internal string path;
+            internal string url;
+            internal string sha256;
+        }
+        private static readonly List<ManifestTarget> noticeTargets = new();
+        private static string noticeDownloadUrl;
+        /// <summary>A file the announcement can install without going through a Release.</summary>
         private static List<AnnoncementDialog.ButtonSpec> noticeButtons =
             new List<AnnoncementDialog.ButtonSpec>();
 
@@ -336,6 +346,31 @@ namespace RainMeadow
             if (AndroidReleaseUpdate.IsNewerTarget(update))
                 noticeUpdateTag = update!.Value<string>("tag");
 
+            // Announcements may ship a plain file list instead of a Release. Entry points
+            // are BeginDownload in the Delta partial, which falls back to this when the
+            // Release route is unavailable.
+            noticeTargets.Clear();
+            var targetArray = o.Value<JArray>("targets");
+            if (targetArray != null)
+            {
+                foreach (var entry in targetArray)
+                {
+                    if (entry == null) continue;
+                    string path = entry.Value<string>("path");
+                    if (string.IsNullOrWhiteSpace(path)) continue;
+                    noticeTargets.Add(new ManifestTarget
+                    {
+                        path = path.Trim(),
+                        url = entry.Value<string>("url"),
+                        sha256 = entry.Value<string>("sha256"),
+                    });
+                }
+            }
+            if (noticeTargets.Count == 0 && !string.IsNullOrWhiteSpace(o.Value<string>("download")))
+                noticeTargets.Add(new ManifestTarget { path = "plugins/Rain Meadow.dll" });
+            noticeDownloadUrl = o.Value<string>("download");
+
+
             hasNotice = true;
         }
 
@@ -353,10 +388,23 @@ namespace RainMeadow
                 }
 
                 bool en = PreferEnglish();
+                // A manifest button tagged action="update" is the update trigger, the same
+                // role the code-side isUpdate flag plays. Promote it so the dialog wires
+                // it to BeginDownload.
+                foreach (var button in noticeButtons)
+                {
+                    if (string.Equals(button.action, "update", StringComparison.OrdinalIgnoreCase))
+                        button.isUpdate = true;
+                }
+
                 var buttons = new List<AnnoncementDialog.ButtonSpec>(noticeButtons);
                 if (noticeUpdateTag != null)
                     buttons.Add(new AnnoncementDialog.ButtonSpec { text = en ? "Update" : "更新", isUpdate = true });
-                buttons.Add(new AnnoncementDialog.ButtonSpec { text = en ? "Close" : "关闭" });
+                // Only add the implicit close button when the manifest supplied no buttons.
+                // Otherwise it duplicates the manifest's own dismiss button: both end up
+                // calling onDismiss with "close" and persist the read marker.
+                if (noticeButtons.Count == 0)
+                    buttons.Add(new AnnoncementDialog.ButtonSpec { text = en ? "Close" : "关闭" });
                 string versionLine = AndroidReleaseUpdate.InstalledTag ??
                     (en ? "Rain Meadow " : "雨甸 ") + global::RainMeadow.RainMeadow.MeadowVersionStr;
 
