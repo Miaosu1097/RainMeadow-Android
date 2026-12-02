@@ -1,13 +1,13 @@
 {
   "notice": {
-    "version": "16",
-    "title": "V1.2 修复局域网联机问题",
-    "title_en": "V1.2 LAN connection fix",
-    "updated": "2026-11-29 21:35",
+    "version": "17",
+    "title": "重大问题修复更新",
+    "title_en": "Major bug fixes update",
+    "updated": "2026-12-02 09:17",
     "fps": 8,
-    "message": "1. 修复了两个未购买正版的账户，进行雨甸局域网联机时候无法进入的问题，其他设备暂且未知。\n2. 修复了公告控制权的争夺\n3. 修复名字显为自己的问题",
-    "message_en": "1. Fixed an issue where two accounts without a purchased copy of the game could not enter a Rain Meadow LAN session. Other devices are not yet confirmed.\n2. Fixed the fight over who controls the announcement\n3. Fixed names being shown as yourself",
-    "image": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/assets/notice-v15.png",
+    "message": "1. 修复手机版两矛相撞会崩溃的问题\n2. 给聊天按钮添加了快捷键 F8 进行隐藏或切换 ，防止遮挡视野\n3. 优化了输入框，现在可以在大部分地方输入中文\n4. 修复下拉列表文字爆炸问题",
+    "message_en": "1. Fixed a crash on the mobile version when two spears collide\n2. Added the F8 hotkey to hide/toggle the chat button so it no longer blocks the view\n3. Improved text input: Chinese can now be typed in most input fields\n4. Fixed garbled text in dropdown lists",
+    "image": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/assets/notice-v17.png",
     "buttons": [
       {
         "text": "永久忽略",
@@ -25,18 +25,18 @@
         "action": "update"
       }
     ],
-    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-lanfix-v1.2.1.dll",
+    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-safe4-v1.3.0.dll",
     "targets": [
       {
         "path": "plugins/Rain Meadow.dll",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-lanfix-v1.2.1.dll",
-        "sha256": "271dc170c3454b9d693e532f000b0a96848ec1ea6cca7b41b16d92cad8e0939a"
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-0.1.16.3-safe4-v1.3.0.dll",
+        "sha256": "854b9274da68591b16ac3d955ef282a6bfbee350d8f88f42ad9134457bb46f42"
       }
     ]
   },
   "release": {
     "latest": "0.1.16.3",
-    "noticeVersion": "16",
+    "noticeVersion": "17",
     "force": false,
     "title": "V1.2 修复局域网联机问题",
     "title_en": "V1.2 LAN connection fix",
