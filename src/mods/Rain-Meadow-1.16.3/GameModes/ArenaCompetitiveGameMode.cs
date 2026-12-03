@@ -734,7 +734,7 @@ namespace RainMeadow
                         {
                             // not-online-aware removal
                             RainMeadow.Debug("removing remote entity from game " + oe);
-                            oe.beingMoved = true;
+                            using var movement = new OnlinePhysicalObject.MovementPermission(oe);
 
                             if (oe.apo.realizedObject is Creature c && c.inShortcut)
                             {
@@ -750,7 +750,6 @@ namespace RainMeadow
                                 room.RemoveObject(oe.apo.realizedObject);
                                 room.CleanOutObjectNotInThisRoom(oe.apo.realizedObject);
                             }
-                            oe.beingMoved = false;
                         }
                         else // mine leave the old online world elegantly
                         {
