@@ -170,6 +170,11 @@ namespace RainMeadow
             OnlineManager.lobby == null && OnlineManager.currentlyJoiningLobby is LANLobbyInfo pending
             && player.id is LANPlayerId sender && UDPPeerManager.CompareIPEndpoints(sender.endPoint, pending.endPoint);
 
+        private const string LobbyFullPacket = "rm-lan-full-v1";
+
+        internal void RejectFullLobby(OnlinePlayer player) =>
+            OnlineManager.netIO.SendP2P(player, new CustomPacket(LobbyFullPacket, Array.Empty<byte>(), 0), NetIO.SendType.Reliable);
+
         internal void SendObservedEndpoint(OnlinePlayer joiningPlayer)
         {
             if (joiningPlayer.id is not LANPlayerId player) return;
@@ -184,6 +189,11 @@ namespace RainMeadow
 
         public override void RecieveCustomPacket(OnlinePlayer player, CustomPacket packet)
         {
+            if (packet.key == LobbyFullPacket)
+            {
+                if (IsJoiningHost(player)) JoinLobby(false, "Lobby is full");
+                return;
+            }
             if (packet.key != ObservedEndpointPacket)
             {
                 base.RecieveCustomPacket(player, packet);
