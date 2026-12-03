@@ -68,6 +68,14 @@ namespace RainMeadow
         }
         private int lastCycleInputFrame = -1;
 
+        private bool IsOnScrollBar()
+        {
+            var slider = playerScroller.scrollSlider;
+            var anchor = slider.RelativeAnchorPoint;
+            return slider.mouseDragged || (mousePosition.x >= anchor.x && mousePosition.x <= anchor.x + slider.size.x
+                && mousePosition.y >= anchor.y && mousePosition.y <= anchor.y + slider.length + slider.ExtraLengthAtEnd);
+        }
+
         public override void Update()
         {
             bool tap = Input.GetMouseButtonDown(0);
@@ -86,7 +94,7 @@ namespace RainMeadow
 
             // Menu.Update has now hit-tested the current pointer. Leave rows and
             // moderation/scroll controls to their regular click handlers.
-            if ((Input.GetKeyDown(KeyCode.F7) || (tap && selectedObject == null && !pages[currentPage].selectables.Any(s => s.IsMouseOverMe)))
+            if ((Input.GetKeyDown(KeyCode.F7) || (tap && selectedObject == null && !IsOnScrollBar() && !pages[currentPage].selectables.Any(s => s.IsMouseOverMe)))
                 && lastCycleInputFrame != Time.frameCount)
             {
                 lastCycleInputFrame = Time.frameCount;
