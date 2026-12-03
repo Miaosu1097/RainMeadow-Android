@@ -666,6 +666,12 @@ public class LobbySelectMenu : SmartMenu
                 manager.StopSideProcess(joiningDialog);
             }
         }
+        else if (joiningDialog is not null && OnlineManager.lobby == null
+            && OnlineManager.currentlyJoiningLobby is LANMatchmakingManager.LANLobbyInfo)
+        {
+            if (TimeoutTicks > 0 && ++joiningTimeoutCount >= TimeoutTicks)
+                MatchmakingManager.currentInstance.JoinLobby(false, "LAN host did not answer.");
+        }
         else if (joiningDialog is not null && OnlineManager.lobby is not null)
         {
             if (RainMeadow.rainMeadowOptions.JoiningExtraInfo.Value)
