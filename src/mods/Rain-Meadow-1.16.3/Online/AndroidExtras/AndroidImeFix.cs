@@ -54,13 +54,13 @@ namespace RainMeadow
                 bool editing = (bool)Editing.GetValue(box);
                 if (activeBox == box)
                 {
-                    if (!editing)
+                    var status = keyboard.status;
+                    bool cancel = status == TouchScreenKeyboard.Status.Canceled || Input.GetKeyDown(KeyCode.Escape);
+                    if (!editing && !cancel)
                     {
                         ReleaseKeyboard(box);
                         return;
                     }
-                    var status = keyboard.status;
-                    bool cancel = status == TouchScreenKeyboard.Status.Canceled || Input.GetKeyDown(KeyCode.Escape);
                     string text = cancel ? initialText : keyboard.text;
                     if (text != null && box.value != text)
                         box.value = text.Replace("\r", "").Replace("\n", "");
@@ -77,7 +77,10 @@ namespace RainMeadow
                         Editing.SetValue(activeBox, false);
                         ReleaseKeyboard(activeBox);
                     }
-                    var opened = TouchScreenKeyboard.Open(box.value, TouchScreenKeyboardType.Default,
+                    var layout = box.accept == OpTextBox.Accept.Int ? TouchScreenKeyboardType.NumberPad
+                        : box.accept == OpTextBox.Accept.Float ? TouchScreenKeyboardType.NumbersAndPunctuation
+                        : TouchScreenKeyboardType.Default;
+                    var opened = TouchScreenKeyboard.Open(box.value, layout,
                         autocorrection: false, multiline: false, secure: box.password, alert: false,
                         textPlaceholder: "", characterLimit: Math.Max(0, box.maxLength));
                     if (opened != null)
