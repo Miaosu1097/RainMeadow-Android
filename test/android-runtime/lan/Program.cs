@@ -6,7 +6,24 @@ using System.Net.Sockets;
 using System.Threading;
 using RainMeadow;
 
-return args is ["reliable"] ? Reliable() : args is ["heartbeat"] ? Heartbeat() : args is ["discovery"] ? Discovery() : args is ["forget"] ? Forget() : 2;
+return args is ["reliable"] ? Reliable() : args is ["heartbeat"] ? Heartbeat() : args is ["discovery"] ? Discovery() : args is ["forget"] ? Forget() : args is ["settings"] ? TimerSettings() : 2;
+
+static int TimerSettings()
+{
+    using var manager = new UDPPeerManager();
+    var endpoint = Loopback(manager);
+    var peer = manager.GetRemotePeer(endpoint, true)!;
+    foreach (int value in new[] { 0, -1 })
+    {
+        RainMeadow.RainMeadow.rainMeadowOptions.UdpHeartbeat.Value = value;
+        RainMeadow.RainMeadow.rainMeadowOptions.UdpTimeout.Value = 400;
+        manager.Update();
+        RainMeadow.RainMeadow.rainMeadowOptions.UdpTimeout.Value = value;
+        manager.Update();
+        if (manager.GetRemotePeer(endpoint) != peer) return 1;
+    }
+    return 0;
+}
 
 static int Forget()
 {

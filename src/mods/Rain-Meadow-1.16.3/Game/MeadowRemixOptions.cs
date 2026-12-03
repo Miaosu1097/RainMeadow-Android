@@ -278,8 +278,8 @@ public class RainMeadowOptions : OptionInterface
         LobbyMusic = config.Bind("MeadowLobbyMusic", "default"); // Happy One Year, Meadow
 
         LanUserName = config.Bind("LanUserName", "");
-        UdpTimeout = config.Bind("UdpTimeout", 3000);
-        UdpHeartbeat = config.Bind("UdpHeartbeat", 500);
+        UdpTimeout = config.Bind("UdpTimeout", UDPPeerManager.DefaultTimeoutMs);
+        UdpHeartbeat = config.Bind("UdpHeartbeat", UDPPeerManager.DefaultHeartbeatMs);
 
         DisableMeadowPauseAnimation = config.Bind("DisableMeadowPauseAnimation", false);
         StopMovementWhileSpectateOverlayActive = config.Bind("StopMovementWhileSpectateOverlayActive", false);

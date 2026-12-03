@@ -536,6 +536,8 @@ namespace RainMeadow
 
     public class UDPPeerManager : IDisposable
     {
+        internal const int DefaultTimeoutMs = 3000;
+        internal const int DefaultHeartbeatMs = 500;
         public bool IsDisposed { get => _isDisposed; }
         private bool _isDisposed = false;
         public Socket socket;
@@ -777,17 +779,20 @@ namespace RainMeadow
             long elapsedTime = stopWatch.ElapsedMilliseconds;
             stopWatch.Restart();
 
+            int timeout = RainMeadow.rainMeadowOptions.UdpTimeout.Value;
+            int heartbeat = RainMeadow.rainMeadowOptions.UdpHeartbeat.Value;
+            ulong timeoutTime = (ulong)(timeout > 0 ? timeout : DefaultTimeoutMs);
+            ulong heartbeatTime = (ulong)(heartbeat > 0 ? heartbeat : DefaultHeartbeatMs);
+
             List<RemotePeer> peersToRemove = new();
             for (int i = peers.Count - 1; i >= 0; i--) {
                 RemotePeer peer = peers[i];
                 peer.TicksSinceLastIncomingPacket += (ulong)elapsedTime;
                 peer.TicksSinceLastSend += (ulong)elapsedTime;
-                if (peer.TicksSinceLastIncomingPacket >= (ulong)RainMeadow.rainMeadowOptions.UdpTimeout.Value) {
+                if (peer.TicksSinceLastIncomingPacket >= timeoutTime) {
                     peersToRemove.Add(peer);
                     continue;
                 }
-
-                ulong heartbeatTime = (ulong)RainMeadow.rainMeadowOptions.UdpHeartbeat.Value;
 
                 peer.OutgoingPacketAcummulator += (ulong)elapsedTime;
                 if (peer.OutgoingPacketAcummulator >= heartbeatTime) {
