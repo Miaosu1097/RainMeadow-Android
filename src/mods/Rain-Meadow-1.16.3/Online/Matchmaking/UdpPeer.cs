@@ -558,7 +558,7 @@ namespace RainMeadow
 
 
             public Queue<byte[]> outgoingpacket = new Queue<byte[]>();
-            public ulong wanted_acknowledgement = 0;
+            public ulong wanted_acknowledgement = 1;
             public ulong remote_acknowledgement = 0;
             public bool need_begin_conversation_ack = true;
 
@@ -726,14 +726,13 @@ namespace RainMeadow
         public void Send(byte[] packet, IPEndPoint endPoint, PacketType packet_type = PacketType.Reliable, bool begin_conversation = false) {
             if (GetRemotePeer(endPoint, true) is RemotePeer peer) {
                 if (packet_type == PacketType.Reliable) {
-                    peer.wanted_acknowledgement += 1;
                     if (begin_conversation && !peer.need_begin_conversation_ack) {
                         RainMeadow.Debug("redundant begin_conversation flag? adding this flag to the next Reliable packet sent, which might not be the one currently queued.");
                         peer.need_begin_conversation_ack = true;
                     }
                     peer.outgoingpacket.Enqueue(packet);
-                    if (peer.outgoingpacket.Count > 0) {  // no matter what, send the oldest queued Reliable packet
-                        SendRaw(peer.outgoingpacket.Peek(), peer, packet_type, begin_conversation);
+                    if (peer.outgoingpacket.Count == 1) {
+                        SendRaw(packet, peer, packet_type, peer.need_begin_conversation_ack);
                     }
                 } else {
                     SendRaw(packet, peer, packet_type);
@@ -905,13 +904,13 @@ namespace RainMeadow
                                 return new_data;
                             case PacketType.Acknowledgement:
                                 if (peer == null) return null;
-                                peer.need_begin_conversation_ack = false;
                                 ulong remote_ack = reader.ReadUInt64();
-                                if (EventMath.IsNewerOrEqual(remote_ack, peer.wanted_acknowledgement)) {
+                                if (peer.outgoingpacket.Count > 0 && remote_ack == peer.wanted_acknowledgement) {
+                                    peer.need_begin_conversation_ack = false;
                                     ++peer.wanted_acknowledgement;
-                                    if (peer.outgoingpacket.Count > 0) {
-                                        peer.outgoingpacket.Dequeue();
-                                    }
+                                    peer.outgoingpacket.Dequeue();
+                                    if (peer.outgoingpacket.Count > 0)
+                                        SendRaw(peer.outgoingpacket.Peek(), peer, PacketType.Reliable);
                                 }
                                 return null;
 
