@@ -554,6 +554,7 @@ namespace RainMeadow
         public class RemotePeer {
             public IPEndPoint PeerEndPoint { get; set; } = new IPEndPoint(IPAddress.Any, 0);
             public ulong TicksSinceLastIncomingPacket = 0;
+            public ulong TicksSinceLastSend;
             public ulong OutgoingPacketAcummulator = 0;
 
 
@@ -763,7 +764,8 @@ namespace RainMeadow
                 if (packet_type == PacketType.Acknowledgement)
                     writer.Write(peer.remote_acknowledgement);
                 writer.Write(packet);
-                socket.SendTo(stream.GetBuffer().Take((int)stream.Position).ToArray(), peer.PeerEndPoint);
+                socket.SendTo(stream.GetBuffer(), 0, (int)stream.Position, SocketFlags.None, peer.PeerEndPoint);
+                peer.TicksSinceLastSend = 0;
             }
         }
 
@@ -776,6 +778,7 @@ namespace RainMeadow
             for (int i = peers.Count - 1; i >= 0; i--) {
                 RemotePeer peer = peers[i];
                 peer.TicksSinceLastIncomingPacket += (ulong)elapsedTime;
+                peer.TicksSinceLastSend += (ulong)elapsedTime;
                 if (peer.TicksSinceLastIncomingPacket >= (ulong)RainMeadow.rainMeadowOptions.UdpTimeout.Value) {
                     peersToRemove.Add(peer);
                     continue;
@@ -784,20 +787,14 @@ namespace RainMeadow
                 ulong heartbeatTime = (ulong)RainMeadow.rainMeadowOptions.UdpHeartbeat.Value;
 
                 peer.OutgoingPacketAcummulator += (ulong)elapsedTime;
-                ulong sendAmount; sendAmount = peer.OutgoingPacketAcummulator / heartbeatTime;
-                if (sendAmount >= 1)  {
-                    peer.OutgoingPacketAcummulator -= sendAmount * heartbeatTime;
-                    peer.OutgoingPacketAcummulator = Math.Max(peer.OutgoingPacketAcummulator, 0); // just to be sure
-
-                    for (ulong j = 0; j < sendAmount; j++) {
-                        if (peer.outgoingpacket.Count > 0) {
-                            SendRaw(peer.outgoingpacket.Peek(), peer, PacketType.Reliable, peer.need_begin_conversation_ack);
-                        } else if (peer.TicksSinceLastIncomingPacket > heartbeatTime) {
-                            SendRaw(Array.Empty<byte>(), peer, PacketType.HeartBeat);
-                        }
+                if (peer.OutgoingPacketAcummulator >= heartbeatTime) {
+                    peer.OutgoingPacketAcummulator %= heartbeatTime;
+                    if (peer.outgoingpacket.Count > 0) {
+                        SendRaw(peer.outgoingpacket.Peek(), peer, PacketType.Reliable, peer.need_begin_conversation_ack);
+                    } else if (peer.TicksSinceLastSend >= heartbeatTime || peer.TicksSinceLastIncomingPacket >= heartbeatTime) {
+                        // Older peers reply to an empty heartbeat. Probe silent peers even during one-way traffic.
+                        SendRaw(Array.Empty<byte>(), peer, PacketType.HeartBeat);
                     }
-
-
                 }
 
             }
@@ -916,8 +913,7 @@ namespace RainMeadow
 
                             case PacketType.HeartBeat:
                                 if (peer == null) return null;
-                                SendRaw(Array.Empty<byte>(), peer, PacketType.HeartBeat);
-                                return null;
+                                return null; // The receive path has already recorded peer activity.
 
                             default:
                                 return null; // Ignore it.

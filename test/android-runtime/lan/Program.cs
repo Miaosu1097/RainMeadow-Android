@@ -6,7 +6,7 @@ using System.Net.Sockets;
 using System.Threading;
 using RainMeadow;
 
-return args is ["reliable"] ? Reliable() : 2;
+return args is ["reliable"] ? Reliable() : args is ["heartbeat"] ? Heartbeat() : 2;
 
 static int Reliable()
 {
@@ -35,6 +35,58 @@ static int Reliable()
     string order = string.Join(",", delivered);
     Console.WriteLine("reliable application payload order: " + order);
     return order == "1,2" ? 0 : 1;
+}
+
+static int Heartbeat()
+{
+    using var sender = new UDPPeerManager();
+    using var receiver = new UDPPeerManager();
+    var destination = Loopback(receiver);
+    var source = Loopback(sender);
+    sender.Send(new byte[] { 1 }, destination, begin_conversation: true);
+    ReadNext(receiver);
+    ReadNext(sender);
+    sender.Update();
+    receiver.Update();
+
+    Thread.Sleep(55);
+    sender.Update();
+    int immediateReplies = 0;
+    for (int round = 0; round < 5; round++)
+    {
+        if (receiver.socket.Poll(8000, SelectMode.SelectRead))
+            receiver.Recieve(out _);
+        if (sender.socket.Poll(8000, SelectMode.SelectRead))
+        {
+            immediateReplies++;
+            sender.Recieve(out _);
+        }
+    }
+
+    int received = 0;
+    bool bothStayedAlive = true;
+    var oneWay = Stopwatch.StartNew();
+    while (oneWay.ElapsedMilliseconds < 1000)
+    {
+        sender.Send(new byte[] { 7 }, destination, UDPPeerManager.PacketType.Unreliable);
+        sender.Update();
+        if (receiver.socket.Poll(8000, SelectMode.SelectRead))
+        {
+            var delivered = new List<byte>();
+            Drain(receiver, delivered);
+            received += delivered.Count;
+        }
+        receiver.Update();
+        Drain(sender);
+        bothStayedAlive &= sender.GetRemotePeer(destination) != null && receiver.GetRemotePeer(source) != null;
+        Thread.Sleep(8);
+    }
+    bool absentPeerForgotten = false;
+    sender.OnPeerForgotten += endpoint => absentPeerForgotten |= endpoint.Equals(destination);
+    Thread.Sleep(450);
+    sender.Update();
+    Console.WriteLine($"immediate heartbeat replies: {immediateReplies}, directional payloads: {received}, alive throughout: {bothStayedAlive}, absent peer forgotten: {absentPeerForgotten}");
+    return immediateReplies == 0 && received > 0 && bothStayedAlive && absentPeerForgotten ? 0 : 1;
 }
 
 static IPEndPoint Loopback(UDPPeerManager manager) => new(IPAddress.Loopback, manager.port);
