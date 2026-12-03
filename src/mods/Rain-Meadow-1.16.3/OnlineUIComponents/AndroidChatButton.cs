@@ -109,7 +109,7 @@ internal sealed class AndroidChatButton : MonoBehaviour
         }
 
         // 鼠标 / 外接键盘模式（原版只处理 touchCount，导致鼠标永远点不到）
-        if (Input.GetMouseButtonDown(0))
+        if (Input.touchCount == 0 && Input.GetMouseButtonDown(0))
         {
             var mouse = new Vector2(Input.mousePosition.x, Screen.height - Input.mousePosition.y);
             if (bounds.Contains(mouse))
