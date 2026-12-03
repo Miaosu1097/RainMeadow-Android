@@ -31,6 +31,7 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
     private readonly SteamTextFilter textFilter;
     private Stopwatch? connectionDeadline;
     private bool joined;
+    private bool pumping;
     private ulong failedSendPeer;
     private int signalsSent;
     private int signalsReceived;
@@ -192,6 +193,7 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
             OnlineManager.lobby = new Lobby(new OnlineGameMode.OnlineGameModeType(mode), OnlineManager.mePlayer, password);
             OnlineManager.lobby.meadowTimeline = campaign;
             ApplyRoster(hosted);
+            if (roomId != createdRoomId) return;
         }
         catch (Exception error)
         {
@@ -261,6 +263,7 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
             transport = opened;
             opened = null;
             ApplyRoster(joined);
+            if (roomId != steamLobby.LobbyId) return;
             var owner = GetLobbyOwner();
             if (owner == null || owner.isMe)
                 throw new InvalidOperationException("Steam lobby has no remote host.");
@@ -336,6 +339,8 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
 
     private void ApplyRoster(SteamMatchmaking.Lobby lobby)
     {
+        var current = transport;
+        if (current == null) return;
         roster = lobby;
         ownerId = lobby.OwnerSteamID?.ConvertToUInt64() ?? 0;
         var members = lobby.Members.ToDictionary(p => p.SteamID.ConvertToUInt64(), p => p.PersonaName);
@@ -343,7 +348,10 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
         foreach (var old in OnlineManager.players.ToArray())
         {
             if (!old.isMe && old.id is ManagedPlayerId steam && !members.ContainsKey(steam.steamID.m_SteamID))
+            {
                 HandleDisconnect(old);
+                if (!ReferenceEquals(current, transport)) return;
+            }
         }
         foreach (var member in members)
         {
@@ -351,8 +359,9 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
             var player = new OnlinePlayer(new ManagedPlayerId(member.Key, member.Value ?? ""));
             OnlineManager.players.Add(player);
             HandleJoin(player);
+            if (!ReferenceEquals(current, transport)) return;
         }
-        transport!.SetPeers(members.Keys.Where(id => id != Session.SteamAccountId).ToArray());
+        current.SetPeers(members.Keys.Where(id => id != Session.SteamAccountId).ToArray());
         OnPlayerListReceivedEvent(playerList.ToArray());
     }
 
@@ -380,8 +389,16 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
 
     private void Pump()
     {
+        if (pumping) return;
+        pumping = true;
+        try { PumpOnce(); }
+        finally { pumping = false; }
+    }
+
+    private void PumpOnce()
+    {
         Session.Pump();
-        if (roomId == 0 || transport is not AndroidSteamTransport net) return;
+        if (roomOperation != null || roomId == 0 || transport is not AndroidSteamTransport net) return;
         if (!Session.IsConnected)
         {
             ConnectionLost("The Steam connection closed.");
@@ -390,7 +407,10 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
 
         var nextRoster = Session.CachedRoom(roomId);
         if (nextRoster != null && nextRoster.Members.Count > 0 && !ReferenceEquals(roster, nextRoster))
+        {
             ApplyRoster(nextRoster);
+            if (!ReferenceEquals(net, transport)) return;
+        }
 
         for (int i = 0; i < 32 && Session.Chat.TryReceive(out var chat); ++i)
         {
