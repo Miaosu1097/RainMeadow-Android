@@ -78,7 +78,8 @@ namespace RainMeadow
                 var apo = opo?.apo;
                 if (apo == null) return true;
                 if (apo.stuckObjects != null && apo.stuckObjects.Count > 0) return true;
-                if (apo.realizedObject is Weapon w && w.room == null) return true;
+                if (apo.realizedObject is not Weapon w || w.room == null) return true;
+                if (w.mode == Weapon.Mode.StuckInWall || w.mode == Weapon.Mode.StuckInCreature) return true;
                 return false;
             }
             catch
@@ -117,11 +118,9 @@ namespace RainMeadow
                 return;
             }
             // —— 安卓加固（拼矛崩溃 B）——
-            // 任意一方已经插在别的物体上（stuckObjects 非空 / 已离开房间）时，
-            // 回放物理状态会让原版 Weapon.Update 的插入点整理逻辑
-            // （"stuck in several things. Deactivate one"）拿到越界索引，导致硬崩。
-            // 拼矛的前提是两支矛都在飞行中，所以这里直接跳过是安全的。
-            if (IsUnsafeForParry(onlineWeapon1) || IsUnsafeForParry(onlineWeapon2))
+            // A delayed collision can arrive after either weapon has stuck or changed rooms.
+            if (IsUnsafeForParry(onlineWeapon1) || IsUnsafeForParry(onlineWeapon2)
+                || onlineWeapon1.apo.realizedObject.room != onlineWeapon2.apo.realizedObject.room)
             {
                 RainMeadow.Debug("[AndroidExtras] parry rpc skipped: weapon already stuck");
                 return;
