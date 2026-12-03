@@ -21,14 +21,14 @@ namespace RainMeadow
 
             playerScroller = null!;
         }
-        private bool UpdateList()
+        private void UpdateList()
         {
-            if (OnlineManager.lobby == null) return false;
+            if (OnlineManager.lobby == null) return;
 
             List<PlayerButton> playerButtons = PlayerButtons;
             List<OnlinePlayer> newPlayers = [.. OnlineManager.players.OrderBy(onlineP => onlineP.isMe ? 0 : 1)]; // will keep this logic for LAN
             List<OnlineCreature> realizedPlayers = [.. OnlineManager.lobby.playerAvatars.Select(kv => kv.Value.FindEntity(true)).OfType<OnlineCreature>().OrderBy(opo => opo.isMine ? 0 : 1)];
-            if (newPlayers.Count == playerButtons.Count) return false; // race condition that will Never Happen(TM)
+            bool removed = false;
 
             for (int i = playerButtons.Count - 1; i >= 0; i--)
             {
@@ -36,18 +36,20 @@ namespace RainMeadow
                 if (newPlayers.Contains(button.player))
                 {
                     newPlayers.Remove(button.player);
-                    button.avatars = realizedPlayers.Where(x => x.owner == button.player).ToList();
+                    button.avatars.Clear();
+                    foreach (var avatar in realizedPlayers)
+                        if (avatar.owner == button.player) button.avatars.Add(avatar);
                     continue;
                 }
                 playerScroller.RemoveButton(button, false);
+                removed = true;
             }
             foreach (OnlinePlayer player in newPlayers)
             {
                 PlayerButton playerButton = new(this, playerScroller, player, realizedPlayers.Where(x => x.owner == player).ToList(), playerScroller.PositionOfObject(playerScroller.buttons.Count), OnlineManager.lobby.isOwner && !player.isMe);
                 playerScroller.AddButtons(playerButton);
             }
-            playerScroller.ConstrainScroll();
-            return true;
+            if (removed || newPlayers.Count > 0) playerScroller.ConstrainScroll();
         }
         public override void Init()
         {
@@ -64,63 +66,31 @@ namespace RainMeadow
             playerScroller = new(this, page, new(pos.x, pos.y - 38 - ButtonScroller.CalculateHeightBasedOnAmtOfButtons(MaxVisibleOnList, ButtonSize, ButtonSpacingOffset)), MaxVisibleOnList, 200, (ButtonSize, ButtonSpacingOffset));
             page.subObjects.Add(playerScroller);
         }
+        private int lastCycleInputFrame = -1;
+
         public override void Update()
         {
-            // 安卓：触摸/鼠标按下时强制切到"菜单鼠标模式"，
-            // 否则 Menu 不走鼠标命中判定 → 玩家名字按钮的 OnClick 永远不触发
-            // （表现为点玩家无反应；外接鼠标点暂停菜单按钮无效同理）。
-            try
-            {
-                bool pointerDown = Input.GetMouseButton(0);
-                for (int i = 0; i < Input.touchCount; i++)
-                    if (Input.GetTouch(i).phase == TouchPhase.Began
-                        || Input.GetTouch(i).phase == TouchPhase.Moved
-                        || Input.GetTouch(i).phase == TouchPhase.Stationary)
-                    {
-                        pointerDown = true;
-                        break;
-                    }
-                if (pointerDown && !manager.menuesMouseMode)
-                {
-                    manager.menuesMouseMode = true;
-                }
-            }
-            catch { }
+            bool tap = Input.GetMouseButtonDown(0);
+            for (int i = 0; i < Input.touchCount && !tap; i++)
+                tap = Input.GetTouch(i).phase == TouchPhase.Began;
 
-            base.Update();
-            // 菜单点击链路在安卓上被 ButtonScroller 的拖动判定吃掉，
-            // 这里直接用"下一个可观战玩家"绕开点击，保证观战功能可用。
-            try
-            {
-                if (Input.GetKeyDown(KeyCode.F7))
-                {
-                    CycleSpectate(1);
-                }
-
-                // 触摸/鼠标在观战面板上按下 = 切到下一个玩家。
-                // 面板内按钮的点击在安卓上无法命中（Menu 指针判定不生效），
-                // 所以用"点任意处"的方式提供可点击的切换入口。
-                bool tap = Input.GetMouseButtonDown(0);
-                for (int i = 0; i < Input.touchCount; i++)
-                    if (Input.GetTouch(i).phase == TouchPhase.Began) { tap = true; break; }
-                if (tap)
-                {
-                    CycleSpectate(1);
-                }
-            }
-            catch (System.Exception e)
-            {
-                UnityEngine.Debug.LogError("[SpectatorDbg] F7 failed " + e.GetType().Name);
-            }
-
-            base.Update();
-
+            if (tap) manager.menuesMouseMode = true;
+            base.Update(); // Initializes playerScroller on the first update.
             UpdateList();
             foreach (PlayerButton button in PlayerButtons)
             {
                 var avatars = button.GetSpectableAvatars();
                 button.toggled = avatars.Contains(spectatee?.GetOnlineObject());
-                button.buttonBehav.greyedOut = avatars.Count() == 0;
+                button.buttonBehav.greyedOut = !avatars.Any();
+            }
+
+            // Menu.Update has now hit-tested the current pointer. Leave rows and
+            // moderation/scroll controls to their regular click handlers.
+            if ((Input.GetKeyDown(KeyCode.F7) || (tap && selectedObject == null && !pages[currentPage].selectables.Any(s => s.IsMouseOverMe)))
+                && lastCycleInputFrame != Time.frameCount)
+            {
+                lastCycleInputFrame = Time.frameCount;
+                CycleSpectate(1);
             }
             if (forceNonMouseSelectFreeze && !manager.menuesMouseMode)
             {
