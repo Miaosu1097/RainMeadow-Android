@@ -36,10 +36,10 @@ class Manager { public bool menuesMouseMode; }
 class TouchSample { public bool HasPointer, Began, Canceled; public void Sample() {} }
 class MockMenu {
   public readonly TouchSample TouchInput=new();
-  public bool Active=true, FreezeMenuFunctions, pressButton, holdButton;
+  public bool Active=true, FreezeMenuFunctions, pressButton, holdButton, mouseDown, downDuringPageUpdate;
   public Vector2 mousePosition; public Manager manager=new(); public Page[] pages={new()}; public int currentPage;
   public bool forceNonMouseSelectFreeze; public Selectable selectedObject; public int baseTicks;
-  public virtual void Update(){baseTicks++; selectedObject=pages[0].selectables.FirstOrDefault(s=>s.IsMouseOverMe);}
+  public virtual void Update(){baseTicks++; downDuringPageUpdate=mouseDown; selectedObject=pages[0].selectables.FirstOrDefault(s=>s.IsMouseOverMe);}
 }
 class Behavior {public bool greyedOut;}
 class PlayerButton: Selectable {
@@ -83,6 +83,9 @@ class Probe {
   bool dragging=o.cycles==previous;
   slider.mouseDragged=false; previous=o.cycles; Time.frameCount++; o.Update();
   Check(o.cycles==previous+1,"genuine blank after release cycles");
+  o.TouchInput.HasPointer=o.TouchInput.Canceled=true;
+  o.mouseDown=true; Time.frameCount++; o.Update();
+  Check(!o.downDuringPageUpdate,"canceled drag releases before the slider page update");
   Console.WriteLine($"track={bottom} extra_end={extra} drag={dragging}");
   Check(bottom && extra && dragging,"track, extra track length, and active drag suppress blank cycle");
  }

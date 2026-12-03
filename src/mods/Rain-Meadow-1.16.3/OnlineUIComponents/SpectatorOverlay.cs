@@ -102,7 +102,7 @@ namespace RainMeadow
             if (TouchInput.Canceled)
             {
                 selectedObject = null;
-                pressButton = holdButton = false;
+                mouseDown = pressButton = holdButton = false;
             }
             if (TouchInput.HasPointer || tap) manager.menuesMouseMode = true;
             base.Update(); // Initializes playerScroller on the first update.
