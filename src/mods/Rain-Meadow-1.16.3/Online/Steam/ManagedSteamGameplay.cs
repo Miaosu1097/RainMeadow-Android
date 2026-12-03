@@ -30,6 +30,8 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
     private Task? campaignUpdate;
     private readonly SteamTextFilter textFilter;
     private Stopwatch? connectionDeadline;
+    private bool joined;
+    private ulong failedSendPeer;
     private int signalsSent;
     private int signalsReceived;
     private readonly byte[] packet = new byte[65536];
@@ -292,7 +294,11 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
     public override void JoinLobby(bool success, string failReason = "")
     {
         if (!success) LeaveLobby();
-        else connectionDeadline = null;
+        else
+        {
+            joined = true;
+            connectionDeadline = null;
+        }
         OnLobbyJoinedEvent(success, failReason);
     }
 
@@ -304,6 +310,8 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
             roomOperation.Cancel();
         }
         connectionDeadline = null;
+        joined = false;
+        failedSendPeer = 0;
         if (roomId != 0)
         {
             ulong previous = roomId;
@@ -350,8 +358,24 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
 
     private void Send(OnlinePlayer player, int channel, byte[] data, int size, bool reliable)
     {
-        if (player.id is ManagedPlayerId steam)
-            transport?.Send(steam.steamID.m_SteamID, channel, data, size, reliable);
+        if (player.id is not ManagedPlayerId steam || transport == null) return;
+        ulong peer = steam.steamID.m_SteamID;
+        if (transport.Send(peer, channel, data, size, reliable) == (int)EResult.k_EResultNoConnection
+            && peer == ownerId && peer != Session.SteamAccountId)
+            failedSendPeer = peer;
+    }
+
+    private void ConnectionLost(string reason)
+    {
+        if (!joined)
+        {
+            JoinLobby(false, reason);
+            return;
+        }
+        var manager = OnlineManager.instance.manager;
+        manager.RequestMainProcessSwitch(RainMeadow.Ext_ProcessID.LobbySelectMenu);
+        OnlineManager.LeaveLobby();
+        manager.ShowDialog(new Menu.DialogNotify(Utils.Translate(reason), manager, () => { }));
     }
 
     private void Pump()
@@ -360,7 +384,7 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
         if (roomId == 0 || transport is not AndroidSteamTransport net) return;
         if (!Session.IsConnected)
         {
-            JoinLobby(false, "The Steam connection closed.");
+            ConnectionLost("The Steam connection closed.");
             return;
         }
 
@@ -424,10 +448,18 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
             signalsSent++;
         }
 
-        if (connectionDeadline is Stopwatch deadline)
+        if (ownerId != 0 && ownerId != Session.SteamAccountId)
         {
-            int state = net.State(ownerId);
-            if (state == 3)
+            var state = (ESteamNetworkingConnectionState)net.State(ownerId);
+            if (state is ESteamNetworkingConnectionState.k_ESteamNetworkingConnectionState_ClosedByPeer
+                or ESteamNetworkingConnectionState.k_ESteamNetworkingConnectionState_ProblemDetectedLocally
+                || failedSendPeer == ownerId)
+            {
+                ConnectionLost("Steam P2P connection to the host closed.");
+                return;
+            }
+            if (connectionDeadline is not Stopwatch deadline) return;
+            if (state == ESteamNetworkingConnectionState.k_ESteamNetworkingConnectionState_Connected)
             {
                 connectionDeadline = null;
             }
