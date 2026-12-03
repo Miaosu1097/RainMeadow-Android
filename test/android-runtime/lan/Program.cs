@@ -6,7 +6,21 @@ using System.Net.Sockets;
 using System.Threading;
 using RainMeadow;
 
-return args is ["reliable"] ? Reliable() : args is ["heartbeat"] ? Heartbeat() : args is ["discovery"] ? Discovery() : 2;
+return args is ["reliable"] ? Reliable() : args is ["heartbeat"] ? Heartbeat() : args is ["discovery"] ? Discovery() : args is ["forget"] ? Forget() : 2;
+
+static int Forget()
+{
+    using var manager = new UDPPeerManager();
+    var endpoint = new IPEndPoint(IPAddress.Loopback, manager.port + 1);
+    manager.GetRemotePeer(endpoint, true);
+    int calls = 0;
+    manager.OnPeerForgotten += removed =>
+    {
+        if (++calls == 1) manager.ForgetPeer(removed);
+    };
+    manager.ForgetPeer(endpoint);
+    return calls == 1 && manager.GetRemotePeer(endpoint) == null ? 0 : 1;
+}
 
 static int Discovery()
 {

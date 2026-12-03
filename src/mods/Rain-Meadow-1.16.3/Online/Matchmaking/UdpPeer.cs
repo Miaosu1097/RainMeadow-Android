@@ -675,8 +675,7 @@ namespace RainMeadow
 
 
         public void ForgetPeer(RemotePeer peer) {
-            OnPeerForgotten.Invoke(peer.PeerEndPoint);
-            peers.Remove(peer);
+            if (peers.Remove(peer)) OnPeerForgotten.Invoke(peer.PeerEndPoint);
         }
         public void ForgetPeer(IPEndPoint endPoint) {
             var remove_peers = peers.FindAll(x => CompareIPEndpoints(endPoint, x.PeerEndPoint));
