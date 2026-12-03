@@ -484,42 +484,87 @@ namespace RainMeadow
         private static void ShowNoticeDialog(ProcessManager pm, string versionLine,
             List<AnnoncementDialog.ButtonSpec> buttons, List<Texture2D>? textures = null)
         {
-            var dialog = new AnnoncementDialog(pm, noticeTitle, noticeSubtitle, noticeMessage, versionLine,
-                buttons, BeginDownload, OnNoticeDismissed, textures, noticeFps);
-            pm.ShowDialog(dialog);
-            dialog.Build();
+            AnnoncementDialog? dialog = null;
+            bool shown = false;
+            try
+            {
+                dialog = new AnnoncementDialog(pm, noticeTitle, noticeSubtitle, noticeMessage, versionLine,
+                    buttons, BeginDownload, OnNoticeDismissed, textures, noticeFps);
+                if (!dialog.Build()) return;
+                pm.ShowDialog(dialog);
+                shown = true;
+            }
+            finally
+            {
+                if (!shown)
+                {
+                    if (dialog != null) dialog.ShutDownProcess();
+                    else DestroyNoticeTextures(textures);
+                }
+            }
+        }
+
+        private static void DestroyNoticeTextures(List<Texture2D>? textures)
+        {
+            if (textures == null) return;
+            foreach (var texture in textures)
+                if (texture != null) UnityEngine.Object.Destroy(texture);
+            textures.Clear();
         }
 
         private static IEnumerator DownloadImagesThenShow(ProcessManager pm, string versionLine,
             List<AnnoncementDialog.ButtonSpec> buttons)
         {
-            var textures = new List<Texture2D>();
-
-            foreach (var url in noticeImages)
-            {
-                byte[] data = null;
-                using (var req = UnityWebRequest.Get(Proxyify(url)))
-                {
-                    req.timeout = 40;
-                    yield return req.SendWebRequest();
-                    if (req.result == UnityWebRequest.Result.Success) data = req.downloadHandler.data;
-                    else UnityEngine.Debug.LogWarning("[AndroidExtras] image failed: " + url + " / " + req.result);
-                }
-
-                if (data == null || data.Length == 0) continue;
-
-                var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-                if (tex.LoadImage(data)) textures.Add(tex);
-                else UnityEngine.Debug.LogWarning("[AndroidExtras] image decode failed: " + url);
-            }
-
+            List<Texture2D>? textures = new();
             try
             {
-                ShowNoticeDialog(pm, versionLine, buttons, textures);
+                foreach (var url in noticeImages)
+                {
+                    byte[] data = null;
+                    using (var req = UnityWebRequest.Get(Proxyify(url)))
+                    {
+                        req.timeout = 40;
+                        yield return req.SendWebRequest();
+                        if (req.result == UnityWebRequest.Result.Success) data = req.downloadHandler.data;
+                        else UnityEngine.Debug.LogWarning("[AndroidExtras] image failed: " + url + " / " + req.result);
+                    }
+
+                    if (data == null || data.Length == 0) continue;
+                    Texture2D? texture = null;
+                    try
+                    {
+                        texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                        if (texture.LoadImage(data))
+                        {
+                            textures.Add(texture);
+                            texture = null;
+                        }
+                        else UnityEngine.Debug.LogWarning("[AndroidExtras] image decode failed: " + url);
+                    }
+                    catch (Exception error)
+                    {
+                        UnityEngine.Debug.LogWarning("[AndroidExtras] image decode failed: " + error.Message);
+                    }
+                    finally
+                    {
+                        if (texture != null) UnityEngine.Object.Destroy(texture);
+                    }
+                }
+
+                var ownedByDialog = textures;
+                textures = null;
+                try
+                {
+                    ShowNoticeDialog(pm, versionLine, buttons, ownedByDialog);
+                }
+                catch (Exception error)
+                {
+                    UnityEngine.Debug.LogError("[AndroidExtras] image dialog failed: " + error.Message);
+                }
             }
-            catch (Exception error)
+            finally
             {
-                UnityEngine.Debug.LogError("[AndroidExtras] image dialog failed: " + error.Message);
+                DestroyNoticeTextures(textures);
             }
         }
 
