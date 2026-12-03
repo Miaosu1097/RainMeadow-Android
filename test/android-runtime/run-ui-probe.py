@@ -48,7 +48,7 @@ def run(probe):
         exe = cs.with_suffix(".exe")
         cs.write_text(generated)
         subprocess.run(["sh", "tools/rain-meadow/csc.sh", "-langversion:latest",
-                        "-nowarn:0649", f"-out:{exe}", str(cs), *map(str, includes)], check=True)
+                        "-nowarn:0649", "-define:RAIN_MEADOW_ANDROID", f"-out:{exe}", str(cs), *map(str, includes)], check=True)
         return subprocess.run(["mono", str(exe)]).returncode
 
 

@@ -33,7 +33,10 @@ class Slider:Selectable {
 }
 class Page { public List<Selectable> selectables=new(); }
 class Manager { public bool menuesMouseMode; }
+class TouchSample { public bool HasPointer, Began, Canceled; public void Sample() {} }
 class MockMenu {
+  public readonly TouchSample TouchInput=new();
+  public bool Active=true, FreezeMenuFunctions, pressButton, holdButton;
   public Vector2 mousePosition; public Manager manager=new(); public Page[] pages={new()}; public int currentPage;
   public bool forceNonMouseSelectFreeze; public Selectable selectedObject; public int baseTicks;
   public virtual void Update(){baseTicks++; selectedObject=pages[0].selectables.FirstOrDefault(s=>s.IsMouseOverMe);}

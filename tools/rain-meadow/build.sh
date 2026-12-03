@@ -88,7 +88,7 @@ if overlay:
     inputs.update(replacements)
 flags = [
     "-nologo", "-nostdlib+", "-target:library", "-langversion:latest",
-    "-nullable:enable", "-unsafe+", "-define:TRACE", "-optimize+", "-debug:portable",
+    "-nullable:enable", "-unsafe+", "-define:TRACE", "-define:RAIN_MEADOW_ANDROID", "-optimize+", "-debug:portable",
     "-deterministic+", f'-pathmap:"{source.resolve()}=/"', f'-out:"{work}/bin/Rain Meadow.dll"',
 ]
 if steam_probe:

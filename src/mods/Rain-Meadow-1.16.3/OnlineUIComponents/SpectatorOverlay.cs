@@ -66,7 +66,26 @@ namespace RainMeadow
             playerScroller = new(this, page, new(pos.x, pos.y - 38 - ButtonScroller.CalculateHeightBasedOnAmtOfButtons(MaxVisibleOnList, ButtonSize, ButtonSpacingOffset)), MaxVisibleOnList, 200, (ButtonSize, ButtonSpacingOffset));
             page.subObjects.Add(playerScroller);
         }
+        internal readonly SpectatorTouchInput TouchInput = new();
         private int lastCycleInputFrame = -1;
+
+        // Called from Menu.Update around its normal page update, hit testing and button dispatch.
+        public static void ApplyTouchPosition(Menu.Menu menu)
+        {
+            if (menu is SpectatorOverlay overlay && overlay.TouchInput.HasPointer)
+                menu.mousePosition = overlay.TouchInput.Position;
+        }
+
+        public static void ApplyTouchButton(Menu.Menu menu)
+        {
+            if (menu is SpectatorOverlay overlay && overlay.TouchInput.HasPointer)
+                menu.mouseDown = menu.Active && overlay.TouchInput.Held;
+        }
+
+        public static bool KeepTouchMouseMode(bool mouseHeld, Menu.Menu menu)
+        {
+            return mouseHeld || menu is SpectatorOverlay overlay && overlay.TouchInput.HasPointer;
+        }
 
         private bool IsOnScrollBar()
         {
@@ -78,11 +97,14 @@ namespace RainMeadow
 
         public override void Update()
         {
-            bool tap = Input.GetMouseButtonDown(0);
-            for (int i = 0; i < Input.touchCount && !tap; i++)
-                tap = Input.GetTouch(i).phase == TouchPhase.Began;
-
-            if (tap) manager.menuesMouseMode = true;
+            TouchInput.Sample();
+            bool tap = TouchInput.HasPointer ? TouchInput.Began : Input.GetMouseButtonDown(0);
+            if (TouchInput.Canceled)
+            {
+                selectedObject = null;
+                pressButton = holdButton = false;
+            }
+            if (TouchInput.HasPointer || tap) manager.menuesMouseMode = true;
             base.Update(); // Initializes playerScroller on the first update.
             UpdateList();
             foreach (PlayerButton button in PlayerButtons)
@@ -94,7 +116,7 @@ namespace RainMeadow
 
             // Menu.Update has now hit-tested the current pointer. Leave rows and
             // moderation/scroll controls to their regular click handlers.
-            if ((Input.GetKeyDown(KeyCode.F7) || (tap && selectedObject == null && !IsOnScrollBar() && !pages[currentPage].selectables.Any(s => s.IsMouseOverMe)))
+            if ((Input.GetKeyDown(KeyCode.F7) || (tap && Active && !FreezeMenuFunctions && selectedObject == null && !IsOnScrollBar() && !pages[currentPage].selectables.Any(s => s.IsMouseOverMe)))
                 && lastCycleInputFrame != Time.frameCount)
             {
                 lastCycleInputFrame = Time.frameCount;
