@@ -122,7 +122,7 @@ namespace RainMeadow
             if (IsUnsafeForParry(onlineWeapon1) || IsUnsafeForParry(onlineWeapon2)
                 || onlineWeapon1.apo.realizedObject.room != onlineWeapon2.apo.realizedObject.room)
             {
-                RainMeadow.Debug("[AndroidExtras] parry rpc skipped: weapon already stuck");
+                RainMeadow.Debug("[AndroidExtras] parry rpc skipped: weapon is stuck, unrealized, or in a different room");
                 return;
             }
 
