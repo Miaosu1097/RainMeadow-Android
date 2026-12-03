@@ -194,6 +194,7 @@ namespace RainMeadow
                         spectatorOverlay = null;
                         holidayStoreOverlay?.ShutDownProcess();
                         holidayStoreOverlay = null;
+                        isActive = false;
                         return;
                     }
                 }
