@@ -6,7 +6,19 @@ using System.Net.Sockets;
 using System.Threading;
 using RainMeadow;
 
-return args is ["reliable"] ? Reliable() : args is ["heartbeat"] ? Heartbeat() : 2;
+return args is ["reliable"] ? Reliable() : args is ["heartbeat"] ? Heartbeat() : args is ["discovery"] ? Discovery() : 2;
+
+static int Discovery()
+{
+    using var sender = new UDPPeerManager();
+    using var receiver = new UDPPeerManager();
+    var endpoint = Loopback(receiver);
+    sender.Send(new byte[] { 7 }, endpoint, UDPPeerManager.PacketType.UnreliableBroadcast);
+    var payloads = new List<byte>();
+    ReadNext(receiver, payloads);
+    return payloads.Count == 1 && payloads[0] == 7 && sender.GetRemotePeer(endpoint) == null
+        && receiver.GetRemotePeer(Loopback(sender)) == null ? 0 : 1;
+}
 
 static int Reliable()
 {

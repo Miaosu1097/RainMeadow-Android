@@ -725,6 +725,10 @@ namespace RainMeadow
 
 
         public void Send(byte[] packet, IPEndPoint endPoint, PacketType packet_type = PacketType.Reliable, bool begin_conversation = false) {
+            if (packet_type == PacketType.UnreliableBroadcast) {
+                SendRaw(packet, new RemotePeer { PeerEndPoint = endPoint }, packet_type);
+                return;
+            }
             if (GetRemotePeer(endPoint, true) is RemotePeer peer) {
                 if (packet_type == PacketType.Reliable) {
                     if (begin_conversation && !peer.need_begin_conversation_ack) {
