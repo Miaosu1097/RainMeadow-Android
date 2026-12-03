@@ -6,7 +6,66 @@ using System.Net.Sockets;
 using System.Threading;
 using RainMeadow;
 
-return args is ["reliable"] ? Reliable() : args is ["heartbeat"] ? Heartbeat() : args is ["discovery"] ? Discovery() : args is ["forget"] ? Forget() : args is ["settings"] ? TimerSettings() : args is ["address"] ? Address() : 2;
+return args.Length == 1 ? args[0] switch
+{
+    "reliable" => Reliable(),
+    "heartbeat" => Heartbeat(),
+    "discovery" => Discovery(),
+    "forget" => Forget(),
+    "settings" => TimerSettings(),
+    "address" => Address(),
+    "canceled" => Canceled(),
+    "prejoin" => PendingJoin(),
+    _ => 2
+} : 2;
+
+static int Canceled()
+{
+    using var guest = new UDPPeerManager();
+    using var host = new UDPPeerManager();
+    var guestEndpoint = Loopback(guest);
+    var hostEndpoint = Loopback(host);
+    var traffic = new List<byte>();
+    guest.Send(new byte[] { 1 }, hostEndpoint, begin_conversation: true);
+    ReadNext(host, traffic);
+    if (traffic is not [1]) throw new InvalidOperationException("Host did not receive ordinary join request.");
+
+    // The host has reserved a slot and sends its first reliable join response.
+    host.Send(new byte[] { 2 }, guestEndpoint);
+    // The client cancels while the ACK and first join response are still unread.
+    guest.ForgetAllPeers();
+    if (guest.GetRemotePeer(hostEndpoint) != null) throw new InvalidOperationException("Cancel did not remove guest transport.");
+    Drain(guest, traffic, false);
+    Drain(host);
+    bool recreated = guest.GetRemotePeer(hostEndpoint) != null;
+    bool hostExpired = false;
+    host.OnPeerForgotten += endpoint => hostExpired |= endpoint.Equals(guestEndpoint);
+    var watch = Stopwatch.StartNew();
+    while (watch.ElapsedMilliseconds < 1000)
+    {
+        guest.Update();
+        host.Update();
+        Drain(guest, acceptNew: false);
+        Drain(host);
+        Thread.Sleep(8);
+    }
+    Console.WriteLine($"join payloads: {string.Join(",", traffic)}; canceled client peer recreated: {recreated}; host peer expired after 2.5× timeout: {hostExpired}");
+    return !recreated && hostExpired ? 0 : 1;
+}
+
+static int PendingJoin()
+{
+    using var guest = new UDPPeerManager();
+    using var host = new UDPPeerManager();
+    var traffic = new List<byte>();
+    guest.Send(new byte[] { 1 }, Loopback(host), begin_conversation: true);
+    ReadNext(host, traffic);
+    host.Send(new byte[] { 2 }, Loopback(guest));
+    ReadNext(guest, traffic, false);
+    ReadNext(guest, traffic, false);
+    Console.WriteLine($"known pending host join payloads: {string.Join(",", traffic)}");
+    return traffic is [1, 2] ? 0 : 1;
+}
 
 static int Address()
 {
@@ -142,17 +201,17 @@ static int Heartbeat()
 
 static IPEndPoint Loopback(UDPPeerManager manager) => new(IPAddress.Loopback, manager.port);
 
-static void ReadNext(UDPPeerManager peer, List<byte>? delivered = null)
+static void ReadNext(UDPPeerManager peer, List<byte>? delivered = null, bool acceptNew = true)
 {
     if (!peer.socket.Poll(1000000, SelectMode.SelectRead))
         throw new InvalidOperationException("Timed out awaiting local datagram.");
-    var data = peer.Recieve(out _);
+    var data = peer.Recieve(out _, acceptNew);
     if (data is [byte value])
         delivered?.Add(value);
 }
 
-static void Drain(UDPPeerManager peer, List<byte>? delivered = null)
+static void Drain(UDPPeerManager peer, List<byte>? delivered = null, bool acceptNew = true)
 {
     for (int packet = 0; packet < 16 && peer.IsPacketAvailable(); packet++)
-        ReadNext(peer, delivered);
+        ReadNext(peer, delivered, acceptNew);
 }
