@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using RWCustom;
 using UnityEngine;
@@ -62,9 +62,28 @@ namespace RainMeadow
                     }
                 }
             }
-            finally
+            catch (Exception e)
             {
-                // UnityEngine.Random.state = state;
+                // 安卓加固（拼矛崩溃 A）：异常绝不能冲出 RPC 收包循环。
+                // 这里原本只有 try/finally，ReadTo 一旦抛异常会打断收包线程。
+                RainMeadow.Error("[AndroidExtras] deflect rpc failed: " + e);
+            }
+        }
+
+        // 拼矛安全判定：任一方已"插住"或已离开房间时，不允许回放物理状态。
+        private static bool IsUnsafeForParry(OnlinePhysicalObject opo)
+        {
+            try
+            {
+                var apo = opo?.apo;
+                if (apo == null) return true;
+                if (apo.stuckObjects != null && apo.stuckObjects.Count > 0) return true;
+                if (apo.realizedObject is Weapon w && w.room == null) return true;
+                return false;
+            }
+            catch
+            {
+                return true;
             }
         }
 
@@ -75,14 +94,46 @@ namespace RainMeadow
             Vector2 weapon1LastPos, Vector2 weapon2LastPos, // To get the right sound/visual effect
             UnityEngine.Random.State rng)
         {
+            if (onlineWeapon1 == null || onlineWeapon2 == null) return;
             if (onlineWeapon1.IsLocked("parry") || onlineWeapon2.IsLocked("parry")) return;
-            if (rpc.from != onlineWeapon1.owner && rpc.from != onlineWeapon2.owner) throw new InvalidOperationException("Not owner of either weapon");
+            // 安卓加固：不再向上抛异常（会打断收包循环），改为记录并忽略
+            if (rpc.from != onlineWeapon1.owner && rpc.from != onlineWeapon2.owner)
+            {
+                RainMeadow.Error("[AndroidExtras] parry rx rejected: sender is not owner of either weapon");
+                return;
+            }
+            RainMeadow.Debug($"[AndroidExtras] parry rx w1={onlineWeapon1.apo?.ID} w2={onlineWeapon2.apo?.ID} from={rpc.from}");
+
+            // —— 安卓加固：实体可能已释放，或两支矛不在同一房间资源，直接忽略这次拼刀 ——
+            if (onlineWeapon1.apo == null || onlineWeapon2.apo == null)
+            {
+                RainMeadow.Debug("[AndroidExtras] parry rpc skipped: apo released");
+                return;
+            }
+            if (onlineWeapon1.roomSession == null || onlineWeapon2.roomSession == null
+                || !ReferenceEquals(onlineWeapon1.roomSession, onlineWeapon2.roomSession))
+            {
+                RainMeadow.Debug("[AndroidExtras] parry rpc skipped: room session mismatch");
+                return;
+            }
+            // —— 安卓加固（拼矛崩溃 B）——
+            // 任意一方已经插在别的物体上（stuckObjects 非空 / 已离开房间）时，
+            // 回放物理状态会让原版 Weapon.Update 的插入点整理逻辑
+            // （"stuck in several things. Deactivate one"）拿到越界索引，导致硬崩。
+            // 拼矛的前提是两支矛都在飞行中，所以这里直接跳过是安全的。
+            if (IsUnsafeForParry(onlineWeapon1) || IsUnsafeForParry(onlineWeapon2))
+            {
+                RainMeadow.Debug("[AndroidExtras] parry rpc skipped: weapon already stuck");
+                return;
+            }
+
             var state = UnityEngine.Random.state;
 
             try
             {
                 UnityEngine.Random.state = rng;
-                if (onlineWeapon1.apo.realizedObject is Weapon weapon1 && onlineWeapon2.apo.realizedObject is Weapon weapon2)
+                if (onlineWeapon1.apo.realizedObject is Weapon weapon1 && onlineWeapon2.apo.realizedObject is Weapon weapon2
+                    && weapon1.firstChunk != null && weapon2.firstChunk != null)
                 {
                     realizedWeaponState1.ReadTo(onlineWeapon1);
                     weapon1.firstChunk.lastPos = weapon1LastPos;
@@ -91,7 +142,12 @@ namespace RainMeadow
                     weapon2.firstChunk.lastPos = weapon2LastPos;
 
                     weapon1.HitAnotherThrownWeapon(weapon2);
+                    RainMeadow.Debug("[AndroidExtras] parry rx applied");
                 }
+            }
+            catch (Exception e)
+            {
+                RainMeadow.Error("[AndroidExtras] parry rpc failed: " + e);
             }
             finally
             {

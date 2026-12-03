@@ -50,9 +50,12 @@ internal static partial class Replay
             return null;
         };
 
-        using (var module = ModuleDefinition.ReadModule(plugin))
+        using (var resolver = new DefaultAssemblyResolver())
+        using (var module = ModuleDefinition.ReadModule(plugin, new ReaderParameters { AssemblyResolver = resolver }))
         using (var image = new MemoryStream())
         {
+            resolver.AddSearchDirectory(Path.GetFullPath(managed));
+            resolver.AddSearchDirectory(Path.GetFullPath(dependencies));
             if (startup || batch)
                 RedirectDeathContextLogging(module);
             if (!startup)

@@ -74,6 +74,24 @@ namespace RainMeadow
         private static List<AnnoncementDialog.ButtonSpec> noticeButtons =
             new List<AnnoncementDialog.ButtonSpec>();
 
+        // 供发布/联机排查用：报告本 DLL 的文件尺寸 + SHA256 前 8 位，方便确认双方是否同版
+        internal static string SelfFingerprint()
+        {
+            try
+            {
+                var loc = typeof(UpdateChecker).Assembly.Location;
+                if (string.IsNullOrEmpty(loc) || !System.IO.File.Exists(loc)) return "unknown";
+                long len = new System.IO.FileInfo(loc).Length;
+                byte[] hash;
+                using (var fs = System.IO.File.Open(loc, System.IO.FileMode.Open, System.IO.FileAccess.Read, System.IO.FileShare.ReadWrite))
+                using (var sha = System.Security.Cryptography.SHA256.Create())
+                    hash = sha.ComputeHash(fs);
+                var sb = new System.Text.StringBuilder();
+                for (int i = 0; i < 4; i++) sb.Append(hash[i].ToString("x2"));
+                return len + ":" + sb;
+            }
+            catch { return "unreadable"; }
+        }
         internal static void Install(RainWorld self)
         {
             if (installed) return;
@@ -81,7 +99,9 @@ namespace RainMeadow
             host = self;
             On.RainWorld.Update += Tick;
             UnityEngine.Debug.Log("[AndroidExtras] update checker installed, platform=" + Application.platform
-                      + " sources=" + VersionUrls.Length);
+                      + " sources=" + VersionUrls.Length
+                      + " buildmark=parry-safe4"
+                      + " self=" + SelfFingerprint());
         }
 
         // ============ Apply staged files on startup ============

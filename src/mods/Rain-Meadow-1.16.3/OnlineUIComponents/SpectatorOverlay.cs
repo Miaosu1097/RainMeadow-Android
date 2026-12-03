@@ -66,6 +66,53 @@ namespace RainMeadow
         }
         public override void Update()
         {
+            // 安卓：触摸/鼠标按下时强制切到"菜单鼠标模式"，
+            // 否则 Menu 不走鼠标命中判定 → 玩家名字按钮的 OnClick 永远不触发
+            // （表现为点玩家无反应；外接鼠标点暂停菜单按钮无效同理）。
+            try
+            {
+                bool pointerDown = Input.GetMouseButton(0);
+                for (int i = 0; i < Input.touchCount; i++)
+                    if (Input.GetTouch(i).phase == TouchPhase.Began
+                        || Input.GetTouch(i).phase == TouchPhase.Moved
+                        || Input.GetTouch(i).phase == TouchPhase.Stationary)
+                    {
+                        pointerDown = true;
+                        break;
+                    }
+                if (pointerDown && !manager.menuesMouseMode)
+                {
+                    manager.menuesMouseMode = true;
+                }
+            }
+            catch { }
+
+            base.Update();
+            // 菜单点击链路在安卓上被 ButtonScroller 的拖动判定吃掉，
+            // 这里直接用"下一个可观战玩家"绕开点击，保证观战功能可用。
+            try
+            {
+                if (Input.GetKeyDown(KeyCode.F7))
+                {
+                    CycleSpectate(1);
+                }
+
+                // 触摸/鼠标在观战面板上按下 = 切到下一个玩家。
+                // 面板内按钮的点击在安卓上无法命中（Menu 指针判定不生效），
+                // 所以用"点任意处"的方式提供可点击的切换入口。
+                bool tap = Input.GetMouseButtonDown(0);
+                for (int i = 0; i < Input.touchCount; i++)
+                    if (Input.GetTouch(i).phase == TouchPhase.Began) { tap = true; break; }
+                if (tap)
+                {
+                    CycleSpectate(1);
+                }
+            }
+            catch (System.Exception e)
+            {
+                UnityEngine.Debug.LogError("[SpectatorDbg] F7 failed " + e.GetType().Name);
+            }
+
             base.Update();
 
             UpdateList();
@@ -81,6 +128,39 @@ namespace RainMeadow
 
             }
         }
+        // SimpleButton 的点击最终走 Singal(sender, signalText)，在这里接住 ◀ / ▶
+        public override void Singal(MenuObject sender, string message)
+        {
+            try
+            {
+                if (message == "SPECTATE_PREV") { CycleSpectate(-1); return; }
+                if (message == "SPECTATE_NEXT") { CycleSpectate(1); return; }
+            }
+            catch (System.Exception e)
+            {
+                UnityEngine.Debug.LogError("[SpectatorDbg] singal failed " + e.GetType().Name);
+            }
+            base.Singal(sender, message);
+        }
+
+        // 循环切换观战目标（dir = +1 下一个 / -1 上一个）。
+        // F7 与面板上的 ◀ / ▶ 按钮共用这一套逻辑。
+        public void CycleSpectate(int dir)
+        {
+            var all = new List<OnlineCreature>();
+            foreach (PlayerButton b in PlayerButtons)
+                foreach (var av in b.GetSpectableAvatars())
+                    if (!all.Contains(av)) all.Add(av);
+
+            var cur = spectatee?.GetOnlineCreature();
+            int idx = cur != null ? all.IndexOf(cur) : -1;
+            int n = all.Count;
+            var next = n > 0 ? all[((idx + dir) % n + n) % n] : null;
+            SpectatePlayer(next?.creature);
+            UnityEngine.Debug.Log("[SpectatorDbg] cycle dir=" + dir + " total=" + n
+                + " -> " + (next?.creature?.ToString() ?? "null"));
+        }
+
         public override string UpdateInfoText()
         {
             return GetIHaveDescriptionObject(selectedObject)?.Description ?? base.UpdateInfoText();
@@ -157,6 +237,14 @@ namespace RainMeadow
                 this.avatars = avatars;
                 OnClick += (_) =>
                 {
+                    try
+                    {
+                        UnityEngine.Debug.Log(
+                            "[SpectatorDbg] click player=" + (player?.id.DisplayName ?? "null")
+                            + " avatars=" + (avatars?.Count ?? -1)
+                            + " spectatable=" + GetSpectableAvatars().Count());
+                    }
+                    catch { }
                     OnlineCreature? spectatee = Overlay?.spectatee?.GetOnlineCreature();
                     var spectatable_avatars = GetSpectableAvatars().ToList();
                     if (spectatee is not null)
