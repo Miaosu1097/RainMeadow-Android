@@ -6,7 +6,15 @@ using System.Net.Sockets;
 using System.Threading;
 using RainMeadow;
 
-return args is ["reliable"] ? Reliable() : args is ["heartbeat"] ? Heartbeat() : args is ["discovery"] ? Discovery() : args is ["forget"] ? Forget() : args is ["settings"] ? TimerSettings() : 2;
+return args is ["reliable"] ? Reliable() : args is ["heartbeat"] ? Heartbeat() : args is ["discovery"] ? Discovery() : args is ["forget"] ? Forget() : args is ["settings"] ? TimerSettings() : args is ["address"] ? Address() : 2;
+
+static int Address()
+{
+    foreach (string invalid in new[] { "::1", "[::1]:8720", ":8720", "127.0.0.1:0", "127.0.0.1:65536" })
+        if (UDPPeerManager.GetEndPointByName(invalid) != null) return 1;
+    return Equals(UDPPeerManager.GetEndPointByName("127.0.0.1"), new IPEndPoint(IPAddress.Loopback, 8720))
+        && Equals(UDPPeerManager.GetEndPointByName("127.0.0.1:9001"), new IPEndPoint(IPAddress.Loopback, 9001)) ? 0 : 1;
+}
 
 static int TimerSettings()
 {

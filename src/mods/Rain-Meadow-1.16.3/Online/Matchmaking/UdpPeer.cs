@@ -694,34 +694,20 @@ namespace RainMeadow
         }
         public static IPEndPoint? GetEndPointByName(string name)
         {
-            string[] parts = name.Split(':');
-            if (parts.Length != 2) {
-                RainMeadow.Debug("Invalid IP format without colon: " + name);
-                parts = new string[2];
-                parts[0] = name;
-                parts[1] = "8720"; //default port
-            }
+            if (string.IsNullOrWhiteSpace(name)) return null;
+            string[] parts = name.Trim().Split(':');
+            if (parts.Length > 2 || string.IsNullOrWhiteSpace(parts[0])) return null;
+            ushort port = DEFAULT_PORT;
+            if (parts.Length == 2 && (!ushort.TryParse(parts[1], out port) || port == 0)) return null;
 
-            IPAddress? address = null;
-            try {
-                address = IPAddress.Parse(parts[0]);
-            } catch (FormatException) {
+            if (!IPAddress.TryParse(parts[0], out IPAddress address)) {
                 try {
-                    address = Dns.GetHostEntry(parts[0])
-                        .AddressList
-                        .Where(x => x.AddressFamily == AddressFamily.InterNetwork)
-                        .FirstOrDefault();
-                } catch (SocketException) {
-                    if (address == null) return null;
-                }
+                    address = Dns.GetHostAddresses(parts[0])
+                        .FirstOrDefault(candidate => candidate.AddressFamily == AddressFamily.InterNetwork);
+                } catch (SocketException) { return null; }
+                  catch (ArgumentException) { return null; }
             }
-
-            if (!ushort.TryParse(parts[1], out ushort port)) {
-                RainMeadow.Debug("Invalid port format: " + parts[1]);
-                return null;
-            }
-
-            return new IPEndPoint(address, port);
+            return address?.AddressFamily == AddressFamily.InterNetwork ? new IPEndPoint(address, port) : null;
         }
 
 
