@@ -122,10 +122,9 @@ namespace RainMeadow
                     {
                         if (File.Exists(target))
                         {
-                            try { File.Copy(target, target + ".bak", true); } catch { }
-                            File.Delete(target);
+                            File.Replace(file, target, target + ".bak");
                         }
-                        File.Move(file, target);
+                        else File.Move(file, target);
                         UnityEngine.Debug.Log("[AndroidExtras] applied: " + target);
                     }
                     catch (Exception e)
