@@ -3,6 +3,17 @@ using System;
 using Menu.Remix.MixedUI;
 using BoxHooks = On.Menu.Remix.MixedUI.OpTextBox;
 using UnityEngine;
+namespace BepInEx.Bootstrap {
+    public static class Chainloader {
+        public static System.Collections.Generic.Dictionary<string, Info> PluginInfos = new();
+    }
+    public class Info { public Plugin Instance = new(); }
+    public class Plugin {
+        public bool isActiveAndEnabled;
+        private bool initialized;
+        public void Install() { initialized = true; isActiveAndEnabled = true; }
+    }
+}
 namespace UnityEngine {
     public enum RuntimePlatform { Android }
     public class Application { public static RuntimePlatform platform; }
@@ -68,6 +79,17 @@ class ImeProbe {
             BoxHooks.Deactivate(x=>x.Edit=false,b);
         }
         b.accept=OpTextBox.Accept.StringASCII;
+        var plugin = new BepInEx.Bootstrap.Info();
+        BepInEx.Bootstrap.Chainloader.PluginInfos["rwandroid.ime"] = plugin;
+        plugin.Instance.Install();
+        var beforeStandalone = TouchScreenKeyboard.Last;
+        Open(b);
+        Check(ReferenceEquals(beforeStandalone, TouchScreenKeyboard.Last), "standalone Remix editor owns the field");
+        b.Edit=false;
+        plugin.Instance.isActiveAndEnabled=false;
+        Open(b);
+        Check(!ReferenceEquals(beforeStandalone, TouchScreenKeyboard.Last), "disabled standalone permits Unity keyboard");
+        BoxHooks.Unload(x=>x.Edit=false,b);
         TouchScreenKeyboard.Available=false; Open(b); Key(b,'3'); Check(b.value=="113","keyboard unavailable, ordinary typing");
         Check(lateCancel,"explicit cancellation wins after original closes editor");
         Check(numericLayout,"numeric boxes request numeric keyboard layouts");

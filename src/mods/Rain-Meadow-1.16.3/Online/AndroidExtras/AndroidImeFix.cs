@@ -28,6 +28,16 @@ namespace RainMeadow
             installed = true;
         }
 
+        // The optional AndroidIME 0.1.1 plugin hooks these same Remix fields and
+        // owns a Java dialog. It can be loaded but disabled or fail to install.
+        private static bool StandaloneHandlesRemix()
+        {
+            if (!BepInEx.Bootstrap.Chainloader.PluginInfos.TryGetValue("rwandroid.ime", out var info)
+                || info.Instance == null || !info.Instance.isActiveAndEnabled) return false;
+            var installedFlag = info.Instance.GetType().GetField("initialized", BindingFlags.Instance | BindingFlags.NonPublic);
+            return installedFlag?.GetValue(info.Instance) is true;
+        }
+
         private static void AcceptCharacter(TextBoxHooks.orig_KeyboardAccept orig, OpTextBox box, char input)
         {
             // TypingHandler also delivers the native IME input as individual characters.
@@ -70,7 +80,7 @@ namespace RainMeadow
                         ReleaseKeyboard(box);
                     }
                 }
-                else if (!wasEditing && editing)
+                else if (!wasEditing && editing && !StandaloneHandlesRemix())
                 {
                     if (activeBox != null)
                     {
