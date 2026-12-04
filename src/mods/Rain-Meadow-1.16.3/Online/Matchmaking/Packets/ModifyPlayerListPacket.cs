@@ -60,7 +60,8 @@ namespace RainMeadow
             if (modifyOperation == Operation.Add) {
                 players = endpoints.Select(x => new OnlinePlayer(new LANMatchmakingManager.LANPlayerId(x))).ToArray();
                 for (int i = 0; i < players.Length; i++){
-                    players[i].id.name = reader.ReadNullTerminatedString();
+                    var id = players[i].id;
+                    id.name = LANPlayerName.ForDisplay(reader.ReadNullTerminatedString(), id.name);
                 }
             }
                 

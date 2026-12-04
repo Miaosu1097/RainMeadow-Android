@@ -30,7 +30,7 @@ namespace RainMeadow
                 }
                 else
                 {
-                    if (LanUserName.Length > 0) guest.id.name = LanUserName;
+                    guest.id.name = LANPlayerName.ForDisplay(LanUserName, guest.id.name);
                     matchmaker.SendObservedEndpoint(guest);
                     matchmaker.AcknoledgeLANPlayer(guest);
                 }

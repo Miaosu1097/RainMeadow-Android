@@ -145,10 +145,8 @@ namespace RainMeadow
                 OnlineManager.mePlayer = new OnlinePlayer(new LANPlayerId(new IPEndPoint(
                     UDPPeerManager.getInterfaceAddresses()[0], netio.manager.port)))
                 { isMe = true };
-                if (RainMeadow.rainMeadowOptions.LanUserName.Value.Length > 0)
-                {
-                    OnlineManager.mePlayer.id.name = RainMeadow.rainMeadowOptions.LanUserName.Value;
-                }
+                var id = OnlineManager.mePlayer.id;
+                id.name = LANPlayerName.ForDisplay(RainMeadow.rainMeadowOptions.LanUserName.Value, id.name);
             }
         }
 
