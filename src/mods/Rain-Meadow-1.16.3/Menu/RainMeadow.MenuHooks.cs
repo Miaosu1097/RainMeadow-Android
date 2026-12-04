@@ -338,6 +338,16 @@ namespace RainMeadow
                 {
                     self.allowSelectMove = self.allowSelectMove && !(self is SpectatorOverlay { forceNonMouseSelectFreeze: true });
                 });
+
+                cursor.GotoNext(MoveType.After, i => i.MatchStfld<Menu.Menu>(nameof(Menu.Menu.mousePosition)));
+                cursor.Emit(OpCodes.Ldarg_0);
+                cursor.Emit(OpCodes.Call, typeof(SpectatorOverlay).GetMethod(nameof(SpectatorOverlay.ApplyTouchPosition)));
+                cursor.GotoNext(MoveType.After, i => i.MatchStfld<Menu.Menu>(nameof(Menu.Menu.mouseDown)));
+                cursor.Emit(OpCodes.Ldarg_0);
+                cursor.Emit(OpCodes.Call, typeof(SpectatorOverlay).GetMethod(nameof(SpectatorOverlay.ApplyTouchButton)));
+                cursor.GotoNext(MoveType.After, i => i.MatchCallOrCallvirt<Rewired.Controller>("GetAnyButton"));
+                cursor.Emit(OpCodes.Ldarg_0);
+                cursor.Emit(OpCodes.Call, typeof(SpectatorOverlay).GetMethod(nameof(SpectatorOverlay.KeepTouchMouseMode)));
             }
             catch (Exception ex)
             {

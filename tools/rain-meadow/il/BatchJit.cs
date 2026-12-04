@@ -171,12 +171,11 @@ internal static partial class Replay
         }
     }
 
-    private static Assembly LoadGameFixture(string managed, out Dictionary<string, int> methodTokens)
+    private static Dictionary<string, int> WriteGameFixture(string managed, Stream image)
     {
         using (var resolver = new DefaultAssemblyResolver())
         using (var game = ModuleDefinition.ReadModule(Path.Combine(managed, "Assembly-CSharp.dll"),
             new ReaderParameters { AssemblyResolver = resolver }))
-        using (var image = new MemoryStream())
         {
             resolver.AddSearchDirectory(Path.GetFullPath(managed));
             // The real initializer calls Unity. The tested method bodies are left intact.
@@ -187,8 +186,7 @@ internal static partial class Replay
                 initializer.Body.GetILProcessor().Emit(OpCodes.Ret);
             }
             game.Write(image);
-            methodTokens = MethodIndex(game).ToDictionary(pair => pair.Key, pair => pair.Value.MetadataToken.ToInt32());
-            return Assembly.Load(image.ToArray());
+            return MethodIndex(game).ToDictionary(pair => pair.Key, pair => pair.Value.MetadataToken.ToInt32());
         }
     }
 
@@ -213,7 +211,13 @@ internal static partial class Replay
             throw new InvalidOperationException("No managed IL registrations found in the plugin");
 
         var assembly = LoadProbe(plugin, managed, dependencies, batch: true);
-        var game = LoadGameFixture(managed, out var methodTokens);
+        Assembly game;
+        Dictionary<string, int> methodTokens;
+        using (var image = new MemoryStream())
+        {
+            methodTokens = WriteGameFixture(managed, image);
+            game = Assembly.Load(image.ToArray());
+        }
         bool failed = false;
         using (var output = new StreamWriter(report))
         {

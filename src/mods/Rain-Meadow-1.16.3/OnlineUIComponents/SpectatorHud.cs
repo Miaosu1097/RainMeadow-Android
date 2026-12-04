@@ -194,6 +194,7 @@ namespace RainMeadow
                         spectatorOverlay = null;
                         holidayStoreOverlay?.ShutDownProcess();
                         holidayStoreOverlay = null;
+                        isActive = false;
                         return;
                     }
                 }
@@ -207,8 +208,10 @@ namespace RainMeadow
             {
                 holidayStoreOverlay.Update();
             }
-
-            if (camera.InCutscene)
+            // 原版：cutscene 期间直接 return，导致"点玩家切视角"完全失效
+            // （spectatee 已经设上，但 followAbstractCreature 永远没被赋值 → 镜头不动）。
+            // 改为：只有没选目标时才受 cutscene 限制；有手动目标就继续执行切换。
+            if (camera.InCutscene && spectatee == null)
             {
                 return;
             }
@@ -225,7 +228,10 @@ namespace RainMeadow
                 {
                     if (spectatee.Room.realizedRoom == null)
                     {
-                        this.game.roomRealizer.MeadowRealizeAndTrackRoom(spectatee.Room, false);
+                        // 原来传 false（只登记不 realize），目标房间永远不加载
+                        // → MoveCamera 永远不执行 → 表现为"点了玩家，镜头不动"。
+                        // 与 ReturnCameraToPlayer 保持一致，传 true 真正 realize。
+                        this.game.roomRealizer.MeadowRealizeAndTrackRoom(spectatee.Room, true);
                     }
                     if (
                         spectatee.Room.realizedRoom != null

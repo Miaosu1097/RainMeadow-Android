@@ -4,6 +4,7 @@ using MonoMod.RuntimeDetour;
 using MonoMod.Utils;
 using RWCustom;
 using System;
+using System.Runtime.CompilerServices;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -257,14 +258,48 @@ namespace RainMeadow
                 RainMeadow.Error("Error occured while hooking : " + ex);
             }
         }
+        private const float ParryBroadcastCooldown = 0.25f;
+        internal static bool ParryTrace => rainMeadowOptions?.CurrentLogLevel?.Value == LogLevel.Debug;
+        // Desktop observers rely on a replay from a weapon owner.
+        internal const bool ParryBroadcastEnabled = false;
+        private static readonly Dictionary<int, float> lastParryBroadcast = new();
+
+        internal static void TraceParry(string action, OnlinePhysicalObject? first, OnlinePhysicalObject? second)
+        {
+            if (ParryTrace)
+                Debug($"[AndroidExtras] parry action={action} id1={first?.id?.ToString() ?? "-"} id2={second?.id?.ToString() ?? "-"}");
+        }
+
         private bool BroacastParry(Weapon A, Weapon B)
         {
             RainMeadow.DebugMe();
+            if (!ParryBroadcastEnabled)
+            {
+                if (ParryTrace)
+                    TraceParry("local", A?.abstractPhysicalObject?.GetOnlineObject(), B?.abstractPhysicalObject?.GetOnlineObject());
+                return true;
+            }
             OnlinePhysicalObject? wep1 = A.abstractPhysicalObject.GetOnlineObject();
             OnlinePhysicalObject? wep2 = B.abstractPhysicalObject.GetOnlineObject();
             if (wep1 == null || wep2 == null) return true;
+            // Peers can resolve both weapons only while their shared room session is active.
+            if (wep1.isPending || wep2.isPending) return true;
+            var parryRoom1 = wep1.roomSession;
+            var parryRoom2 = wep2.roomSession;
+            if (parryRoom1 == null || parryRoom2 == null) return true;
+            if (!ReferenceEquals(parryRoom1, parryRoom2)) return true;
+            if (!parryRoom1.isActive || parryRoom1.isPending) return true;
+
+            int pairKey = RuntimeHelpers.GetHashCode(wep1) * 397 ^ RuntimeHelpers.GetHashCode(wep2);
+            float now = Time.realtimeSinceStartup;
+            if (lastParryBroadcast.TryGetValue(pairKey, out float last) && now - last < ParryBroadcastCooldown)
+                return true;
+            lastParryBroadcast[pairKey] = now;
             if (!(wep1.isMine || wep2.isMine)) return false; // you are a bystander of a parry, wait for the RPC to actually see it
             RainMeadow.Debug($"Parry {wep1}, {wep1.owner}, {wep2}, {wep2.owner}");
+            if (ParryTrace)
+                RainMeadow.Debug($"[AndroidExtras] parry tx id1={wep1.id} id2={wep2.id}"
+                    + $" mine1={wep1.isMine} mine2={wep2.isMine} parts={wep1.roomSession?.participants?.Count ?? 0} t={now.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
             
             RealizedWeaponState? realizedstatewep1 = GetAppropriateWeaponState(wep1);
             if (realizedstatewep1 is null)

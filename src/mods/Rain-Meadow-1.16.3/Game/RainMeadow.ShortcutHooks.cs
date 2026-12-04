@@ -1,4 +1,4 @@
-﻿using Mono.Cecil.Cil;
+using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using RWCustom;
 using System;
@@ -10,6 +10,8 @@ namespace RainMeadow
 {
     public partial class RainMeadow
     {
+        // 联机时通过 RPC 重复真实体化的次数（原版会为每次打一条 Error 栈，造成日志洪泛）
+        internal static int RoomAddObjectDupSkips;
         private void ShortcutHooks()
         {
             On.Room.AddObject += RoomOnAddObject; // Prevent adding item to update list twice
@@ -38,10 +40,18 @@ namespace RainMeadow
                     return;
                 }
 
-                Debug($"Object {obj} - {(obj is PhysicalObject po ? po.abstractPhysicalObject.ID : obj)} already in the update list! Skipping...");
+                if (obj is PhysicalObject dupPo)
+                {
+                    // 安卓加固：RPC 驱动的重复真实体化，静默跳过并计数，避免日志洪泛掩盖崩溃现场
+                    RoomAddObjectDupSkips++;
+                    if (RoomAddObjectDupSkips <= 20 || RoomAddObjectDupSkips % 100 == 0)
+                        Debug($"[AndroidExtras] RoomOnAddObject duplicate skipped #{RoomAddObjectDupSkips} id={dupPo.abstractPhysicalObject?.ID} type={dupPo.GetType().Name}");
+                    return;
+                }
+                Debug($"Object {obj} - {(obj is PhysicalObject po0 ? po0.abstractPhysicalObject.ID : obj)} already in the update list! Skipping...");
                 var stackTrace = Environment.StackTrace;
                 if (!stackTrace.Contains("AbstractSpaceVisualizer")) // We know about this
-                    Error(Environment.StackTrace); // Log cases that we still haven't found 
+                    Error(Environment.StackTrace); // Log cases that we still haven't found
                 return;
             }
             orig(self, obj);

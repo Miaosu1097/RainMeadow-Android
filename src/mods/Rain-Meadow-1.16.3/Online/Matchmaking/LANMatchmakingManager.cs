@@ -1,7 +1,6 @@
 using System;
 using System.Net;
 using System.Linq;
-using System.IO;
 using Menu;
 using System.Net.NetworkInformation;
 using System.Collections.Generic;
@@ -146,10 +145,8 @@ namespace RainMeadow
                 OnlineManager.mePlayer = new OnlinePlayer(new LANPlayerId(new IPEndPoint(
                     UDPPeerManager.getInterfaceAddresses()[0], netio.manager.port)))
                 { isMe = true };
-                if (RainMeadow.rainMeadowOptions.LanUserName.Value.Length > 0)
-                {
-                    OnlineManager.mePlayer.id.name = RainMeadow.rainMeadowOptions.LanUserName.Value;
-                }
+                var id = OnlineManager.mePlayer.id;
+                id.name = LANPlayerName.ForDisplay(RainMeadow.rainMeadowOptions.LanUserName.Value, id.name);
             }
         }
 
@@ -170,6 +167,15 @@ namespace RainMeadow
             OnlineManager.lobby == null && OnlineManager.currentlyJoiningLobby is LANLobbyInfo pending
             && player.id is LANPlayerId sender && UDPPeerManager.CompareIPEndpoints(sender.endPoint, pending.endPoint);
 
+        private const string LobbyFullPacket = "rm-lan-full-v1";
+
+        internal void RejectFullLobby(OnlinePlayer player)
+        {
+            OnlineManager.netIO.SendP2P(player, new CustomPacket(LobbyFullPacket, Array.Empty<byte>(), 0), NetIO.SendType.Reliable);
+            // Stock clients need the host in their local list to send the first lobby resource request.
+            OnlineManager.netIO.SendP2P(player, new ModifyPlayerListPacket(ModifyPlayerListPacket.Operation.Add, new[] { OnlineManager.mePlayer }), NetIO.SendType.Reliable);
+        }
+
         internal void SendObservedEndpoint(OnlinePlayer joiningPlayer)
         {
             if (joiningPlayer.id is not LANPlayerId player) return;
@@ -184,6 +190,11 @@ namespace RainMeadow
 
         public override void RecieveCustomPacket(OnlinePlayer player, CustomPacket packet)
         {
+            if (packet.key == LobbyFullPacket)
+            {
+                if (IsJoiningHost(player)) JoinLobby(false, "Lobby is full");
+                return;
+            }
             if (packet.key != ObservedEndpointPacket)
             {
                 base.RecieveCustomPacket(player, packet);
@@ -236,20 +247,7 @@ namespace RainMeadow
             RefreshLocalAddress();
             lobbyinfo.Clear();
 
-            // To create a proper list, we need to send a message to the broadcast endpoint.
-            // and wait for responces from possible hosts.
-            for (int i = 0; i < 8; i++)
-            {
-                if (OnlineManager.netIO?.Lan is LANNetIO lanentio)
-                {
-                    using (MemoryStream memoryStream = new())
-                    using (BinaryWriter writer = new(memoryStream))
-                    {
-                        lanentio.SendBroadcast(new RequestLobbyPacket());
-                    }
-                }
-
-            }
+            OnlineManager.netIO?.Lan?.SendBroadcast(new RequestLobbyPacket());
         }
 
         public void addLobby(LANLobbyInfo lobby)
@@ -455,6 +453,8 @@ namespace RainMeadow
         /// <inheritdoc/>
         public override void LeaveLobby()
         {
+            if (OnlineManager.currentlyJoiningLobby is LANLobbyInfo)
+                OnlineManager.currentlyJoiningLobby = null;
             localEndpointAsSeenByHost = null;
             initialRosterHasLocalPlayer = false;
             OnLobbyLeavingEvent();

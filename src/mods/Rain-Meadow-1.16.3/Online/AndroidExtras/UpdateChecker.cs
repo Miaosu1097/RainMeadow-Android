@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Text;
 using BepInEx;
@@ -52,7 +53,7 @@ namespace RainMeadow
 
         private static bool contentDialogShown;
 
-        private static readonly List<string> noticeImages = new List<string>();
+        private static List<string> noticeImages = new List<string>();
         private static float noticeFps = 8f;
 
         private static bool hasNotice;
@@ -68,12 +69,29 @@ namespace RainMeadow
             internal string url;
             internal string sha256;
         }
-        private static readonly List<ManifestTarget> noticeTargets = new();
+        private static List<ManifestTarget> noticeTargets = new();
         private static string noticeDownloadUrl;
-        /// <summary>A file the announcement can install without going through a Release.</summary>
         private static List<AnnoncementDialog.ButtonSpec> noticeButtons =
             new List<AnnoncementDialog.ButtonSpec>();
 
+        // 供发布/联机排查用：报告本 DLL 的文件尺寸 + SHA256 前 8 位，方便确认双方是否同版
+        internal static string SelfFingerprint()
+        {
+            try
+            {
+                var loc = typeof(UpdateChecker).Assembly.Location;
+                if (string.IsNullOrEmpty(loc) || !System.IO.File.Exists(loc)) return "unknown";
+                long len = new System.IO.FileInfo(loc).Length;
+                byte[] hash;
+                using (var fs = System.IO.File.Open(loc, System.IO.FileMode.Open, System.IO.FileAccess.Read, System.IO.FileShare.ReadWrite))
+                using (var sha = System.Security.Cryptography.SHA256.Create())
+                    hash = sha.ComputeHash(fs);
+                var sb = new System.Text.StringBuilder();
+                for (int i = 0; i < 4; i++) sb.Append(hash[i].ToString("x2"));
+                return len + ":" + sb;
+            }
+            catch { return "unreadable"; }
+        }
         internal static void Install(RainWorld self)
         {
             if (installed) return;
@@ -81,42 +99,32 @@ namespace RainMeadow
             host = self;
             On.RainWorld.Update += Tick;
             UnityEngine.Debug.Log("[AndroidExtras] update checker installed, platform=" + Application.platform
-                      + " sources=" + VersionUrls.Length);
+                      + " sources=" + VersionUrls.Length
+                      + " buildmark=parry-safe4"
+                      + " localTime=" + DateTimeOffset.Now.ToString("yyyy-MM-dd'T'HH:mm:ss.fffzzz", CultureInfo.InvariantCulture)
+                      + " self=" + SelfFingerprint());
         }
 
         // ============ Apply staged files on startup ============
 
-        /// <summary>
-        /// Replaces files that were staged as *.new by the manifest downloader.
-        /// Keeps a .bak copy so a bad download can be rolled back by hand.
-        /// </summary>
-        private static void ApplyStagedFiles(string root)
+        // Older releases staged the plugin beside the loaded DLL for the next launch.
+        private static void ApplyLegacyPluginUpdate(string root)
         {
             try
             {
-                var staged = Directory.GetFiles(root, "*.new", SearchOption.AllDirectories);
-                foreach (var file in staged)
-                {
-                    string target = file.Substring(0, file.Length - 4);
-                    try
-                    {
-                        if (File.Exists(target))
-                        {
-                            try { File.Copy(target, target + ".bak", true); } catch { }
-                            File.Delete(target);
-                        }
-                        File.Move(file, target);
-                        UnityEngine.Debug.Log("[AndroidExtras] applied: " + target);
-                    }
-                    catch (Exception e)
-                    {
-                        UnityEngine.Debug.LogError("[AndroidExtras] apply failed: " + file + " / " + e.Message);
-                    }
-                }
+                string staged = DeltaPackage.Resolve(root, DeltaPackage.Plugin + ".new");
+                if (!File.Exists(staged)) return;
+
+                string target = DeltaPackage.Resolve(root, DeltaPackage.Plugin);
+                if (File.Exists(target))
+                    File.Replace(staged, target, DeltaPackage.Resolve(root, DeltaPackage.Plugin + ".bak"));
+                else
+                    File.Move(staged, target);
+                UnityEngine.Debug.Log("[AndroidExtras] applied: " + target);
             }
             catch (Exception e)
             {
-                UnityEngine.Debug.LogError("[AndroidExtras] staged scan failed: " + e.Message);
+                UnityEngine.Debug.LogError("[AndroidExtras] legacy plugin update failed: " + e.Message);
             }
         }
 
@@ -132,10 +140,7 @@ namespace RainMeadow
                     return;
                 }
 
-                // Manifest downloads stage each file next to its target with a .new
-                // suffix. Apply them before the delta recovery pass so a simple file
-                // update lands on the next launch.
-                ApplyStagedFiles(root);
+                ApplyLegacyPluginUpdate(root);
                 DeltaPackage.Recover(root);
             }
             catch (Exception e)
@@ -342,20 +347,19 @@ namespace RainMeadow
             string seen = ReadState("notice");
             if (seen == readKey || (en && seen == v)) return;
 
-            noticeReadKey = readKey;
-            noticeTitle = PickLang(o, "title", "title_en", en) ?? (en ? "Notice" : "公告");
-            noticeMessage = PickLang(o, "message", "message_en", en) ?? "";
+            string title = PickLang(o, "title", "title_en", en) ?? (en ? "Notice" : "公告");
+            string message = PickLang(o, "message", "message_en", en) ?? "";
             string updated = o.Value<string>("updated") ?? "";
-            noticeSubtitle = (en ? "Notice #" : "公告 #") + v + (string.IsNullOrEmpty(updated) ? "" : "    " + updated);
+            string subtitle = (en ? "Notice #" : "公告 #") + v + (string.IsNullOrEmpty(updated) ? "" : "    " + updated);
 
-            noticeButtons.Clear();
+            var buttons = new List<AnnoncementDialog.ButtonSpec>();
             var arr = o.Value<JArray>("buttons");
             if (arr != null)
             {
                 foreach (var b in arr)
                 {
                     if (b == null) continue;
-                    noticeButtons.Add(new AnnoncementDialog.ButtonSpec
+                    buttons.Add(new AnnoncementDialog.ButtonSpec
                     {
                         text = PickLang(b, "text", "text_en", en) ?? (en ? "Link" : "链接"),
                         url = b.Value<string>("url"),
@@ -365,9 +369,9 @@ namespace RainMeadow
             }
 
             // Accept a single image and an optional list of frames.
-            noticeImages.Clear();
+            var images = new List<string>();
             var single = o.Value<string>("image");
-            if (!string.IsNullOrWhiteSpace(single)) noticeImages.Add(single.Trim());
+            if (!string.IsNullOrWhiteSpace(single)) images.Add(single.Trim());
 
             var multi = o.Value<JArray>("images");
             if (multi != null)
@@ -375,40 +379,48 @@ namespace RainMeadow
                 foreach (var it in multi)
                 {
                     var s = it?.ToString();
-                    if (!string.IsNullOrWhiteSpace(s)) noticeImages.Add(s.Trim());
+                    if (!string.IsNullOrWhiteSpace(s)) images.Add(s.Trim());
                 }
             }
 
-            noticeFps = o.Value<float?>("fps") ?? 8f;
+            float fps = o.Value<float?>("fps") ?? 8f;
             var update = o["update"] as JObject;
-            if (AndroidReleaseUpdate.IsNewerTarget(update))
-                noticeUpdateTag = update!.Value<string>("tag");
-
-            // Announcements may ship a plain file list instead of a Release. Entry points
-            // are BeginDownload in the Delta partial, which falls back to this when the
-            // Release route is unavailable.
-            noticeTargets.Clear();
+            string downloadUrl = o.Value<string>("download");
+            var targets = new List<ManifestTarget>();
             var targetArray = o.Value<JArray>("targets");
             if (targetArray != null)
             {
                 foreach (var entry in targetArray)
                 {
-                    if (entry == null) continue;
-                    string path = entry.Value<string>("path");
-                    if (string.IsNullOrWhiteSpace(path)) continue;
-                    noticeTargets.Add(new ManifestTarget
+                    if (entry is not JObject target || target["path"]?.Type != JTokenType.String)
+                        throw new InvalidDataException("Missing file path in announcement update.");
+                    string path = target.Value<string>("path");
+                    string url = target.Value<string>("url");
+                    if (string.IsNullOrWhiteSpace(path) ||
+                        (string.IsNullOrWhiteSpace(url) && string.IsNullOrWhiteSpace(downloadUrl)))
+                        throw new InvalidDataException("Missing file path or download URL in announcement update.");
+                    targets.Add(new ManifestTarget
                     {
                         path = path.Trim(),
-                        url = entry.Value<string>("url"),
-                        sha256 = entry.Value<string>("sha256"),
+                        url = url,
+                        sha256 = target.Value<string>("sha256"),
                     });
                 }
             }
-            if (noticeTargets.Count == 0 && !string.IsNullOrWhiteSpace(o.Value<string>("download")))
-                noticeTargets.Add(new ManifestTarget { path = "plugins/Rain Meadow.dll" });
-            noticeDownloadUrl = o.Value<string>("download");
+            if (targets.Count == 0 && !string.IsNullOrWhiteSpace(downloadUrl))
+                targets.Add(new ManifestTarget { path = DeltaPackage.Plugin });
+            string? updateTag = AndroidReleaseUpdate.IsNewerTarget(update) ? update!.Value<string>("tag") : null;
 
-
+            noticeReadKey = readKey;
+            noticeTitle = title;
+            noticeMessage = message;
+            noticeSubtitle = subtitle;
+            noticeButtons = buttons;
+            noticeImages = images;
+            noticeFps = fps;
+            noticeDownloadUrl = downloadUrl;
+            noticeTargets = targets;
+            noticeUpdateTag = updateTag;
             hasNotice = true;
         }
 
@@ -465,42 +477,87 @@ namespace RainMeadow
         private static void ShowNoticeDialog(ProcessManager pm, string versionLine,
             List<AnnoncementDialog.ButtonSpec> buttons, List<Texture2D>? textures = null)
         {
-            var dialog = new AnnoncementDialog(pm, noticeTitle, noticeSubtitle, noticeMessage, versionLine,
-                buttons, BeginDownload, OnNoticeDismissed, textures, noticeFps);
-            pm.ShowDialog(dialog);
-            dialog.Build();
+            AnnoncementDialog? dialog = null;
+            bool shown = false;
+            try
+            {
+                dialog = new AnnoncementDialog(pm, noticeTitle, noticeSubtitle, noticeMessage, versionLine,
+                    buttons, BeginDownload, OnNoticeDismissed, textures, noticeFps);
+                if (!dialog.Build()) return;
+                pm.ShowDialog(dialog);
+                shown = true;
+            }
+            finally
+            {
+                if (!shown)
+                {
+                    if (dialog != null) dialog.ShutDownProcess();
+                    else DestroyNoticeTextures(textures);
+                }
+            }
+        }
+
+        private static void DestroyNoticeTextures(List<Texture2D>? textures)
+        {
+            if (textures == null) return;
+            foreach (var texture in textures)
+                if (texture != null) UnityEngine.Object.Destroy(texture);
+            textures.Clear();
         }
 
         private static IEnumerator DownloadImagesThenShow(ProcessManager pm, string versionLine,
             List<AnnoncementDialog.ButtonSpec> buttons)
         {
-            var textures = new List<Texture2D>();
-
-            foreach (var url in noticeImages)
-            {
-                byte[] data = null;
-                using (var req = UnityWebRequest.Get(Proxyify(url)))
-                {
-                    req.timeout = 40;
-                    yield return req.SendWebRequest();
-                    if (req.result == UnityWebRequest.Result.Success) data = req.downloadHandler.data;
-                    else UnityEngine.Debug.LogWarning("[AndroidExtras] image failed: " + url + " / " + req.result);
-                }
-
-                if (data == null || data.Length == 0) continue;
-
-                var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-                if (tex.LoadImage(data)) textures.Add(tex);
-                else UnityEngine.Debug.LogWarning("[AndroidExtras] image decode failed: " + url);
-            }
-
+            List<Texture2D>? textures = new();
             try
             {
-                ShowNoticeDialog(pm, versionLine, buttons, textures);
+                foreach (var url in noticeImages)
+                {
+                    byte[] data = null;
+                    using (var req = UnityWebRequest.Get(Proxyify(url)))
+                    {
+                        req.timeout = 40;
+                        yield return req.SendWebRequest();
+                        if (req.result == UnityWebRequest.Result.Success) data = req.downloadHandler.data;
+                        else UnityEngine.Debug.LogWarning("[AndroidExtras] image failed: " + url + " / " + req.result);
+                    }
+
+                    if (data == null || data.Length == 0) continue;
+                    Texture2D? texture = null;
+                    try
+                    {
+                        texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                        if (texture.LoadImage(data))
+                        {
+                            textures.Add(texture);
+                            texture = null;
+                        }
+                        else UnityEngine.Debug.LogWarning("[AndroidExtras] image decode failed: " + url);
+                    }
+                    catch (Exception error)
+                    {
+                        UnityEngine.Debug.LogWarning("[AndroidExtras] image decode failed: " + error.Message);
+                    }
+                    finally
+                    {
+                        if (texture != null) UnityEngine.Object.Destroy(texture);
+                    }
+                }
+
+                var ownedByDialog = textures;
+                textures = null;
+                try
+                {
+                    ShowNoticeDialog(pm, versionLine, buttons, ownedByDialog);
+                }
+                catch (Exception error)
+                {
+                    UnityEngine.Debug.LogError("[AndroidExtras] image dialog failed: " + error.Message);
+                }
             }
-            catch (Exception error)
+            finally
             {
-                UnityEngine.Debug.LogError("[AndroidExtras] image dialog failed: " + error.Message);
+                DestroyNoticeTextures(textures);
             }
         }
 

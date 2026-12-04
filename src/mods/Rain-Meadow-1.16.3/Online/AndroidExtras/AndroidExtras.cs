@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 
 namespace RainMeadow
@@ -54,7 +54,22 @@ namespace RainMeadow
                 UnityEngine.Debug.LogError("[AndroidExtras] install failed: " + e);
             }
 
+            // 字体缺失回退（原 FontFix.dll，已并入本体）
+            try { AndroidFontFix.Install(); }
+            catch (Exception e) { UnityEngine.Debug.LogError("[AndroidExtras] fontfix install failed: " + e); }
+
+            // 安卓输入法接管（原 AndIme.dll，已并入本体）
+            // 地图 HUD 绘制兜底
+            try { AndroidHudGuard.Install(); }
+            catch (Exception e) { UnityEngine.Debug.LogError("[AndroidExtras] hudguard install failed: " + e); }
+
+            try { AndroidImeFix.Install(); }
+            catch (Exception e) { UnityEngine.Debug.LogError("[AndroidExtras] imefix install failed: " + e); }
+
             orig(self);
+
+            try { AndroidMenuInputTrace.Install(); }
+            catch (Exception e) { UnityEngine.Debug.LogError("[AndroidExtras] menu input trace install failed: " + e); }
         }
     }
 }

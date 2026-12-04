@@ -13,6 +13,15 @@ using MonoMod.Utils;
 
 internal static partial class Replay
 {
+    private static void CheckSpectatorTouchBinding(MethodDefinition method, Code code, string anchor, string callback)
+    {
+        bool found = method.Body.Instructions.Any(i => i.OpCode.Code == code
+            && (i.Operand as MemberReference)?.Name == anchor && i.Next?.OpCode.Code == Code.Ldarg_0
+            && i.Next.Next?.OpCode.Code == Code.Call && i.Next.Next.Operand is MethodReference call
+            && call.DeclaringType.FullName == "RainMeadow.SpectatorOverlay" && call.Name == callback);
+        if (!found) throw new InvalidOperationException("Missing spectator touch binding after " + anchor);
+    }
+
     private static IEnumerable<TypeDefinition> NestedTypes(TypeDefinition type)
     {
         yield return type;
@@ -50,9 +59,12 @@ internal static partial class Replay
             return null;
         };
 
-        using (var module = ModuleDefinition.ReadModule(plugin))
+        using (var resolver = new DefaultAssemblyResolver())
+        using (var module = ModuleDefinition.ReadModule(plugin, new ReaderParameters { AssemblyResolver = resolver }))
         using (var image = new MemoryStream())
         {
+            resolver.AddSearchDirectory(Path.GetFullPath(managed));
+            resolver.AddSearchDirectory(Path.GetFullPath(dependencies));
             if (startup || batch)
                 RedirectDeathContextLogging(module);
             if (!startup)
@@ -185,6 +197,12 @@ internal static partial class Replay
 
     private static int Main(string[] args)
     {
+        if (args.Length == 3 && args[0] == "--game-fixture")
+        {
+            using (var output = new FileStream(args[2], FileMode.CreateNew))
+                WriteGameFixture(args[1], output);
+            return 0;
+        }
         if (args.Length == 3 && args[0] == "--generate")
         {
             GenerateCases(args[1], args[2]);
@@ -234,6 +252,12 @@ internal static partial class Replay
                     var after = method.Body.Instructions.Count;
                     detail = $"IL instruction count {before} -> {after}";
                     result = before == after ? "same-count" : "changed";
+                    if (columns[1] == "IL_Menu_Update")
+                    {
+                        CheckSpectatorTouchBinding(method, Code.Stfld, "mousePosition", "ApplyTouchPosition");
+                        CheckSpectatorTouchBinding(method, Code.Stfld, "mouseDown", "ApplyTouchButton");
+                        CheckSpectatorTouchBinding(method, Code.Callvirt, "GetAnyButton", "KeepTouchMouseMode");
+                    }
                 }
             }
             catch (Exception error)

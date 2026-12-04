@@ -136,7 +136,8 @@ namespace RainMeadow
                 try
                 {
                     //RainMeadow.Debug("To read: " + UdpPeer.debugClient.Available);
-                    byte[]? data = manager.Recieve(out EndPoint? remoteEndpoint);
+                    var pending = OnlineManager.currentlyJoiningLobby as LANMatchmakingManager.LANLobbyInfo;
+                    byte[]? data = manager.Recieve(out EndPoint? remoteEndpoint, OnlineManager.lobby != null, pending?.endPoint);
                     if (data == null) continue;
                     IPEndPoint? iPEndPoint = remoteEndpoint as IPEndPoint;
                     if (iPEndPoint is null) continue;

@@ -86,10 +86,19 @@ if overlay:
     if not replacements:
         sys.exit(f"No C# sources found in overlay: {overlay}")
     inputs.update(replacements)
+# Roslyn includes document names in the portable PDB and its ID in the DLL.
+# Keep generated inputs stable across temporary staging directories too.
+roots = [(source, "/"), (work, "/_/build")]
+if overlay:
+    roots.append((overlay, "/_/overlay"))
+def map_root(path, target):
+    return str(path.resolve()).replace("=", "==").replace(",", ",,") + "=" + target
+pathmap = ",".join(map_root(path, target) for path, target in
+                   sorted(roots, key=lambda pair: len(str(pair[0].resolve())), reverse=True))
 flags = [
     "-nologo", "-nostdlib+", "-target:library", "-langversion:latest",
-    "-nullable:enable", "-unsafe+", "-define:TRACE", "-optimize+", "-debug:portable",
-    "-deterministic+", f'-pathmap:"{source.resolve()}=/"', f'-out:"{work}/bin/Rain Meadow.dll"',
+    "-nullable:enable", "-unsafe+", "-define:TRACE", "-define:RAIN_MEADOW_ANDROID", "-optimize+", "-debug:portable",
+    "-deterministic+", f'-pathmap:"{pathmap}"', f'-out:"{work}/bin/Rain Meadow.dll"',
 ]
 if steam_probe:
     flags.append("-define:MEADOW_STEAM_PROBE")

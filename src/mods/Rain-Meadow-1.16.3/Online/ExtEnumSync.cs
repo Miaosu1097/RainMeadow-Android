@@ -753,6 +753,21 @@ public static class MeadowExtEnumSync
             return;
         }
 
+        if (MatchmakingManager.currentDomain == MatchmakingManager.MatchMakingDomain.LAN && !OnlineManager.players.Contains(request.from))
+        {
+            var lobby = OnlineManager.lobby;
+            var guest = request.from;
+            var failure = guest.QueueEvent(new GenericResult.Fail(request));
+            // Nonmembers have no send tick. Flush only this refusal after the incoming packet finishes.
+            OnlineManager.RunDeferred(() =>
+            {
+                if (ReferenceEquals(OnlineManager.lobby, lobby) && !OnlineManager.players.Contains(guest)
+                    && guest.OutgoingEvents.Count == 1 && guest.OutgoingEvents.Peek() == failure && guest.OutgoingStates.Count == 0)
+                    OnlineManager.SendData(guest);
+            });
+            return;
+        }
+
         if (OnlineManager.lobby.bannedUsers.list.Contains(request.from.id))
         {
             request.from.QueueEvent(new GenericResult.Fail(request));
