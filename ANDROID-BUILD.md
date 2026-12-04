@@ -1,14 +1,14 @@
-# Android 构建说明（本次交付）
+# Android 1.10 测试构建
 
-本分支是 Rain Meadow Android 0.1.16.3 的全量合并源码：以上游雨甸 1.16.3 为底，叠加 Android 移植修复（输入法、观战触点、拼矛、附着同步、移动权限、LAN、Steam、公告）。
+本分支以 Rain Meadow 1.16.3 为上游，使用 Android 1.10 游戏程序集编译。联机兼容目标是使用官方 Rain Meadow 1.16.3 的电脑玩家。两端模组的版本字符串均为 `0.1.16.3`。
 
 ## Android 1.10 离线测试构建
 
 | 项 | 值 |
 |---|---|
 | 插件 DLL | Rain Meadow.dll |
-| 大小 | 2,282,496 字节 |
-| 插件 SHA-256 | `39c437d66eb9d79f017993c9466b30fe40c350daec2db41741eb489afe725d28` |
+| 大小 | 2,281,984 字节 |
+| 插件 SHA-256 | `50410e1c13e9ba248d6cd1f21f911aad282c6061bf6f8be974227cb5ddab106f` |
 | Managed.zip SHA-256 | `b63365c88182b3ad82d14276324b6bd72cdf64ec03f218e49b0ebe1d2fc9e449` |
 | 归档内 Assembly-CSharp.dll SHA-256 | `55c5748a29e0e6c6880e09d91152d149e7257e67535300f9c83cc1b2ed661106` |
 | 编译链 | Mono 4.8-api + Roslyn 5.0.0 + BepInEx 5 |
@@ -19,10 +19,11 @@
 
 ## 关键修复
 
-- 拼矛同步。修复 `Serializer.MakeSerializationMethod` 对按引用传入的值类型重复取地址的问题。`Weapon_HitAnotherThrownWeapon` 使用的 `UnityEngine.Random.State` 已通过四个整数字段、16 字节往返和 RPC 参数委托检查。武器已插住、尚未实例化或双方处于不同物理房间时，跳过迟到的回放。
+- 拼矛。Android 端保留本地碰撞判定，主动拼矛广播关闭。修复后的序列化器可按原字段顺序读写 `UnityEngine.Random.State` 的四个整数，共 16 字节。接收拼矛 RPC 时，武器已插住、尚未实例化或双方处于不同物理房间都会跳过回放。
 - 附着快照越界：ApplySticks 以对象身份跟踪连接，避免 MakeStick 改动列表后越界释放。
 - 移动权限：OnlinePhysicalObject.MovementPermission 进入时记录原值、退出时逆序还原。
-- 输入法。内置 IME 接管文本框后，`UpdateTextBox` 从原生键盘读取整串文本并写入当前框，`AcceptCharacter` 屏蔽同一框的逐字回调。其他框沿用原回调。取消编辑时恢复原文，数字框请求数字键盘，独立 AndroidIME 接管时让出文本框。
+- 竞技场开局由房主放行。手机收到房主的放行消息或大厅等待状态更新后才结束等待。
+- 输入法。内置 IME 在游戏关闭输入框、处理数字格式前写入键盘的最终文本，取消时恢复原文。编辑期间屏蔽发往当前框的逐字回调。数字框请求数字键盘，独立 AndroidIME 接管时让出文本框。
 - 观战：SpectatorTouchInput 采样真实触点，并在 Menu.Update 三个注入点喂给菜单指针；F7、面板 ◀ ▶、空白处点击均可轮换，滚条与可选项不劫持。
 - LAN / Steam / 公告：可靠序号、心跳、超时、席位预留、发现包、断线清理、Steam 传输重入、可恢复增量更新。
 
@@ -47,8 +48,18 @@ sh test/android-runtime/run-probe.sh --game-fixture test/android-runtime/MenuBut
     "$managed" 'release/Rain-Meadow/1.10/test/Rain Meadow.dll'
 ```
 
+用同版本官方桌面发布包里的 `plugins/Rain Meadow.dll` 对照内置 RPC 顺序、签名和包类型编号。探针直接读取两个 DLL，可以在每次跟进上游后单独运行。
+
+```sh
+replay=work/rain-meadow/il-replay
+sh tools/rain-meadow/csc.sh -langversion:latest -r:"$replay/Mono.Cecil.dll" \
+    -out:"$replay/DesktopProtocolProbe.exe" test/android-runtime/DesktopProtocolProbe.cs
+mono "$replay/DesktopProtocolProbe.exe" '/path/to/desktop/plugins/Rain Meadow.dll' \
+    'release/Rain-Meadow/1.10/test/Rain Meadow.dll'
+```
+
 ## 已知限制
 
-- 玩家该次拼矛闪退缺少同次系统退出栈。修复的设备联机效果仍待双方按实际 DLL 和房主／加入方角色复测。
+- 本地对照了官方桌面 1.16.3 发布 DLL 和 Android 测试 DLL。两端的 106 个内置 RPC 编号与方法签名一致，拼矛为第 72 项。官方桌面 DLL 的随机状态序列化仍有重复取址问题，Android 修复只作用于本端。手机与电脑仍须交换房主角色，实测建房、加入、拼矛及旁观。此前报告的闪退缺少同次系统退出栈。
 - 暂停和雨眠按钮已用预设的选中、按下、保持和抬起状态检查消息分派。真实触摸、外接鼠标的原始事件、命中和最终场景切换仍待设备验证。观战点名还需在多个可区分目标下验证。
-- 安卓 1.10 与桌面 1.11.8 有 24 个同签名方法 IL 不同（含 Weapon.HitAnotherThrownWeapon），必须以安卓程序集重新编译。
+- 本次对照的 34 个同签名游戏方法中，Android 1.10 与桌面 1.11.8 有 24 个方法的 IL 不同，包括 `Weapon.HitAnotherThrownWeapon`。构建 Android 插件时使用对应版本的 Android 游戏程序集。
