@@ -64,7 +64,15 @@ static int PendingJoin()
     ReadNext(guest, traffic, false);
     ReadNext(guest, traffic, false);
     Console.WriteLine($"known pending host join payloads: {string.Join(",", traffic)}");
-    return traffic is [1, 2] ? 0 : 1;
+    if (traffic is not [1, 2]) return 1;
+
+    // A full lobby replied but did not add the guest to its roster.
+    ReadNext(host);
+    guest.ForgetAllPeers();
+    guest.Send(new byte[] { 3 }, Loopback(host), begin_conversation: true);
+    ReadNext(host, traffic);
+    Console.WriteLine($"immediate retry delivered: {traffic is [1, 2, 3]}");
+    return traffic is [1, 2, 3] ? 0 : 1;
 }
 
 static int Address()

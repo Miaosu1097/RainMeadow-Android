@@ -600,10 +600,11 @@ namespace RainMeadow
         }
 
         List<RemotePeer> peers = new();
+        private ulong firstReliableSequence = 1;
         public RemotePeer? GetRemotePeer(IPEndPoint endPoint, bool make_one = false) {
             RemotePeer? peer = peers.FirstOrDefault(x => CompareIPEndpoints(endPoint, x.PeerEndPoint));
             if (peer == null && make_one) {
-                peer = new RemotePeer() {PeerEndPoint = endPoint};
+                peer = new RemotePeer { PeerEndPoint = endPoint, wanted_acknowledgement = firstReliableSequence };
                 peers.Add(peer);
             }
 
@@ -677,7 +678,11 @@ namespace RainMeadow
 
 
         public void ForgetPeer(RemotePeer peer) {
-            if (peers.Remove(peer)) OnPeerForgotten.Invoke(peer.PeerEndPoint);
+            if (!peers.Remove(peer)) return;
+            // A quick rejoin can reach a host that still remembers the previous sequence.
+            if (EventMath.IsNewerOrEqual(peer.wanted_acknowledgement, firstReliableSequence))
+                firstReliableSequence = unchecked(peer.wanted_acknowledgement + 1);
+            OnPeerForgotten.Invoke(peer.PeerEndPoint);
         }
         public void ForgetPeer(IPEndPoint endPoint) {
             var remove_peers = peers.FindAll(x => CompareIPEndpoints(endPoint, x.PeerEndPoint));
