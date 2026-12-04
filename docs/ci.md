@@ -12,6 +12,8 @@ Git 主仓库保存源码、文本资源、脚本和输入版本记录。构建�
 
 ## GitHub Actions
 
+源码检查允许将名为 `RainMeadow-android-*.dll` 的发布插件直接放在 `dist/` 下。托管 runner 自动安装 `pngcheck` 来检查公告图。自托管 runner 和本地运行源码检查时需先安装它。
+
 默认使用 GitHub 托管的 `ubuntu-24.04`。镜像提供 .NET、Python、JDK 17 和 GitHub CLI。Action 安装 Mono，打包时再安装 FFmpeg 并选择 Android NDK `29.0.14206865`。如果镜像未预装该版本，脚本会将 NDK 安装到检出目录的 `.cache/`。[GitHub Ubuntu 24.04 runner](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md)
 
 程序集仓库默认指向 `MISTAKE568/Rain-Meadow-Android-Assemblies`。可用变量 `RAIN_MEADOW_ASSEMBLIES_REPOSITORY` 改地址。公开仓库可用 Actions 自带 token 读取。使用私库时，在源码仓库设置仅有程序集仓库 `Contents: Read` 权限的 `RAIN_MEADOW_ASSEMBLIES_TOKEN`。Action 按 `tools/rain-meadow/game-inputs.tsv` 里的提交检出版本目录，验证 `Managed.zip` 的 SHA-256 后解包到 `work/`。[GitHub 跨仓库检出说明](https://github.com/actions/checkout#checkout-multiple-repos-private)

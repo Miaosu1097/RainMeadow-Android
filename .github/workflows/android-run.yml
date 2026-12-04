@@ -33,6 +33,11 @@ jobs:
         with:
           clean: false
           persist-credentials: false
+      - name: Install pngcheck on the GitHub-hosted runner
+        if: ${{ runner.environment == 'github-hosted' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pngcheck
       - name: Verify the source-only checkout
         run: python3 -IB tools/rain-meadow/check_source.py
       - name: Verify the release tag
