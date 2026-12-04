@@ -868,7 +868,9 @@ namespace RainMeadow
                             }
                         }
 
-                        if (type != PacketType.UnreliableBroadcast) // If it's a broadcast, we don't need to start a converstation.
+                        if (type == PacketType.UnreliableBroadcast)
+                            return reader.ReadBytes(len - 1);
+
                         if (peer == null) {
                             RainMeadow.Debug("Recieved packet from peer we haven't started a conversation with.");
                             RainMeadow.Debug(ipsender.ToString());
@@ -876,10 +878,9 @@ namespace RainMeadow
                             return null;
                         }
 
-                        if (peer != null) peer.TicksSinceLastIncomingPacket = 0;
+                        peer.TicksSinceLastIncomingPacket = 0;
 
                         switch (type) {
-                            case PacketType.UnreliableBroadcast:
                             case PacketType.Unreliable:
                                 return reader.ReadBytes(len - 1);
 

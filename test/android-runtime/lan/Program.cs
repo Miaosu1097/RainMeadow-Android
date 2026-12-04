@@ -114,8 +114,15 @@ static int Discovery()
     sender.Send(new byte[] { 7 }, endpoint, UDPPeerManager.PacketType.UnreliableBroadcast);
     var payloads = new List<byte>();
     ReadNext(receiver, payloads);
-    return payloads.Count == 1 && payloads[0] == 7 && sender.GetRemotePeer(endpoint) == null
-        && receiver.GetRemotePeer(Loopback(sender)) == null ? 0 : 1;
+    if (payloads is not [7] || sender.GetRemotePeer(endpoint) != null
+        || receiver.GetRemotePeer(Loopback(sender)) != null) return 1;
+
+    var previousSession = receiver.GetRemotePeer(Loopback(sender), true)!;
+    previousSession.TicksSinceLastIncomingPacket = 200;
+    sender.Send(new byte[] { 8 }, endpoint, UDPPeerManager.PacketType.UnreliableBroadcast);
+    ReadNext(receiver, payloads);
+    Console.WriteLine($"Previous session age after discovery: {previousSession.TicksSinceLastIncomingPacket} ms");
+    return payloads is [7, 8] && previousSession.TicksSinceLastIncomingPacket == 200 ? 0 : 1;
 }
 
 static int Reliable()

@@ -1,7 +1,6 @@
 using System;
 using System.Net;
 using System.Linq;
-using System.IO;
 using Menu;
 using System.Net.NetworkInformation;
 using System.Collections.Generic;
@@ -246,20 +245,7 @@ namespace RainMeadow
             RefreshLocalAddress();
             lobbyinfo.Clear();
 
-            // To create a proper list, we need to send a message to the broadcast endpoint.
-            // and wait for responces from possible hosts.
-            for (int i = 0; i < 8; i++)
-            {
-                if (OnlineManager.netIO?.Lan is LANNetIO lanentio)
-                {
-                    using (MemoryStream memoryStream = new())
-                    using (BinaryWriter writer = new(memoryStream))
-                    {
-                        lanentio.SendBroadcast(new RequestLobbyPacket());
-                    }
-                }
-
-            }
+            OnlineManager.netIO?.Lan?.SendBroadcast(new RequestLobbyPacket());
         }
 
         public void addLobby(LANLobbyInfo lobby)
