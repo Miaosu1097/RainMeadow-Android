@@ -60,6 +60,13 @@ class ImeProbe {
         k.text=""; Frame(b); Check(b.value=="","delete all");
         k.text="11"; k.status=TouchScreenKeyboard.Status.Done; Key(b,'1'); Frame(b); Key(b,'1');
         Check(b.value=="11" && !b.Edit && !k.active,"Done with late duplicate input");
+        Open(b); k=TouchScreenKeyboard.Last;
+        k.status=TouchScreenKeyboard.Status.Done; k.text="2222";
+        string submitted=null;
+        BoxHooks.Update(x=>{ submitted=x.value; x.Edit=false; },b);
+        Check(submitted=="2222" && b.value=="2222" && !k.active,
+            "Done commits final text before the game closes the field");
+        b.value="11";
         Open(b); k=TouchScreenKeyboard.Last; k.text="123"; Frame(b); k.status=TouchScreenKeyboard.Status.Canceled; Frame(b);
         Check(b.value=="11" && !b.Edit,"cancel restores original");
         Open(b); k=TouchScreenKeyboard.Last; var second=new OpTextBox {password=true}; Open(second);

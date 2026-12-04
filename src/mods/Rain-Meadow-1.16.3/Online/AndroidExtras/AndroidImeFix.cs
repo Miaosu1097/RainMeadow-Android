@@ -57,6 +57,30 @@ namespace RainMeadow
         private static void UpdateTextBox(TextBoxHooks.orig_Update orig, OpTextBox box)
         {
             bool wasEditing = (bool)Editing.GetValue(box);
+            bool finished = false;
+            if (activeBox == box)
+            {
+                try
+                {
+                    // The original update can close the field and normalize numbers.
+                    // Give it the final native text (or the original on cancel) first.
+                    var status = keyboard.status;
+                    bool cancel = status == TouchScreenKeyboard.Status.Canceled || Input.GetKeyDown(KeyCode.Escape);
+                    if (wasEditing || cancel || status == TouchScreenKeyboard.Status.Done)
+                    {
+                        string text = cancel ? initialText : keyboard.text;
+                        if (text != null && box.value != text)
+                            box.value = text.Replace("\r", "").Replace("\n", "");
+                    }
+                    finished = cancel || status != TouchScreenKeyboard.Status.Visible;
+                }
+                catch (Exception e)
+                {
+                    ReleaseKeyboard(box);
+                    UnityEngine.Debug.LogError("[AndroidExtras] text input failed: " + e);
+                }
+            }
+
             orig(box);
 
             try
@@ -64,21 +88,10 @@ namespace RainMeadow
                 bool editing = (bool)Editing.GetValue(box);
                 if (activeBox == box)
                 {
-                    var status = keyboard.status;
-                    bool cancel = status == TouchScreenKeyboard.Status.Canceled || Input.GetKeyDown(KeyCode.Escape);
-                    if (!editing && !cancel)
-                    {
-                        ReleaseKeyboard(box);
-                        return;
-                    }
-                    string text = cancel ? initialText : keyboard.text;
-                    if (text != null && box.value != text)
-                        box.value = text.Replace("\r", "").Replace("\n", "");
-                    if (cancel || status != TouchScreenKeyboard.Status.Visible)
-                    {
+                    if (finished && editing)
                         Editing.SetValue(box, false);
+                    if (finished || !editing)
                         ReleaseKeyboard(box);
-                    }
                 }
                 else if (!wasEditing && editing && !StandaloneHandlesRemix())
                 {
