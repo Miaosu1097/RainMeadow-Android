@@ -7,20 +7,23 @@
 | 项 | 值 |
 |---|---|
 | 插件 DLL | Rain Meadow.dll |
-| 大小 | 2,285,568 字节 |
-| 插件 SHA-256 | `03c844a6c1b087a6da56f4ec3fd8382be0ca21650f7a95a6dbba50274f943a4c` |
-| 启动日志指纹 | `self=2285568:03c844a6` |
+| 大小 | 2,286,080 字节 |
+| 插件 SHA-256 | `865c8e29ae0a4539dcbf0994fbaad15e9285757970dbe43851c6f3ffae231be6` |
+| 启动日志指纹 | `self=2286080:865c8e29` |
 | Managed.zip SHA-256 | `b63365c88182b3ad82d14276324b6bd72cdf64ec03f218e49b0ebe1d2fc9e449` |
 | 归档内 Assembly-CSharp.dll SHA-256 | `55c5748a29e0e6c6880e09d91152d149e7257e67535300f9c83cc1b2ed661106` |
 | 编译链 | Mono 4.8-api + Roslyn 5.0.0 + BepInEx 5 |
 
 相同编译器、原始程序集和依赖下，在两个独立暂存目录运行下方测试构建，所得 DLL 和 PDB 分别逐字节一致。
 
+排查闪退时，请从当次 `consoleLog.txt` 复制带 `self=` 的整行。同一行的 `localTime=` 记录手机启动模组的日期、时间、毫秒和 UTC 偏移，便于对照同次系统报告。
+
 此前发布记录列出大小 2,280,960 字节、SHA-256 前缀 `86d881790ecc1e93` 的 DLL，并给出游戏程序集标记 `33ce2b44`。核实该记录仍需发布 DLL 原件，以及这个标记对应的文件、处理阶段和完整哈希。
 
 ## 关键修复
 
 - 拼矛。Android 端保留本地碰撞判定，主动拼矛广播关闭。修复后的序列化器可按原字段顺序读写 `UnityEngine.Random.State` 的四个整数，共 16 字节。接收拼矛 RPC 时，武器已插住、尚未实例化或双方处于不同物理房间都会跳过回放。
+- 拼矛复测时，将 Remix → Rain Meadow → General 的“日志级别”调为 Debug，点“应用”。在 `BepInEx/LogOutput.log` 搜索 `parry action=`。`local` 表示本地判定，`replay` 表示开始回放，`replayed` 表示回放完成，`skip` 后附跳过原因。`id1` 和 `id2` 是两支武器的联机实体 ID，`-` 表示该 ID 不可用。同一对矛可能多次碰撞，请结合录像中的先后顺序核对。复测后把日志级别调回 Info。
 - 附着快照越界：ApplySticks 以对象身份跟踪连接，避免 MakeStick 改动列表后越界释放。
 - 移动权限：OnlinePhysicalObject.MovementPermission 进入时记录原值、退出时逆序还原。
 - 竞技场开局由房主放行。手机收到房主的放行消息或大厅等待状态更新后才结束等待。
