@@ -60,7 +60,17 @@ class AndroidChatButton {
         Input.Touch=null;
         Input.MouseDown=true;
         button.Update();
-        return button.chat.opens==2 ? 0 : Fail("physical mouse did not open chat");
+        if(button.chat.opens!=2) return Fail("physical mouse did not open chat");
+        Input.MouseDown=false;
+        Input.Touch=new(TouchPhase.Began,new(50,50));
+        button.Update();
+        Input.Touch=null;
+        button.Update();
+        Input.Touch=new Touch(TouchPhase.Began,new(50,50)) { fingerId=2 };
+        button.Update();
+        Input.Touch=new Touch(TouchPhase.Ended,new(50,50)) { fingerId=2 };
+        button.Update();
+        return button.chat.opens==3 ? 0 : Fail("missing touch blocked the next finger");
     }
     static int Fail(string message) {
         Console.WriteLine(message);
