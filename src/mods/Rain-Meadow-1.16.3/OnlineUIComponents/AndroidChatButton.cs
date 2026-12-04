@@ -1,17 +1,11 @@
-using System;
 using UnityEngine;
 
 namespace RainMeadow;
 
 internal sealed class AndroidChatButton : MonoBehaviour
 {
-    // F8：隐藏 / 显示聊天按钮（外接键盘用户）
     private const KeyCode ToggleKey = KeyCode.F8;
-
-    // null = 跟随默认（检测到外接键盘则默认隐藏）；true/false = 用户明确选择
-    private static bool? userOverride;
-    private static bool hasPhysicalKeyboard;
-    private static bool detectedKeyboard;
+    private static bool hidden;
 
     private ChatHud chat = null!;
     private string label = "";
@@ -23,11 +17,6 @@ internal sealed class AndroidChatButton : MonoBehaviour
         chat = chatHud;
         label = text;
     }
-
-    // TouchDownOnly：只用真实触摸恢复显示（鼠标点击不再恢复，避免键盘+鼠标用户按 F8 后被一键抵消）
-    private const bool TouchDownOnly = true;
-
-    private static bool IsHidden => userOverride ?? false;
 
     private static bool TouchDown
     {
@@ -52,7 +41,7 @@ internal sealed class AndroidChatButton : MonoBehaviour
 
     private void OnGUI()
     {
-        if (!chat.CanOpenAndroidChat || IsHidden || Event.current.type != EventType.Repaint) return;
+        if (!chat.CanOpenAndroidChat || hidden || Event.current.type != EventType.Repaint) return;
         Rect bounds = Bounds;
         style ??= new GUIStyle(GUI.skin.button);
         style.fontSize = Mathf.Max(12, Mathf.RoundToInt(bounds.height * 0.38f));
@@ -66,12 +55,11 @@ internal sealed class AndroidChatButton : MonoBehaviour
 
     private void Update()
     {
-        // 开关键：始终响应（隐藏状态下也能按出来）
         if (Input.GetKeyDown(ToggleKey))
         {
-            userOverride = !IsHidden;
+            hidden = !hidden;
             finger = null;
-            RainMeadow.Debug("[AndroidExtras] chat button " + (IsHidden ? "hidden" : "shown"));
+            RainMeadow.Debug("[AndroidExtras] chat button " + (hidden ? "hidden" : "shown"));
             return;
         }
 
@@ -81,11 +69,9 @@ internal sealed class AndroidChatButton : MonoBehaviour
             return;
         }
 
-        // 被隐藏时：手指/鼠标随便点一下屏幕就恢复显示
-        if (IsHidden)
+        if (hidden)
         {
-            if (TouchDownOnly ? TouchDown : (TouchDown || Input.GetMouseButtonDown(0)))
-                userOverride = false;
+            if (TouchDown) hidden = false;
             finger = null;
             return;
         }
@@ -113,7 +99,6 @@ internal sealed class AndroidChatButton : MonoBehaviour
         }
         finger = nextFinger;
 
-        // 鼠标 / 外接键盘模式（原版只处理 touchCount，导致鼠标永远点不到）
         if (Input.touchCount == 0 && Input.GetMouseButtonDown(0))
         {
             var mouse = new Vector2(Input.mousePosition.x, Screen.height - Input.mousePosition.y);
@@ -122,30 +107,4 @@ internal sealed class AndroidChatButton : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// 读取安卓 Configuration 判断是否接了物理键盘（官方判断方式）：
-    ///   keyboard != KEYBOARD_NOKEYS(0) 且 hardKeyboardHidden == KEYBOARDHIDDEN_NO(2)
-    /// </summary>
-    private static void DetectPhysicalKeyboard()
-    {
-        if (detectedKeyboard) return;
-        detectedKeyboard = true;
-        try
-        {
-            if (Application.platform != RuntimePlatform.Android) return;
-
-            using var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
-            using var activity = player.GetStatic<AndroidJavaObject>("currentActivity");
-            using var resources = activity.Call<AndroidJavaObject>("getResources");
-            using var config = resources.Call<AndroidJavaObject>("getConfiguration");
-            int keyboard = config.Get<int>("keyboard");
-            int hardHidden = config.Get<int>("hardKeyboardHidden");
-            hasPhysicalKeyboard = keyboard != 0 && hardHidden == 2;
-            RainMeadow.Debug($"[AndroidExtras] chat button: keyboard={keyboard} hardHidden={hardHidden} physical={hasPhysicalKeyboard} default={IsHidden}");
-        }
-        catch (Exception e)
-        {
-            RainMeadow.Debug("[AndroidExtras] chat button: keyboard detect failed " + e.GetType().Name);
-        }
-    }
 }

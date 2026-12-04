@@ -11,11 +11,11 @@ struct Touch(TouchPhase phase, Vector2 position) { public TouchPhase phase=phase
 static class Screen { public const int height = 100; }
 static class Input {
     public static Touch? Touch;
-    public static bool MouseDown;
+    public static bool MouseDown, ToggleDown;
     public static Vector2 mousePosition = new(50, 50);
     public static int touchCount => Touch.HasValue ? 1 : 0;
     public static Touch GetTouch(int _) => Touch.Value;
-    public static bool GetKeyDown(KeyCode _) => false;
+    public static bool GetKeyDown(KeyCode _) => ToggleDown;
     public static bool GetMouseButtonDown(int _) => MouseDown;
 }
 static class RainMeadow { public static void Debug(string _) {} }
@@ -27,9 +27,7 @@ class ChatHud {
 
 class AndroidChatButton {
     const KeyCode ToggleKey=KeyCode.F8;
-    static readonly bool TouchDownOnly=true;
-    static bool? userOverride;
-    static bool IsHidden=>userOverride??false;
+    static bool hidden;
     static bool TouchDown=>Input.Touch?.phase==TouchPhase.Began;
     static Rect Bounds=>new();
     readonly ChatHud chat=new();
@@ -70,7 +68,25 @@ class AndroidChatButton {
         button.Update();
         Input.Touch=new Touch(TouchPhase.Ended,new(50,50)) { fingerId=2 };
         button.Update();
-        return button.chat.opens==3 ? 0 : Fail("missing touch blocked the next finger");
+        if (button.chat.opens != 3) return Fail("missing touch blocked the next finger");
+
+        Input.Touch = null;
+        Input.ToggleDown = true;
+        button.Update();
+        Input.ToggleDown = false;
+        Input.MouseDown = true;
+        button.Update();
+        if (button.chat.opens != 3) return Fail("mouse reopened hidden chat");
+        Input.MouseDown = false;
+        Input.Touch = new(TouchPhase.Began, new(50, 50));
+        button.Update();
+        Input.Touch = new(TouchPhase.Ended, new(50, 50));
+        button.Update();
+        if (button.chat.opens != 3) return Fail("restoring chat opened the input box");
+        Input.Touch = null;
+        Input.MouseDown = true;
+        button.Update();
+        return button.chat.opens == 4 ? 0 : Fail("touch did not restore the button");
     }
     static int Fail(string message) {
         Console.WriteLine(message);
