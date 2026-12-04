@@ -67,6 +67,9 @@ namespace RainMeadow
             catch (Exception e) { UnityEngine.Debug.LogError("[AndroidExtras] imefix install failed: " + e); }
 
             orig(self);
+
+            try { AndroidMenuInputTrace.Install(); }
+            catch (Exception e) { UnityEngine.Debug.LogError("[AndroidExtras] menu input trace install failed: " + e); }
         }
     }
 }
