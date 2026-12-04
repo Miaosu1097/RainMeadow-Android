@@ -7,7 +7,7 @@
 | 项 | 值 |
 |---|---|
 | 插件 DLL | Rain Meadow.dll |
-| 大小 | 2,284,544 字节 |
+| 大小 | 2,282,496 字节 |
 | 插件 SHA-256 | `39c437d66eb9d79f017993c9466b30fe40c350daec2db41741eb489afe725d28` |
 | Managed.zip SHA-256 | `b63365c88182b3ad82d14276324b6bd72cdf64ec03f218e49b0ebe1d2fc9e449` |
 | 归档内 Assembly-CSharp.dll SHA-256 | `55c5748a29e0e6c6880e09d91152d149e7257e67535300f9c83cc1b2ed661106` |
