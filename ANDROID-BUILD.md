@@ -7,8 +7,9 @@
 | 项 | 值 |
 |---|---|
 | 插件 DLL | Rain Meadow.dll |
-| 大小 | 2,281,984 字节 |
-| 插件 SHA-256 | `50410e1c13e9ba248d6cd1f21f911aad282c6061bf6f8be974227cb5ddab106f` |
+| 大小 | 2,285,568 字节 |
+| 插件 SHA-256 | `03c844a6c1b087a6da56f4ec3fd8382be0ca21650f7a95a6dbba50274f943a4c` |
+| 启动日志指纹 | `self=2285568:03c844a6` |
 | Managed.zip SHA-256 | `b63365c88182b3ad82d14276324b6bd72cdf64ec03f218e49b0ebe1d2fc9e449` |
 | 归档内 Assembly-CSharp.dll SHA-256 | `55c5748a29e0e6c6880e09d91152d149e7257e67535300f9c83cc1b2ed661106` |
 | 编译链 | Mono 4.8-api + Roslyn 5.0.0 + BepInEx 5 |
@@ -24,8 +25,9 @@
 - 移动权限：OnlinePhysicalObject.MovementPermission 进入时记录原值、退出时逆序还原。
 - 竞技场开局由房主放行。手机收到房主的放行消息或大厅等待状态更新后才结束等待。
 - 输入法。内置 IME 在游戏关闭输入框、处理数字格式前写入键盘的最终文本，取消时恢复原文。编辑期间屏蔽发往当前框的逐字回调。数字框请求数字键盘，独立 AndroidIME 接管时让出文本框。
-- 观战：SpectatorTouchInput 采样真实触点，并在 Menu.Update 三个注入点喂给菜单指针；F7、面板 ◀ ▶、空白处点击均可轮换，滚条与可选项不劫持。
-- LAN / Steam / 公告：可靠序号、心跳、超时、席位预留、发现包、断线清理、Steam 传输重入、可恢复增量更新。
+- 观战。点玩家行选择该玩家的角色。F7、面板箭头和空白处可轮换目标。拖动滚条或点静音时保留当前目标。调试日志记录点选的玩家或轮换后的目标。
+- LAN。房主预留席位。满房时，Android 加入者收到满房提示，官方桌面 1.16.3 加入者走游戏自带的失败提示。房主和已入房玩家的名单保持原人数。等待加入时，如果传输连接先过期，客人仍可接受当前房主的握手重试。取消加入后，迟到的握手会被丢弃。
+- Steam 和公告。Steam 客户端在房主传输断开时退出大厅。公告只在整份清单解析成功后采用该来源。安装多个文件时可回滚，旧版暂存的插件在下次启动时替换并备份原件。
 
 ## 构建
 
@@ -58,8 +60,18 @@ mono "$replay/DesktopProtocolProbe.exe" '/path/to/desktop/plugins/Rain Meadow.dl
     'release/Rain-Meadow/1.10/test/Rain Meadow.dll'
 ```
 
+满房检查有两个入口。第一个核对 Android 房主保留的席位和发出的回复。第二个把拒绝结果交给官方桌面 DLL，检查桌面加入请求是否结束，以及游戏发出的失败原因。
+
+```sh
+python3 -IB test/android-runtime/run-ui-probe.py test/android-runtime/LanCapacityProbe.cs
+pc='/path/to/Rain World'
+pc_mod='/path/to/desktop/plugins/Rain Meadow.dll'
+MONO_PATH="$pc/BepInEx/core:$pc/BepInEx/plugins" sh test/android-runtime/run-probe.sh \
+    test/android-runtime/LanCapacityProbe.cs "$pc/RainWorld_Data/Managed" "$pc_mod"
+```
+
 ## 已知限制
 
 - 本地对照了官方桌面 1.16.3 发布 DLL 和 Android 测试 DLL。两端的 106 个内置 RPC 编号与方法签名一致，拼矛为第 72 项。官方桌面 DLL 的随机状态序列化仍有重复取址问题，Android 修复只作用于本端。手机与电脑仍须交换房主角色，实测建房、加入、拼矛及旁观。此前报告的闪退缺少同次系统退出栈。
-- 暂停和雨眠按钮已用预设的选中、按下、保持和抬起状态检查消息分派。真实触摸、外接鼠标的原始事件、命中和最终场景切换仍待设备验证。观战点名还需在多个可区分目标下验证。
+- 暂停的三个按钮和雨眠的两个按钮已通过离线分派检查。真实点击失效仍待定位。在 Remix 打开 Rain Meadow 的 General 页，将左下角的“日志级别”设为 Debug，点“应用”即开始记录。复现后，从 `BepInEx/LogOutput.log` 取出该时段带 `RMMenuInput` 的行，可看到 Unity 收到的按键或触点、菜单命中的按钮和点击消息。注明鼠标连接方式或映射工具，并用手指点同一按钮作对照。复测后调回默认的 Info，再点“应用”即可关闭。观战点名仍需在多个可区分的玩家之间实测。
 - 本次对照的 34 个同签名游戏方法中，Android 1.10 与桌面 1.11.8 有 24 个方法的 IL 不同，包括 `Weapon.HitAnotherThrownWeapon`。构建 Android 插件时使用对应版本的 Android 游戏程序集。

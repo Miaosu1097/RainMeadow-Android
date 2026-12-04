@@ -1,5 +1,8 @@
 Rain Meadow 1.16.3 (Rain World Android) - source snapshot
 
+This record describes the imported snapshot. For the current Android 1.10
+build, its SHA-256 and the build commands, see ../../../ANDROID-BUILD.md.
+
 Build: 2026-12-03 15:14  (Ubuntu build env)
 DLL : Rain Meadow.dll  2,275,840 B  sha256 cd6b6746bc05a27a...
 Changes in this snapshot (vs stable abc0b3f9):
