@@ -13,7 +13,6 @@ namespace RainMeadow
     /// 每帧抛异常 → 卡死/闪退。
     ///
     /// 做法：包住 FAtlasManager.GetFontWithName，缺字体时回退到已加载的可用字体（优先含 "chi" 的）。
-    /// 所有异常都在内部吞掉，绝不向渲染管线外抛。
     /// </summary>
     internal static class AndroidFontFix
     {
@@ -30,7 +29,7 @@ namespace RainMeadow
 
         internal static void Install()
         {
-            if (installed) return;
+            if (installed || UnityEngine.Application.platform != UnityEngine.RuntimePlatform.Android) return;
             installed = true;
             try
             {
@@ -75,7 +74,7 @@ namespace RainMeadow
             {
                 return orig(self, name);
             }
-            catch (Exception)
+            catch (FutileException) when (!self.DoesContainFontWithName(name))
             {
                 var fb = FindFallback(self);
                 if (fb != null)
@@ -90,14 +89,7 @@ namespace RainMeadow
 
         private static string SafeName(FFont f)
         {
-            try
-            {
-                var fi = typeof(FFont).GetField("name",
-                    BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-                if (fi != null) return (string)fi.GetValue(f) ?? "?";
-            }
-            catch { }
-            return "?"; 
+            return f?.name ?? "?";
         }
 
         private static FFont FindFallback(FAtlasManager self)
@@ -113,8 +105,7 @@ namespace RainMeadow
                     if (!(o is FFont f)) continue;
                     if (first == null) first = f;
 
-                    string n = SafeName(f).ToLowerInvariant();
-                    if (n.Contains("chi")) return f;
+                    if (SafeName(f).IndexOf("chi", StringComparison.OrdinalIgnoreCase) >= 0) return f;
                 }
                 return first;
             }

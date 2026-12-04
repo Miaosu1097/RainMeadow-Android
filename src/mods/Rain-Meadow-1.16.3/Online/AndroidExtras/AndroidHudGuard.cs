@@ -3,9 +3,7 @@ using System;
 namespace RainMeadow
 {
     /// <summary>
-    /// 兜住 HUD.Map.Draw（地图界面）抛出的空引用。
-    /// 联机时玩家/房间数据尚未就绪的情况下打开地图，原版会在 HUD.Map.Draw 里空引用，
-    /// 每帧抛异常 → 卡死/闪退。这里只吞异常并限次记录，不影响其它 HUD。
+    /// 联机时打开地图，玩家或房间数据可能尚未就绪。
     /// </summary>
     internal static class AndroidHudGuard
     {
@@ -14,7 +12,7 @@ namespace RainMeadow
 
         internal static void Install()
         {
-            if (installed) return;
+            if (installed || UnityEngine.Application.platform != UnityEngine.RuntimePlatform.Android) return;
             installed = true;
             try
             {
@@ -33,7 +31,7 @@ namespace RainMeadow
             {
                 orig(self, timeStacker);
             }
-            catch (Exception e)
+            catch (NullReferenceException e) when (OnlineManager.lobby != null)
             {
                 if (errors++ < 10)
                     UnityEngine.Debug.LogError("[AndroidExtras] HUD.Map.Draw guarded: "
