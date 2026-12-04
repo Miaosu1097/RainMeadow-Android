@@ -64,8 +64,6 @@ namespace RainMeadow
             }
             catch (Exception e)
             {
-                // 安卓加固（拼矛崩溃 A）：异常绝不能冲出 RPC 收包循环。
-                // 这里原本只有 try/finally，ReadTo 一旦抛异常会打断收包线程。
                 RainMeadow.Error("[AndroidExtras] deflect rpc failed: " + e);
             }
         }
@@ -97,15 +95,14 @@ namespace RainMeadow
         {
             if (onlineWeapon1 == null || onlineWeapon2 == null) return;
             if (onlineWeapon1.IsLocked("parry") || onlineWeapon2.IsLocked("parry")) return;
-            // 安卓加固：不再向上抛异常（会打断收包循环），改为记录并忽略
             if (rpc.from != onlineWeapon1.owner && rpc.from != onlineWeapon2.owner)
             {
                 RainMeadow.Error("[AndroidExtras] parry rx rejected: sender is not owner of either weapon");
                 return;
             }
-            RainMeadow.Debug($"[AndroidExtras] parry rx w1={onlineWeapon1.apo?.ID} w2={onlineWeapon2.apo?.ID} from={rpc.from}");
+            if (RainMeadow.ParryTrace)
+                RainMeadow.Debug($"[AndroidExtras] parry rx w1={onlineWeapon1.apo?.ID} w2={onlineWeapon2.apo?.ID} from={rpc.from}");
 
-            // —— 安卓加固：实体可能已释放，或两支矛不在同一房间资源，直接忽略这次拼刀 ——
             if (onlineWeapon1.apo == null || onlineWeapon2.apo == null)
             {
                 RainMeadow.Debug("[AndroidExtras] parry rpc skipped: apo released");
@@ -117,7 +114,6 @@ namespace RainMeadow
                 RainMeadow.Debug("[AndroidExtras] parry rpc skipped: room session mismatch");
                 return;
             }
-            // —— 安卓加固（拼矛崩溃 B）——
             // A delayed collision can arrive after either weapon has stuck or changed rooms.
             if (IsUnsafeForParry(onlineWeapon1) || IsUnsafeForParry(onlineWeapon2)
                 || onlineWeapon1.apo.realizedObject.room != onlineWeapon2.apo.realizedObject.room)

@@ -138,7 +138,7 @@ namespace RainMeadow
             }
             catch (System.Exception e)
             {
-                UnityEngine.Debug.LogError("[SpectatorDbg] singal failed " + e.GetType().Name);
+                RainMeadow.Error(e);
             }
             base.Singal(sender, message);
         }
@@ -157,8 +157,8 @@ namespace RainMeadow
             int n = all.Count;
             var next = n > 0 ? all[((idx + dir) % n + n) % n] : null;
             SpectatePlayer(next?.creature);
-            UnityEngine.Debug.Log("[SpectatorDbg] cycle dir=" + dir + " total=" + n
-                + " -> " + (next?.creature?.ToString() ?? "null"));
+            if (RainMeadow.rainMeadowOptions.CurrentLogLevel.Value <= RainMeadow.LogLevel.Debug)
+                RainMeadow.Debug($"Spectator cycle dir={dir} target={next?.creature?.ID}");
         }
 
         public override string UpdateInfoText()
@@ -237,14 +237,6 @@ namespace RainMeadow
                 this.avatars = avatars;
                 OnClick += (_) =>
                 {
-                    try
-                    {
-                        UnityEngine.Debug.Log(
-                            "[SpectatorDbg] click player=" + (player?.id.DisplayName ?? "null")
-                            + " avatars=" + (avatars?.Count ?? -1)
-                            + " spectatable=" + GetSpectableAvatars().Count());
-                    }
-                    catch { }
                     OnlineCreature? spectatee = Overlay?.spectatee?.GetOnlineCreature();
                     var spectatable_avatars = GetSpectableAvatars().ToList();
                     if (spectatee is not null)
@@ -273,6 +265,8 @@ namespace RainMeadow
                     }
 
                     Overlay?.SpectatePlayer(spectatee?.creature);
+                    if (RainMeadow.rainMeadowOptions.CurrentLogLevel.Value <= RainMeadow.LogLevel.Debug)
+                        RainMeadow.Debug($"Spectator row={player.id.DisplayName} target={spectatee?.creature?.ID}");
                 };
                 if (canKick)
                 {

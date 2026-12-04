@@ -219,16 +219,6 @@ namespace RainMeadow
             OnlineManager.mePlayer.isActuallySpectating = spectatee != null && !spectatee.IsLocal();
             if (spectatee != null)
             {
-                if (Time.frameCount % 60 == 0)
-                {
-                    UnityEngine.Debug.Log(
-                        "[SpectatorDbg] sp=" + spectatee
-                        + " cutscene=" + camera.InCutscene
-                        + " camRoom=" + (camera.room?.abstractRoom?.name.ToString() ?? "null")
-                        + " targetRoom=" + (spectatee.Room?.name.ToString() ?? "null")
-                        + " realized=" + (spectatee.Room?.realizedRoom != null)
-                        + " follow=" + (camera.followAbstractCreature?.ToString() ?? "null"));
-                }
                 camera.followAbstractCreature = spectatee;
                 if (spectatee.Room == null)
                 {

@@ -259,11 +259,8 @@ namespace RainMeadow
             }
         }
         private const float ParryBroadcastCooldown = 0.25f;
-        // 联机调试开关：true 时把每次拼刀的进入/广播写进 LogOutput，崩溃后可直接定位
-        internal const bool ParryTrace = true;
-        // 联机时拼刀状态广播是本机崩溃的触发源（Arm 原生层 abort）。
-        // false = 只在本地完成拼刀判定，不向其他玩家广播状态（已验证稳定）；
-        // true  = 恢复广播（需上游修复后才会重新开启）。
+        internal static bool ParryTrace => rainMeadowOptions.CurrentLogLevel.Value <= LogLevel.Debug;
+        // Desktop observers rely on a replay from a weapon owner.
         internal const bool ParryBroadcastEnabled = false;
         private static readonly Dictionary<int, float> lastParryBroadcast = new();
 
@@ -281,7 +278,7 @@ namespace RainMeadow
             OnlinePhysicalObject? wep1 = A.abstractPhysicalObject.GetOnlineObject();
             OnlinePhysicalObject? wep2 = B.abstractPhysicalObject.GetOnlineObject();
             if (wep1 == null || wep2 == null) return true;
-            // —— 安卓安全广播守卫：实体或房间资源状态异常时，退化为本地拼刀，避免发出无法解析的 RPC ——
+            // Peers can resolve both weapons only while their shared room session is active.
             if (wep1.isPending || wep2.isPending) return true;
             var parryRoom1 = wep1.roomSession;
             var parryRoom2 = wep2.roomSession;
@@ -289,7 +286,6 @@ namespace RainMeadow
             if (!ReferenceEquals(parryRoom1, parryRoom2)) return true;
             if (!parryRoom1.isActive || parryRoom1.isPending) return true;
 
-            // —— 安卓加固：同一对长矛短时间内只广播一次，避免连续帧刷出大量 RPC ——
             int pairKey = RuntimeHelpers.GetHashCode(wep1) * 397 ^ RuntimeHelpers.GetHashCode(wep2);
             float now = Time.realtimeSinceStartup;
             if (lastParryBroadcast.TryGetValue(pairKey, out float last) && now - last < ParryBroadcastCooldown)
