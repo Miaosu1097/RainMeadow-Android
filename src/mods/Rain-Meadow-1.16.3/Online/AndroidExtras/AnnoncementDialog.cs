@@ -69,6 +69,7 @@ namespace RainMeadow
         private readonly List<Texture2D> frames;
         private readonly float fps;
         private FSprite imageSprite;
+        private readonly string atlasPrefix = "RMExtra_Frame_" + Guid.NewGuid().ToString("N") + "_";
         private FAtlas[] frameAtlases;
         private float animTimer;
         private int animIndex;
@@ -493,11 +494,15 @@ namespace RainMeadow
                 for (int i = 0; i < frames.Count; i++)
                 {
                     frameAtlases[i] = Futile.atlasManager.LoadAtlasFromTexture(
-                        "RMExtra_Frame_" + i, frames[i], false);
+                        atlasPrefix + i, frames[i], false);
                 }
 
                 var at = frameAtlases[0];
-                if (at == null || at.elements.Count == 0) return top;
+                if (at == null || at.elements.Count == 0)
+                {
+                    ReleaseImages();
+                    return top;
+                }
 
                 imageSprite = new FSprite(at.elements[0]);
                 imageSprite.scaleX = w / Mathf.Max(1f, tex.width);
@@ -510,9 +515,32 @@ namespace RainMeadow
             }
             catch (Exception e)
             {
+                ReleaseImages();
                 UnityEngine.Debug.LogError("[AndroidExtras] place image failed: " + e);
                 return top;
             }
+        }
+
+        private void ReleaseImages()
+        {
+            imageSprite?.RemoveFromContainer();
+            imageSprite = null;
+            for (int i = 0; i < frames.Count; i++)
+            {
+                var atlas = frameAtlases?[i];
+                if (atlas != null)
+                    Futile.atlasManager.UnloadAtlas(atlas.name);
+                else if (frames[i] != null)
+                    UnityEngine.Object.Destroy(frames[i]);
+            }
+            frameAtlases = null;
+            frames.Clear();
+        }
+
+        public override void ShutDownProcess()
+        {
+            try { ReleaseImages(); }
+            finally { base.ShutDownProcess(); }
         }
 
         private void TickAnimation()

@@ -4,6 +4,7 @@ using MonoMod.RuntimeDetour;
 using MonoMod.Utils;
 using RWCustom;
 using System;
+using System.Runtime.CompilerServices;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -257,14 +258,48 @@ namespace RainMeadow
                 RainMeadow.Error("Error occured while hooking : " + ex);
             }
         }
+        private const float ParryBroadcastCooldown = 0.25f;
+        // 联机调试开关：true 时把每次拼刀的进入/广播写进 LogOutput，崩溃后可直接定位
+        internal const bool ParryTrace = true;
+        // 联机时拼刀状态广播是本机崩溃的触发源（Arm 原生层 abort）。
+        // false = 只在本地完成拼刀判定，不向其他玩家广播状态（已验证稳定）；
+        // true  = 恢复广播（需上游修复后才会重新开启）。
+        internal const bool ParryBroadcastEnabled = false;
+        private static readonly Dictionary<int, float> lastParryBroadcast = new();
+
         private bool BroacastParry(Weapon A, Weapon B)
         {
             RainMeadow.DebugMe();
+            if (ParryTrace && A != null && B != null)
+                RainMeadow.Debug($"[AndroidExtras] parry enter a={A.abstractPhysicalObject?.ID} b={B.abstractPhysicalObject?.ID}");
+            if (!ParryBroadcastEnabled)
+            {
+                if (ParryTrace)
+                    RainMeadow.Debug("[AndroidExtras] parry local-only (broadcast disabled)");
+                return true;
+            }
             OnlinePhysicalObject? wep1 = A.abstractPhysicalObject.GetOnlineObject();
             OnlinePhysicalObject? wep2 = B.abstractPhysicalObject.GetOnlineObject();
             if (wep1 == null || wep2 == null) return true;
+            // —— 安卓安全广播守卫：实体或房间资源状态异常时，退化为本地拼刀，避免发出无法解析的 RPC ——
+            if (wep1.isPending || wep2.isPending) return true;
+            var parryRoom1 = wep1.roomSession;
+            var parryRoom2 = wep2.roomSession;
+            if (parryRoom1 == null || parryRoom2 == null) return true;
+            if (!ReferenceEquals(parryRoom1, parryRoom2)) return true;
+            if (!parryRoom1.isActive || parryRoom1.isPending) return true;
+
+            // —— 安卓加固：同一对长矛短时间内只广播一次，避免连续帧刷出大量 RPC ——
+            int pairKey = RuntimeHelpers.GetHashCode(wep1) * 397 ^ RuntimeHelpers.GetHashCode(wep2);
+            float now = Time.realtimeSinceStartup;
+            if (lastParryBroadcast.TryGetValue(pairKey, out float last) && now - last < ParryBroadcastCooldown)
+                return true;
+            lastParryBroadcast[pairKey] = now;
             if (!(wep1.isMine || wep2.isMine)) return false; // you are a bystander of a parry, wait for the RPC to actually see it
             RainMeadow.Debug($"Parry {wep1}, {wep1.owner}, {wep2}, {wep2.owner}");
+            if (ParryTrace)
+                RainMeadow.Debug($"[AndroidExtras] parry tx pair={pairKey} w1={A.abstractPhysicalObject?.ID} w2={B.abstractPhysicalObject?.ID}"
+                    + $" mine1={wep1.isMine} mine2={wep2.isMine} parts={wep1.roomSession?.participants?.Count ?? 0} t={now.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
             
             RealizedWeaponState? realizedstatewep1 = GetAppropriateWeaponState(wep1);
             if (realizedstatewep1 is null)

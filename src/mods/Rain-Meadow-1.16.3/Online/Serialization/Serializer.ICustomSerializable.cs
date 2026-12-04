@@ -454,8 +454,11 @@ namespace RainMeadow
                     RainMeadow.Debug($"{field}");
                     var func = GetSerializationMethod(field.FieldType, false, false, false);
 
-                    il.Emit(OpCodes.Ldarg, 0);
-                    il.Emit(OpCodes.Ldarga, 1);
+                    il.Emit(OpCodes.Ldarg_0);
+                    // Argument 1 is already ref T. A class field needs the object in that slot.
+                    il.Emit(OpCodes.Ldarg_1);
+                    if (!fieldType.IsValueType)
+                        il.Emit(OpCodes.Ldind_Ref);
                     il.Emit(OpCodes.Ldflda, field);
                     il.Emit(OpCodes.Call, func);
                 }

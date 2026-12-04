@@ -536,6 +536,8 @@ namespace RainMeadow
 
     public class UDPPeerManager : IDisposable
     {
+        internal const int DefaultTimeoutMs = 3000;
+        internal const int DefaultHeartbeatMs = 500;
         public bool IsDisposed { get => _isDisposed; }
         private bool _isDisposed = false;
         public Socket socket;
@@ -554,11 +556,12 @@ namespace RainMeadow
         public class RemotePeer {
             public IPEndPoint PeerEndPoint { get; set; } = new IPEndPoint(IPAddress.Any, 0);
             public ulong TicksSinceLastIncomingPacket = 0;
+            public ulong TicksSinceLastSend;
             public ulong OutgoingPacketAcummulator = 0;
 
 
             public Queue<byte[]> outgoingpacket = new Queue<byte[]>();
-            public ulong wanted_acknowledgement = 0;
+            public ulong wanted_acknowledgement = 1;
             public ulong remote_acknowledgement = 0;
             public bool need_begin_conversation_ack = true;
 
@@ -674,8 +677,7 @@ namespace RainMeadow
 
 
         public void ForgetPeer(RemotePeer peer) {
-            OnPeerForgotten.Invoke(peer.PeerEndPoint);
-            peers.Remove(peer);
+            if (peers.Remove(peer)) OnPeerForgotten.Invoke(peer.PeerEndPoint);
         }
         public void ForgetPeer(IPEndPoint endPoint) {
             var remove_peers = peers.FindAll(x => CompareIPEndpoints(endPoint, x.PeerEndPoint));
@@ -692,48 +694,37 @@ namespace RainMeadow
         }
         public static IPEndPoint? GetEndPointByName(string name)
         {
-            string[] parts = name.Split(':');
-            if (parts.Length != 2) {
-                RainMeadow.Debug("Invalid IP format without colon: " + name);
-                parts = new string[2];
-                parts[0] = name;
-                parts[1] = "8720"; //default port
-            }
+            if (string.IsNullOrWhiteSpace(name)) return null;
+            string[] parts = name.Trim().Split(':');
+            if (parts.Length > 2 || string.IsNullOrWhiteSpace(parts[0])) return null;
+            ushort port = DEFAULT_PORT;
+            if (parts.Length == 2 && (!ushort.TryParse(parts[1], out port) || port == 0)) return null;
 
-            IPAddress? address = null;
-            try {
-                address = IPAddress.Parse(parts[0]);
-            } catch (FormatException) {
+            if (!IPAddress.TryParse(parts[0], out IPAddress address)) {
                 try {
-                    address = Dns.GetHostEntry(parts[0])
-                        .AddressList
-                        .Where(x => x.AddressFamily == AddressFamily.InterNetwork)
-                        .FirstOrDefault();
-                } catch (SocketException) {
-                    if (address == null) return null;
-                }
+                    address = Dns.GetHostAddresses(parts[0])
+                        .FirstOrDefault(candidate => candidate.AddressFamily == AddressFamily.InterNetwork);
+                } catch (SocketException) { return null; }
+                  catch (ArgumentException) { return null; }
             }
-
-            if (!ushort.TryParse(parts[1], out ushort port)) {
-                RainMeadow.Debug("Invalid port format: " + parts[1]);
-                return null;
-            }
-
-            return new IPEndPoint(address, port);
+            return address?.AddressFamily == AddressFamily.InterNetwork ? new IPEndPoint(address, port) : null;
         }
 
 
         public void Send(byte[] packet, IPEndPoint endPoint, PacketType packet_type = PacketType.Reliable, bool begin_conversation = false) {
+            if (packet_type == PacketType.UnreliableBroadcast) {
+                SendRaw(packet, new RemotePeer { PeerEndPoint = endPoint }, packet_type);
+                return;
+            }
             if (GetRemotePeer(endPoint, true) is RemotePeer peer) {
                 if (packet_type == PacketType.Reliable) {
-                    peer.wanted_acknowledgement += 1;
                     if (begin_conversation && !peer.need_begin_conversation_ack) {
                         RainMeadow.Debug("redundant begin_conversation flag? adding this flag to the next Reliable packet sent, which might not be the one currently queued.");
                         peer.need_begin_conversation_ack = true;
                     }
                     peer.outgoingpacket.Enqueue(packet);
-                    if (peer.outgoingpacket.Count > 0) {  // no matter what, send the oldest queued Reliable packet
-                        SendRaw(peer.outgoingpacket.Peek(), peer, packet_type, begin_conversation);
+                    if (peer.outgoingpacket.Count == 1) {
+                        SendRaw(packet, peer, packet_type, peer.need_begin_conversation_ack);
                     }
                 } else {
                     SendRaw(packet, peer, packet_type);
@@ -764,7 +755,8 @@ namespace RainMeadow
                 if (packet_type == PacketType.Acknowledgement)
                     writer.Write(peer.remote_acknowledgement);
                 writer.Write(packet);
-                socket.SendTo(stream.GetBuffer().Take((int)stream.Position).ToArray(), peer.PeerEndPoint);
+                socket.SendTo(stream.GetBuffer(), 0, (int)stream.Position, SocketFlags.None, peer.PeerEndPoint);
+                peer.TicksSinceLastSend = 0;
             }
         }
 
@@ -773,32 +765,30 @@ namespace RainMeadow
             long elapsedTime = stopWatch.ElapsedMilliseconds;
             stopWatch.Restart();
 
+            int timeout = RainMeadow.rainMeadowOptions.UdpTimeout.Value;
+            int heartbeat = RainMeadow.rainMeadowOptions.UdpHeartbeat.Value;
+            ulong timeoutTime = (ulong)(timeout > 0 ? timeout : DefaultTimeoutMs);
+            ulong heartbeatTime = (ulong)(heartbeat > 0 ? heartbeat : DefaultHeartbeatMs);
+
             List<RemotePeer> peersToRemove = new();
             for (int i = peers.Count - 1; i >= 0; i--) {
                 RemotePeer peer = peers[i];
                 peer.TicksSinceLastIncomingPacket += (ulong)elapsedTime;
-                if (peer.TicksSinceLastIncomingPacket >= (ulong)RainMeadow.rainMeadowOptions.UdpTimeout.Value) {
+                peer.TicksSinceLastSend += (ulong)elapsedTime;
+                if (peer.TicksSinceLastIncomingPacket >= timeoutTime) {
                     peersToRemove.Add(peer);
                     continue;
                 }
 
-                ulong heartbeatTime = (ulong)RainMeadow.rainMeadowOptions.UdpHeartbeat.Value;
-
                 peer.OutgoingPacketAcummulator += (ulong)elapsedTime;
-                ulong sendAmount; sendAmount = peer.OutgoingPacketAcummulator / heartbeatTime;
-                if (sendAmount >= 1)  {
-                    peer.OutgoingPacketAcummulator -= sendAmount * heartbeatTime;
-                    peer.OutgoingPacketAcummulator = Math.Max(peer.OutgoingPacketAcummulator, 0); // just to be sure
-
-                    for (ulong j = 0; j < sendAmount; j++) {
-                        if (peer.outgoingpacket.Count > 0) {
-                            SendRaw(peer.outgoingpacket.Peek(), peer, PacketType.Reliable, peer.need_begin_conversation_ack);
-                        } else if (peer.TicksSinceLastIncomingPacket > heartbeatTime) {
-                            SendRaw(Array.Empty<byte>(), peer, PacketType.HeartBeat);
-                        }
+                if (peer.OutgoingPacketAcummulator >= heartbeatTime) {
+                    peer.OutgoingPacketAcummulator %= heartbeatTime;
+                    if (peer.outgoingpacket.Count > 0) {
+                        SendRaw(peer.outgoingpacket.Peek(), peer, PacketType.Reliable, peer.need_begin_conversation_ack);
+                    } else if (peer.TicksSinceLastSend >= heartbeatTime || peer.TicksSinceLastIncomingPacket >= heartbeatTime) {
+                        // Older peers reply to an empty heartbeat. Probe silent peers even during one-way traffic.
+                        SendRaw(Array.Empty<byte>(), peer, PacketType.HeartBeat);
                     }
-
-
                 }
 
             }
@@ -841,7 +831,9 @@ namespace RainMeadow
             return ret.ToArray();
         }
 
-        public byte[]? Recieve(out EndPoint? sender) {
+        public byte[]? Recieve(out EndPoint? sender) => Recieve(out sender, true);
+
+        internal byte[]? Recieve(out EndPoint? sender, bool acceptNewConversations) {
             sender = null;
 
             if (socket.Available != 0) {
@@ -871,7 +863,7 @@ namespace RainMeadow
 
                         if (type == PacketType.Reliable) {
                             bool begin_conversation = reader.ReadBoolean();
-                            if (begin_conversation && peer == null) {
+                            if (begin_conversation && peer == null && acceptNewConversations) {
                                 peer = GetRemotePeer(ipsender, true);
                             }
                         }
@@ -905,20 +897,19 @@ namespace RainMeadow
                                 return new_data;
                             case PacketType.Acknowledgement:
                                 if (peer == null) return null;
-                                peer.need_begin_conversation_ack = false;
                                 ulong remote_ack = reader.ReadUInt64();
-                                if (EventMath.IsNewerOrEqual(remote_ack, peer.wanted_acknowledgement)) {
+                                if (peer.outgoingpacket.Count > 0 && remote_ack == peer.wanted_acknowledgement) {
+                                    peer.need_begin_conversation_ack = false;
                                     ++peer.wanted_acknowledgement;
-                                    if (peer.outgoingpacket.Count > 0) {
-                                        peer.outgoingpacket.Dequeue();
-                                    }
+                                    peer.outgoingpacket.Dequeue();
+                                    if (peer.outgoingpacket.Count > 0)
+                                        SendRaw(peer.outgoingpacket.Peek(), peer, PacketType.Reliable);
                                 }
                                 return null;
 
                             case PacketType.HeartBeat:
                                 if (peer == null) return null;
-                                SendRaw(Array.Empty<byte>(), peer, PacketType.HeartBeat);
-                                return null;
+                                return null; // The receive path has already recorded peer activity.
 
                             default:
                                 return null; // Ignore it.

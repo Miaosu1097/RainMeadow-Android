@@ -16,8 +16,65 @@ namespace RainMeadow
 
         private static AndroidUpdatePlan? updatePlan;
         private static bool deltaPreparing;
+        private static Task? manifestInstall;
         private static bool deltaConfirm;
         private static bool deltaFailed;
+        // 失败原因（分类后的用户可读文案），供失败对话框使用
+        private static string deltaFailReason;
+        private static string deltaFailKind = "unknown";
+        private static string ClassifyFailure(string? message)
+        {
+            string m = message ?? "";
+            if (m.Length == 0) return "unknown";
+            if (m.Contains("checksum", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("Empty update file", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("Modified staged file", StringComparison.OrdinalIgnoreCase))
+                return "checksum";
+            if (m.Contains("Installed mod files changed", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("do not match the target release", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("changed during download", StringComparison.OrdinalIgnoreCase))
+                return "base";
+            if (m.Contains("Unauthorized", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("denied", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("space", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("IOException", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("being used", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("sharing violation", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("Permission", StringComparison.OrdinalIgnoreCase))
+                return "write";
+            if (m.Contains("Unsafe", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("Reserved manifest target", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("already staged", StringComparison.OrdinalIgnoreCase))
+                return "unknown";
+            if (m.Contains("Connect", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("timeout", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("Network", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("Cannot resolve", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("HTTP", StringComparison.OrdinalIgnoreCase))
+                return "network";
+            return "unknown";
+        }
+        private static string FailureText(string kind, bool en)
+        {
+            switch (kind)
+            {
+                case "checksum":
+                    return en ? "The downloaded update failed verification. Retry or download the full package."
+                              : "更新文件校验失败：下载可能已损坏，请重试或下载完整安装包。";
+                case "base":
+                    return en ? "Local mod files were modified, so the incremental update cannot be applied. Download the full package."
+                              : "本地模组文件已被改动，无法增量更新，请下载完整安装包。";
+                case "write":
+                    return en ? "Could not write the update files. Check free space and folder permissions, then restart and retry."
+                              : "写入更新文件失败：可能是存储空间不足或目录权限问题，请重启后重试。";
+                case "network":
+                    return en ? "Could not download the update. Check the network connection, restart and retry."
+                              : "更新下载失败：请检查网络连接，重启后重试。";
+                default:
+                    return en ? "Update failed. Restart and retry, or download the full package."
+                              : "更新失败：请重启后重试，或下载完整安装包。";
+            }
+        }
 
         private static string ReleaseAsset(string tag, string asset) =>
             ReleaseRoot + "/download/" + tag + "/" + Uri.EscapeDataString(asset);
@@ -44,7 +101,7 @@ namespace RainMeadow
 
         private static void BeginDownload()
         {
-            if (deltaPreparing || deltaConfirm) return;
+            if (deltaPreparing || deltaConfirm || manifestInstall is { IsCompleted: false }) return;
 
             string? installedTag = AndroidReleaseUpdate.InstalledTag;
             string? revision = AndroidReleaseUpdate.GameRevision;
@@ -72,32 +129,22 @@ namespace RainMeadow
                 installedBuild, revision!));
         }
 
-        /// <summary>
-        /// Downloads the manifest target list and stages each file as *.new so the
-        /// existing startup hook installs them on the next launch.
-        /// </summary>
-        private static string Sha256Hex(byte[] data)
-        {
-            try
-            {
-                using (var sha = System.Security.Cryptography.SHA256.Create())
-                {
-                    var hash = sha.ComputeHash(data);
-                    var sb = new System.Text.StringBuilder(hash.Length * 2);
-                    foreach (var b in hash) sb.Append(b.ToString("x2"));
-                    return sb.ToString();
-                }
-            }
-            catch { return ""; }
-        }
-
         private static void BeginManifestDownload()
         {
-            if (noticeTargets.Count == 0) return;
-            // The player chose to update, so the announcement is handled. Recording it
-            // here stops the dialog from reappearing after the staged files are applied.
-            MarkNoticeRead();
-            if (host == null || ModRoot() is not string root) return;
+            // 原实现在这里直接 return，玩家点“更新”会毫无反应。
+            // 现在改为给出明确失败提示（走统一的失败对话框）。
+            if (noticeTargets.Count == 0 || host == null || ModRoot() is not string root)
+            {
+                deltaFailKind = "unknown";
+                deltaFailReason = PreferEnglish()
+                    ? "This announcement carries no file list and this build has no release metadata. Download the full package instead."
+                    : "此公告没有提供文件清单，当前版本也缺少发布信息，无法自动更新，请下载完整安装包。";
+                UnityEngine.Debug.LogWarning("[AndroidExtras] update request has no install path: targets="
+                    + noticeTargets.Count + " host=" + (host != null) + " root=" + (ModRoot() ?? "null"));
+                deltaFailed = true;
+                return;
+            }
+            deltaPreparing = true;
             host.StartCoroutine(DownloadManifestTargets(root));
         }
 
@@ -138,83 +185,86 @@ namespace RainMeadow
         private static IEnumerator DownloadManifestTargets(string root)
         {
             bool en = PreferEnglish();
-            int ok = 0;
-            int fail = 0;
-            ShowManifestProgress(en ? "Downloading update 0%" : "正在下载更新 0%");
-
-            for (int i = 0; i < noticeTargets.Count; i++)
+            ManifestFileUpdate? update = null;
+            string? failure = null;
+            try
             {
-                var spec = noticeTargets[i];
-                string url = string.IsNullOrWhiteSpace(spec.url) ? noticeDownloadUrl : spec.url;
-                if (string.IsNullOrWhiteSpace(url)) { fail++; continue; }
+                try { update = new ManifestFileUpdate(root); }
+                catch (Exception error) { failure = error.Message; }
 
-                byte[]? data = null;
-                using (var req = UnityWebRequest.Get(Proxyify(url)))
+                for (int i = 0; failure == null && i < noticeTargets.Count; i++)
                 {
-                    req.timeout = 180;
-                    var op = req.SendWebRequest();
-                    while (!op.isDone)
+                    var spec = noticeTargets[i];
+                    string url = string.IsNullOrWhiteSpace(spec.url) ? noticeDownloadUrl : spec.url;
+                    UnityWebRequest? request = null;
+                    UnityWebRequestAsyncOperation? operation = null;
+                    try
                     {
-                        int pct = Mathf.RoundToInt(Mathf.Clamp01(req.downloadProgress) * 100f);
-                        ShowManifestProgress(en
-                            ? "Downloading update " + pct + "%"
-                            : "正在下载更新 " + pct + "%");
-                        yield return null;
+                        string path = update!.DownloadPath(spec.path, spec.sha256);
+                        request = new UnityWebRequest(Proxyify(url), "GET",
+                            new DownloadHandlerFile(path) { removeFileOnAbort = true }, null);
+                        request.timeout = 180;
+                        operation = request.SendWebRequest();
                     }
-                    if (req.result == UnityWebRequest.Result.Success) data = req.downloadHandler.data;
-                    else UnityEngine.Debug.LogError("[AndroidExtras] download failed (" + spec.path + "): " + req.result);
-                }
+                    catch (Exception error) { failure = error.Message; }
 
-                if (data == null || data.Length == 0) { fail++; continue; }
-
-                if (!string.IsNullOrWhiteSpace(spec.sha256))
-                {
-                    string actual = Sha256Hex(data);
-                    if (!string.Equals(actual, spec.sha256.Trim(), StringComparison.OrdinalIgnoreCase))
+                    using (request)
                     {
-                        UnityEngine.Debug.LogError("[AndroidExtras] sha256 mismatch for " + spec.path
-                            + " expect " + spec.sha256.Trim() + " actual " + actual);
-                        fail++;
-                        continue;
+                        if (failure != null) break;
+                        while (!operation!.isDone)
+                        {
+                            int pct = Mathf.RoundToInt(100f * (i + Mathf.Clamp01(request!.downloadProgress)) / noticeTargets.Count);
+                            ShowManifestProgress(en ? $"Downloading update {pct}%" : $"正在下载更新 {pct}%");
+                            yield return null;
+                        }
+                        if (request!.result != UnityWebRequest.Result.Success)
+                        {
+                            failure = spec.path + ": " + request.result;
+                            break;
+                        }
                     }
                 }
 
-                try
+                if (failure == null)
                 {
-                    string full = Path.Combine(root, spec.path.Replace('/', Path.DirectorySeparatorChar));
-                    string dir = Path.GetDirectoryName(full);
-                    if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
-                    File.WriteAllBytes(full + ".new", data);
-                    ok++;
-                    UnityEngine.Debug.Log("[AndroidExtras] staged: " + spec.path + " (" + data.Length + " bytes)");
-                }
-                catch (Exception e)
-                {
-                    UnityEngine.Debug.LogError("[AndroidExtras] stage failed: " + spec.path + " / " + e.Message);
-                    fail++;
+                    // The worker owns the journal even if Unity disposes this coroutine.
+                    var downloaded = update!;
+                    var install = Task.Run(() =>
+                    {
+                        using (downloaded) downloaded.Install();
+                    });
+                    manifestInstall = install;
+                    update = null;
+                    while (!install.IsCompleted) yield return null;
+                    if (install.IsFaulted || install.IsCanceled)
+                        failure = install.Exception?.GetBaseException().Message ?? "Installation canceled";
                 }
             }
-
-            CloseManifestProgress();
-
-            if (ok == 0)
+            finally
             {
+                deltaPreparing = false;
+                CloseManifestProgress();
+                try { update?.Dispose(); }
+                catch (Exception error) { UnityEngine.Debug.LogWarning("[AndroidExtras] cleanup: " + error.Message); }
+            }
+
+            if (failure != null)
+            {
+                deltaFailKind = ClassifyFailure(failure);
+                deltaFailReason = FailureText(deltaFailKind, en);
+                UnityEngine.Debug.LogError("[AndroidExtras] manifest update failed (" + deltaFailKind + "): " + failure);
                 if (host?.processManager != null)
                     host.processManager.ShowDialog(new DialogNotify(
-                        en ? "Update failed. Check your connection and try again."
-                           : "更新失败，请检查网络后重试。",
+                        deltaFailReason,
                         new Vector2(700f, 260f), host.processManager, () => { }));
                 yield break;
             }
 
+            MarkNoticeRead();
             if (host?.processManager != null)
                 host.processManager.ShowDialog(new DialogNotify(
-                    en ? ("Downloaded " + ok + " file(s). Restart the game to apply the update.")
-                       : ("Downloaded " + ok + " file(s). Restart the game to apply the update."),
-                    new Vector2(700f, 260f), host.processManager, () =>
-                    {
-                        try { Application.Quit(); } catch { }
-                    }));
+                    en ? "Update installed. Quit and reopen the game." : "更新已安装，请退出并重新打开游戏。",
+                    new Vector2(700f, 260f), host.processManager, () => Application.Quit()));
         }
 
         private static IEnumerator DownloadAnnouncedUpdate(string root, string target, string installedTag,
@@ -361,8 +411,10 @@ namespace RainMeadow
             }
             catch (Exception error)
             {
+                deltaFailKind = ClassifyFailure(error.GetType().Name + ": " + error.Message);
+                deltaFailReason = FailureText(deltaFailKind, PreferEnglish());
                 deltaFailed = true;
-                UnityEngine.Debug.LogError("[AndroidExtras] Delta update failed: " + error.Message);
+                UnityEngine.Debug.LogError("[AndroidExtras] Delta update failed (" + deltaFailKind + "): " + error.Message);
             }
         }
 
@@ -380,8 +432,7 @@ namespace RainMeadow
                 new AnnoncementDialog.ButtonSpec { text = en ? "Close" : "关闭" },
             };
             var dialog = new AnnoncementDialog(pm, en ? "Android update failed" : "安卓更新失败", "",
-                en ? "Download the full package to update this installation."
-                   : "请下载完整安装包更新当前安装。",
+                string.IsNullOrEmpty(deltaFailReason) ? FailureText(deltaFailKind, en) : deltaFailReason,
                 "", buttons, () => { });
             pm.ShowDialog(dialog);
             dialog.Build();

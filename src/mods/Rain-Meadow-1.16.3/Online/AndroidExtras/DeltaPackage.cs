@@ -98,7 +98,7 @@ namespace RainMeadow
             catch (DirectoryNotFoundException) { }
         }
 
-        private static string Resolve(string root, string path)
+        internal static string Resolve(string root, string path)
         {
             if (!ValidPath(path)) throw new InvalidDataException("Unsafe delta path.");
             RejectLink(root);
