@@ -171,8 +171,12 @@ namespace RainMeadow
 
         private const string LobbyFullPacket = "rm-lan-full-v1";
 
-        internal void RejectFullLobby(OnlinePlayer player) =>
+        internal void RejectFullLobby(OnlinePlayer player)
+        {
             OnlineManager.netIO.SendP2P(player, new CustomPacket(LobbyFullPacket, Array.Empty<byte>(), 0), NetIO.SendType.Reliable);
+            // Stock clients need the host in their local list to send the first lobby resource request.
+            OnlineManager.netIO.SendP2P(player, new ModifyPlayerListPacket(ModifyPlayerListPacket.Operation.Add, new[] { OnlineManager.mePlayer }), NetIO.SendType.Reliable);
+        }
 
         internal void SendObservedEndpoint(OnlinePlayer joiningPlayer)
         {

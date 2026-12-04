@@ -27,19 +27,14 @@ namespace RainMeadow
                     && OnlineManager.players.Count(p => !p.hasLeft) >= matchmaker.maxplayercount)
                 {
                     matchmaker.RejectFullLobby(guest);
-                    return;
+                }
+                else
+                {
+                    if (LanUserName.Length > 0) guest.id.name = LanUserName;
+                    matchmaker.SendObservedEndpoint(guest);
+                    matchmaker.AcknoledgeLANPlayer(guest);
                 }
 
-                if (LanUserName.Length > 0) {
-                    guest.id.name = LanUserName;
-                }
-
-                // Tell everyone else about them
-                RainMeadow.Debug("Telling client they got in.");
-                matchmaker.SendObservedEndpoint(guest);
-                matchmaker.AcknoledgeLANPlayer(guest);
-
-                // Tell them they are in
                 OnlineManager.netIO.SendP2P(guest, new JoinLobbyPacket(
                     matchmaker.maxplayercount,
                     "LAN Lobby",
