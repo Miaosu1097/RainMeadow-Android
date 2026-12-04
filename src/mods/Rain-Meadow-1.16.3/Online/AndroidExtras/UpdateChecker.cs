@@ -106,36 +106,24 @@ namespace RainMeadow
 
         // ============ Apply staged files on startup ============
 
-        /// <summary>
-        /// Replaces files that were staged as *.new by the manifest downloader.
-        /// Keeps a .bak copy so a bad download can be rolled back by hand.
-        /// </summary>
-        private static void ApplyStagedFiles(string root)
+        // Older releases staged the plugin beside the loaded DLL for the next launch.
+        private static void ApplyLegacyPluginUpdate(string root)
         {
             try
             {
-                var staged = Directory.GetFiles(root, "*.new", SearchOption.AllDirectories);
-                foreach (var file in staged)
-                {
-                    string target = file.Substring(0, file.Length - 4);
-                    try
-                    {
-                        if (File.Exists(target))
-                        {
-                            File.Replace(file, target, target + ".bak");
-                        }
-                        else File.Move(file, target);
-                        UnityEngine.Debug.Log("[AndroidExtras] applied: " + target);
-                    }
-                    catch (Exception e)
-                    {
-                        UnityEngine.Debug.LogError("[AndroidExtras] apply failed: " + file + " / " + e.Message);
-                    }
-                }
+                string staged = DeltaPackage.Resolve(root, DeltaPackage.Plugin + ".new");
+                if (!File.Exists(staged)) return;
+
+                string target = DeltaPackage.Resolve(root, DeltaPackage.Plugin);
+                if (File.Exists(target))
+                    File.Replace(staged, target, DeltaPackage.Resolve(root, DeltaPackage.Plugin + ".bak"));
+                else
+                    File.Move(staged, target);
+                UnityEngine.Debug.Log("[AndroidExtras] applied: " + target);
             }
             catch (Exception e)
             {
-                UnityEngine.Debug.LogError("[AndroidExtras] staged scan failed: " + e.Message);
+                UnityEngine.Debug.LogError("[AndroidExtras] legacy plugin update failed: " + e.Message);
             }
         }
 
@@ -151,10 +139,7 @@ namespace RainMeadow
                     return;
                 }
 
-                // Manifest downloads stage each file next to its target with a .new
-                // suffix. Apply them before the delta recovery pass so a simple file
-                // update lands on the next launch.
-                ApplyStagedFiles(root);
+                ApplyLegacyPluginUpdate(root);
                 DeltaPackage.Recover(root);
             }
             catch (Exception e)
