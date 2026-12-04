@@ -52,7 +52,7 @@ namespace RainMeadow
 
         private static bool contentDialogShown;
 
-        private static readonly List<string> noticeImages = new List<string>();
+        private static List<string> noticeImages = new List<string>();
         private static float noticeFps = 8f;
 
         private static bool hasNotice;
@@ -68,9 +68,8 @@ namespace RainMeadow
             internal string url;
             internal string sha256;
         }
-        private static readonly List<ManifestTarget> noticeTargets = new();
+        private static List<ManifestTarget> noticeTargets = new();
         private static string noticeDownloadUrl;
-        /// <summary>A file the announcement can install without going through a Release.</summary>
         private static List<AnnoncementDialog.ButtonSpec> noticeButtons =
             new List<AnnoncementDialog.ButtonSpec>();
 
@@ -346,20 +345,19 @@ namespace RainMeadow
             string seen = ReadState("notice");
             if (seen == readKey || (en && seen == v)) return;
 
-            noticeReadKey = readKey;
-            noticeTitle = PickLang(o, "title", "title_en", en) ?? (en ? "Notice" : "公告");
-            noticeMessage = PickLang(o, "message", "message_en", en) ?? "";
+            string title = PickLang(o, "title", "title_en", en) ?? (en ? "Notice" : "公告");
+            string message = PickLang(o, "message", "message_en", en) ?? "";
             string updated = o.Value<string>("updated") ?? "";
-            noticeSubtitle = (en ? "Notice #" : "公告 #") + v + (string.IsNullOrEmpty(updated) ? "" : "    " + updated);
+            string subtitle = (en ? "Notice #" : "公告 #") + v + (string.IsNullOrEmpty(updated) ? "" : "    " + updated);
 
-            noticeButtons.Clear();
+            var buttons = new List<AnnoncementDialog.ButtonSpec>();
             var arr = o.Value<JArray>("buttons");
             if (arr != null)
             {
                 foreach (var b in arr)
                 {
                     if (b == null) continue;
-                    noticeButtons.Add(new AnnoncementDialog.ButtonSpec
+                    buttons.Add(new AnnoncementDialog.ButtonSpec
                     {
                         text = PickLang(b, "text", "text_en", en) ?? (en ? "Link" : "链接"),
                         url = b.Value<string>("url"),
@@ -369,9 +367,9 @@ namespace RainMeadow
             }
 
             // Accept a single image and an optional list of frames.
-            noticeImages.Clear();
+            var images = new List<string>();
             var single = o.Value<string>("image");
-            if (!string.IsNullOrWhiteSpace(single)) noticeImages.Add(single.Trim());
+            if (!string.IsNullOrWhiteSpace(single)) images.Add(single.Trim());
 
             var multi = o.Value<JArray>("images");
             if (multi != null)
@@ -379,14 +377,14 @@ namespace RainMeadow
                 foreach (var it in multi)
                 {
                     var s = it?.ToString();
-                    if (!string.IsNullOrWhiteSpace(s)) noticeImages.Add(s.Trim());
+                    if (!string.IsNullOrWhiteSpace(s)) images.Add(s.Trim());
                 }
             }
 
-            noticeFps = o.Value<float?>("fps") ?? 8f;
+            float fps = o.Value<float?>("fps") ?? 8f;
             var update = o["update"] as JObject;
-            noticeDownloadUrl = o.Value<string>("download");
-            noticeTargets.Clear();
+            string downloadUrl = o.Value<string>("download");
+            var targets = new List<ManifestTarget>();
             var targetArray = o.Value<JArray>("targets");
             if (targetArray != null)
             {
@@ -397,9 +395,9 @@ namespace RainMeadow
                     string path = target.Value<string>("path");
                     string url = target.Value<string>("url");
                     if (string.IsNullOrWhiteSpace(path) ||
-                        (string.IsNullOrWhiteSpace(url) && string.IsNullOrWhiteSpace(noticeDownloadUrl)))
+                        (string.IsNullOrWhiteSpace(url) && string.IsNullOrWhiteSpace(downloadUrl)))
                         throw new InvalidDataException("Missing file path or download URL in announcement update.");
-                    noticeTargets.Add(new ManifestTarget
+                    targets.Add(new ManifestTarget
                     {
                         path = path.Trim(),
                         url = url,
@@ -407,9 +405,20 @@ namespace RainMeadow
                     });
                 }
             }
-            if (noticeTargets.Count == 0 && !string.IsNullOrWhiteSpace(noticeDownloadUrl))
-                noticeTargets.Add(new ManifestTarget { path = DeltaPackage.Plugin });
-            noticeUpdateTag = AndroidReleaseUpdate.IsNewerTarget(update) ? update!.Value<string>("tag") : null;
+            if (targets.Count == 0 && !string.IsNullOrWhiteSpace(downloadUrl))
+                targets.Add(new ManifestTarget { path = DeltaPackage.Plugin });
+            string? updateTag = AndroidReleaseUpdate.IsNewerTarget(update) ? update!.Value<string>("tag") : null;
+
+            noticeReadKey = readKey;
+            noticeTitle = title;
+            noticeMessage = message;
+            noticeSubtitle = subtitle;
+            noticeButtons = buttons;
+            noticeImages = images;
+            noticeFps = fps;
+            noticeDownloadUrl = downloadUrl;
+            noticeTargets = targets;
+            noticeUpdateTag = updateTag;
             hasNotice = true;
         }
 
