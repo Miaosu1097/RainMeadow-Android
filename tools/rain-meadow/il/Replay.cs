@@ -197,6 +197,12 @@ internal static partial class Replay
 
     private static int Main(string[] args)
     {
+        if (args.Length == 3 && args[0] == "--game-fixture")
+        {
+            using (var output = new FileStream(args[2], FileMode.CreateNew))
+                WriteGameFixture(args[1], output);
+            return 0;
+        }
         if (args.Length == 3 && args[0] == "--generate")
         {
             GenerateCases(args[1], args[2]);
