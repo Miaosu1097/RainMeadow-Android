@@ -256,10 +256,6 @@ namespace RainMeadow
                 Error("Could not find IL hook : "+ ex);
             }
         }
-        private static float waitStartedAt = -1f;
-        private static int waitForceLogs;
-        private const float WaitTimeoutSeconds = 8f;
-
         private void RainWorldGame_Update_ShortcutWaitForAllPlayers(On.RainWorldGame.orig_Update orig, RainWorldGame self)
         {
             if (isArenaMode(out var arenaOnline))
@@ -287,18 +283,6 @@ namespace RainMeadow
 
                 if (arenaOnline.isWaitingForPlayersToLoad)
                 {
-                    // 安卓加固（C）：等待超时放行。若对端玩家掉线/实体缺失，
-                    // 原来的逻辑会让本地玩家永远卡在管道里，最终在弹出时崩在原生 SpitOutOfShortCut。
-                    if (waitStartedAt < 0f)
-                        waitStartedAt = Time.realtimeSinceStartup;
-                    bool forceRelease = Time.realtimeSinceStartup - waitStartedAt > WaitTimeoutSeconds;
-                    if (forceRelease)
-                    {
-                        if (waitForceLogs++ < 20)
-                            RainMeadow.Debug($"[AndroidExtras] shortcut wait timeout ({WaitTimeoutSeconds}s), releasing locally");
-                        waitStartedAt = -1f;
-                    }
-
                     for (int i = 0; i < self.shortcuts.transportVessels.Count; i++)
                     {
                         if (self.shortcuts.transportVessels[i].creature is Player player)
@@ -306,16 +290,11 @@ namespace RainMeadow
                             player.inShortcut = true; // necessary for sync
 
                             // wait in there till everyone is ready.
-                            if (player.IsLocal()) self.shortcuts.transportVessels[i].wait = forceRelease ? 0 : 1;
+                            if (player.IsLocal()) self.shortcuts.transportVessels[i].wait = 1;
                         }
                     }
                 }
             }
-            else
-            {
-                waitStartedAt = -1f;
-            }
-
             orig(self);
         }
 
