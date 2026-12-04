@@ -400,34 +400,31 @@ namespace RainMeadow
 
             noticeFps = o.Value<float?>("fps") ?? 8f;
             var update = o["update"] as JObject;
-            if (AndroidReleaseUpdate.IsNewerTarget(update))
-                noticeUpdateTag = update!.Value<string>("tag");
-
-            // Announcements may ship a plain file list instead of a Release. Entry points
-            // are BeginDownload in the Delta partial, which falls back to this when the
-            // Release route is unavailable.
+            noticeDownloadUrl = o.Value<string>("download");
             noticeTargets.Clear();
             var targetArray = o.Value<JArray>("targets");
             if (targetArray != null)
             {
                 foreach (var entry in targetArray)
                 {
-                    if (entry == null) continue;
-                    string path = entry.Value<string>("path");
-                    if (string.IsNullOrWhiteSpace(path)) continue;
+                    if (entry is not JObject target || target["path"]?.Type != JTokenType.String)
+                        throw new InvalidDataException("Missing file path in announcement update.");
+                    string path = target.Value<string>("path");
+                    string url = target.Value<string>("url");
+                    if (string.IsNullOrWhiteSpace(path) ||
+                        (string.IsNullOrWhiteSpace(url) && string.IsNullOrWhiteSpace(noticeDownloadUrl)))
+                        throw new InvalidDataException("Missing file path or download URL in announcement update.");
                     noticeTargets.Add(new ManifestTarget
                     {
                         path = path.Trim(),
-                        url = entry.Value<string>("url"),
-                        sha256 = entry.Value<string>("sha256"),
+                        url = url,
+                        sha256 = target.Value<string>("sha256"),
                     });
                 }
             }
-            if (noticeTargets.Count == 0 && !string.IsNullOrWhiteSpace(o.Value<string>("download")))
-                noticeTargets.Add(new ManifestTarget { path = "plugins/Rain Meadow.dll" });
-            noticeDownloadUrl = o.Value<string>("download");
-
-
+            if (noticeTargets.Count == 0 && !string.IsNullOrWhiteSpace(noticeDownloadUrl))
+                noticeTargets.Add(new ManifestTarget { path = DeltaPackage.Plugin });
+            noticeUpdateTag = AndroidReleaseUpdate.IsNewerTarget(update) ? update!.Value<string>("tag") : null;
             hasNotice = true;
         }
 
