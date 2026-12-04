@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Text;
 using BepInEx;
@@ -100,6 +101,7 @@ namespace RainMeadow
             UnityEngine.Debug.Log("[AndroidExtras] update checker installed, platform=" + Application.platform
                       + " sources=" + VersionUrls.Length
                       + " buildmark=parry-safe4"
+                      + " localTime=" + DateTimeOffset.Now.ToString("yyyy-MM-dd'T'HH:mm:ss.fffzzz", CultureInfo.InvariantCulture)
                       + " self=" + SelfFingerprint());
         }
 

@@ -93,32 +93,41 @@ namespace RainMeadow
             Vector2 weapon1LastPos, Vector2 weapon2LastPos, // To get the right sound/visual effect
             UnityEngine.Random.State rng)
         {
-            if (onlineWeapon1 == null || onlineWeapon2 == null) return;
-            if (onlineWeapon1.IsLocked("parry") || onlineWeapon2.IsLocked("parry")) return;
+            if (onlineWeapon1 == null || onlineWeapon2 == null)
+            {
+                RainMeadow.TraceParry("skip reason=missing-entity", onlineWeapon1, onlineWeapon2);
+                return;
+            }
+            if (onlineWeapon1.IsLocked("parry") || onlineWeapon2.IsLocked("parry"))
+            {
+                RainMeadow.TraceParry("skip reason=locked", onlineWeapon1, onlineWeapon2);
+                return;
+            }
             if (rpc.from != onlineWeapon1.owner && rpc.from != onlineWeapon2.owner)
             {
+                RainMeadow.TraceParry("skip reason=sender-not-owner", onlineWeapon1, onlineWeapon2);
                 RainMeadow.Error("[AndroidExtras] parry rx rejected: sender is not owner of either weapon");
                 return;
             }
             if (RainMeadow.ParryTrace)
-                RainMeadow.Debug($"[AndroidExtras] parry rx w1={onlineWeapon1.apo?.ID} w2={onlineWeapon2.apo?.ID} from={rpc.from}");
+                RainMeadow.Debug($"[AndroidExtras] parry received id1={onlineWeapon1.id} id2={onlineWeapon2.id} from={rpc.from}");
 
             if (onlineWeapon1.apo == null || onlineWeapon2.apo == null)
             {
-                RainMeadow.Debug("[AndroidExtras] parry rpc skipped: apo released");
+                RainMeadow.TraceParry("skip reason=released", onlineWeapon1, onlineWeapon2);
                 return;
             }
             if (onlineWeapon1.roomSession == null || onlineWeapon2.roomSession == null
                 || !ReferenceEquals(onlineWeapon1.roomSession, onlineWeapon2.roomSession))
             {
-                RainMeadow.Debug("[AndroidExtras] parry rpc skipped: room session mismatch");
+                RainMeadow.TraceParry("skip reason=room-session", onlineWeapon1, onlineWeapon2);
                 return;
             }
             // A delayed collision can arrive after either weapon has stuck or changed rooms.
             if (IsUnsafeForParry(onlineWeapon1) || IsUnsafeForParry(onlineWeapon2)
                 || onlineWeapon1.apo.realizedObject.room != onlineWeapon2.apo.realizedObject.room)
             {
-                RainMeadow.Debug("[AndroidExtras] parry rpc skipped: weapon is stuck, unrealized, or in a different room");
+                RainMeadow.TraceParry("skip reason=stale-weapon-or-room", onlineWeapon1, onlineWeapon2);
                 return;
             }
 
@@ -130,6 +139,7 @@ namespace RainMeadow
                 if (onlineWeapon1.apo.realizedObject is Weapon weapon1 && onlineWeapon2.apo.realizedObject is Weapon weapon2
                     && weapon1.firstChunk != null && weapon2.firstChunk != null)
                 {
+                    RainMeadow.TraceParry("replay", onlineWeapon1, onlineWeapon2);
                     realizedWeaponState1.ReadTo(onlineWeapon1);
                     weapon1.firstChunk.lastPos = weapon1LastPos;
 
@@ -137,11 +147,13 @@ namespace RainMeadow
                     weapon2.firstChunk.lastPos = weapon2LastPos;
 
                     weapon1.HitAnotherThrownWeapon(weapon2);
-                    RainMeadow.Debug("[AndroidExtras] parry rx applied");
+                    RainMeadow.TraceParry("replayed", onlineWeapon1, onlineWeapon2);
                 }
+                else RainMeadow.TraceParry("skip reason=missing-weapon-body", onlineWeapon1, onlineWeapon2);
             }
             catch (Exception e)
             {
+                RainMeadow.TraceParry("failed", onlineWeapon1, onlineWeapon2);
                 RainMeadow.Error("[AndroidExtras] parry rpc failed: " + e);
             }
             finally

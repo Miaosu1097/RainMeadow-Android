@@ -259,20 +259,24 @@ namespace RainMeadow
             }
         }
         private const float ParryBroadcastCooldown = 0.25f;
-        internal static bool ParryTrace => rainMeadowOptions.CurrentLogLevel.Value <= LogLevel.Debug;
+        internal static bool ParryTrace => rainMeadowOptions?.CurrentLogLevel?.Value == LogLevel.Debug;
         // Desktop observers rely on a replay from a weapon owner.
         internal const bool ParryBroadcastEnabled = false;
         private static readonly Dictionary<int, float> lastParryBroadcast = new();
 
+        internal static void TraceParry(string action, OnlinePhysicalObject? first, OnlinePhysicalObject? second)
+        {
+            if (ParryTrace)
+                Debug($"[AndroidExtras] parry action={action} id1={first?.id?.ToString() ?? "-"} id2={second?.id?.ToString() ?? "-"}");
+        }
+
         private bool BroacastParry(Weapon A, Weapon B)
         {
             RainMeadow.DebugMe();
-            if (ParryTrace && A != null && B != null)
-                RainMeadow.Debug($"[AndroidExtras] parry enter a={A.abstractPhysicalObject?.ID} b={B.abstractPhysicalObject?.ID}");
             if (!ParryBroadcastEnabled)
             {
                 if (ParryTrace)
-                    RainMeadow.Debug("[AndroidExtras] parry local-only (broadcast disabled)");
+                    TraceParry("local", A?.abstractPhysicalObject?.GetOnlineObject(), B?.abstractPhysicalObject?.GetOnlineObject());
                 return true;
             }
             OnlinePhysicalObject? wep1 = A.abstractPhysicalObject.GetOnlineObject();
@@ -294,7 +298,7 @@ namespace RainMeadow
             if (!(wep1.isMine || wep2.isMine)) return false; // you are a bystander of a parry, wait for the RPC to actually see it
             RainMeadow.Debug($"Parry {wep1}, {wep1.owner}, {wep2}, {wep2.owner}");
             if (ParryTrace)
-                RainMeadow.Debug($"[AndroidExtras] parry tx pair={pairKey} w1={A.abstractPhysicalObject?.ID} w2={B.abstractPhysicalObject?.ID}"
+                RainMeadow.Debug($"[AndroidExtras] parry tx id1={wep1.id} id2={wep2.id}"
                     + $" mine1={wep1.isMine} mine2={wep2.isMine} parts={wep1.roomSession?.participants?.Count ?? 0} t={now.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
             
             RealizedWeaponState? realizedstatewep1 = GetAppropriateWeaponState(wep1);
