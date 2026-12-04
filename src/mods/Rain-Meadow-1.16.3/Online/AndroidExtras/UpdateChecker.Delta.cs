@@ -19,6 +19,62 @@ namespace RainMeadow
         private static Task? manifestInstall;
         private static bool deltaConfirm;
         private static bool deltaFailed;
+        // 失败原因（分类后的用户可读文案），供失败对话框使用
+        private static string deltaFailReason;
+        private static string deltaFailKind = "unknown";
+        private static string ClassifyFailure(string? message)
+        {
+            string m = message ?? "";
+            if (m.Length == 0) return "unknown";
+            if (m.Contains("checksum", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("Empty update file", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("Modified staged file", StringComparison.OrdinalIgnoreCase))
+                return "checksum";
+            if (m.Contains("Installed mod files changed", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("do not match the target release", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("changed during download", StringComparison.OrdinalIgnoreCase))
+                return "base";
+            if (m.Contains("Unauthorized", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("denied", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("space", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("IOException", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("being used", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("sharing violation", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("Permission", StringComparison.OrdinalIgnoreCase))
+                return "write";
+            if (m.Contains("Unsafe", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("Reserved manifest target", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("already staged", StringComparison.OrdinalIgnoreCase))
+                return "unknown";
+            if (m.Contains("Connect", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("timeout", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("Network", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("Cannot resolve", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("HTTP", StringComparison.OrdinalIgnoreCase))
+                return "network";
+            return "unknown";
+        }
+        private static string FailureText(string kind, bool en)
+        {
+            switch (kind)
+            {
+                case "checksum":
+                    return en ? "The downloaded update failed verification. Retry or download the full package."
+                              : "更新文件校验失败：下载可能已损坏，请重试或下载完整安装包。";
+                case "base":
+                    return en ? "Local mod files were modified, so the incremental update cannot be applied. Download the full package."
+                              : "本地模组文件已被改动，无法增量更新，请下载完整安装包。";
+                case "write":
+                    return en ? "Could not write the update files. Check free space and folder permissions, then restart and retry."
+                              : "写入更新文件失败：可能是存储空间不足或目录权限问题，请重启后重试。";
+                case "network":
+                    return en ? "Could not download the update. Check the network connection, restart and retry."
+                              : "更新下载失败：请检查网络连接，重启后重试。";
+                default:
+                    return en ? "Update failed. Restart and retry, or download the full package."
+                              : "更新失败：请重启后重试，或下载完整安装包。";
+            }
+        }
 
         private static string ReleaseAsset(string tag, string asset) =>
             ReleaseRoot + "/download/" + tag + "/" + Uri.EscapeDataString(asset);
@@ -75,7 +131,19 @@ namespace RainMeadow
 
         private static void BeginManifestDownload()
         {
-            if (noticeTargets.Count == 0 || host == null || ModRoot() is not string root) return;
+            // 原实现在这里直接 return，玩家点“更新”会毫无反应。
+            // 现在改为给出明确失败提示（走统一的失败对话框）。
+            if (noticeTargets.Count == 0 || host == null || ModRoot() is not string root)
+            {
+                deltaFailKind = "unknown";
+                deltaFailReason = PreferEnglish()
+                    ? "This announcement carries no file list and this build has no release metadata. Download the full package instead."
+                    : "此公告没有提供文件清单，当前版本也缺少发布信息，无法自动更新，请下载完整安装包。";
+                UnityEngine.Debug.LogWarning("[AndroidExtras] update request has no install path: targets="
+                    + noticeTargets.Count + " host=" + (host != null) + " root=" + (ModRoot() ?? "null"));
+                deltaFailed = true;
+                return;
+            }
             deltaPreparing = true;
             host.StartCoroutine(DownloadManifestTargets(root));
         }
@@ -182,11 +250,12 @@ namespace RainMeadow
 
             if (failure != null)
             {
-                UnityEngine.Debug.LogError("[AndroidExtras] manifest update failed: " + failure);
+                deltaFailKind = ClassifyFailure(failure);
+                deltaFailReason = FailureText(deltaFailKind, en);
+                UnityEngine.Debug.LogError("[AndroidExtras] manifest update failed (" + deltaFailKind + "): " + failure);
                 if (host?.processManager != null)
                     host.processManager.ShowDialog(new DialogNotify(
-                        en ? "Update failed. Check your connection and retry after restarting."
-                           : "更新失败，请检查网络，重启后可重试。",
+                        deltaFailReason,
                         new Vector2(700f, 260f), host.processManager, () => { }));
                 yield break;
             }
@@ -342,8 +411,10 @@ namespace RainMeadow
             }
             catch (Exception error)
             {
+                deltaFailKind = ClassifyFailure(error.GetType().Name + ": " + error.Message);
+                deltaFailReason = FailureText(deltaFailKind, PreferEnglish());
                 deltaFailed = true;
-                UnityEngine.Debug.LogError("[AndroidExtras] Delta update failed: " + error.Message);
+                UnityEngine.Debug.LogError("[AndroidExtras] Delta update failed (" + deltaFailKind + "): " + error.Message);
             }
         }
 
@@ -361,8 +432,7 @@ namespace RainMeadow
                 new AnnoncementDialog.ButtonSpec { text = en ? "Close" : "关闭" },
             };
             var dialog = new AnnoncementDialog(pm, en ? "Android update failed" : "安卓更新失败", "",
-                en ? "Download the full package to update this installation."
-                   : "请下载完整安装包更新当前安装。",
+                string.IsNullOrEmpty(deltaFailReason) ? FailureText(deltaFailKind, en) : deltaFailReason,
                 "", buttons, () => { });
             pm.ShowDialog(dialog);
             dialog.Build();

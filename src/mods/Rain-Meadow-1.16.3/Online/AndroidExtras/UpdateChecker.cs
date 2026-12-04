@@ -117,15 +117,29 @@ namespace RainMeadow
                 var staged = Directory.GetFiles(root, "*.new", SearchOption.AllDirectories);
                 foreach (var file in staged)
                 {
+                    // 白名单：只允许“覆盖已存在的文件”，不允许 .new 凭空创建新文件，
+                    // 也不允许触碰隐藏目录（.rainmeadow-delta 有自己的 journal 流程）。
+                    string rel = file.Substring(root.Length).TrimStart('/', '\\');
+                    if (rel.StartsWith(".rainmeadow-delta", StringComparison.OrdinalIgnoreCase))
+                    {
+                        UnityEngine.Debug.LogWarning("[AndroidExtras] skip staged file inside work dir: " + rel);
+                        continue;
+                    }
                     string target = file.Substring(0, file.Length - 4);
                     try
                     {
-                        if (File.Exists(target))
+                        if (Directory.Exists(target) || !File.Exists(target))
                         {
-                            File.Replace(file, target, target + ".bak");
+                            UnityEngine.Debug.LogWarning("[AndroidExtras] skip staged file without existing target: " + rel);
+                            continue;
                         }
-                        else File.Move(file, target);
-                        UnityEngine.Debug.Log("[AndroidExtras] applied: " + target);
+                        if (new FileInfo(file).Length == 0)
+                        {
+                            UnityEngine.Debug.LogWarning("[AndroidExtras] skip empty staged file: " + rel);
+                            continue;
+                        }
+                        File.Replace(file, target, target + ".bak");
+                        UnityEngine.Debug.Log("[AndroidExtras] applied: " + rel);
                     }
                     catch (Exception e)
                     {

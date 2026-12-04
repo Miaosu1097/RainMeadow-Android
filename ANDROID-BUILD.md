@@ -7,8 +7,8 @@
 | 项 | 值 |
 |---|---|
 | 插件 DLL | Rain Meadow.dll |
-| 大小 | 2,280,960 字节 |
-| SHA-256 | 86d881790ecc1e93... |
+| 大小 | 2,284,544 字节 |
+| SHA-256 | 9aa1792557afa431... |
 | 游戏程序集 | 安卓移植版 Managed（Assembly-CSharp = 33ce2b44...） |
 | 编译链 | Mono 4.8-api + Roslyn 5.0.0 + BepInEx 5 |
 
@@ -30,3 +30,17 @@
 
 - 手机端未取到系统崩溃栈，拼矛闪退的直接死因仍靠行为验证。
 - 安卓 1.10 与桌面 1.11.8 有 24 个同签名方法 IL 不同（含 Weapon.HitAnotherThrownWeapon），必须以安卓程序集重新编译。
+
+## test/android-runtime/ 是什么（不会进 DLL）
+
+仓库里的 `test/android-runtime/` 是**离线验证工具**，不参与插件编译，也不会出现在 `Rain Meadow.dll` 里。因此对着 DLL 反查提交覆盖度时，这类提交会显示"缺失"或"需查源码"，属于预期。
+
+| 路径 | 作用 |
+|---|---|
+| `*Probe.cs`（ImeProbe、SpectatorProbe、SpectatorTouchProbe、StickProbe、ParryProbe、MovementProbe、LobbyLimitProbe、ChatTouchProbe、LanCapacityProbe、LanJoinTimeoutProbe、SpectatorLifecycleProbe、ManifestUpdateProbe） | 抽取生产方法或加载插件 DLL，用受控输入复跑单项行为 |
+| `run-probe.sh` / `run-ui-probe.py` / `run-manifest.sh` | 运行上述探针的驱动脚本 |
+| `lan/`、`steam/`、`announcement/` | 本机回环、Steam 离线模拟、公告纹理释放的验证工程 |
+
+对应上游提交：`51a9fc7`（StickProbe 回归）、`c0457f3`（ChatTouchProbe 回归）与 `2789e69`（`tools/rain-meadow/check_source.py` 构建检查）——这三笔只新增检查，不含运行时代码。
+
+另见 `docs/UPDATE-MECHANISM.md`（自更新目录、提交与回滚流程）。
