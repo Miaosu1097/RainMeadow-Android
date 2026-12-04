@@ -5,6 +5,51 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using RainMeadow;
+#if !RAIN_MEADOW_ANDROID
+using System.Reflection;
+using System.Runtime.Serialization;
+
+internal sealed class DesktopJoinResult : LANMatchmakingManager
+{
+    public override void JoinLobby(bool success, string failReason = "") => OnLobbyJoinedEvent(success, failReason);
+
+    static int Main()
+    {
+        // The installed mod's logger uses Unity's clock. Suppress it in this standalone process.
+        var options = typeof(Lobby).Assembly.GetType("RainMeadow.RainMeadow").GetField("rainMeadowOptions");
+        var config = FormatterServices.GetUninitializedObject(options.FieldType);
+        var level = options.FieldType.GetField("CurrentLogLevel");
+        var entry = FormatterServices.GetUninitializedObject(level.FieldType);
+        var value = level.FieldType.GetField("_typedValue", BindingFlags.Instance | BindingFlags.NonPublic);
+        value.SetValue(entry, Enum.ToObject(value.FieldType, 99));
+        level.SetValue(config, entry);
+        options.SetValue(null, config);
+
+        MatchmakingManager.instances[MatchmakingManager.MatchMakingDomain.LAN] = new DesktopJoinResult();
+        string reason = null;
+        MatchmakingManager.OnLobbyJoined += (ok, error) => reason = ok ? null : error;
+        var lobby = (Lobby)FormatterServices.GetUninitializedObject(typeof(Lobby));
+        var host = new OnlinePlayer(null);
+        var request = new RPCEvent { eventId = 39, handler = new RPCManager.RPCDefinition { summary = "enum request" } };
+        lobby.joiningEvent = request.Then(lobby.ResolveEnumCompression);
+        host.OutgoingEvents.Enqueue(request);
+        host.EventAckFromRemote(request.eventId);
+
+        var io = new Serializer(64, true) { IsWriting = true, currPlayer = host };
+        var reply = new GenericResult.Fail(request);
+        io.writer.Write((byte)reply.eventType);
+        reply.CustomSerialize(io);
+        io.stream.Position = 0;
+        io.IsWriting = false;
+        io.IsReading = true;
+        var received = OnlineEvent.NewFromType((OnlineEvent.EventTypeId)io.reader.ReadByte());
+        received.CustomSerialize(io);
+        received.Process();
+        Console.WriteLine($"Desktop resource request cleared: {lobby.joiningEvent == null}; join failure: {reason}");
+        return lobby.joiningEvent == null && reason == "Unable to get enum list." ? 0 : 1;
+    }
+}
+#else
 
 var manager = new LANMatchmakingManager { maxplayercount = 2 };
 var owner = new OnlinePlayer("owner");
@@ -12,12 +57,19 @@ var accepted = new OnlinePlayer("accepted");
 var pending = new OnlinePlayer("pending");
 var next = new OnlinePlayer("next");
 OnlineManager.lobby = new Lobby { isOwner = true, participants = { owner } };
+OnlineManager.mePlayer = owner;
 OnlineManager.players.Add(owner);
 MatchmakingManager.instances[MatchmakingManager.MatchMakingDomain.LAN] = manager;
 
 Request(pending);
 bool reserved = OnlineManager.players.Contains(pending) && !OnlineManager.lobby.participants.Contains(pending);
+OnlineManager.netIO.sent.Clear();
 Request(next);
+var rejection = OnlineManager.netIO.sent;
+bool privateFullReply = rejection.Count == 3 && rejection.All(sent => sent.player == next)
+    && rejection[0].packet is CustomPacket
+    && rejection[1].packet is ModifyPlayerListPacket roster && roster.members.SequenceEqual(new[] { owner })
+    && rejection[2].packet is JoinLobbyPacket { max: 2, count: 2 };
 bool pendingHoldsSeat = !OnlineManager.players.Contains(next);
 OnlineManager.players.Remove(pending);
 OnlineManager.players.Remove(next);
@@ -33,7 +85,8 @@ Request(next);
 bool acceptedHoldsSeat = !OnlineManager.players.Contains(next);
 
 Console.WriteLine($"reserved: {reserved}, pending holds seat: {pendingHoldsSeat}, released seat reusable: {releasedSeatCanBeUsed}, retry stable: {acceptedRetryKeepsSeat}, accepted holds seat: {acceptedHoldsSeat}");
-return reserved && pendingHoldsSeat && releasedSeatCanBeUsed && acceptedRetryKeepsSeat && acceptedHoldsSeat ? 0 : 1;
+Console.WriteLine($"Full lobby reply goes only to the guest and identifies the host: {privateFullReply}");
+return privateFullReply && reserved && pendingHoldsSeat && releasedSeatCanBeUsed && acceptedRetryKeepsSeat && acceptedHoldsSeat ? 0 : 1;
 
 static void Request(OnlinePlayer guest)
 {
@@ -81,7 +134,9 @@ namespace RainMeadow
     public sealed class LANMatchmakingManager : MatchmakingManager
     {
         public int maxplayercount;
-        public void RejectFullLobby(OnlinePlayer guest) { }
+        private const string LobbyFullPacket = "rm-lan-full-v1";
+// source: Online/Matchmaking/LANMatchmakingManager.cs
+// method: RejectFullLobby
         public void SendObservedEndpoint(OnlinePlayer player) { }
         public void AcknoledgeLANPlayer(OnlinePlayer player)
         {
@@ -100,6 +155,7 @@ namespace RainMeadow
 
     public static class OnlineManager
     {
+        public static OnlinePlayer mePlayer;
         public static Lobby? lobby;
         public static readonly List<OnlinePlayer> players = new();
         public static readonly NetIO netIO = new();
@@ -112,9 +168,21 @@ namespace RainMeadow
         public void SendP2P(OnlinePlayer player, object packet, SendType mode) => sent.Add((player, packet));
     }
 
+    public sealed class CustomPacket { public CustomPacket(string key, byte[] data, ushort length) { } }
+    public sealed class ModifyPlayerListPacket
+    {
+        public enum Operation { Add }
+        public readonly OnlinePlayer[] members;
+        public ModifyPlayerListPacket(Operation op, OnlinePlayer[] players) => members = players;
+    }
     public sealed class JoinLobbyPacket
     {
-        public JoinLobbyPacket(int max, string name, bool password, string mode, int players, params string[] mods) { }
+        public readonly int max, count;
+        public JoinLobbyPacket(int max, string name, bool password, string mode, int count, params string[] mods)
+        {
+            this.max = max;
+            this.count = count;
+        }
     }
     public static class RainMeadow
     {
@@ -129,3 +197,5 @@ namespace RainMeadow
         public static string ModArrayToString(string[] entries) => string.Join(",", entries);
     }
 }
+
+#endif
