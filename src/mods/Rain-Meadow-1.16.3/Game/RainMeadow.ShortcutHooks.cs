@@ -12,7 +12,6 @@ namespace RainMeadow
     {
         // 联机时通过 RPC 重复真实体化的次数（原版会为每次打一条 Error 栈，造成日志洪泛）
         internal static int RoomAddObjectDupSkips;
-        private static int SpitOutGuard;
         private void ShortcutHooks()
         {
             On.Room.AddObject += RoomOnAddObject; // Prevent adding item to update list twice
@@ -346,20 +345,7 @@ namespace RainMeadow
         private void Creature_SpitOutOfShortCut(On.Creature.orig_SpitOutOfShortCut orig, Creature self, IntVector2 pos, Room newRoom, bool spitOutAllSticks) 
         {
           
-            // 安卓加固（A）：原版 Player.SpitOutOfShortCut 在实体/房间尚未就绪时会抛空引用，
-            // 直接闪退。这里兜住，保证进程不崩（这一个玩家这一次不弹出门，下一帧会重试）。
-            try
-            {
-                orig(self, pos, newRoom, spitOutAllSticks);
-            }
-            catch (Exception e)
-            {
-                if (SpitOutGuard++ < 20)
-                    Error($"[AndroidExtras] SpitOutOfShortCut failed (guarded #{SpitOutGuard}) "
-                        + $"creature={self?.GetType().Name} id={self?.abstractCreature?.ID} "
-                        + $"roomNull={newRoom == null} selfRoomNull={self?.room == null} : {e.GetType().Name}");
-                return;
-            }
+            orig(self, pos, newRoom, spitOutAllSticks);
             if (OnlineManager.lobby == null) {
                 return;
             }
