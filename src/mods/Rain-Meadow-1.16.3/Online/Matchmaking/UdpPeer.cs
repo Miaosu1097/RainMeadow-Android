@@ -838,7 +838,7 @@ namespace RainMeadow
 
         public byte[]? Recieve(out EndPoint? sender) => Recieve(out sender, true);
 
-        internal byte[]? Recieve(out EndPoint? sender, bool acceptNewConversations) {
+        internal byte[]? Recieve(out EndPoint? sender, bool acceptNewConversations, IPEndPoint? pendingHost = null) {
             sender = null;
 
             if (socket.Available != 0) {
@@ -868,7 +868,8 @@ namespace RainMeadow
 
                         if (type == PacketType.Reliable) {
                             bool begin_conversation = reader.ReadBoolean();
-                            if (begin_conversation && peer == null && acceptNewConversations) {
+                            if (begin_conversation && peer == null &&
+                                (acceptNewConversations || (pendingHost != null && CompareIPEndpoints(ipsender, pendingHost)))) {
                                 peer = GetRemotePeer(ipsender, true);
                             }
                         }

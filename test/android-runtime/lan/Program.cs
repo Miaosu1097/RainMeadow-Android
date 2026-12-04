@@ -15,7 +15,7 @@ return args.Length == 1 ? args[0] switch
     "settings" => TimerSettings(),
     "address" => Address(),
     "canceled" => Canceled(),
-    "prejoin" => PendingJoin(),
+    "prejoin" => PendingJoin(false) && PendingJoin(true) ? 0 : 1,
     _ => 2
 } : 2;
 
@@ -53,26 +53,44 @@ static int Canceled()
     return !recreated && hostExpired ? 0 : 1;
 }
 
-static int PendingJoin()
+static bool PendingJoin(bool expireBeforeReply)
 {
     using var guest = new UDPPeerManager();
     using var host = new UDPPeerManager();
+    var hostEndpoint = Loopback(host);
     var traffic = new List<byte>();
-    guest.Send(new byte[] { 1 }, Loopback(host), begin_conversation: true);
+    guest.Send(new byte[] { 1 }, hostEndpoint, begin_conversation: true);
     ReadNext(host, traffic);
+    ReadNext(guest, traffic, false); // ACK of the join request
     host.Send(new byte[] { 2 }, Loopback(guest));
-    ReadNext(guest, traffic, false);
-    ReadNext(guest, traffic, false);
-    Console.WriteLine($"known pending host join payloads: {string.Join(",", traffic)}");
-    if (traffic is not [1, 2]) return 1;
+    if (expireBeforeReply)
+    {
+        if (!guest.socket.Poll(1000000, SelectMode.SelectRead)) return false;
+        guest.socket.Receive(new byte[64]); // Lose the first reply.
+        var options = RainMeadow.RainMeadow.rainMeadowOptions;
+        guest.GetRemotePeer(hostEndpoint)!.TicksSinceLastIncomingPacket = (ulong)options.UdpTimeout.Value;
+        guest.Update();
+        if (guest.GetRemotePeer(hostEndpoint) != null) return false;
+
+        using var otherHost = new UDPPeerManager();
+        otherHost.Send(new byte[] { 9 }, Loopback(guest), begin_conversation: true);
+        ReadNext(guest, traffic, false, hostEndpoint);
+        if (guest.GetRemotePeer(Loopback(otherHost)) != null) return false;
+
+        host.GetRemotePeer(Loopback(guest))!.OutgoingPacketAcummulator = (ulong)options.UdpHeartbeat.Value;
+        host.Update();
+    }
+    ReadNext(guest, traffic, false, hostEndpoint);
+    Console.WriteLine($"pending join after expiry={expireBeforeReply}: {string.Join(",", traffic)}");
+    if (traffic is not [1, 2]) return false;
 
     // A full lobby replied but did not add the guest to its roster.
     ReadNext(host);
     guest.ForgetAllPeers();
-    guest.Send(new byte[] { 3 }, Loopback(host), begin_conversation: true);
+    guest.Send(new byte[] { 3 }, hostEndpoint, begin_conversation: true);
     ReadNext(host, traffic);
     Console.WriteLine($"immediate retry delivered: {traffic is [1, 2, 3]}");
-    return traffic is [1, 2, 3] ? 0 : 1;
+    return traffic is [1, 2, 3];
 }
 
 static int Address()
@@ -216,11 +234,11 @@ static int Heartbeat()
 
 static IPEndPoint Loopback(UDPPeerManager manager) => new(IPAddress.Loopback, manager.port);
 
-static void ReadNext(UDPPeerManager peer, List<byte>? delivered = null, bool acceptNew = true)
+static void ReadNext(UDPPeerManager peer, List<byte>? delivered = null, bool acceptNew = true, IPEndPoint? pendingHost = null)
 {
     if (!peer.socket.Poll(1000000, SelectMode.SelectRead))
         throw new InvalidOperationException("Timed out awaiting local datagram.");
-    var data = peer.Recieve(out _, acceptNew);
+    var data = peer.Recieve(out _, acceptNew, pendingHost);
     if (data is [byte value])
         delivered?.Add(value);
 }

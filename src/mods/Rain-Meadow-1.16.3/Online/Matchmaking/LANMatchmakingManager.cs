@@ -451,6 +451,8 @@ namespace RainMeadow
         /// <inheritdoc/>
         public override void LeaveLobby()
         {
+            if (OnlineManager.currentlyJoiningLobby is LANLobbyInfo)
+                OnlineManager.currentlyJoiningLobby = null;
             localEndpointAsSeenByHost = null;
             initialRosterHasLocalPlayer = false;
             OnLobbyLeavingEvent();
