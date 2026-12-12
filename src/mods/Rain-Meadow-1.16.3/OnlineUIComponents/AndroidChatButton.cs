@@ -5,8 +5,20 @@ namespace RainMeadow;
 
 internal sealed class AndroidChatButton : MonoBehaviour
 {
-    // F8：隐藏 / 显示聊天按钮（外接键盘用户）
-    private const KeyCode ToggleKey = KeyCode.F8;
+    // 隐藏 / 显示聊天按钮的热键：改为配置项（默认 F8，可在「PE 设置」里重绑）
+    private static KeyCode ToggleKey
+    {
+        get
+        {
+            try
+            {
+                var opt = RainMeadow.rainMeadowOptions;
+                if (opt != null) return opt.ChatButtonToggleKey.Value;
+            }
+            catch { }
+            return KeyCode.F8;
+        }
+    }
 
     // null = 跟随默认（检测到外接键盘则默认隐藏）；true/false = 用户明确选择
     private static bool? userOverride;
@@ -39,14 +51,83 @@ internal sealed class AndroidChatButton : MonoBehaviour
         }
     }
 
+    private static float ScalePct
+    {
+        get
+        {
+            try
+            {
+                var opt = RainMeadow.rainMeadowOptions;
+                if (opt != null) return Mathf.Clamp(opt.ChatButtonScalePct.Value, 20, 250) / 100f;
+            }
+            catch { }
+            return 1f;
+        }
+    }
+
+    private static float AlphaPct
+    {
+        get
+        {
+            try
+            {
+                var opt = RainMeadow.rainMeadowOptions;
+                if (opt != null) return Mathf.Clamp(opt.ChatButtonAlphaPct.Value, 0, 100) / 100f;
+            }
+            catch { }
+            return 1f;
+        }
+    }
+
+    /// <summary>水平位置（0~100，50 = 居中）</summary>
+    private static float XPct
+    {
+        get
+        {
+            try
+            {
+                var opt = RainMeadow.rainMeadowOptions;
+                if (opt != null) return Mathf.Clamp(opt.ChatButtonXPct.Value, 0, 100) / 100f;
+            }
+            catch { }
+            return 0.5f;
+        }
+    }
+
+    /// <summary>垂直位置（0~100，0 = 屏幕最下方）</summary>
+    private static float YPct
+    {
+        get
+        {
+            try
+            {
+                var opt = RainMeadow.rainMeadowOptions;
+                if (opt != null) return Mathf.Clamp(opt.ChatButtonYPct.Value, 0, 100) / 100f;
+            }
+            catch { }
+            return 0f;
+        }
+    }
+
     private static Rect Bounds
     {
         get
         {
             Rect area = Screen.safeArea;
-            float height = area.height * 0.055f;
+            float height = Mathf.Max(8f, area.height * 0.055f * ScalePct);
             float width = height * 2.6f;
-            return new Rect(area.center.x - width / 2, Screen.height - area.yMin - height * 1.35f, width, height);
+
+            // X：按钮中心在安全区内按百分比摆放（0=左、50=居中、100=右）
+            float cx = area.xMin + area.width * XPct;
+            // 但要让按钮整体留在屏幕内
+            cx = Mathf.Clamp(cx, area.xMin + width / 2f, area.xMax - width / 2f);
+            float x = cx - width / 2f;
+
+            // Y：0 = 贴着安全区底边，100 = 贴顶边
+            float travel = Mathf.Max(0f, area.height - height);
+            float yFromBottom = travel * YPct;
+            float y = Screen.height - area.yMin - height - yFromBottom;
+            return new Rect(x, y, width, height);
         }
     }
 
@@ -56,7 +137,11 @@ internal sealed class AndroidChatButton : MonoBehaviour
         Rect bounds = Bounds;
         style ??= new GUIStyle(GUI.skin.button);
         style.fontSize = Mathf.Max(12, Mathf.RoundToInt(bounds.height * 0.38f));
+        // 透明度（0 = 完全透明但保留点击区域）
+        Color old = GUI.color;
+        GUI.color = new Color(1f, 1f, 1f, AlphaPct);
         GUI.Label(bounds, label, style);
+        GUI.color = old;
     }
 
     private void OnApplicationPause(bool paused)
