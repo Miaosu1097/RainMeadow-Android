@@ -17,6 +17,10 @@ public class LobbySelectMenu : SmartMenu
 {
     public LobbySelectMetadataPanel metadataPanel;
     public ProperlyAlignedMenuLabel statisticsLabel;
+    /// <summary>左下角"当前手机雨甸版本号：X.X.X"（硬编码在 DLL 里，随包变化）。</summary>
+    public ProperlyAlignedMenuLabel peVersionLabel;
+    /// <summary>左下角最上面一行：游玩时长。</summary>
+    public ProperlyAlignedMenuLabel playtimeLabel;
     public LobbyCardSelector lobbyCardSelector;
     public SimplerButton joinButton;
     private readonly SimplerButton createButton;
@@ -90,6 +94,32 @@ public class LobbySelectMenu : SmartMenu
         );
         creditsButton.OnClick += (btn) =>
             manager.RequestMainProcessSwitch(RainMeadow.Ext_ProcessID.MeadowCredits);
+        // ── 反馈 bug ──
+        // 位置紧贴"制作人员"右侧（200 + 110 + 10 = 320），尺寸与之一致。
+        SimplerButton feedbackButton = new(
+            this,
+            mainPage,
+            AndroidTranslations.IsChineseNow() ? "反馈 bug" : "Feedback",
+            new Vector2(320, 660),
+            new Vector2(110, 30),
+            AndroidTranslations.IsChineseNow()
+                ? "把雨甸PE独有的问题反馈给我们"
+                : "Report mobile-only Rain Meadow bugs to us"
+        );
+        feedbackButton.OnClick += (btn) => AndroidFeedback.Report(this, mainPage);
+        // ── 公告 ──
+        // 紧贴"返回"(200,50 / 110×30) 右侧，无视已读/永久忽略，重新拉取并强制弹出最新公告。
+        SimplerButton noticeButton = new(
+            this,
+            mainPage,
+            AndroidTranslations.IsChineseNow() ? "公告" : "Notice",
+            new Vector2(320, 50),
+            new Vector2(110, 30),
+            AndroidTranslations.IsChineseNow()
+                ? "重新查看最新公告"
+                : "View the latest announcement again"
+        );
+        noticeButton.OnClick += (btn) => UpdateChecker.ForceShowNotice(this);
 
         statisticsLabel = new ProperlyAlignedMenuLabel(
             this,
@@ -98,6 +128,19 @@ public class LobbySelectMenu : SmartMenu
             new Vector2(
                 (1366f - manager.rainWorld.screenSize.x) / 2f + 5f,
                 manager.rainWorld.screenSize.y - 768f + 20f
+            ),
+            Vector2.zero,
+            false
+        );
+        // 左下角第二行：当前手机雨甸版本号（源码常量，跟 DLL 走，便于排查"对面是哪一版"）
+        peVersionLabel = new ProperlyAlignedMenuLabel(
+            this,
+            mainPage,
+            (AndroidTranslations.IsChineseNow() ? "当前雨甸PE版本号：" : "Rain Meadow PE build: ")
+                + AndroidBuildInfo.PeVersion,
+            new Vector2(
+                (1366f - manager.rainWorld.screenSize.x) / 2f + 5f,
+                manager.rainWorld.screenSize.y - 768f + 40f
             ),
             Vector2.zero,
             false
@@ -115,6 +158,20 @@ public class LobbySelectMenu : SmartMenu
             false
         );
 
+        // 左下角最上面一行：游玩时长（雨甸加载后累计，持久化保存）
+        // 用菜单自带的 Translate（走游戏翻译器 → 语言文件），这样任何语言都能正确显示；
+        // 之前用 AndroidTranslations.T 只在"中文字典"里查，其他语言/字典没收录时会退回英文 key。
+        playtimeLabel = new ProperlyAlignedMenuLabel(
+            this,
+            mainPage,
+            Translate("Playtime:") + " " + PlaytimeTracker.FormattedHours,
+            new Vector2(
+                (1366f - manager.rainWorld.screenSize.x) / 2f + 5f,
+                manager.rainWorld.screenSize.y - 768f + 60f
+            ),
+            Vector2.zero,
+            false
+        );
         lobbyCardSelector = new LobbyCardSelector(this, mainPage, new Vector2(225, 105));
         lobbyCardSelector.RefreshLobbies += RefreshLobbyList;
         lobbyCardSelector.OnLobbyCardsUpdated += () =>
@@ -140,7 +197,15 @@ public class LobbySelectMenu : SmartMenu
         );
         joinButton.buttonBehav.greyedOut = true;
         // button can't be clicked if SelectedLobby is null (see Update())
-        joinButton.OnClick += (btn) => JoinLobbyChecks(lobbyCardSelector.SelectedLobby!);
+        joinButton.OnClick += (btn) =>
+        {
+            if (UpdateChecker.MandatoryUpdatePending())
+            {
+                UpdateChecker.ShowMandatoryBlockDialog(this);
+                return;
+            }
+            JoinLobbyChecks(lobbyCardSelector.SelectedLobby!);
+        };
 
         createButton = new(
             this,
@@ -152,6 +217,11 @@ public class LobbySelectMenu : SmartMenu
         );
         createButton.OnClick += (btn) =>
         {
+            if (UpdateChecker.MandatoryUpdatePending())
+            {
+                UpdateChecker.ShowMandatoryBlockDialog(this);
+                return;
+            }
 #if MEADOW_STEAM_PROBE
             if (networkPanel.IsManagedSteamSelected)
             {
@@ -215,6 +285,10 @@ public class LobbySelectMenu : SmartMenu
 
         mainPage.subObjects.AddRange([
             creditsButton,
+            feedbackButton,
+            noticeButton,
+            playtimeLabel,
+            peVersionLabel,
             statisticsLabel,
             versionLabel,
             joinButton,
