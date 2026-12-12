@@ -148,37 +148,66 @@ namespace RainMeadow
             host.StartCoroutine(DownloadManifestTargets(root));
         }
 
-        private static DialogNotify? manifestNotice;
+        private static AndroidCancelDialog? manifestDialog;
         private static string manifestNoticeText = "";
+        // 用户在"取消更新"上点了按：下载循环会尽快退出，并把已下载的暂存文件全部删掉
+        private static volatile bool manifestCancel;
+        private static UnityWebRequest? manifestRequest;
 
         private static void ShowManifestProgress(string text)
         {
             try
             {
                 if (host?.processManager == null) return;
-                if (text == manifestNoticeText) return;
-                manifestNoticeText = text;
-                var pm = host.processManager;
-                if (manifestNotice != null)
+
+                // 已经开着等待窗：只更新标题，绝不重建（旧实现每次百分比都重建弹窗）
+                if (manifestDialog != null)
                 {
-                    try { pm.StopSideProcess(manifestNotice); } catch { }
-                    manifestNotice = null;
+                    if (text != manifestNoticeText)
+                    {
+                        manifestNoticeText = text;
+                        manifestDialog.SetCaption(text);
+                    }
+                    return;
                 }
-                manifestNotice = new DialogNotify(text, new Vector2(700f, 260f), pm, () => { });
-                pm.ShowDialog(manifestNotice);
+
+                var menu = host.processManager.currentMainLoop as Menu.Menu;
+                if (menu == null) return;
+
+                manifestNoticeText = text;
+                manifestDialog = new AndroidCancelDialog(menu, text,
+                    PreferEnglish() ? "Cancel update" : "取消更新",
+                    CancelManifestDownload,
+                    allowCancel: !noticeForced);
+                host.processManager.ShowDialog(manifestDialog);
             }
-            catch { }
+            catch (Exception e)
+            {
+                UnityEngine.Debug.LogWarning("[AndroidExtras] progress dialog: " + e.Message);
+            }
+        }
+
+        /// <summary>"取消更新"被点击：标记取消 + 立刻中断当前请求。文件清理由协程 finally 负责。</summary>
+        private static void CancelManifestDownload()
+        {
+            manifestCancel = true;
+            try { manifestRequest?.Abort(); } catch { }
+            UnityEngine.Debug.Log("[AndroidExtras] update cancelled by user");
         }
 
         private static void CloseManifestProgress()
         {
             try
             {
-                if (manifestNotice != null && host?.processManager != null)
-                    host.processManager.StopSideProcess(manifestNotice);
+                var dialog = manifestDialog;
+                manifestDialog = null;
+                if (dialog != null && host?.processManager != null)
+                    host.processManager.StopSideProcess(dialog);
             }
-            catch { }
-            manifestNotice = null;
+            catch (Exception e)
+            {
+                UnityEngine.Debug.LogWarning("[AndroidExtras] close progress dialog: " + e.Message);
+            }
             manifestNoticeText = "";
         }
 
@@ -187,12 +216,14 @@ namespace RainMeadow
             bool en = PreferEnglish();
             ManifestFileUpdate? update = null;
             string? failure = null;
+            // 本次下载会话的取消状态
+            manifestCancel = false;
+            manifestRequest = null;
             try
             {
                 try { update = new ManifestFileUpdate(root); }
                 catch (Exception error) { failure = error.Message; }
-
-                for (int i = 0; failure == null && i < noticeTargets.Count; i++)
+                for (int i = 0; failure == null && !manifestCancel && i < noticeTargets.Count; i++)
                 {
                     var spec = noticeTargets[i];
                     string url = string.IsNullOrWhiteSpace(spec.url) ? noticeDownloadUrl : spec.url;
@@ -205,27 +236,35 @@ namespace RainMeadow
                             new DownloadHandlerFile(path) { removeFileOnAbort = true }, null);
                         request.timeout = 180;
                         operation = request.SendWebRequest();
+                        manifestRequest = request;
                     }
                     catch (Exception error) { failure = error.Message; }
-
                     using (request)
                     {
                         if (failure != null) break;
                         while (!operation!.isDone)
                         {
+                            // 用户点了"取消更新"：立刻中断
+                            if (manifestCancel)
+                            {
+                                try { request!.Abort(); } catch { }
+                                break;
+                            }
                             int pct = Mathf.RoundToInt(100f * (i + Mathf.Clamp01(request!.downloadProgress)) / noticeTargets.Count);
                             ShowManifestProgress(en ? $"Downloading update {pct}%" : $"正在下载更新 {pct}%");
                             yield return null;
                         }
+                        if (manifestCancel) break;
                         if (request!.result != UnityWebRequest.Result.Success)
                         {
                             failure = spec.path + ": " + request.result;
                             break;
                         }
                     }
+                    manifestRequest = null;
                 }
 
-                if (failure == null)
+                if (!manifestCancel && failure == null)
                 {
                     // The worker owns the journal even if Unity disposes this coroutine.
                     var downloaded = update!;
@@ -247,6 +286,16 @@ namespace RainMeadow
                 try { update?.Dispose(); }
                 catch (Exception error) { UnityEngine.Debug.LogWarning("[AndroidExtras] cleanup: " + error.Message); }
             }
+// 用户取消：暂存文件已被 update.Dispose()（DeltaPackage.Discard）清掉，
+            // 不弹失败框、不弹重启框；重启后仍会因为版本旧而再次看到公告。
+            if (manifestCancel)
+            {
+                manifestCancel = false;
+                manifestRequest = null;
+                deltaPreparing = false;
+                UnityEngine.Debug.Log("[AndroidExtras] update cancelled; staged files removed");
+                yield break;
+            }
 
             if (failure != null)
             {
@@ -254,9 +303,29 @@ namespace RainMeadow
                 deltaFailReason = FailureText(deltaFailKind, en);
                 UnityEngine.Debug.LogError("[AndroidExtras] manifest update failed (" + deltaFailKind + "): " + failure);
                 if (host?.processManager != null)
-                    host.processManager.ShowDialog(new DialogNotify(
-                        deltaFailReason,
-                        new Vector2(700f, 260f), host.processManager, () => { }));
+                {
+                    if (noticeForced)
+                    {
+                        // 强制更新：失败后回到公告，让玩家再次点"强制更新"重试（不能就这样跳过）
+                        string again = en
+                            ? "This update is mandatory. Please check your network and tap the update button again."
+                            : "这是强制更新，请检查网络后重新点击“强制更新”重试。";
+                        host.processManager.ShowDialog(new DialogNotify(
+                            deltaFailReason + "\n" + again,
+                            new Vector2(720f, 320f), host.processManager,
+                            () =>
+                            {
+                                contentDialogShown = false;
+                                if (host != null) ShowContent(host);
+                            }));
+                    }
+                    else
+                    {
+                        host.processManager.ShowDialog(new DialogNotify(
+                            deltaFailReason,
+                            new Vector2(700f, 260f), host.processManager, () => { }));
+                    }
+                }
                 yield break;
             }
 
