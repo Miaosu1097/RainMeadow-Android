@@ -3,7 +3,6 @@
 | 用途 | 文档 |
 |:--|:--|
 | 安装游戏模组 | [主 README · 快速开始](../README.md#快速开始) |
-| 房主屏蔽移植端 | [broadcast.md · 反制对接](broadcast.md#反制模组对接) |
 | 本地编译和移植到新版本 | [ci.md · 本地构建](ci.md#本地构建和游戏更新) |
 | 将构建产物发到 GitHub | [ci.md · GitHub Release](ci.md#github-release) |
 | 管理游戏内公告 | [update.md · 发布流程](update.md#发布流程) |
