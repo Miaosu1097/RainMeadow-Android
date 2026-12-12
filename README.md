@@ -4,9 +4,9 @@
 # Rain Meadow PE · Android
 **把电脑端的「雨甸」联机模组搬到手机上 —— 和电脑玩家同房游戏。**
 
-<a href="../../releases/latest"><img src="https://img.shields.io/badge/下载-Download%20ZIP-7A5CC7?style=for-the-badge&logo=android&logoColor=white&labelColor=2b2633" alt="Download"></a>
-<img src="https://img.shields.io/badge/雨甸版本-0.1.16.3-7A5CC7?style=for-the-badge&labelColor=2b2633" alt="Rain Meadow 0.1.16.3">
-<img src="https://img.shields.io/badge/PE版本-2.0.27-7A5CC7?style=for-the-badge&labelColor=2b2633" alt="PE build">
+<a href="../../releases/latest"><img src="https://img.shields.io/badge/下载-Download%20ZIP-78EAFF?style=for-the-badge&logo=android&logoColor=white&labelColor=2b2633" alt="Download"></a>
+<img src="https://img.shields.io/badge/雨甸版本-0.1.16.3-78EAFF?style=for-the-badge&labelColor=2b2633" alt="Rain Meadow 0.1.16.3">
+<img src="https://img.shields.io/badge/PE版本-2.0.27-78EAFF?style=for-the-badge&labelColor=2b2633" alt="PE build">
 <img src="https://img.shields.io/badge/需要-Steam%20账号-1b1722?style=for-the-badge&labelColor=2b2633" alt="Steam required">
 <img src="https://img.shields.io/badge/许可-MIT-1b1722?style=for-the-badge&labelColor=2b2633" alt="MIT">
 
@@ -31,24 +31,24 @@
 <td align="center" width="50%"><img src="docs/media/preview2.jpg" alt="房间列表"></td>
 </tr>
 <tr>
-<td align="center"><b>牧原大厅</b></td>
-<td align="center"><b>房间列表与状态栏</b></td>
+<td align="center"><b>雨甸PE大厅</b></td>
+<td align="center"><b>登录界面</b></td>
 </tr>
 <tr>
 <td align="center"><img src="docs/media/preview3.jpg" alt="竞技场"></td>
 <td align="center"><img src="docs/media/preview4.jpg" alt="设置"></td>
 </tr>
 <tr>
-<td align="center"><b>竞技场联机</b></td>
-<td align="center"><b>模组配置面板</b></td>
+<td align="center"><b>公告和自动更新</b></td>
+<td align="center"><b>PE 制作名单</b></td>
 </tr>
 <tr>
 <td align="center"><img src="docs/media/preview5.jpg" alt="聊天"></td>
 <td align="center"><img src="docs/media/preview6.jpg" alt="公告"></td>
 </tr>
 <tr>
-<td align="center"><b>游戏内聊天</b></td>
-<td align="center"><b>公告与更新</b></td>
+<td align="center"><b>PE 独有配置项</b></td>
+<td align="center"><b>模组面板预览</b></td>
 </tr>
 </table>
 
@@ -62,8 +62,8 @@
 <b>📥 下载安装包</b><br>
 <sub>Releases 里最新的 <code>RainMeadow-android.zip</code>（附带 SHA256 校验文件）</sub>
 </td>
-<td bgcolor="#7A5CC7" align="center">
-<a href="../../releases/latest"><b>前往 Releases →</b></a>
+<td bgcolor="#78EAFF" align="center">
+<a href="../../releases/latest"><b><font color="#08303A">前往 Releases →</font></b></a>
 </td>
 </tr>
 </table>
@@ -74,8 +74,8 @@
 <b>📖 图文教程</b><br>
 <sub>从下载到进房，一步步写在本页下方「安装教程」</sub>
 </td>
-<td bgcolor="#3F8F6B" align="center">
-<a href="#-安装教程"><b>查看教程 →</b></a>
+<td bgcolor="#4FC3D9" align="center">
+<a href="#-安装教程"><b><font color="#06323B">查看教程 →</font></b></a>
 </td>
 </tr>
 </table>
@@ -86,8 +86,8 @@
 <b>🧩 前置移植版</b><br>
 <sub>本模组必须在 <b>RainWorldAndroid</b> 上运行，去原作者仓库</sub>
 </td>
-<td bgcolor="#C2703A" align="center">
-<a href="https://github.com/BelmanteGu/RainWorldAndroid"><b>RainWorldAndroid →</b></a>
+<td bgcolor="#2E8FA8" align="center">
+<a href="https://github.com/BelmanteGu/RainWorldAndroid"><b><font color="#062E36">RainWorldAndroid →</font></b></a>
 </td>
 </tr>
 </table>
@@ -96,10 +96,11 @@
 <tr>
 <td bgcolor="#1b1722" width="62%">
 <b>🐞 反馈问题</b><br>
-<sub>崩溃、卡死、翻译错误都可以反馈，请带上日志</sub>
+<sub>崩溃、卡死、翻译错误都可以反馈，请尽量带上日志文件</sub>
 </td>
-<td bgcolor="#8A3F5E" align="center">
-<a href="../../issues"><b>提交 Issue →</b></a>
+<td bgcolor="#1E6B80" align="center">
+<a href="mailto:mc109727981@163.com"><b><font color="#EAFBFF">发送邮件 →</font></b></a><br>
+<sub><font color="#CFF4FF">mc109727981@163.com</font></sub>
 </td>
 </tr>
 </table>
@@ -202,55 +203,11 @@ Android/data/io.github.belmantegu.rainworld/files/StreamingAssets/mods/
 
 ---
 
-## 🛠️ 给开发者
-
-<details>
-<summary><b>构建与源码结构</b></summary>
-
-```sh
-# 依赖：游戏程序集放在 libs/game/<版本>/Managed/
-sh tools/rain-meadow/ci.sh verify 1.10
-```
-
-```
-src/mods/Rain-Meadow-1.16.3/   上游雨甸快照 + 安卓改动（Online/AndroidExtras 为 PE 部分）
-src/mods/Android-IME/          安卓输入法桥接
-tools/rain-meadow/             构建、打包、IL 校验
-docs/                          文档
-test/                          更新机制测试资产
-version.json                   公告与更新数据源
-```
-</details>
-
-<details>
-<summary><b>Steam 登录是怎么做的</b></summary>
-
-移植版使用 SteamKit2 登录，通过原生库 `libsteamnetworkingsockets.so` 处理联机传输：
-
-- `Online/Steam/AndroidSteamTransport.cs` — P/Invoke 封装
-- `Online/Steam/AndroidSteamNativeLoader.cs` — 原生库加载
-
-原生库与托管依赖位于 `plugins/steam-probe/`，**运行时必需，不能删除**。
-</details>
-
-<details>
-<summary><b>IL 级构建校验</b></summary>
-
-Harmony / MonoMod 补丁依赖 IL 结构，游戏一更新就可能锚不住。`tools/rain-meadow/il/` 提供：
-
-- 受保护方法审查（`Audit.cs`）
-- 定向 + 启动 + hook 链 IL 回放（`Replay.cs`）
-- 每版本方法指纹基线（`baselines/<版本>.tsv`）
-</details>
-
----
-
 ## 📄 文档
 
 | 文档 | 内容 |
 |---|---|
 | [docs/README.md](docs/README.md) | 文档导航与仓库地图 |
-| [docs/ci.md](docs/ci.md) | 构建链路、CI、Release 发布 |
 | [docs/update.md](docs/update.md) | 公告、version.json 字段、自更新机制 |
 
 ---
@@ -296,6 +253,37 @@ Harmony / MonoMod 补丁依赖 IL 结构，游戏一更新就可能锚不住。`
 
 ---
 
+## 📸 Screenshots
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/media/preview1.jpg" alt="Rain Meadow PE lobby"></td>
+<td align="center" width="50%"><img src="docs/media/preview2.jpg" alt="Sign-in screen"></td>
+</tr>
+<tr>
+<td align="center"><b>Rain Meadow PE lobby</b></td>
+<td align="center"><b>Steam sign-in screen</b></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/preview3.jpg" alt="Announcements and auto-update"></td>
+<td align="center"><img src="docs/media/preview4.jpg" alt="PE credits page"></td>
+</tr>
+<tr>
+<td align="center"><b>Announcements &amp; auto-update</b></td>
+<td align="center"><b>PE credits page</b></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/preview5.jpg" alt="PE-exclusive settings"></td>
+<td align="center"><img src="docs/media/preview6.jpg" alt="Mod options panel"></td>
+</tr>
+<tr>
+<td align="center"><b>PE-exclusive settings</b></td>
+<td align="center"><b>Mod options panel</b></td>
+</tr>
+</table>
+
+---
+
 ## 📖 Installation
 
 ### ① Download
@@ -337,6 +325,8 @@ Android/data/io.github.belmantegu.rainworld/files/StreamingAssets/mods/
 | LAN | Direct connect / LAN tab with the host's IP |
 | Invite | Use the in-lobby invite or share the lobby code |
 
+> 🐞 Feedback: e-mail **mc109727981@163.com** with your log files if you hit a crash or a wrong translation.
+
 ### ⑥ Update
 
 Use the **announcement** button to auto-update, or download a new zip and overwrite the `RainMeadow-android` folder. **Keep `BepInEx/config`** — your settings and playtime are stored there.
@@ -354,19 +344,6 @@ Use the **announcement** button to auto-update, or download a new zip and overwr
 | Chat button size | 0.2 – 2.5× | 1.0 |
 | Chat button opacity | 0 – 100 | 100 |
 | Chat button toggle key | Key that hides/shows the button | F8 |
-
----
-
-## 🛠️ Developers
-
-```sh
-# Put game assemblies under libs/game/<version>/Managed/
-sh tools/rain-meadow/ci.sh verify 1.10
-```
-
-Steam sign-in uses SteamKit2 with the native `libsteamnetworkingsockets.so`; the managed/native dependencies live in `plugins/steam-probe/` and **must not be removed**.
-
-See [docs/README.md](docs/README.md) for the repo map, [docs/ci.md](docs/ci.md) for the build pipeline (including IL auditing) and [docs/update.md](docs/update.md) for the announcement/update format.
 
 ---
 
