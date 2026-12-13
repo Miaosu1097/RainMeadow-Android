@@ -1,4 +1,3 @@
-<div align="center">
 <img src="docs/media/cover.png" width="820" alt="Rain Meadow PE">
 
 # Rain Meadow PE · Android
@@ -10,8 +9,7 @@
 <img src="https://img.shields.io/badge/需要-Steam%20账号-1b1722?style=for-the-badge&labelColor=2b2633" alt="Steam required">
 <img src="https://img.shields.io/badge/许可-MIT-1b1722?style=for-the-badge&labelColor=2b2633" alt="MIT">
 
-[**中文**](#-中文) · [English](#-english)
-</div>
+[**中文**](#-中文) · [English](README.en.md#-english)
 
 ---
 
@@ -134,7 +132,7 @@
 | **设备** | Android 7.0+ ARM64，建议 4GB 内存以上 |
 | **游戏** | 正版雨世界（Steam PC 版）+ [RainWorldAndroid](https://github.com/BelmanteGu/RainWorldAndroid) 移植版 |
 | **账号** | **Steam 账号**（联机必需，手机上直接登录） |
-| **存储** | 模组约 30MB，另需预留更新缓存空间 |
+| **存储** | 模组约 100MB，另需预留更新缓存空间 |
 | **网络** | 能访问 Steam 与 GitHub；网络受限时公告会走备用源 |
 
 ---
@@ -152,7 +150,7 @@
 
 解压到游戏自己的 `mods` 目录，最终结构必须是这样（**`modinfo.json` 与 `plugins` 必须直接位于 `RainMeadow-android` 里**）：
 
-```
+```text
 Android/data/io.github.belmantegu.rainworld/files/StreamingAssets/mods/
 └── RainMeadow-android/
     ├── modinfo.json
@@ -224,145 +222,3 @@ Android/data/io.github.belmantegu.rainworld/files/StreamingAssets/mods/
 - 本仓库的原创部分（安卓适配、`tools/`、`Android-IME`）采用 [MIT](LICENSE)。
 
 **雨甸 PE 致敬名单**：主移植/制作 mistake568 · 后续制作与维护 Miaosu1097 · 公告绘制与美术 PP4wuzz、ZZZS · 巴西葡萄牙语 huntersyrdem、PP4wuzz · 西班牙语 PP4wuzz · 中文 mistake568、Miaosu1097
-
----
-
-<div align="center">
-
-# 🇬🇧 English
-
-</div>
-
----
-
-<div align="center">
-<img src="docs/media/cover.png" width="640" alt="Rain Meadow PE">
-</div>
-
-## 🌐 What is this
-
-**Rain Meadow PE** ports the PC multiplayer engine **Rain Meadow** to Android, so mobile players can join the same lobbies as PC players.
-
-<table>
-<tr>
-<td bgcolor="#1b1722" width="86%">
-<b>⚠️ Not a standalone game</b><br>
-<sub>This repository contains <b>no game files and no assets</b>.</sub><br>
-<sub>You need a <b>legit Steam copy of Rain World</b> and the <a href="https://github.com/BelmanteGu/RainWorldAndroid">RainWorldAndroid</a> port already installed with its data imported.</sub>
-</td>
-<td bgcolor="#235F6B" align="center"><b><font color="#DDF7FB" size="5">!</font></b></td>
-</tr>
-</table>
-
-| | |
-|:---:|---|
-| 🌐 **Play with PC players** | Sign in with Steam and join the same lobbies: Meadow, Story and Arena |
-| 🎮 **Native controls** | Uses the port's gamepad-style touch controls; chat, aim and throw all work |
-| 🧩 **Mod sync** | Host's mods are synced to clients, with clear warnings when something is missing |
-| 📢 **In-game announcements** | Menu button shows the latest news and updates (mandatory updates supported) |
-| 🌏 **8 languages** | 简体中文 · English · 日本語 · 한국어 · Русский · Español · Français · Português (BR) |
-| ⚙️ **PE settings tab** | Chinese-style titles, chat button position / size / opacity / hotkey |
-
----
-
-## 📸 Screenshots
-
-<table>
-<tr>
-<td align="center" width="50%"><img src="docs/media/preview1.jpg" alt="Rain Meadow PE lobby"></td>
-<td align="center" width="50%"><img src="docs/media/preview2.jpg" alt="Sign-in screen"></td>
-</tr>
-<tr>
-<td align="center"><b>Rain Meadow PE lobby</b></td>
-<td align="center"><b>Steam sign-in screen</b></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/media/preview3.jpg" alt="Announcements and auto-update"></td>
-<td align="center"><img src="docs/media/preview4.jpg" alt="PE credits page"></td>
-</tr>
-<tr>
-<td align="center"><b>Announcements &amp; auto-update</b></td>
-<td align="center"><b>PE credits page</b></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/media/preview5.jpg" alt="PE-exclusive settings"></td>
-<td align="center"><img src="docs/media/preview6.jpg" alt="Mod options panel"></td>
-</tr>
-<tr>
-<td align="center"><b>PE-exclusive settings</b></td>
-<td align="center"><b>Mod options panel</b></td>
-</tr>
-</table>
-
----
-
-## 📖 Installation
-
-### ① Download
-
-Open **[Releases](../../releases/latest)** and grab the latest **`RainMeadow-android.zip`**.
-
-### ② Extract to the right place
-
-```
-Android/data/io.github.belmantegu.rainworld/files/StreamingAssets/mods/
-└── RainMeadow-android/
-    ├── modinfo.json
-    ├── RainMeadow.json
-    ├── plugins/            ← Rain Meadow.dll, steam-probe, ...
-    ├── text/
-    └── illustrations/ ...
-```
-
-> ⚠️ Make sure `modinfo.json` and `plugins` sit **directly** inside `RainMeadow-android`. A double nested folder is the most common mistake.
-
-### ③ Enable in game
-
-1. Launch Rain World → **REMIX** (mod manager).
-2. Tick **“Rain Meadow PE”**.
-3. **Restart the game**.
-
-### ④ Sign in to Steam
-
-1. Open the **Meadow** menu.
-2. Choose **account + password** (plus Steam Guard code if enabled) or **QR code** (scan with Steam Guard on another device).
-3. Your Steam name and avatar appear once signed in.
-
-### ⑤ Play
-
-| Goal | How |
-|---|---|
-| Join | Pick a lobby card → **JOIN** |
-| Host | **CREATE!** → mode, name, size, password, mods |
-| LAN | Direct connect / LAN tab with the host's IP |
-| Invite | Use the in-lobby invite or share the lobby code |
-
-> 🐞 Feedback: e-mail **mc109727981@163.com** with your log files if you hit a crash or a wrong translation.
-
-### ⑥ Update
-
-Use the **announcement** button to auto-update, or download a new zip and overwrite the `RainMeadow-android` folder. **Keep `BepInEx/config`** — your settings and playtime are stored there.
-
----
-
-## ⚙️ Settings
-
-**REMIX → Rain Meadow PE → “PE settings”**:
-
-| Option | Description | Default |
-|---|---|---|
-| Chinese-style titles | Some UI headers use the Chinese art titles | Off |
-| Chat button X / Y | Position of the on-screen chat button | Center / very bottom |
-| Chat button size | 0.2 – 2.5× | 1.0 |
-| Chat button opacity | 0 – 100 | 100 |
-| Chat button toggle key | Key that hides/shows the button | F8 |
-
----
-
-## ⚖️ License & credits
-
-- Rain World © Videocult. Rain Meadow © henpemaz and contributors.
-- The Android base port is **[RainWorldAndroid](https://github.com/BelmanteGu/RainWorldAndroid) (Projeto Belmante)**. This repo only adapts Rain Meadow to it and is **not affiliated** with either project.
-- Original parts of this repo are [MIT](LICENSE).
-
-**Rain Meadow PE credits**: original port & production mistake568 · later production, fixes and maintenance Miaosu1097 · announcement art PP4wuzz, ZZZS · Brazilian Portuguese huntersyrdem, PP4wuzz · Spanish PP4wuzz · Chinese mistake568, Miaosu1097
