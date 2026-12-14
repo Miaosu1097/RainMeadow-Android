@@ -56,13 +56,19 @@ if [ -z "$VERSION" ]; then
 fi
 echo "attaching assets for PE $VERSION to $TAG"
 
+STAGE=$(mktemp -d)
+
 upload() {
   src=$1; name=$2
   if [ ! -f "$src" ]; then
     echo "skip (missing) $src" >&2
     return 0
   fi
-  gh release upload "$TAG" "$src#$name" --clobber >/dev/null
+  # gh release upload ignores "file#name" on older CLI versions, so stage the
+  # file under its final name before uploading.
+  cp -f "$src" "$STAGE/$name"
+  gh release upload "$TAG" "$STAGE/$name" --clobber >/dev/null
+  rm -f "$STAGE/$name"
   echo "uploaded $name"
 }
 
