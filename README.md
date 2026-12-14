@@ -15,16 +15,9 @@
 
 ---
 
-<table>
-<tr>
-<td bgcolor="#1b1722" width="86%">
-<b>⚠️ 这不是独立游戏</b><br>
-<sub>本仓库只包含「雨甸」的安卓移植模组，<b>不含任何游戏本体或素材</b>。</sub><br>
-<sub>你需要：① 一份<b>正版雨世界（Steam PC 版）</b>；② 已安装 <a href="https://github.com/BelmanteGu/RainWorldAndroid">RainWorldAndroid</a> 移植版，且游戏数据已导入完成。</sub>
-</td>
-<td align="center"><img src="https://img.shields.io/badge/!-235F6B?style=for-the-badge&labelColor=1b1722" alt="important"></td>
-</tr>
-</table>
+> ⚠️ **这不是独立游戏**
+> 本仓库只包含「雨甸」的安卓移植模组，**不含任何游戏本体或素材**。
+> 你需要：① 一份**正版雨世界（Steam PC 版）**；② 已安装 [RainWorldAndroid](https://github.com/BelmanteGu/RainWorldAndroid) 移植版，且游戏数据已导入完成。
 
 ---
 
@@ -61,33 +54,21 @@
 
 ## 🚀 从这里开始
 
-<table>
-<tr>
-<td width="70%"><b>📥 下载安装包</b><br><sub>Releases 里最新的 <code>RainMeadow-android.zip</code>（附带 SHA256 校验文件）</sub></td>
-<td align="center"><a href="../../releases/latest"><img src="https://img.shields.io/badge/前往%20Releases%20→-58C2D2?style=for-the-badge&labelColor=1b1722" alt="前往 Releases →"></a></td>
-</tr>
-</table>
+**📥 下载安装包**  
+<sub>Releases 里最新的 <code>RainMeadow-android.zip</code>（附带 SHA256 校验文件）</sub>  
+[![前往 Releases](https://img.shields.io/badge/前往_Releases-58C2D2?style=for-the-badge&labelColor=1b1722)](../../releases/latest)
 
-<table>
-<tr>
-<td width="70%"><b>📖 图文教程</b><br><sub>从下载到进房，一步步写在本页下方「安装教程」</sub></td>
-<td align="center"><a href="#-安装教程"><img src="https://img.shields.io/badge/查看教程%20→-3F9DAD?style=for-the-badge&labelColor=1b1722" alt="查看教程 →"></a></td>
-</tr>
-</table>
+**📖 图文教程**  
+<sub>从下载到进房，一步步写在本页下方「安装教程」</sub>  
+[![查看教程](https://img.shields.io/badge/查看教程-3F9DAD?style=for-the-badge&labelColor=1b1722)](#-安装教程)
 
-<table>
-<tr>
-<td width="70%"><b>🧩 前置移植版</b><br><sub>本模组必须在 <b>RainWorldAndroid</b> 上运行，去原作者仓库</sub></td>
-<td align="center"><a href="https://github.com/BelmanteGu/RainWorldAndroid"><img src="https://img.shields.io/badge/RainWorldAndroid%20→-2F7B8B?style=for-the-badge&labelColor=1b1722" alt="RainWorldAndroid →"></a></td>
-</tr>
-</table>
+**🧩 前置移植版**  
+<sub>本模组必须在 <b>RainWorldAndroid</b> 上运行，去原作者仓库</sub>  
+[![RainWorldAndroid](https://img.shields.io/badge/RainWorldAndroid-2F7B8B?style=for-the-badge&labelColor=1b1722)](https://github.com/BelmanteGu/RainWorldAndroid)
 
-<table>
-<tr>
-<td width="70%"><b>🐞 反馈问题</b><br><sub>崩溃、卡死、翻译错误都可以反馈，请尽量带上日志文件</sub></td>
-<td align="center"><a href="mailto:mc109727981@163.com"><img src="https://img.shields.io/badge/发送邮件%20→-235F6B?style=for-the-badge&labelColor=1b1722" alt="发送邮件 →"></a></td>
-</tr>
-</table>
+**🐞 反馈问题**  
+<sub>崩溃、卡死、翻译错误都可以反馈，请尽量带上日志文件</sub>  
+[![发送邮件](https://img.shields.io/badge/发送邮件-235F6B?style=for-the-badge&labelColor=1b1722)](mailto:mc109727981@163.com)
 
 ---
 
@@ -222,16 +203,9 @@ Android/data/io.github.belmantegu.rainworld/files/StreamingAssets/mods/
 
 **Rain Meadow PE** ports the PC multiplayer engine **Rain Meadow** to Android, so mobile players can join the same lobbies as PC players.
 
-<table>
-<tr>
-<td bgcolor="#1b1722" width="86%">
-<b>⚠️ Not a standalone game</b><br>
-<sub>This repository contains <b>no game files and no assets</b>.</sub><br>
-<sub>You need a <b>legit Steam copy of Rain World</b> and the <a href="https://github.com/BelmanteGu/RainWorldAndroid">RainWorldAndroid</a> port already installed with its data imported.</sub>
-</td>
-<td align="center"><img src="https://img.shields.io/badge/!-235F6B?style=for-the-badge&labelColor=1b1722" alt="important"></td>
-</tr>
-</table>
+> ⚠️ **Not a standalone game**
+> This repository contains **no game files and no assets**.
+> You need a **legit Steam copy of Rain World** and the [RainWorldAndroid](https://github.com/BelmanteGu/RainWorldAndroid) port already installed with its data imported.
 
 | | |
 |:---:|---|
