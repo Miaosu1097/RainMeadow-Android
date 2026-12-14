@@ -29,12 +29,17 @@ if [ ! -d "$MOD" ]; then
   fi
   TMPDIR_ASSETS=$(mktemp -d)
   unzip -q "$ZIP" -d "$TMPDIR_ASSETS"
-  MOD="$TMPDIR_ASSETS/RainMeadow-android"
-  if [ ! -d "$MOD" ]; then
-    echo "zip does not contain RainMeadow-android/ (contents: $(ls -1 "$TMPDIR_ASSETS" | head -5 | tr '\n' ' '))" >&2
+  # The CI zip packs the mod contents at the archive root; older local packages
+  # nest them under RainMeadow-android/. Accept both layouts.
+  if [ -f "$TMPDIR_ASSETS/modinfo.json" ]; then
+    MOD="$TMPDIR_ASSETS"
+  elif [ -d "$TMPDIR_ASSETS/RainMeadow-android" ]; then
+    MOD="$TMPDIR_ASSETS/RainMeadow-android"
+  else
+    echo "zip has no modinfo.json (contents: $(ls -1 "$TMPDIR_ASSETS" | head -5 | tr '\n' ' '))" >&2
     exit 1
   fi
-  echo "using mod tree extracted from $ZIP"
+  echo "using mod tree extracted from $ZIP: $MOD"
 fi
 if [ -z "$VERSION" ]; then
   VERSION=$(python3 -IB - <<'PY'
