@@ -1,12 +1,12 @@
 {
  "notice": {
-  "version": "19",
-  "title": "雨甸PE V2.0 全面更新",
-  "title_en": "Rain Meadow PE V2.0 — the big one",
-  "updated": "2026-12-12 20:00",
+  "version": "20",
+  "title": "雨甸PE 2.0.31：更新通道切换",
+  "title_en": "Rain Meadow PE 2.0.31 — new update channel",
+  "updated": "2026-12-14 22:30",
   "fps": 8,
-  "message": "1. 优化了公告的显示逻辑，图片与文字可以正常上下滑动，按钮位置也更规范\n2. 房间列表界面新增「反馈 BUG」与「公告」按钮\n3. 优化了下载更新、拉取公告的等待界面\n4. 新增「雨甸PE」版本号，方便更新与问题诊断\n5. 更新了中文、西班牙语、葡萄牙语翻译，其余语言暂用机器翻译\n6. 修改了制作人员名单的描述\n7. 修改了模组本身的名字与描述\n8. 更换了进入游戏的贴图（原来的太难看）\n9. 修复竞技场倒计时会自动倒数的问题\n10. 修复了与更新、公告相关的多个问题\n11. 模组配置菜单新增「PE 设置」页签，今后手机版独有的设置都在这里\n12. 正式确立美术组，感谢为该公告绘制封面与美术的两位玩家（已列入制作名单）\n13. 优化了部分界面逻辑\n14. 新增游戏游玩时长统计，可以记录你的游玩时间\n15. 聊天按钮高度可定制：大小、位置、透明度、快捷键都可在配置面板中调整",
-  "message_en": "1. Reworked the announcement dialog: text and image now scroll together, buttons are placed properly\n2. Added \"Report a bug\" and \"Announcement\" buttons to the lobby list\n3. Reworked the waiting dialogs for updates and announcement fetching\n4. Added a \"Rain Meadow PE\" build number for updates and troubleshooting\n5. Updated Chinese, Spanish and Portuguese translations; other languages still use machine translation\n6. Rewrote the credits page description\n7. Renamed the mod and rewrote its description\n8. Replaced the intro-roll artwork (the old one looked bad)\n9. Fixed the arena countdown starting by itself\n10. Fixed several issues around updates and announcements\n11. New \"PE settings\" tab in the Remix config menu for mobile-only options\n12. Art team is now official — thanks to the two artists who drew this cover (credited in-game)\n13. Polished several UI flows\n14. Added playtime tracking so you can see how long you played\n15. The chat button is now highly configurable: size, position, opacity and hotkey",
+  "message": "1. 更新通道改为“Release 资产”下载：产物不可变、可寻址，携带 sha256 校验\n2. 客户端支持 releases/download 地址走代理，国内网络可直接更新\n3. 语言文件、中文标题贴图、开场贴图随版本统一发布\n4. 修复公告副标题与卡片排版、状态栏换行等界面细节",
+  "message_en": "1. Updates now come from immutable Release assets, verified by sha256\n2. The client proxies releases/download URLs, so updates work behind the GFW\n3. Language files, Chinese title art and intro art ship with the release\n4. Layout fixes for the announcement subtitle, cards and the status bar",
   "image": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/assets/notice-v19.png",
   "buttons": [
    {
@@ -25,159 +25,159 @@
     "action": "update"
    }
   ],
-  "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-2.0.30.dll",
+  "download": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/RainMeadow-android-2.0.31.dll",
   "targets": [
    {
     "path": "plugins/Rain Meadow.dll",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-2.0.30.dll",
-    "sha256": "728a85c7beb918a30494241ee7b9347357ebf9e9e0952943fe9e7c225040abb5"
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/RainMeadow-android-2.0.31.dll",
+    "sha256": "646424ff45576ac5027ea0392b34b91da115e7bc34064cd44c648688aab6b2e2"
    },
    {
     "path": "text/text_chi/strings.txt",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/text_chi-2.0.30.txt",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/text_chi-2.0.31.txt",
     "sha256": "4f6310f8f018e68cee0822f8c6ef455df516e5c934952a65e0b1c53f2f925e5e"
    },
    {
     "path": "text/text_jap/strings.txt",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/text_jap-2.0.30.txt",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/text_jap-2.0.31.txt",
     "sha256": "b1bbf81f52326c6e5e7d52d4eeb7035fe30beb0442a3dbea75043be85d73f1b1"
    },
    {
     "path": "text/text_kor/strings.txt",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/text_kor-2.0.30.txt",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/text_kor-2.0.31.txt",
     "sha256": "aee748817d947b78173cc79ac0655ba7d45abb8433a26cc06b838c98c2ac16f4"
    },
    {
     "path": "text/text_rus/strings.txt",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/text_rus-2.0.30.txt",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/text_rus-2.0.31.txt",
     "sha256": "0c72343da40ca389abe3a678d159135c7106b966840736fdba81ab0effd5099a"
    },
    {
     "path": "text/text_spa/strings.txt",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/text_spa-2.0.30.txt",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/text_spa-2.0.31.txt",
     "sha256": "43d7ffe9fb8a35d65a03c69c6a4584c76feff3d2610178e84cde5f52ad33d5cb"
    },
    {
     "path": "text/text_fre/strings.txt",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/text_fre-2.0.30.txt",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/text_fre-2.0.31.txt",
     "sha256": "ff699e74054a782ee5dc715957cf69b613b14b4ecb8bf810cfc43fb1f8cab197"
    },
    {
     "path": "text/text_por/strings.txt",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/text_por-2.0.30.txt",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/text_por-2.0.31.txt",
     "sha256": "a0af3bd6d6ceca93fec1f209afc4f5ca332d19a318fedaa6024ee868cd428d3a"
    },
    {
     "path": "illustrations/rainmeadow introroll/titleandground.png",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/titleandground-2.0.30.png",
-    "sha256": "b0a609fd0d8d4d7cf776eb9b858cf5c60e562cfa5f441905a58b71d5e1640c16"
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/titleandground-2.0.31.png",
+    "sha256": "ec9b63f9f4956f912b17d767a4e6575d2910eea1298dc7a4a3310d59b710444f"
    },
    {
     "path": "illustrations/rainmeadow introroll/baked.png",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/baked-2.0.30.png",
-    "sha256": "4a306421ba264db57e211ca43c13b5c7aee7d3e0fee3a049583f81f7440d0153"
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/baked-2.0.31.png",
+    "sha256": "807322924ea228438b25af879f91b7d92ebea9fb148682ce214c3cfd80ba35b3"
    },
    {
     "path": "illustrations/rainmeadowtitle/title_chi.png",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/title_chi-2.0.30.png",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/title_chi-2.0.31.png",
     "sha256": "66a8bac9986e0b916ca82cfd27186bd23f0ad160b0aff48e3c71163f00596a56"
    },
    {
     "path": "illustrations/rainmeadowtitle/shadow_chi.png",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/shadow_chi-2.0.30.png",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/shadow_chi-2.0.31.png",
     "sha256": "cfe76ee250866fdba8d2db8d180870564d0785a7e3c165e264f15717a97681e6"
    },
    {
     "path": "illustrations/pe_arena_chi.png",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/pe_arena_chi-2.0.30.png",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/pe_arena_chi-2.0.31.png",
     "sha256": "3cf8c956e04eb9a2c50cd301d76bd8b5acd2685311cbf6101d9e164ff4a25dee"
    },
    {
     "path": "illustrations/pe_arena_chi_shadow.png",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/pe_arena_chi_shadow-2.0.30.png",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/pe_arena_chi_shadow-2.0.31.png",
     "sha256": "85a0a71cb977d01792c974d16956f83efedc25fa4c9684c08b1594a05d15f4ca"
    }
   ],
-  "pe_version": "2.0.30"
+  "pe_version": "2.0.31"
  },
  "release": {
   "latest": "0.1.16.3",
-  "noticeVersion": "19",
+  "noticeVersion": "20",
   "force": false,
-  "title": "雨甸PE V2.0 全面更新",
-  "title_en": "Rain Meadow PE V2.0 — the big one",
-  "notes": "1. 优化了公告的显示逻辑，图片与文字可以正常上下滑动，按钮位置也更规范\n2. 房间列表界面新增「反馈 BUG」与「公告」按钮\n3. 优化了下载更新、拉取公告的等待界面\n4. 新增「雨甸PE」版本号，方便更新与问题诊断\n5. 更新了中文、西班牙语、葡萄牙语翻译，其余语言暂用机器翻译\n6. 修改了制作人员名单的描述\n7. 修改了模组本身的名字与描述\n8. 更换了进入游戏的贴图（原来的太难看）\n9. 修复竞技场倒计时会自动倒数的问题\n10. 修复了与更新、公告相关的多个问题\n11. 模组配置菜单新增「PE 设置」页签，今后手机版独有的设置都在这里\n12. 正式确立美术组，感谢为该公告绘制封面与美术的两位玩家（已列入制作名单）\n13. 优化了部分界面逻辑\n14. 新增游戏游玩时长统计，可以记录你的游玩时间\n15. 聊天按钮高度可定制：大小、位置、透明度、快捷键都可在配置面板中调整",
-  "notes_en": "1. Reworked the announcement dialog: text and image now scroll together, buttons are placed properly\n2. Added \"Report a bug\" and \"Announcement\" buttons to the lobby list\n3. Reworked the waiting dialogs for updates and announcement fetching\n4. Added a \"Rain Meadow PE\" build number for updates and troubleshooting\n5. Updated Chinese, Spanish and Portuguese translations; other languages still use machine translation\n6. Rewrote the credits page description\n7. Renamed the mod and rewrote its description\n8. Replaced the intro-roll artwork (the old one looked bad)\n9. Fixed the arena countdown starting by itself\n10. Fixed several issues around updates and announcements\n11. New \"PE settings\" tab in the Remix config menu for mobile-only options\n12. Art team is now official — thanks to the two artists who drew this cover (credited in-game)\n13. Polished several UI flows\n14. Added playtime tracking so you can see how long you played\n15. The chat button is now highly configurable: size, position, opacity and hotkey",
-  "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-2.0.30.dll",
+  "title": "雨甸PE 2.0.31：更新通道切换",
+  "title_en": "Rain Meadow PE 2.0.31 — new update channel",
+  "notes": "1. 更新通道改为“Release 资产”下载：产物不可变、可寻址，携带 sha256 校验\n2. 客户端支持 releases/download 地址走代理，国内网络可直接更新\n3. 语言文件、中文标题贴图、开场贴图随版本统一发布\n4. 修复公告副标题与卡片排版、状态栏换行等界面细节",
+  "notes_en": "1. Updates now come from immutable Release assets, verified by sha256\n2. The client proxies releases/download URLs, so updates work behind the GFW\n3. Language files, Chinese title art and intro art ship with the release\n4. Layout fixes for the announcement subtitle, cards and the status bar",
+  "download": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/RainMeadow-android-2.0.31.dll",
   "targets": [
    {
     "path": "plugins/Rain Meadow.dll",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/RainMeadow-android-2.0.30.dll",
-    "sha256": "728a85c7beb918a30494241ee7b9347357ebf9e9e0952943fe9e7c225040abb5"
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/RainMeadow-android-2.0.31.dll",
+    "sha256": "646424ff45576ac5027ea0392b34b91da115e7bc34064cd44c648688aab6b2e2"
    },
    {
     "path": "text/text_chi/strings.txt",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/text_chi-2.0.30.txt",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/text_chi-2.0.31.txt",
     "sha256": "4f6310f8f018e68cee0822f8c6ef455df516e5c934952a65e0b1c53f2f925e5e"
    },
    {
     "path": "text/text_jap/strings.txt",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/text_jap-2.0.30.txt",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/text_jap-2.0.31.txt",
     "sha256": "b1bbf81f52326c6e5e7d52d4eeb7035fe30beb0442a3dbea75043be85d73f1b1"
    },
    {
     "path": "text/text_kor/strings.txt",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/text_kor-2.0.30.txt",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/text_kor-2.0.31.txt",
     "sha256": "aee748817d947b78173cc79ac0655ba7d45abb8433a26cc06b838c98c2ac16f4"
    },
    {
     "path": "text/text_rus/strings.txt",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/text_rus-2.0.30.txt",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/text_rus-2.0.31.txt",
     "sha256": "0c72343da40ca389abe3a678d159135c7106b966840736fdba81ab0effd5099a"
    },
    {
     "path": "text/text_spa/strings.txt",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/text_spa-2.0.30.txt",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/text_spa-2.0.31.txt",
     "sha256": "43d7ffe9fb8a35d65a03c69c6a4584c76feff3d2610178e84cde5f52ad33d5cb"
    },
    {
     "path": "text/text_fre/strings.txt",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/text_fre-2.0.30.txt",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/text_fre-2.0.31.txt",
     "sha256": "ff699e74054a782ee5dc715957cf69b613b14b4ecb8bf810cfc43fb1f8cab197"
    },
    {
     "path": "text/text_por/strings.txt",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/text_por-2.0.30.txt",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/text_por-2.0.31.txt",
     "sha256": "a0af3bd6d6ceca93fec1f209afc4f5ca332d19a318fedaa6024ee868cd428d3a"
    },
    {
     "path": "illustrations/rainmeadow introroll/titleandground.png",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/titleandground-2.0.30.png",
-    "sha256": "b0a609fd0d8d4d7cf776eb9b858cf5c60e562cfa5f441905a58b71d5e1640c16"
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/titleandground-2.0.31.png",
+    "sha256": "ec9b63f9f4956f912b17d767a4e6575d2910eea1298dc7a4a3310d59b710444f"
    },
    {
     "path": "illustrations/rainmeadow introroll/baked.png",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/baked-2.0.30.png",
-    "sha256": "4a306421ba264db57e211ca43c13b5c7aee7d3e0fee3a049583f81f7440d0153"
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/baked-2.0.31.png",
+    "sha256": "807322924ea228438b25af879f91b7d92ebea9fb148682ce214c3cfd80ba35b3"
    },
    {
     "path": "illustrations/rainmeadowtitle/title_chi.png",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/title_chi-2.0.30.png",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/title_chi-2.0.31.png",
     "sha256": "66a8bac9986e0b916ca82cfd27186bd23f0ad160b0aff48e3c71163f00596a56"
    },
    {
     "path": "illustrations/rainmeadowtitle/shadow_chi.png",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/shadow_chi-2.0.30.png",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/shadow_chi-2.0.31.png",
     "sha256": "cfe76ee250866fdba8d2db8d180870564d0785a7e3c165e264f15717a97681e6"
    },
    {
     "path": "illustrations/pe_arena_chi.png",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/pe_arena_chi-2.0.30.png",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/pe_arena_chi-2.0.31.png",
     "sha256": "3cf8c956e04eb9a2c50cd301d76bd8b5acd2685311cbf6101d9e164ff4a25dee"
    },
    {
     "path": "illustrations/pe_arena_chi_shadow.png",
-    "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/dist/pe_arena_chi_shadow-2.0.30.png",
+    "url": "https://github.com/Miaosu1097/RainMeadow-Android/releases/download/v0.1.16.3-android.7/pe_arena_chi_shadow-2.0.31.png",
     "sha256": "85a0a71cb977d01792c974d16956f83efedc25fa4c9684c08b1594a05d15f4ca"
    }
   ]
