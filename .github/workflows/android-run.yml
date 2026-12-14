@@ -79,6 +79,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: sh tools/rain-meadow/draft-release.sh upload "$RELEASE_TAG" "$GAME_REVISION"
+      - name: Attach the per-file update payload to the draft Release
+        if: ${{ inputs.release_tag != '' && vars.RAIN_MEADOW_PUBLISH_ASSETS == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: sh tools/rain-meadow/release-assets.sh "$RELEASE_TAG" "$GAME_REVISION"
       - name: Draft a separate delta from the previous published full release
         if: ${{ inputs.release_tag != '' }}
         env:
