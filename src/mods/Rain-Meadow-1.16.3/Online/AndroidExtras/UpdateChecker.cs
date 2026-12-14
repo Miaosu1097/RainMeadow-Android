@@ -579,6 +579,12 @@ namespace RainMeadow
             const string raw = "https://raw.githubusercontent.com/";
             if (url.StartsWith(raw, StringComparison.OrdinalIgnoreCase))
                 return "https://gh-proxy.com/" + url;
+            // Release 资产（releases/download/<tag>/<file>）同样走代理，国内才拉得到。
+            // 这样公告的 targets 可以直接指向"某个 tag 的 release 资产"，产物不可变、可寻址。
+            const string gh = "https://github.com/";
+            if (url.StartsWith(gh, StringComparison.OrdinalIgnoreCase)
+                && url.IndexOf("/releases/download/", StringComparison.OrdinalIgnoreCase) > 0)
+                return "https://gh-proxy.com/" + url;
             return url;
         }
 
