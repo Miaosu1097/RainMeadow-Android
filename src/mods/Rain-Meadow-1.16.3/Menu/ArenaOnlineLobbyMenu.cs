@@ -85,6 +85,24 @@ public class ArenaOnlineLobbyMenu : SmartMenu
             false
         );
         competitiveTitle.sprite.shader = manager.rainWorld.Shaders["MenuText"];
+        // PE 设置：勾选"中文标题"时，隐藏原版 COMPETITIVE 美术，改画中文"竞 技 场"
+        if (RainMeadow.rainMeadowOptions != null && RainMeadow.rainMeadowOptions.PeChineseTitle.Value)
+        {
+            competitiveTitle.sprite.isVisible = false;
+            competitiveShadow.sprite.isVisible = false;
+            try
+            {
+                var chiShadow = new MenuIllustration(this, scene, "illustrations", "pe_arena_chi_shadow",
+                    new Vector2(-2.99f, 265.01f), true, false);
+                var chiTitle = new MenuIllustration(this, scene, "illustrations", "pe_arena_chi",
+                    new Vector2(-2.99f, 265.01f), true, false);
+                chiTitle.sprite.shader = manager.rainWorld.Shaders["MenuText"];
+            }
+            catch (Exception e)
+            {
+                UnityEngine.Debug.LogWarning("[AndroidExtras] chinese arena title: " + e.Message);
+            }
+        }
 
         painCatName = Arena.slugcatSelectPainCatNames.GetValueOrDefault(
             UnityEngine.Random.Range(0, Arena.slugcatSelectPainCatNames.Count),

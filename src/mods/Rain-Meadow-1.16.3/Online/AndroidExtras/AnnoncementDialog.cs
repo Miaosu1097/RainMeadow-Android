@@ -59,6 +59,17 @@ namespace RainMeadow
         // ---- Content ----
         private readonly string title;
         private readonly string subtitle;
+        // 副标题右侧附加信息（"手机雨甸最新版本：X（状态）"），可为空
+        private readonly string subtitleNote;
+        // 强制更新公告：在没有点"更新"之前，不允许被关闭（拦返回键/其它关闭路径）
+        private readonly bool mandatory;
+        private bool allowClose;
+        // 副标题右侧附加信息的颜色状态：1=公告更新(绿) 0=相同(白) 2=本地更新(红)
+        private readonly int subtitleNoteState;
+        // 副标题行中心 Y，供右侧附加信息对齐
+        private float subtitleCenterY;
+        // 居中副标题的右边界（用于判断右侧附加信息是否会盖住它）
+        private float subtitleRightEdge;
         private readonly string bodyRich;
         private readonly string versionLine;
         private readonly Action onUpdate;
@@ -69,6 +80,17 @@ namespace RainMeadow
         private readonly List<Texture2D> frames;
         private readonly float fps;
         private FSprite imageSprite;
+        // ── 图片裁剪（方案 B1：横条切片）──
+        // 把图片按 stripPx（纹理像素）切成若干横条，各自是一个 FSprite；
+        // 滚动时逐条判断是否完整落在视口内，越界的条隐藏 ——
+        // 视觉上就是"图片滑到白线处被切断"，不依赖对话框底色（无遮罩色差）。
+        private readonly List<FSprite> strips = new List<FSprite>();
+        private List<FAtlasElement[]> stripElements;
+        private float imageBaseTop;
+        private float imageScale = 1f;
+        private const float StripPx = 8f;
+        private float measureTopY;
+        private readonly string atlasPrefix = "RMExtra_Frame_" + Guid.NewGuid().ToString("N") + "_";
         private FAtlas[] frameAtlases;
         private float animTimer;
         private int animIndex;
@@ -93,6 +115,9 @@ namespace RainMeadow
 
         private FSprite scrollTrack;
         private FSprite scrollThumb;
+        // 滚动条轨道的实际上下边界（比内容视口略收，见 PlaceScrollbar）
+        private float trackTop;
+        private float trackBottom;
 
         internal AnnoncementDialog(ProcessManager manager,
                                    string title,
@@ -103,11 +128,17 @@ namespace RainMeadow
                                    Action onUpdate,
                                    Action<string> onDismiss = null,
                                    List<Texture2D> frames = null,
-                                   float fps = 8f)
+                                   float fps = 8f,
+                                   string subtitleNote = null,
+                                   int subtitleNoteState = 0,
+                                   bool mandatory = false)
             : base("", CalcSize(), manager)
         {
             this.title = title ?? "";
             this.subtitle = subtitle ?? "";
+            this.subtitleNote = subtitleNote ?? "";
+            this.subtitleNoteState = subtitleNoteState;
+            this.mandatory = mandatory;
             this.bodyRich = bodyRich ?? "";
             this.versionLine = versionLine ?? "";
             this.buttons = buttons ?? new List<ButtonSpec>();
@@ -141,21 +172,25 @@ namespace RainMeadow
 
                 top = PlaceTitle(top);
                 if (!string.IsNullOrEmpty(subtitle)) top = PlaceSubtitle(top - 6f);
+                top = PlaceSubtitleNote(top);
                 top -= 10f;
                 top = PlaceDivider(top);
-
-                if (frames.Count > 0) top = PlaceImage(top);
-
-                bodyTop = top - 8f;
+                // 白线（分隔线）下方就是内容视口的上边界：图片与文字都在这里被"切断"
+                bodyTop = top;
                 bodyBottom = pos.y + PadY + ButtonH + 20f;
                 viewH = Mathf.Max(1f, bodyTop - bodyBottom);
+                measureTopY = bodyTop;
+
+                float contentCursor = bodyTop;
+                if (frames.Count > 0) contentCursor = PlaceImageFlow(bodyTop);
+
 
                 measureLabel = NewLabel("", false);
                 measureLabel.label.isVisible = false;
                 measureLabel.pos = new Vector2(-10000f, -10000f);
                 Add(measureLabel);
 
-                BuildBody(left, bodyTop);
+                BuildBody(left, contentCursor - 6f);
 
                 if (!string.IsNullOrEmpty(versionLine)) PlaceVersion(left, pos.y + PadY);
                 PlaceButtons();
@@ -208,16 +243,46 @@ namespace RainMeadow
         private float PlaceSubtitle(float top)
         {
             var label = NewLabel(subtitle, false);
-            label.label.alignment = FLabelAlignment.Center;
+            // 贴内容区最左：用 anchorX=0 直接钉住左边界，不依赖 textRect 测量
+            // （Futile 对中文的 textRect 宽度会明显偏小，靠测量定位会错位）
+            label.label.alignment = FLabelAlignment.Left;
+            label.label.anchorX = 0f;
             label.label.anchorY = 0.5f;
-            label.label.scale = SubtitleScale;
+            label.label.scale = SubtitleScale * 1.1f;
             label.label.color = new Color(0.72f, 0.72f, 0.78f);
-
-            float h = label.label.textRect.height * SubtitleScale;
-            label.pos = new Vector2(pos.x + size.x / 2f, top - h / 2f);
+            float h = label.label.textRect.height * label.label.scale;
+            float left = pos.x + PadX;
+            label.pos = new Vector2(left, top - h / 2f);
+            subtitleCenterY = label.pos.y;
+            subtitleRightEdge = left + label.label.textRect.width * label.label.scale;
             Add(label);
-
             return top - h - 2f;
+        }
+
+        /// <summary>
+        /// 副标题右侧的"手机雨甸最新版本：X（当前版本/可更新！/勿更新-会回退！）"。
+        /// 右对齐到内容右边界，与副标题同一行居中横线，字号略小于副标题。
+        /// </summary>
+        private float PlaceSubtitleNote(float top)
+        {
+            if (string.IsNullOrEmpty(subtitleNote)) return top;
+            var label = NewLabel(subtitleNote, false);
+            // 贴内容区最右：anchorX=1 直接把右端钉在右边界上，
+            // 这样即使中文 textRect 测量偏小，文字也不会向左溢出盖住"公告 #N + 时间"。
+            label.label.alignment = FLabelAlignment.Right;
+            label.label.anchorX = 1f;
+            label.label.anchorY = 0.5f;
+            label.label.scale = SubtitleScale * 1.1f;   // 与左侧副标题同字号
+            // 颜色：公告更新=绿，版本一致=白，本地比公告新=红（提醒会回退）
+            label.label.color = subtitleNoteState == 1
+                ? new Color(0.42f, 0.86f, 0.45f)
+                : subtitleNoteState == 2
+                    ? new Color(0.95f, 0.42f, 0.42f)
+                    : new Color(0.95f, 0.95f, 0.98f);
+            float right = pos.x + size.x - PadX + 6f;
+            label.pos = new Vector2(right, subtitleCenterY);
+            Add(label);
+            return top;
         }
 
         private float PlaceDivider(float top)
@@ -327,7 +392,8 @@ namespace RainMeadow
             }
 
             float contentBottom = cursorY - Mathf.Max(lineH, LineGap);
-            contentH = Mathf.Max(0f, top - contentBottom);
+            // 内容总高按"视口顶（白线）→ 内容末行"算，这样图片也算进滚动范围
+            contentH = Mathf.Max(0f, measureTopY - contentBottom);
         }
 
         private void AddPiece(string text, float x, float y, float scale,
@@ -395,29 +461,30 @@ namespace RainMeadow
         private void ApplyScroll(float value)
         {
             scrollY = Mathf.Clamp(value, 0f, maxScroll);
-
             for (int i = 0; i < pieces.Count; i++)
             {
                 var p = pieces[i];
                 if (p.label == null) continue;
-
                 float y = p.baseY + scrollY;
                 p.label.pos = new Vector2(p.label.pos.x, y);
-
-                // Keep partially visible lines enabled.
-                // Hide lines that have scrolled entirely out of view.
+                // 只有完整落在内容视口 [bodyBottom, bodyTop] 内的行才显示：
+                // 白线以上（标题区）与按钮区以下的文字都被隐藏，不会被"切一半"露出来。
                 p.label.label.isVisible =
-                    (y + p.halfH) > bodyBottom - 60f && (y - p.halfH) < bodyTop + 60f;
+                    (y + p.halfH) <= bodyTop + 0.01f && (y - p.halfH) >= bodyBottom - 0.01f;
             }
-
+            LayoutStrips(scrollY);
             UpdateThumb();
         }
 
         private void PlaceScrollbar()
         {
             float x = pos.x + size.x - 22f;
-            float mid = (bodyTop + bodyBottom) / 2f;
-            float trackH = bodyTop - bodyBottom;
+            // 滚动条：高度收缩为上一版的 2/3，中心保持在内容区中线略上（+4px）
+            float fullH = Mathf.Max(0f, (bodyTop - bodyBottom) - 10f);
+            float trackH = fullH * (2f / 3f);
+            float mid = (bodyTop + bodyBottom) / 2f + 4f;
+            trackTop = mid + trackH / 2f;
+            trackBottom = mid - trackH / 2f;
             if (trackH <= 0f) return;
 
             scrollTrack = new FSprite("pixel", true);
@@ -451,13 +518,12 @@ namespace RainMeadow
             scrollThumb.isVisible = need;
             if (!need) return;
 
-            float trackH = bodyTop - bodyBottom;
+            float trackH = trackTop - trackBottom;
             float thumbH = Mathf.Max(30f, trackH * (viewH / Mathf.Max(1f, contentH)));
             thumbH = Mathf.Min(thumbH, trackH);
-
             float t = scrollY / maxScroll;                     // Zero corresponds to the top of the scroll area.
-            float topY = bodyTop - thumbH / 2f;
-            float bottomY = bodyBottom + thumbH / 2f;
+            float topY = trackTop - thumbH / 2f;
+            float bottomY = trackBottom + thumbH / 2f;
             float y = Mathf.Lerp(topY, bottomY, t);
 
             scrollThumb.scaleY = thumbH;
@@ -470,13 +536,19 @@ namespace RainMeadow
         /// Scales the image to fit the available width while preserving its aspect ratio.
         /// Caps the image area at 34 percent of the dialog height.
         /// </summary>
-        private float PlaceImage(float top)
+        /// <summary>
+        /// 公告图片（方案 B1：横条切片）。
+        ///
+        /// 把第一帧图片按 StripPx 切成若干横条，每条一个 FSprite（共用同一 atlas，
+        /// 用克隆的 FAtlasElement 改 uvRect，不额外占纹理内存）。
+        /// 返回内容流的下一个 y（图片下方）。
+        /// </summary>
+        private float PlaceImageFlow(float top)
         {
             try
             {
                 float availW = size.x - PadX * 2f;
                 float maxH = size.y * 0.34f;
-
                 var tex = frames[0];
                 if (tex == null) return top;
 
@@ -493,42 +565,159 @@ namespace RainMeadow
                 for (int i = 0; i < frames.Count; i++)
                 {
                     frameAtlases[i] = Futile.atlasManager.LoadAtlasFromTexture(
-                        "RMExtra_Frame_" + i, frames[i], false);
+                        atlasPrefix + i, frames[i], false);
+                }
+                var at0 = frameAtlases[0];
+                if (at0 == null || at0.elements.Count == 0)
+                {
+                    ReleaseImages();
+                    return top;
                 }
 
-                var at = frameAtlases[0];
-                if (at == null || at.elements.Count == 0) return top;
+                float scaleX = w / Mathf.Max(1f, tex.width);
+                float scaleY = h / Mathf.Max(1f, tex.height);
+                imageScale = scaleY;
+                imageBaseTop = top;
 
-                imageSprite = new FSprite(at.elements[0]);
-                imageSprite.scaleX = w / Mathf.Max(1f, tex.width);
-                imageSprite.scaleY = h / Mathf.Max(1f, tex.height);
-                imageSprite.SetPosition(new Vector2(pos.x + size.x / 2f, top - h / 2f));
+                int count = Mathf.Max(1, Mathf.CeilToInt(tex.height / StripPx));
+                stripElements = new List<FAtlasElement[]>(frames.Count);
+                for (int f = 0; f < frames.Count; f++)
+                {
+                    var atlas = frameAtlases[f];
+                    if (atlas == null || atlas.elements.Count == 0)
+                    {
+                        stripElements.Add(null);
+                        continue;
+                    }
+                    var src = atlas.elements[0];
+                    var arr = new FAtlasElement[count];
+                    for (int s = 0; s < count; s++)
+                    {
+                        float y0 = s * StripPx;
+                        float y1 = Mathf.Min(tex.height, y0 + StripPx);
+                        arr[s] = MakeStripElement(src, y0 / tex.height, y1 / tex.height, tex.width);
+                    }
+                    stripElements.Add(arr);
+                }
 
-                (dialogPage as MenuObject).Container.AddChild(imageSprite);
+                var container = (dialogPage as MenuObject).Container;
+                for (int s = 0; s < count; s++)
+                {
+                    var element = stripElements[0]?[s];
+                    if (element == null) continue;
+                    var sprite = new FSprite(element);
+                    sprite.scaleX = scaleX;
+                    sprite.scaleY = scaleY;
+                    sprite.SetPosition(new Vector2(pos.x + size.x / 2f, top));
+                    container.AddChild(sprite);
+                    strips.Add(sprite);
+                }
 
+                LayoutStrips(0f);
                 return top - h - 12f;
             }
             catch (Exception e)
             {
+                ReleaseImages();
                 UnityEngine.Debug.LogError("[AndroidExtras] place image failed: " + e);
                 return top;
             }
         }
 
+        /// <summary>取 src 元素中"从上往下 t0..t1（0=顶部，1=底部）"这一段，做成一枚新的 atlas 元素。</summary>
+        private static FAtlasElement MakeStripElement(FAtlasElement src, float t0, float t1, float texWidth)
+        {
+            float x0 = src.uvRect.xMin;
+            float x1 = src.uvRect.xMax;
+            // Futile 的 uv 原点在左下角，所以"从上往下"要反过来算
+            float yTop = src.uvRect.yMin + src.uvRect.height * (1f - t0);
+            float yBottom = src.uvRect.yMin + src.uvRect.height * (1f - t1);
+
+            var element = src.Clone();
+            element.uvRect = new Rect(x0, yBottom, x1 - x0, Mathf.Max(0.0001f, yTop - yBottom));
+            element.uvTopLeft = new Vector2(x0, yTop);
+            element.uvTopRight = new Vector2(x1, yTop);
+            element.uvBottomLeft = new Vector2(x0, yBottom);
+            element.uvBottomRight = new Vector2(x1, yBottom);
+
+            float stripHeightPx = (t1 - t0) * src.sourceSize.y;
+            element.sourceRect = new Rect(0f, 0f, texWidth, stripHeightPx);
+            element.sourceSize = new Vector2(texWidth, stripHeightPx);
+            element.isTrimmed = false;
+            return element;
+        }
+
+        /// <summary>按当前滚动量摆放横条，并把越出视口（白线以上 / 按钮区以下）的条隐藏。</summary>
+        private void LayoutStrips(float scroll)
+        {
+            if (strips.Count == 0) return;
+            float x = pos.x + size.x / 2f;
+            float yTop = imageBaseTop + scroll;
+            float cursorY = yTop;
+            for (int s = 0; s < strips.Count; s++)
+            {
+                var sprite = strips[s];
+                if (sprite == null) continue;
+                float stripH = (sprite.element != null ? sprite.element.sourceSize.y : StripPx) * imageScale;
+                float centerY = cursorY - stripH / 2f;
+                sprite.SetPosition(new Vector2(x, centerY));
+                float topEdge = centerY + stripH / 2f;
+                float bottomEdge = centerY - stripH / 2f;
+                // 只有完整落在 [bodyBottom, bodyTop] 内的条才显示 → 白线处天然"切断"
+                sprite.isVisible = topEdge <= bodyTop + 0.01f && bottomEdge >= bodyBottom - 0.01f;
+                cursorY -= stripH;
+            }
+        }
+
+        private void ReleaseImages()
+        {
+            for (int i = 0; i < strips.Count; i++)
+            {
+                try { strips[i]?.RemoveFromContainer(); } catch { }
+            }
+            strips.Clear();
+            stripElements = null;
+            imageSprite?.RemoveFromContainer();
+            imageSprite = null;
+            for (int i = 0; i < frames.Count; i++)
+            {
+                var atlas = frameAtlases?[i];
+                if (atlas != null)
+                    Futile.atlasManager.UnloadAtlas(atlas.name);
+                else if (frames[i] != null)
+                    UnityEngine.Object.Destroy(frames[i]);
+            }
+            frameAtlases = null;
+            frames.Clear();
+        }
+
+        public override void ShutDownProcess()
+        {
+            // 强制更新公告：玩家点"更新"之前不允许被关掉（拦返回键等所有关闭路径）
+            if (mandatory && !allowClose)
+            {
+                UnityEngine.Debug.Log("[AndroidExtras] mandatory notice: close blocked");
+                return;
+            }
+            try { ReleaseImages(); }
+            finally { base.ShutDownProcess(); }
+        }
+
         private void TickAnimation()
         {
-            if (imageSprite == null || frameAtlases == null || frameAtlases.Length <= 1) return;
-
+            if (strips.Count == 0 || stripElements == null || stripElements.Count <= 1) return;
             animTimer += Time.deltaTime;
             float interval = 1f / fps;
             if (animTimer < interval) return;
-
             animTimer -= interval;
-            animIndex = (animIndex + 1) % frameAtlases.Length;
-
-            var at = frameAtlases[animIndex];
-            if (at != null && at.elements.Count > 0)
-                imageSprite.element = at.elements[0];
+            animIndex = (animIndex + 1) % stripElements.Count;
+            var frame = stripElements[animIndex];
+            if (frame == null) return;
+            int count = Mathf.Min(strips.Count, frame.Length);
+            for (int i = 0; i < count; i++)
+            {
+                if (frame[i] != null) strips[i].element = frame[i];
+            }
         }
 
         // ============ Footer ============
@@ -564,7 +753,8 @@ namespace RainMeadow
             }
 
             // Lay out the buttons from right to left.
-            float x = pos.x + size.x - PadX - 16f;
+            // 右边距 16 → 23（相对最初左移 7px）：上一版 26 略多，回收 3px
+            float x = pos.x + size.x - PadX - 23f;
             float y = pos.y + PadY + ButtonH / 2f;
 
             for (int i = buttons.Count - 1; i >= 0; i--)
@@ -600,6 +790,7 @@ namespace RainMeadow
                     if (spec.isUpdate
                         || string.Equals(spec.action, "update", StringComparison.OrdinalIgnoreCase))
                     {
+                        allowClose = true;   // 点更新后允许关闭本公告
                         CloseSelf();
                         if (onUpdate != null) onUpdate();
                         return;
@@ -625,6 +816,9 @@ namespace RainMeadow
         /// Closes this dialog.
         /// Stop the dialog as a side process attached to the current main loop.
         /// A switch to the current main process is ignored.
+        /// </summary>
+        /// <summary>
+        /// 强制更新公告：在玩家点"更新"之前不允许被关掉（拦返回键、拦任何 StopSideProcess）。
         /// </summary>
         private void CloseSelf()
         {

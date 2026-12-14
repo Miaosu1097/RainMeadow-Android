@@ -316,9 +316,8 @@ namespace RainMeadow
                 if (realcreature.room != null) {
                     realcreature.room.RemoveObject(realcreature);
                 }
-                AllMoving(true);
+                using var movement = BeginMoveScope();
                 apo.Move(new WorldCoordinate(newRoom.absroom.index, pos.x, pos.y, -1));
-                AllMoving(false);
             }
 
             realcreature.RemoveFromShortcuts();

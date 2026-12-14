@@ -14,6 +14,14 @@ public class RainMeadowOptions : OptionInterface
     public readonly Configurable<KeyCode> FriendsListKey;
     public readonly Configurable<bool> ShowFriends;
     public readonly Configurable<bool> MinimalistSlugIcon;
+        /// <summary>PE 独有：是否把雨甸各界面顶部标题换成中文美术标题（默认关闭）。</summary>
+        public readonly Configurable<bool> PeChineseTitle;
+        // ── 屏幕聊天按钮（PE 独有）──
+        public readonly Configurable<int> ChatButtonXPct;          // 水平位置 0~100（50 = 居中）
+        public readonly Configurable<int> ChatButtonYPct;          // 垂直位置 0~100（0 = 屏幕最下方）
+        public readonly Configurable<int> ChatButtonScalePct;      // 大小 20~250（默认 100 = 当前大小）
+        public readonly Configurable<int> ChatButtonAlphaPct;      // 透明度 0~100（默认 100 = 当前值）
+        public readonly Configurable<KeyCode> ChatButtonToggleKey; // 隐藏/显示按钮的热键
     public readonly Configurable<bool> SlugcatCustomToggle;
     public readonly Configurable<bool> ReadyToContinueToggle;
     public readonly Configurable<bool> FriendViewClickToActivate;
@@ -204,6 +212,12 @@ public class RainMeadowOptions : OptionInterface
         FriendsListKey = config.Bind("OpenMenuKey", KeyCode.J);
         ShowFriends = config.Bind("ShowFriends", false);
         MinimalistSlugIcon = config.Bind("MinimalistSlugIcon", false);
+        PeChineseTitle = config.Bind("PEChineseTitle", false);
+        ChatButtonXPct = config.Bind("ChatButtonXPct", 50, new ConfigAcceptableRange<int>(0, 100));
+        ChatButtonYPct = config.Bind("ChatButtonYPct", 0, new ConfigAcceptableRange<int>(0, 100));
+        ChatButtonScalePct = config.Bind("ChatButtonScalePct", 100, new ConfigAcceptableRange<int>(20, 250));
+        ChatButtonAlphaPct = config.Bind("ChatButtonAlphaPct", 100, new ConfigAcceptableRange<int>(0, 100));
+        ChatButtonToggleKey = config.Bind("ChatButtonToggleKey", KeyCode.F8);
         SlugcatCustomToggle = config.Bind("SlugToggle", false);
         ReadyToContinueToggle = config.Bind("ContinueToggle", false);
         FriendViewClickToActivate = config.Bind("FriendViewHoldOrToggle", false);
@@ -278,8 +292,8 @@ public class RainMeadowOptions : OptionInterface
         LobbyMusic = config.Bind("MeadowLobbyMusic", "default"); // Happy One Year, Meadow
 
         LanUserName = config.Bind("LanUserName", "");
-        UdpTimeout = config.Bind("UdpTimeout", 3000);
-        UdpHeartbeat = config.Bind("UdpHeartbeat", 500);
+        UdpTimeout = config.Bind("UdpTimeout", UDPPeerManager.DefaultTimeoutMs);
+        UdpHeartbeat = config.Bind("UdpHeartbeat", UDPPeerManager.DefaultHeartbeatMs);
 
         DisableMeadowPauseAnimation = config.Bind("DisableMeadowPauseAnimation", false);
         StopMovementWhileSpectateOverlayActive = config.Bind("StopMovementWhileSpectateOverlayActive", false);
@@ -382,8 +396,9 @@ public class RainMeadowOptions : OptionInterface
             OpTab lanTab = new OpTab(this, Translate("LAN"));
             OpTab onlineTab = new OpTab(this, Translate("Gameplay"));
             OpTab chatTab = new OpTab(this, Translate("Chat"));
+            OpTab peTab = new OpTab(this, Translate("PE settings"));
 
-            Tabs = new OpTab[] { opTab, meadowTab, arenaTab, storyTab, lanTab, onlineTab, chatTab };
+            Tabs = new OpTab[] { opTab, meadowTab, arenaTab, storyTab, lanTab, onlineTab, chatTab, peTab };
 
 
             // Gameplay Tab
@@ -867,6 +882,28 @@ public class RainMeadowOptions : OptionInterface
                 }
             };
             chatTab.AddItems(OnlineChatSettings);
+
+            // ── PE 设置（安卓移植版独有）──
+            UIelement[] OnlinePESettings =
+            [
+                new OpLabel(10f, 580f, Translate("PE settings"), true),
+                new OpLabel(10f, 552f, Translate("Chinese-style titles")),
+                new OpCheckBox(PeChineseTitle, 10f, 526f),
+                new OpLabel(40f, 530f, Translate("When enabled, the top titles of Rain Meadow UI screens are drawn in Chinese style.")),
+
+                // ── 屏幕聊天按钮（紧凑排版）──
+                new OpLabel(10f, 440f, Translate("Chat Button Position") + "  X"),
+                new OpSlider(ChatButtonXPct, new Vector2(10f, 412f), 280) { description = Translate("Horizontal position of the chat button. 0 = left edge, 50 = center, 100 = right edge.") },
+                new OpLabel(10f, 376f, Translate("Chat Button Position") + "  Y"),
+                new OpSlider(ChatButtonYPct, new Vector2(10f, 348f), 280) { description = Translate("Vertical position of the chat button. 0 = bottom of the screen, 100 = top.") },
+                new OpLabel(10f, 312f, Translate("Chat Button Size (0.2 - 2.5)")),
+                new OpSlider(ChatButtonScalePct, new Vector2(10f, 284f), 280) { description = Translate("Size of the on-screen chat button. 100 = default size.") },
+                new OpLabel(10f, 248f, Translate("Chat Button Opacity (0 - 100)")),
+                new OpSlider(ChatButtonAlphaPct, new Vector2(10f, 220f), 280) { description = Translate("Opacity of the on-screen chat button. 100 = fully visible, 0 = invisible.") },
+                new OpLabel(10f, 184f, Translate("Chat Button Toggle Key")),
+                new OpKeyBinder(ChatButtonToggleKey, new Vector2(10f, 154f), new Vector2(150f, 30f)) { description = Translate("Key that hides or shows the on-screen chat button.") },
+            ];
+            peTab.AddItems(OnlinePESettings);
         }
 
         catch (Exception ex)

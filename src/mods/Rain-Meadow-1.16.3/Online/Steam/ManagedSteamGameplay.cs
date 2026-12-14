@@ -30,6 +30,9 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
     private Task? campaignUpdate;
     private readonly SteamTextFilter textFilter;
     private Stopwatch? connectionDeadline;
+    private bool joined;
+    private bool pumping;
+    private ulong failedSendPeer;
     private int signalsSent;
     private int signalsReceived;
     private readonly byte[] packet = new byte[65536];
@@ -190,6 +193,7 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
             OnlineManager.lobby = new Lobby(new OnlineGameMode.OnlineGameModeType(mode), OnlineManager.mePlayer, password);
             OnlineManager.lobby.meadowTimeline = campaign;
             ApplyRoster(hosted);
+            if (roomId != createdRoomId) return;
         }
         catch (Exception error)
         {
@@ -259,6 +263,7 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
             transport = opened;
             opened = null;
             ApplyRoster(joined);
+            if (roomId != steamLobby.LobbyId) return;
             var owner = GetLobbyOwner();
             if (owner == null || owner.isMe)
                 throw new InvalidOperationException("Steam lobby has no remote host.");
@@ -292,7 +297,11 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
     public override void JoinLobby(bool success, string failReason = "")
     {
         if (!success) LeaveLobby();
-        else connectionDeadline = null;
+        else
+        {
+            joined = true;
+            connectionDeadline = null;
+        }
         OnLobbyJoinedEvent(success, failReason);
     }
 
@@ -304,6 +313,8 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
             roomOperation.Cancel();
         }
         connectionDeadline = null;
+        joined = false;
+        failedSendPeer = 0;
         if (roomId != 0)
         {
             ulong previous = roomId;
@@ -328,6 +339,8 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
 
     private void ApplyRoster(SteamMatchmaking.Lobby lobby)
     {
+        var current = transport;
+        if (current == null) return;
         roster = lobby;
         ownerId = lobby.OwnerSteamID?.ConvertToUInt64() ?? 0;
         var members = lobby.Members.ToDictionary(p => p.SteamID.ConvertToUInt64(), p => p.PersonaName);
@@ -335,7 +348,10 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
         foreach (var old in OnlineManager.players.ToArray())
         {
             if (!old.isMe && old.id is ManagedPlayerId steam && !members.ContainsKey(steam.steamID.m_SteamID))
+            {
                 HandleDisconnect(old);
+                if (!ReferenceEquals(current, transport)) return;
+            }
         }
         foreach (var member in members)
         {
@@ -343,30 +359,58 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
             var player = new OnlinePlayer(new ManagedPlayerId(member.Key, member.Value ?? ""));
             OnlineManager.players.Add(player);
             HandleJoin(player);
+            if (!ReferenceEquals(current, transport)) return;
         }
-        transport!.SetPeers(members.Keys.Where(id => id != Session.SteamAccountId).ToArray());
+        current.SetPeers(members.Keys.Where(id => id != Session.SteamAccountId).ToArray());
         OnPlayerListReceivedEvent(playerList.ToArray());
     }
 
     private void Send(OnlinePlayer player, int channel, byte[] data, int size, bool reliable)
     {
-        if (player.id is ManagedPlayerId steam)
-            transport?.Send(steam.steamID.m_SteamID, channel, data, size, reliable);
+        if (player.id is not ManagedPlayerId steam || transport == null) return;
+        ulong peer = steam.steamID.m_SteamID;
+        if (transport.Send(peer, channel, data, size, reliable) == (int)EResult.k_EResultNoConnection
+            && peer == ownerId && peer != Session.SteamAccountId)
+            failedSendPeer = peer;
+    }
+
+    private void ConnectionLost(string reason)
+    {
+        if (!joined)
+        {
+            JoinLobby(false, reason);
+            return;
+        }
+        var manager = OnlineManager.instance.manager;
+        manager.RequestMainProcessSwitch(RainMeadow.Ext_ProcessID.LobbySelectMenu);
+        OnlineManager.LeaveLobby();
+        manager.ShowDialog(new Menu.DialogNotify(Utils.Translate(reason), manager, () => { }));
     }
 
     private void Pump()
     {
+        if (pumping) return;
+        pumping = true;
+        try { PumpOnce(); }
+        finally { pumping = false; }
+    }
+
+    private void PumpOnce()
+    {
         Session.Pump();
-        if (roomId == 0 || transport is not AndroidSteamTransport net) return;
+        if (roomOperation != null || roomId == 0 || transport is not AndroidSteamTransport net) return;
         if (!Session.IsConnected)
         {
-            JoinLobby(false, "The Steam connection closed.");
+            ConnectionLost("The Steam connection closed.");
             return;
         }
 
         var nextRoster = Session.CachedRoom(roomId);
         if (nextRoster != null && nextRoster.Members.Count > 0 && !ReferenceEquals(roster, nextRoster))
+        {
             ApplyRoster(nextRoster);
+            if (!ReferenceEquals(net, transport)) return;
+        }
 
         for (int i = 0; i < 32 && Session.Chat.TryReceive(out var chat); ++i)
         {
@@ -424,10 +468,18 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
             signalsSent++;
         }
 
-        if (connectionDeadline is Stopwatch deadline)
+        if (ownerId != 0 && ownerId != Session.SteamAccountId)
         {
-            int state = net.State(ownerId);
-            if (state == 3)
+            var state = (ESteamNetworkingConnectionState)net.State(ownerId);
+            if (state is ESteamNetworkingConnectionState.k_ESteamNetworkingConnectionState_ClosedByPeer
+                or ESteamNetworkingConnectionState.k_ESteamNetworkingConnectionState_ProblemDetectedLocally
+                || failedSendPeer == ownerId)
+            {
+                ConnectionLost("Steam P2P connection to the host closed.");
+                return;
+            }
+            if (connectionDeadline is not Stopwatch deadline) return;
+            if (state == ESteamNetworkingConnectionState.k_ESteamNetworkingConnectionState_Connected)
             {
                 connectionDeadline = null;
             }

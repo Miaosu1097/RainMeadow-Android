@@ -243,14 +243,68 @@ namespace RainMeadow
 
         public override void ReadState(EntityState entityState, OnlineResource inResource)
         {
-            AllMoving(true);
+            using var movement = BeginMoveScope();
             base.ReadState(entityState, inResource);
-            AllMoving(false);
         }
 
         protected override EntityState MakeState(uint tick, OnlineResource inResource)
         {
             return new AbstractPhysicalObjectState(this, inResource, tick);
+        }
+
+        internal readonly struct MovementPermission : IDisposable
+        {
+            private readonly OnlinePhysicalObject entity;
+            private readonly bool previous;
+
+            public MovementPermission(OnlinePhysicalObject entity)
+            {
+                this.entity = entity;
+                previous = entity.beingMoved;
+                entity.beingMoved = true;
+            }
+
+            public void Dispose() => entity.beingMoved = previous;
+        }
+
+        internal sealed class MovementScope : IDisposable
+        {
+            private MovementPermission first;
+            private bool hasFirst;
+            private List<MovementPermission>? additional;
+
+            public void Include(OnlinePhysicalObject entity)
+            {
+                if (hasFirst)
+                    (additional ??= new()).Add(new MovementPermission(entity));
+                else
+                {
+                    first = new MovementPermission(entity);
+                    hasFirst = true;
+                }
+            }
+
+            public void IncludeConnected(AbstractPhysicalObject apo)
+            {
+                foreach (var attached in apo.GetAllConnectedObjects())
+                    if (attached != null && map.TryGetValue(attached, out var entity))
+                        Include(entity);
+            }
+
+            public void Dispose()
+            {
+                if (additional != null)
+                    for (int i = additional.Count - 1; i >= 0; i--)
+                        additional[i].Dispose();
+                if (hasFirst) first.Dispose();
+            }
+        }
+
+        internal MovementScope BeginMoveScope()
+        {
+            var scope = new MovementScope();
+            scope.IncludeConnected(apo);
+            return scope;
         }
 
         public void AllMoving(bool set)
@@ -275,7 +329,7 @@ namespace RainMeadow
             RainMeadow.Debug($"{this} joining {inResource} at {poState.pos}");
             try
             {
-                beingMoved = true;
+                using var movement = new MovementPermission(this);
                 if (inResource is WorldSession ws)
                 {
                     RainMeadow.Debug($"world join");
@@ -390,12 +444,10 @@ namespace RainMeadow
                         RainMeadow.Error($"{this} in {newRoom} has room -1 assigned!");
                     }
                 }
-                beingMoved = false;
             }
             catch (Exception e)
             {
                 RainMeadow.Error(e);
-                beingMoved = false;
                 //throw;
             }
         }
@@ -419,10 +471,8 @@ namespace RainMeadow
 
             if (onlineaware)
             {
-                bool wasmoved = beingMoved;
-                beingMoved = true;
+                using var movement = new MovementPermission(this);
                 apo.Room?.RemoveEntity(apo);
-                beingMoved = wasmoved;
             }
             else
             {
@@ -493,9 +543,10 @@ namespace RainMeadow
         protected override void LeaveImpl(OnlineResource inResource)
         {
             RainMeadow.Debug($"{this} leaving {inResource}");
+            using var movement = new MovementScope();
             try
             {
-                AllMoving(true);
+                movement.IncludeConnected(apo);
                 if (primaryResource == null) // gone
                 {
                     RemoveEntityFromGame(true);
@@ -504,7 +555,6 @@ namespace RainMeadow
                 {
                     if (!apo.slatedForDeletion) RemoveEntityFromRoom(true);
                 }
-                AllMoving(false);
             }
             catch (Exception e)
             {
@@ -512,7 +562,6 @@ namespace RainMeadow
                 apo.realizedObject?.RemoveFromRoom();
                 (apo.realizedObject as Creature)?.RemoveFromShortcuts();
                 apo.world.GetAbstractRoom(apo.pos)?.RemoveEntity(apo);
-                AllMoving(false);
                 //throw;
             }
         }

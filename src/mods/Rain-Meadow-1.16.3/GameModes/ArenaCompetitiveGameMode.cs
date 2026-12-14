@@ -734,7 +734,7 @@ namespace RainMeadow
                         {
                             // not-online-aware removal
                             RainMeadow.Debug("removing remote entity from game " + oe);
-                            oe.beingMoved = true;
+                            using var movement = new OnlinePhysicalObject.MovementPermission(oe);
 
                             if (oe.apo.realizedObject is Creature c && c.inShortcut)
                             {
@@ -750,7 +750,6 @@ namespace RainMeadow
                                 room.RemoveObject(oe.apo.realizedObject);
                                 room.CleanOutObjectNotInThisRoom(oe.apo.realizedObject);
                             }
-                            oe.beingMoved = false;
                         }
                         else // mine leave the old online world elegantly
                         {
@@ -1269,12 +1268,15 @@ namespace RainMeadow
                         lobbyCountDown--;
                     }
 
-                    if (arenaPrepTimer != null)
+                    // ── 安卓防御（竞技场倒计时）──
+                    // 原逻辑把"倒数"绑在 HUD 部件（arenaPrepTimer）上：部件一旦没被创建，
+                    // 房主端的 setupTime 就永远不递减，整局卡在开局等待。
+                    // 这里去掉这个硬依赖：部件缺失时按"正在倒数"处理，保证倒计时照常推进。
+                    bool timerShowingCountdown = arenaPrepTimer is null
+                        || arenaPrepTimer.showMode == ArenaPrepTimer.TimerMode.Countdown;
+                    if (setupTime > 0 && timerShowingCountdown)
                     {
-                        if (setupTime > 0 && arenaPrepTimer.showMode == ArenaPrepTimer.TimerMode.Countdown)
-                        {
-                            setupTime = externalArenaGameMode.TimerDirection(this, setupTime);
-                        }
+                        setupTime = externalArenaGameMode.TimerDirection(this, setupTime);
                     }
                     timerTicks = 0;
                 }

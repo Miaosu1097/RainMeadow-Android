@@ -15,7 +15,7 @@ Android 客户端在菜单中读取 main 分支的 `version.json`。文件可以
 
 ## 发布公告
 
-将仓库内的公告图保存为 `assets/notice-v<公告编号>.png`，编号只用数字。可以替换原图，也可以新增下一期的图片。CI 用 `pngcheck` 检查 PNG 内容。
+仓库内公告图使用 `assets/notice-v<公告编号>.png`。如果更新目标仍通过 `notice.targets` 直接引用仓库文件，调整文件位置时须同步维护下载地址，不要为了通过 [CI 源码检查](ci.md#github-actions) 单独搬动文件。
 
 1. 从 `main` 的正式构建发布 Release。确认完整包、校验文件和更新清单都能公开下载。
 2. 编辑 `version.json`，为公告设置新编号。需要游戏内更新按钮时，在 `notice` 中加入 `update`。例如：

@@ -25,15 +25,19 @@ namespace RainMeadow
         {
             var fileName = isShadow ? "shadow" : "title";
 
-            var translatedfileName = fileName + "_" + Translator.currentLanguage.value.ToLower();
-
-            // Fallback to English
-            if (!File.Exists(AssetManager.ResolveFilePath($"illustrations/rainmeadowtitle/{translatedfileName}.png")))
+            // PE 设置：勾选"中文标题"时优先使用中文美术标题（默认关闭 → 一律英文原图）
+            try
             {
-                return fileName + "_english";
+                if (RainMeadow.rainMeadowOptions != null && RainMeadow.rainMeadowOptions.PeChineseTitle.Value)
+                {
+                    string chinese = fileName + "_chi";
+                    if (File.Exists(AssetManager.ResolveFilePath($"illustrations/rainmeadowtitle/{chinese}.png")))
+                        return chinese;
+                }
             }
+            catch { }
 
-            return translatedfileName;
+            return fileName + "_english";
         }
 
         public static string GetTranslatedLobbyName(string username)

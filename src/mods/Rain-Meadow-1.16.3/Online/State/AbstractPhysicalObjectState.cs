@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using System.Collections.Generic;
 using Watcher;
 
 namespace RainMeadow
@@ -84,93 +85,64 @@ namespace RainMeadow
             RainMeadow.Trace($"{onlineEntity} received realized state? {realizedObjectState != null} entity realized?{onlineObject.realized}");
 
             var wasPos = apo.pos;
-            try
+            using (new OnlinePhysicalObject.MovementPermission(onlineObject))
             {
-                if (inDen != apo.InDen)
+                try
                 {
-                    if (inDen)
+                    if (inDen != apo.InDen)
                     {
-                        RainMeadow.Debug("moving to den: " + onlineObject);
-                        if (!apo.pos.NodeDefined && apo.world.game.session is StoryGameSession storyGameSession)
+                        if (inDen)
                         {
-                            storyGameSession.RemovePersistentTracker(apo);
-                        }
-                        apo.IsEnteringDen(pos);
-                    }
-                    else
-                    {
-                        RainMeadow.Debug("moving out of den: " + onlineObject);
-                        if (!apo.pos.NodeDefined && apo.world.game.session is StoryGameSession storyGameSession
-                            && ModManager.MMF && MoreSlugcats.MMF.cfgKeyItemTracking.Value && AbstractPhysicalObject.UsesAPersistantTracker(apo))
-                        {
-                            storyGameSession.AddNewPersistentTracker(apo, apo.world);
-                            /* remix key item tracking TODO: get player that puked this up
-                            if (apo.Room.NOTRACKERS)
+                            RainMeadow.Debug("moving to den: " + onlineObject);
+                            if (!apo.pos.NodeDefined && apo.world.game.session is StoryGameSession storyGameSession)
                             {
-                                apo.tracker.lastSeenRegion = lastGoodTrackerSpawnRegion;
-                                apo.tracker.lastSeenRoom = lastGoodTrackerSpawnRoom;
-                                apo.tracker.ChangeDesiredSpawnLocation(lastGoodTrackerSpawnCoord);
+                                storyGameSession.RemovePersistentTracker(apo);
                             }
-                            */
+                            apo.IsEnteringDen(pos);
                         }
-                        apo.IsExitingDen();
+                        else
+                        {
+                            RainMeadow.Debug("moving out of den: " + onlineObject);
+                            if (!apo.pos.NodeDefined && apo.world.game.session is StoryGameSession storyGameSession
+                                && ModManager.MMF && MoreSlugcats.MMF.cfgKeyItemTracking.Value && AbstractPhysicalObject.UsesAPersistantTracker(apo))
+                            {
+                                storyGameSession.AddNewPersistentTracker(apo, apo.world);
+                                /* remix key item tracking TODO: get player that puked this up
+                                if (apo.Room.NOTRACKERS)
+                                {
+                                    apo.tracker.lastSeenRegion = lastGoodTrackerSpawnRegion;
+                                    apo.tracker.lastSeenRoom = lastGoodTrackerSpawnRoom;
+                                    apo.tracker.ChangeDesiredSpawnLocation(lastGoodTrackerSpawnCoord);
+                                }
+                                */
+                            }
+                            apo.IsExitingDen();
+                        }
                     }
-                }
-                bool wasbeingmoved = onlineObject.beingMoved;
-                onlineObject.beingMoved = true;
-                if (wasPos.room != apo.pos.room)
-                {
-                    if (apo.realizedObject != null && apo.realizedObject.room != null)
+                    if (wasPos.room != apo.pos.room)
                     {
-                        apo.realizedObject.room.RemoveObject(apo.realizedObject);
+                        if (apo.realizedObject != null && apo.realizedObject.room != null)
+                        {
+                            apo.realizedObject.room.RemoveObject(apo.realizedObject);
+                        }
                     }
+                    // check THE DESTINATION. The room we're told to move to isn't in this
+                    // world when the sender has moved to another region and we haven' followed them
+                    // This significantly helps Watcher warping which used to cause Null keys on MoveOnly
+                    if (apo.world.IsRoomInRegion(pos.room)) apo.MoveOnly(pos);
+                    onlineObject.apo.pos = pos; // pos isn't updated if compareDisregardingTile, but please, do
                 }
-                // check THE DESTINATION. The room we're told to move to isn't in this
-                // world when the sender has moved to another region and we haven' followed them
-                // This significantly helps Watcher warping which used to cause Null keys on MoveOnly
-                if (apo.world.IsRoomInRegion(pos.room)) apo.MoveOnly(pos);
-                onlineObject.beingMoved = false;
-                onlineObject.apo.pos = pos; // pos isn't updated if compareDisregardingTile, but please, do
-            }
-            catch (Exception e)
-            {
-                RainMeadow.Error($"{onlineEntity} failed to move from {wasPos} to {pos}, hard-setting position: " + e);
-                if (apo.world.IsRoomInRegion(apo.pos.room)) apo.world.GetAbstractRoom(apo.pos).RemoveEntity(apo);
-                apo.pos = pos;
-                if (apo.world.IsRoomInRegion(pos.room)) apo.world.GetAbstractRoom(pos).AddEntity(apo);
-                //throw;
+                catch (Exception e)
+                {
+                    RainMeadow.Error($"{onlineEntity} failed to move from {wasPos} to {pos}, hard-setting position: " + e);
+                    if (apo.world.IsRoomInRegion(apo.pos.room)) apo.world.GetAbstractRoom(apo.pos).RemoveEntity(apo);
+                    apo.pos = pos;
+                    if (apo.world.IsRoomInRegion(pos.room)) apo.world.GetAbstractRoom(pos).AddEntity(apo);
+                    //throw;
+                }
             }
 
-
-            // sticks
-            bool[] found = new bool[apo.stuckObjects.Count];
-            RainMeadow.Trace($"incoming sticks for {onlineEntity}: " + sticks.list.Count);
-            for (int i = 0; i < sticks.list.Count; i++)
-            {
-                var stick = sticks.list[i];
-                var a = onlineObject;
-                var b = stick.b;
-                if (a == null || b == null) continue;
-                var foundat = apo.stuckObjects.FindIndex(s => stick.StickEquals(s, a, b));
-                if (foundat == -1)
-                {
-                    RainMeadow.Trace("incoming stick not found: " + stick);
-                    stick.MakeStick(onlineObject.apo);
-                }
-                else
-                {
-                    RainMeadow.Trace("incoming stick found: " + stick + " at index " + foundat);
-                    found[foundat] = true;
-                }
-            }
-            for (int i = found.Length - 1; i >= 0; i--)
-            {
-                if (!found[i] && apo.stuckObjects[i].A == apo)
-                {
-                    RainMeadow.Trace("releasing stick because not found at index " + i);
-                    AbstractObjStickRepr.map.GetValue(apo.stuckObjects[i], AbstractObjStickRepr.FromStick)?.Release(apo.stuckObjects[i]);
-                }
-            }
+            ApplySticks(onlineObject, sticks.list);
 
             apo.destroyOnAbstraction = destroyOnAbstraction;
             onlineObject.realized = this.realized;
@@ -183,6 +155,33 @@ namespace RainMeadow
                     realizedObjectState.ReadTo(onlineEntity);
                     StateProfiler.Instance?.Pop(realizedObjectState.GetType());
                 }
+            }
+        }
+
+        private static void ApplySticks(OnlinePhysicalObject onlineObject, List<AbstractObjStickRepr> incoming)
+        {
+            var apo = onlineObject.apo;
+            var live = apo.stuckObjects;
+            if (live.Count == 0 && incoming.Count == 0) return;
+
+            // MakeStick can retire an existing connection and append a replacement.
+            // Track the original connections by identity across those mutations.
+            var stale = new HashSet<AbstractPhysicalObject.AbstractObjectStick>(live);
+            foreach (var stick in incoming)
+            {
+                var other = stick.b;
+                if (other == null) continue;
+                var match = live.Find(s => stick.StickEquals(s, onlineObject, other));
+                if (match == null)
+                    stick.MakeStick(apo);
+                else
+                    stale.Remove(match);
+            }
+            for (int i = live.Count - 1; i >= 0; i--)
+            {
+                var stick = live[i];
+                if (stick.A == apo && stale.Contains(stick))
+                    AbstractObjStickRepr.map.GetValue(stick, AbstractObjStickRepr.FromStick)?.Release(stick);
             }
         }
     }

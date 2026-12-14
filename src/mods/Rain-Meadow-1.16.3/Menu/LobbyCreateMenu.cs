@@ -271,9 +271,8 @@ public class LobbyCreateMenu : SmartMenu
 
     private void ApplyLobbyLimit()
     {
-        maxPlayerCount = lobbyLimitNumberTextBox.valueInt;
-        if (lobbyLimitNumberTextBox.valueInt > 32) lobbyLimitNumberTextBox.valueInt = 32;
-        if (lobbyLimitNumberTextBox.valueInt < 2) lobbyLimitNumberTextBox.valueInt = 2;
+        maxPlayerCount = Mathf.Clamp(lobbyLimitNumberTextBox.valueInt, 2, 32);
+        lobbyLimitNumberTextBox.valueInt = maxPlayerCount;
     }
 
     private void RequestLobbyCreate()

@@ -1,4 +1,5 @@
 using System.IO;
+using System.Linq;
 using MonoMod.Utils;
 
 namespace RainMeadow
@@ -20,18 +21,26 @@ namespace RainMeadow
             {
                 var matchmaker = (LANMatchmakingManager)MatchmakingManager.instances[MatchmakingManager.MatchMakingDomain.LAN];
 
+                var guest = processingPlayer;
+                if (!OnlineManager.lobby.isOwner) return;
+                if (!OnlineManager.players.Contains(guest) && matchmaker.maxplayercount > 0
+                    && OnlineManager.players.Count(p => !p.hasLeft) >= matchmaker.maxplayercount)
+                {
+                    matchmaker.RejectFullLobby(guest);
+                    return;
+                }
+
                 if (LanUserName.Length > 0) {
-                    processingPlayer.id.name = LanUserName;
+                    guest.id.name = LanUserName;
                 }
 
                 // Tell everyone else about them
                 RainMeadow.Debug("Telling client they got in.");
-                if (OnlineManager.lobby.isOwner)
-                    matchmaker.SendObservedEndpoint(processingPlayer);
-                matchmaker.AcknoledgeLANPlayer(processingPlayer);
+                matchmaker.SendObservedEndpoint(guest);
+                matchmaker.AcknoledgeLANPlayer(guest);
 
                 // Tell them they are in
-                OnlineManager.netIO.SendP2P(processingPlayer, new JoinLobbyPacket(
+                OnlineManager.netIO.SendP2P(guest, new JoinLobbyPacket(
                     matchmaker.maxplayercount,
                     "LAN Lobby",
                     OnlineManager.lobby.hasPassword,

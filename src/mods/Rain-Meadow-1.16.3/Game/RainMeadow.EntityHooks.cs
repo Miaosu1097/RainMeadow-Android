@@ -674,22 +674,17 @@ namespace RainMeadow
 
                     Debug($"destination region: {warpData.destRegion}, worldLoader is null? {self.worldLoader == null}, worldLoader's World is null? {self.worldLoader == null || self.worldLoader.world == null}, activeWorld is null? {self.activeWorld == null}");
                     Debug($"Watcher warp switchery APOs preparations from {self.activeWorld.name} to {(self.worldLoader == null ? newWorld.name : ($"{self.worldLoader.worldName}/{newWorld.name}"))}");
-                    foreach (var playerAvatar in OnlineManager.lobby.playerAvatars.Select(kv => kv.Value))
-                    { //it will move places
-                        if (playerAvatar.type == (byte)OnlineEntity.EntityId.IdType.none) continue; // not in game
-                        if (playerAvatar.FindEntity(true) is OnlinePhysicalObject opo1 && opo1.apo is AbstractCreature ac)
-                        {
-                            opo1.beingMoved = true;
+                    using (var movement = new OnlinePhysicalObject.MovementScope())
+                    {
+                        foreach (var playerAvatar in OnlineManager.lobby.playerAvatars.Select(kv => kv.Value))
+                        { //it will move places
+                            if (playerAvatar.type == (byte)OnlineEntity.EntityId.IdType.none) continue; // not in game
+                            if (playerAvatar.FindEntity(true) is OnlinePhysicalObject opo1 && opo1.apo is AbstractCreature ac)
+                            {
+                                movement.Include(opo1);
+                            }
                         }
-                    }
-                    orig(self, warpUsed);
-                    foreach (var playerAvatar in OnlineManager.lobby.playerAvatars.Select(kv => kv.Value))
-                    { //no longer moves places
-                        if (playerAvatar.type == (byte)OnlineEntity.EntityId.IdType.none) continue; // not in game
-                        if (playerAvatar.FindEntity(true) is OnlinePhysicalObject opo1 && opo1.apo is AbstractCreature ac)
-                        {
-                            opo1.beingMoved = false;
-                        }
+                        orig(self, warpUsed);
                     }
                     RainMeadow.Debug($"Watcher warp switchery post");
 

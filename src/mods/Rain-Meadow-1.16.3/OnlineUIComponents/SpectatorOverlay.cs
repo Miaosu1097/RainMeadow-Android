@@ -21,14 +21,14 @@ namespace RainMeadow
 
             playerScroller = null!;
         }
-        private bool UpdateList()
+        private void UpdateList()
         {
-            if (OnlineManager.lobby == null) return false;
+            if (OnlineManager.lobby == null) return;
 
             List<PlayerButton> playerButtons = PlayerButtons;
             List<OnlinePlayer> newPlayers = [.. OnlineManager.players.OrderBy(onlineP => onlineP.isMe ? 0 : 1)]; // will keep this logic for LAN
             List<OnlineCreature> realizedPlayers = [.. OnlineManager.lobby.playerAvatars.Select(kv => kv.Value.FindEntity(true)).OfType<OnlineCreature>().OrderBy(opo => opo.isMine ? 0 : 1)];
-            if (newPlayers.Count == playerButtons.Count) return false; // race condition that will Never Happen(TM)
+            bool removed = false;
 
             for (int i = playerButtons.Count - 1; i >= 0; i--)
             {
@@ -36,18 +36,20 @@ namespace RainMeadow
                 if (newPlayers.Contains(button.player))
                 {
                     newPlayers.Remove(button.player);
-                    button.avatars = realizedPlayers.Where(x => x.owner == button.player).ToList();
+                    button.avatars.Clear();
+                    foreach (var avatar in realizedPlayers)
+                        if (avatar.owner == button.player) button.avatars.Add(avatar);
                     continue;
                 }
                 playerScroller.RemoveButton(button, false);
+                removed = true;
             }
             foreach (OnlinePlayer player in newPlayers)
             {
                 PlayerButton playerButton = new(this, playerScroller, player, realizedPlayers.Where(x => x.owner == player).ToList(), playerScroller.PositionOfObject(playerScroller.buttons.Count), OnlineManager.lobby.isOwner && !player.isMe);
                 playerScroller.AddButtons(playerButton);
             }
-            playerScroller.ConstrainScroll();
-            return true;
+            if (removed || newPlayers.Count > 0) playerScroller.ConstrainScroll();
         }
         public override void Init()
         {
@@ -64,16 +66,61 @@ namespace RainMeadow
             playerScroller = new(this, page, new(pos.x, pos.y - 38 - ButtonScroller.CalculateHeightBasedOnAmtOfButtons(MaxVisibleOnList, ButtonSize, ButtonSpacingOffset)), MaxVisibleOnList, 200, (ButtonSize, ButtonSpacingOffset));
             page.subObjects.Add(playerScroller);
         }
+        internal readonly SpectatorTouchInput TouchInput = new();
+        private int lastCycleInputFrame = -1;
+
+        // Called from Menu.Update around its normal page update, hit testing and button dispatch.
+        public static void ApplyTouchPosition(Menu.Menu menu)
+        {
+            if (menu is SpectatorOverlay overlay && overlay.TouchInput.HasPointer)
+                menu.mousePosition = overlay.TouchInput.Position;
+        }
+
+        public static void ApplyTouchButton(Menu.Menu menu)
+        {
+            if (menu is SpectatorOverlay overlay && overlay.TouchInput.HasPointer)
+                menu.mouseDown = menu.Active && overlay.TouchInput.Held;
+        }
+
+        public static bool KeepTouchMouseMode(bool mouseHeld, Menu.Menu menu)
+        {
+            return mouseHeld || menu is SpectatorOverlay overlay && overlay.TouchInput.HasPointer;
+        }
+
+        private bool IsOnScrollBar()
+        {
+            var slider = playerScroller.scrollSlider;
+            var anchor = slider.RelativeAnchorPoint;
+            return slider.mouseDragged || (mousePosition.x >= anchor.x && mousePosition.x <= anchor.x + slider.size.x
+                && mousePosition.y >= anchor.y && mousePosition.y <= anchor.y + slider.length + slider.ExtraLengthAtEnd);
+        }
+
         public override void Update()
         {
-            base.Update();
-
+            TouchInput.Sample();
+            bool tap = TouchInput.HasPointer ? TouchInput.Began : Input.GetMouseButtonDown(0);
+            if (TouchInput.Canceled)
+            {
+                selectedObject = null;
+                mouseDown = pressButton = holdButton = false;
+            }
+            if (TouchInput.HasPointer || tap) manager.menuesMouseMode = true;
+            base.Update(); // Initializes playerScroller on the first update.
             UpdateList();
             foreach (PlayerButton button in PlayerButtons)
             {
                 var avatars = button.GetSpectableAvatars();
                 button.toggled = avatars.Contains(spectatee?.GetOnlineObject());
-                button.buttonBehav.greyedOut = avatars.Count() == 0;
+                button.buttonBehav.greyedOut = !avatars.Any();
+            }
+
+            // Menu.Update has now hit-tested the current pointer. Leave rows and
+            // moderation/scroll controls to their regular click handlers.
+            if ((Input.GetKeyDown(KeyCode.F7) || (tap && Active && !FreezeMenuFunctions && selectedObject == null && !IsOnScrollBar() && !pages[currentPage].selectables.Any(s => s.IsMouseOverMe)))
+                && lastCycleInputFrame != Time.frameCount)
+            {
+                lastCycleInputFrame = Time.frameCount;
+                CycleSpectate(1);
             }
             if (forceNonMouseSelectFreeze && !manager.menuesMouseMode)
             {
@@ -81,6 +128,39 @@ namespace RainMeadow
 
             }
         }
+        // SimpleButton 的点击最终走 Singal(sender, signalText)，在这里接住 ◀ / ▶
+        public override void Singal(MenuObject sender, string message)
+        {
+            try
+            {
+                if (message == "SPECTATE_PREV") { CycleSpectate(-1); return; }
+                if (message == "SPECTATE_NEXT") { CycleSpectate(1); return; }
+            }
+            catch (System.Exception e)
+            {
+                UnityEngine.Debug.LogError("[SpectatorDbg] singal failed " + e.GetType().Name);
+            }
+            base.Singal(sender, message);
+        }
+
+        // 循环切换观战目标（dir = +1 下一个 / -1 上一个）。
+        // F7 与面板上的 ◀ / ▶ 按钮共用这一套逻辑。
+        public void CycleSpectate(int dir)
+        {
+            var all = new List<OnlineCreature>();
+            foreach (PlayerButton b in PlayerButtons)
+                foreach (var av in b.GetSpectableAvatars())
+                    if (!all.Contains(av)) all.Add(av);
+
+            var cur = spectatee?.GetOnlineCreature();
+            int idx = cur != null ? all.IndexOf(cur) : -1;
+            int n = all.Count;
+            var next = n > 0 ? all[((idx + dir) % n + n) % n] : null;
+            SpectatePlayer(next?.creature);
+            UnityEngine.Debug.Log("[SpectatorDbg] cycle dir=" + dir + " total=" + n
+                + " -> " + (next?.creature?.ToString() ?? "null"));
+        }
+
         public override string UpdateInfoText()
         {
             return GetIHaveDescriptionObject(selectedObject)?.Description ?? base.UpdateInfoText();
@@ -157,6 +237,14 @@ namespace RainMeadow
                 this.avatars = avatars;
                 OnClick += (_) =>
                 {
+                    try
+                    {
+                        UnityEngine.Debug.Log(
+                            "[SpectatorDbg] click player=" + (player?.id.DisplayName ?? "null")
+                            + " avatars=" + (avatars?.Count ?? -1)
+                            + " spectatable=" + GetSpectableAvatars().Count());
+                    }
+                    catch { }
                     OnlineCreature? spectatee = Overlay?.spectatee?.GetOnlineCreature();
                     var spectatable_avatars = GetSpectableAvatars().ToList();
                     if (spectatee is not null)

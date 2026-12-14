@@ -1,133 +1,224 @@
-<div align="center">
+<img src="docs/media/cover.png" width="820" alt="Rain Meadow PE">
 
-# Rain Meadow · Android
+# Rain Meadow PE · Android
+**把电脑端的「雨甸」联机模组搬到手机上 —— 和电脑玩家同房游戏。**
 
-**Rain Meadow 的 Android 移植，附带平台标识广播与游戏内更新公告。**
+<a href="../../releases/latest"><img src="https://img.shields.io/badge/下载-Download%20ZIP-58C2D2?style=for-the-badge&logo=android&logoColor=white&labelColor=2b2633" alt="Download"></a>
+<img src="https://img.shields.io/badge/雨甸版本-0.1.16.3-58C2D2?style=for-the-badge&labelColor=2b2633" alt="Rain Meadow 0.1.16.3">
+<img src="https://img.shields.io/badge/PE版本-2.0.27-58C2D2?style=for-the-badge&labelColor=2b2633" alt="PE build">
+<img src="https://img.shields.io/badge/需要-Steam%20账号-1b1722?style=for-the-badge&labelColor=2b2633" alt="Steam required">
+<img src="https://img.shields.io/badge/许可-MIT-1b1722?style=for-the-badge&labelColor=2b2633" alt="MIT">
 
-[![Build](https://img.shields.io/badge/build-GitHub%20Actions-blue?style=flat-square)](.github/workflows/android-build.yml)
-[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
-[![Game](https://img.shields.io/badge/Android%20snapshot-1.10-orange?style=flat-square)](docs/ci.md)
-[![Meadow](https://img.shields.io/badge/Rain%20Meadow-0.1.16.3-purple?style=flat-square)]()
-
-</div>
-
----
-
-## 这是什么
-
-把 Rain Meadow（雨甸）整套联机引擎搬到 Android 上，让手机玩家能和电脑玩家同房游戏。
-
-移植版内置以下组件：
-
-| 组件 | 作用 | 位置 |
-|:--|:--|:--|
-| **平台标识广播** | 安卓端在房间里上报自己是移植端，供房主端反制模组识别 | [`companion/RainMeadowAndroidExtras`](companion/RainMeadowAndroidExtras) |
-| **更新公告** | 在菜单中显示新版提示和玩家公告 | [更新说明](docs/update.md) |
-
-当前安装包里的代码位于 `src/mods/Rain-Meadow-1.16.3/Online/AndroidExtras/`。独立插件源码保留在 `companion/`。
+[**中文**](#-中文) · [English](README.en.md#-english)
 
 ---
 
-## 快速开始
+<table>
+<tr>
+<td bgcolor="#1b1722" width="86%">
+<b>⚠️ 这不是独立游戏</b><br>
+<sub>本仓库只包含「雨甸」的安卓移植模组，<b>不含任何游戏本体或素材</b>。</sub><br>
+<sub>你需要：① 一份<b>正版雨世界（Steam PC 版）</b>；② 已安装 <a href="https://github.com/BelmanteGu/RainWorldAndroid">RainWorldAndroid</a> 移植版，且游戏数据已导入完成。</sub>
+</td>
+<td bgcolor="#235F6B" align="center"><b><font color="#DDF7FB" size="5">!</font></b></td>
+</tr>
+</table>
 
-### 玩家
+---
 
-从 [Releases](https://github.com/Miaosu1097/RainMeadow-Android/releases) 下载 ZIP，将内容解压到游戏的 `mods/henpemaz_rainmeadow/`。确认 `modinfo.json` 和 `plugins/` 直接位于该目录下，然后在游戏的 Remix 菜单启用 Rain Meadow。
+## 📸 预览
 
-### 开发者
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/media/preview1.jpg" alt="大厅"></td>
+<td align="center" width="50%"><img src="docs/media/preview2.jpg" alt="房间列表"></td>
+</tr>
+<tr>
+<td align="center"><b>雨甸PE大厅</b></td>
+<td align="center"><b>登录界面</b></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/preview3.jpg" alt="竞技场"></td>
+<td align="center"><img src="docs/media/preview4.jpg" alt="设置"></td>
+</tr>
+<tr>
+<td align="center"><b>公告和自动更新</b></td>
+<td align="center"><b>PE 制作名单</b></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/preview5.jpg" alt="聊天"></td>
+<td align="center"><img src="docs/media/preview6.jpg" alt="公告"></td>
+</tr>
+<tr>
+<td align="center"><b>PE 独有配置项</b></td>
+<td align="center"><b>模组面板预览</b></td>
+</tr>
+</table>
 
-```sh
-# Prepare the game assemblies under libs/game/1.10/Managed/.
-sh tools/rain-meadow/ci.sh verify 1.10
+---
+
+## 🚀 从这里开始
+
+<table>
+<tr>
+<td bgcolor="#1b1722" width="62%">
+<b>📥 下载安装包</b><br>
+<sub>Releases 里最新的 <code>RainMeadow-android.zip</code>（附带 SHA256 校验文件）</sub>
+</td>
+<td bgcolor="#58C2D2" align="center">
+<a href="../../releases/latest"><b><font color="#08303A">前往 Releases →</font></b></a>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td bgcolor="#1b1722" width="62%">
+<b>📖 图文教程</b><br>
+<sub>从下载到进房，一步步写在本页下方「安装教程」</sub>
+</td>
+<td bgcolor="#3F9DAD" align="center">
+<a href="#-安装教程"><b><font color="#06323B">查看教程 →</font></b></a>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td bgcolor="#1b1722" width="62%">
+<b>🧩 前置移植版</b><br>
+<sub>本模组必须在 <b>RainWorldAndroid</b> 上运行，去原作者仓库</sub>
+</td>
+<td bgcolor="#2F7B8B" align="center">
+<a href="https://github.com/BelmanteGu/RainWorldAndroid"><b><font color="#062E36">RainWorldAndroid →</font></b></a>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td bgcolor="#1b1722" width="62%">
+<b>🐞 反馈问题</b><br>
+<sub>崩溃、卡死、翻译错误都可以反馈，请尽量带上日志文件</sub>
+</td>
+<td bgcolor="#235F6B" align="center">
+<a href="mailto:mc109727981@163.com"><b><font color="#EAFBFF">发送邮件 →</font></b></a><br>
+<sub><font color="#CFF4FF">mc109727981@163.com</font></sub>
+</td>
+</tr>
+</table>
+
+---
+
+## ✨ 这是什么
+
+「雨甸（Rain Meadow）」是雨世界的联机引擎。**本仓库把它移植到 Android**，让手机玩家可以：
+
+| | |
+|:---:|---|
+| 🌐 **和电脑玩家同房** | 通过 Steam 账号登录，进入同一个大厅一起玩牧原、剧情、竞技场 |
+| 🎮 **原生操作** | 沿用移植版的触屏手柄，聊天按钮、瞄准、投掷全部可用 |
+| 🧩 **模组同步** | 房主启用的模组会自动同步给客户端，缺模组会明确提示 |
+| 📢 **游戏内公告** | 菜单里可查看最新公告与更新，支持强制更新 |
+| 🌏 **多语言** | 简体中文 / English / 日本語 / 한국어 / Русский / Español / Français / Português (BR) |
+| ⚙️ **PE 专属设置** | 中文美术标题、屏幕聊天按钮的位置/大小/透明度/热键等 |
+
+---
+
+## 📋 环境要求
+
+| | |
+|---|---|
+| **设备** | Android 7.0+ ARM64，建议 4GB 内存以上 |
+| **游戏** | 正版雨世界（Steam PC 版）+ [RainWorldAndroid](https://github.com/BelmanteGu/RainWorldAndroid) 移植版 |
+| **账号** | **Steam 账号**（联机必需，手机上直接登录） |
+| **存储** | 模组约 100MB，另需预留更新缓存空间 |
+| **网络** | 能访问 Steam 与 GitHub；网络受限时公告会走备用源 |
+
+---
+
+## 📖 安装教程
+
+> 全程只需要在手机上操作，不用电脑（除非你要下载到电脑再传过去）。
+
+### ① 下载
+
+1. 打开本页顶部的 [**Releases**](../../releases/latest)。
+2. 下载最新的 **`RainMeadow-android.zip`**（想校验完整性可一并下载 `.sha256`）。
+
+### ② 解压到正确位置
+
+解压到游戏自己的 `mods` 目录，最终结构必须是这样（**`modinfo.json` 与 `plugins` 必须直接位于 `RainMeadow-android` 里**）：
+
+```text
+Android/data/io.github.belmantegu.rainworld/files/StreamingAssets/mods/
+└── RainMeadow-android/
+    ├── modinfo.json
+    ├── RainMeadow.json
+    ├── plugins/            ← 包含 Rain Meadow.dll / steam-probe 等
+    ├── text/               ← 各语言文本
+    └── illustrations/ ...
 ```
 
-完整说明见 **[docs/ci.md](docs/ci.md)**（构建链路、IL 校验、Release 发布）。
+> ⚠️ **常见错误**：解压后变成 `mods/RainMeadow-android/RainMeadow-android/modinfo.json`（多套了一层），游戏会识别不到。
+
+### ③ 在游戏里启用
+
+1. 启动雨世界，进入主菜单 → **REMIX**（模组管理）。
+2. 在模组列表找到 **「雨甸PE / Rain Meadow PE」**，勾选启用。
+3. **重启游戏**（模组需要重启才会装载）。
+
+### ④ 登录 Steam
+
+1. 进入 **牧原（Meadow）** 菜单。
+2. 首次会提示登录，支持两种方式：
+   - **账号密码**：输入 Steam 账号名、密码，若开了令牌再输入 Steam Guard 验证码；
+   - **二维码**：用另一台设备上的 Steam 手机令牌扫码确认。
+3. 登录成功后右上角会显示你的 Steam 昵称/头像。
+
+### ⑤ 开始联机
+
+| 想做的事 | 怎么做 |
+|---|---|
+| 加入房间 | 大厅列表点卡片 → 右下角 **JOIN**（也可在右侧详情看模组要求） |
+| 创建房间 | 点 **CREATE!** → 选模式（牧原/竞技场/剧情）、房间名、人数、密码、模组 |
+| 局域网 | 顶部直连 / LAN 页签，输入房主 IP 即可（同一 Wi-Fi 下） |
+| 邀请好友 | 房间内使用邀请功能，或把房间码发给对方 |
+
+### ⑥ 更新
+
+- 菜单 **公告** 按钮会拉取最新公告，有新版本时点「更新」自动下载安装；
+- 也可以回到 Releases 手动下载新的 zip，覆盖 `RainMeadow-android` 目录（**保留 `BepInEx/config`，你的设置与游玩时长不会丢**）。
 
 ---
 
-## 仓库结构
+## ⚙️ 配置
 
-```
-.
-├── src/mods/
-│   ├── Rain-Meadow-1.16.3/       Rain Meadow 移植源码（上游快照 + 安卓改动）
-│   └── Android-IME/              安卓输入法桥接
-├── companion/
-│   └── RainMeadowAndroidExtras/  独立插件源码
-├── tools/rain-meadow/            构建、打包、IL 校验脚本
-├── docs/                         文档
-├── test/                         更新机制测试资产
-└── version.json                  玩家公告与更新数据源
-```
+进入 **REMIX → 雨甸PE**，除了原版雨甸的选项，还有一个 **「PE 设置」** 页签：
 
-详细导航见 **[docs/README.md](docs/README.md)**。
+| 选项 | 说明 | 默认 |
+|---|---|---|
+| 启用中文标题 | 部分界面顶部标题切换为中文美术标题 | 关闭 |
+| 聊天按钮位置 X / Y | 屏幕聊天按钮的左右/上下位置 | 居中 / 最下方 |
+| 聊天按钮大小 | 0.2 – 2.5 倍 | 1.0 |
+| 聊天按钮透明度 | 0 – 100 | 100 |
+| 聊天按钮隐藏/显示键 | 隐藏或呼出聊天按钮的按键 | F8 |
 
 ---
 
-## 关键技术点
-
-<details>
-<summary><b>Android Steam 登录与联机</b></summary>
-
-移植版使用 SteamKit2 登录，通过原生库 `libsteamnetworkingsockets.so` 处理 Steam 联机传输。
-
-- `Online/Steam/AndroidSteamTransport.cs` — P/Invoke 封装
-- `Online/Steam/AndroidSteamNativeLoader.cs` — 原生库加载
-
-原生库与托管依赖位于 `plugins/steam-probe/`，**是运行时必需项，不能删除**。
-
-</details>
-
-<details>
-<summary><b>平台标识与协议兼容性</b></summary>
-
-平台标识走 Rain Meadow 的自定义包通道，保持大厅状态与玩家 ID 的序列化格式兼容。
-详见 **[docs/broadcast.md](docs/broadcast.md)**。
-
-</details>
-
-<details>
-<summary><b>IL 级构建校验</b></summary>
-
-Harmony / MonoMod 补丁依赖 IL 结构，游戏一更新就可能锚不住。
-`tools/rain-meadow/il/` 提供：
-
-- 受保护方法审查（`Audit.cs`）
-- 定向 + 启动 + hook 链 IL 回放（`Replay.cs`）
-- 每版本方法指纹基线（`baselines/<版本>.tsv`）
-
-</details>
-
----
-
-## 文档
+## 📄 文档
 
 | 文档 | 内容 |
-|:--|:--|
+|---|---|
 | [docs/README.md](docs/README.md) | 文档导航与仓库地图 |
-| [docs/ci.md](docs/ci.md) | 构建链路、CI、Release 发布 |
-| [docs/broadcast.md](docs/broadcast.md) | 平台标识广播协议与反制对接 |
-| [docs/update.md](docs/update.md) | 更新公告、version.json 字段、自替换机制 |
+| [docs/update.md](docs/update.md) | 公告、version.json 字段、自更新机制 |
 
 ---
 
-## 许可
+## ⚖️ 许可与致谢
 
-本移植的**原创部分**（Android 改动、`tools/` 构建工具、`Android-IME`、`companion/`）
-为 MIT，见 [LICENSE](LICENSE) 与 [LICENSES/MIT.txt](LICENSES/MIT.txt)。
+- 雨世界 © Videocult；联机引擎 [Rain Meadow](https://github.com/henpemaz/Rain-Meadow) © henpemaz 及贡献者。
+- 安卓移植底层由 **[RainWorldAndroid](https://github.com/BelmanteGu/RainWorldAndroid)（Projeto Belmante）** 提供，本仓库只做雨甸适配，**与二者均无隶属关系**。
+- 本仓库的原创部分（安卓适配、`tools/`、`Android-IME`）采用 [MIT](LICENSE)。
 
-`src/mods/Rain-Meadow-1.16.3/` 是上游快照
-（[henpemaz/Rain-Meadow](https://github.com/henpemaz/Rain-Meadow) @ `59bbcf5`），
-版权与许可归原作者所有。第三方声明（含 JZlib）随各自材料适用。
-
----
-
-<div align="center">
-<sub>本项目与 Videocult / Rain World 官方无关，为非官方社区移植。</sub>
-</div>
-
----
-
-</div>
-
-<p align="center"><i>This is a vibe-coded project.</i></p>
+**雨甸 PE 致敬名单**：主移植/制作 mistake568 · 后续制作与维护 Miaosu1097 · 公告绘制与美术 PP4wuzz、ZZZS · 巴西葡萄牙语 huntersyrdem、PP4wuzz · 西班牙语 PP4wuzz · 中文 mistake568、Miaosu1097

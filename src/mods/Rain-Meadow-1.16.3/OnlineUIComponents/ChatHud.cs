@@ -163,7 +163,12 @@ namespace RainMeadow
                     }
                     else
                     {
-                        OpenChatInput();
+                        // 安卓：按聊天快捷键直接弹系统原生输入框（可输入中文），
+                        // 不再先进游戏内文本框（外接键盘/触屏都适用）
+                        if (UnityEngine.Application.platform == UnityEngine.RuntimePlatform.Android)
+                            OpenAndroidChat();
+                        else
+                            OpenChatInput();
                     }
                 }
             }
