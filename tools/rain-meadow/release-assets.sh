@@ -14,9 +14,27 @@ ROOT=${RAIN_MEADOW_RELEASE_ROOT:-release/Rain-Meadow/$REVISION}
 MOD="$ROOT/mods/RainMeadow-android"
 VERSION=${RAIN_MEADOW_PE_VERSION:-}
 
+TMPDIR_ASSETS=""
+cleanup() {
+  [ -n "$TMPDIR_ASSETS" ] && rm -rf "$TMPDIR_ASSETS"
+}
+trap cleanup EXIT INT TERM
+
 if [ ! -d "$MOD" ]; then
-  echo "mod tree not found: $MOD" >&2
-  exit 1
+  # The build ships a single zip; unpack it and attach from the extracted tree.
+  ZIP="$ROOT/RainMeadow-android.zip"
+  if [ ! -f "$ZIP" ]; then
+    echo "neither $MOD nor $ZIP exists" >&2
+    exit 1
+  fi
+  TMPDIR_ASSETS=$(mktemp -d)
+  unzip -q "$ZIP" -d "$TMPDIR_ASSETS"
+  MOD="$TMPDIR_ASSETS/RainMeadow-android"
+  if [ ! -d "$MOD" ]; then
+    echo "zip does not contain RainMeadow-android/ (contents: $(ls -1 "$TMPDIR_ASSETS" | head -5 | tr '\n' ' '))" >&2
+    exit 1
+  fi
+  echo "using mod tree extracted from $ZIP"
 fi
 if [ -z "$VERSION" ]; then
   VERSION=$(python3 -IB - <<'PY'
