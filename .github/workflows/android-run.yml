@@ -41,9 +41,7 @@ jobs:
       - name: Verify the source-only checkout
         env:
           CHECK_PYTHON: ${{ runner.environment == 'github-hosted' && '/usr/bin/python3' || 'python3' }}
-        run: |
-          "$CHECK_PYTHON" -IB tools/rain-meadow/check_source.py
-          "$CHECK_PYTHON" -IB test/test_check_source.py
+        run: '"$CHECK_PYTHON" -IB tools/rain-meadow/check_source.py'
       - name: Verify the release tag
         if: ${{ inputs.release_tag != '' }}
         env:

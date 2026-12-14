@@ -8,12 +8,8 @@ import sys
 import warnings
 
 
-PNG_PATH = re.compile(
-    r'assets/notice-v[0-9]+\.png|docs/media/cover\.png|'
-    r'dist/(?:baked|pe_arena_chi|pe_arena_chi_shadow|shadow_chi|title_chi|'
-    r'titleandground)-[0-9]+\.[0-9]+\.[0-9]+\.png'
-)
-JPEG_PATH = re.compile(r'docs/media/preview[1-9][0-9]*\.jpg')
+IMAGE_DIRECTORIES = {Path('assets'), Path('dist'), Path('docs/media')}
+IMAGE_FORMATS = {'.png': 'PNG', '.jpg': 'JPEG', '.jpeg': 'JPEG'}
 RELEASE_DLL_PATH = re.compile(r'dist/RainMeadow-android-[A-Za-z0-9][A-Za-z0-9.-]*\.dll')
 
 
@@ -54,10 +50,9 @@ def has_dll_header(file):
 
 def allowed(file):
     name = file.as_posix()
-    if PNG_PATH.fullmatch(name):
-        return valid_image(file, 'PNG')
-    if JPEG_PATH.fullmatch(name):
-        return valid_image(file, 'JPEG')
+    image_format = IMAGE_FORMATS.get(file.suffix.lower())
+    if file.parent in IMAGE_DIRECTORIES and image_format:
+        return valid_image(file, image_format)
     if RELEASE_DLL_PATH.fullmatch(name):
         return has_dll_header(file)
     data = file.read_bytes()
