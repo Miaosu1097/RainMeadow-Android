@@ -1,9 +1,9 @@
 {
   "notice": {
-    "version": "22",
+    "version": "23",
     "title": "雨甸PE 2.2大型更新",
     "title_en": "Rain Meadow PE 2.2 Major Update",
-    "updated": "2026-12-17 20:33",
+    "updated": "2026-12-17 20:40",
     "fps": 8,
     "message": "1. 登录状态持久化，切后台不掉线（别太长时间）\n2. 房间刷新提速，新增缓存机制\n3. 优化登录接口（含开关），防特殊网络登录失败\n4. 新增防后台杀进程（通知+静默音频双通道，可配）\n5. 支持房内直邀Steam好友\n6. 新增在线好友拉取，间隔可配\n7. 新增Steam房间邀请接收（局内外通用），含专属UI与高自定义\n8. 新增双登录协议配置（网络页，默认443）\n9. 支持失败直连重登；主界面新增刷新登录键\n10. 优化配置菜单布局，预留扩展空间\n11. 房间列表新增设置选项卡\n12. 新增游戏内Steam好友纯文本收发（可配）\n13. 房间列表配置持久化保存\n14. 新增观战、显示玩家名/好友按钮（高自定义）\n15. 补全遗漏的标题图\n16. 更新全量翻译\n17. 优化进/创房逻辑，防网络卡顿\n18. 悬浮窗新增趣味提示（可配）\n19. 升级版本号，预备适配雨甸1.17\n20. 优化公告寻址，修复获取/下载失败\n21. 整合并新增所有按键配置至单选项卡（高自定义）\n22. 修复资料卡：支持查看/跳转/加Steam好友，本地缓存信息\n23. 优化下载：指纹比对，仅下差异文件\n24. 新增遇人记录补丁（可配）\n25. 新增自动翻译系统（跟游戏或自选，需配API，高自定义）\n26. 修复模组信息编辑的三个失效按钮\n27. 新增启动静默登录（可配），免重复登录\n28. 修复房主加载异常导致客户端闪退\n29. 美化部分UI\n30. 新增聊天自定义前缀\n31. 优化更新系统，可选择全部或差异更新",
     "message_en": "1. Persistent login state: stays signed in when switching to background (not for too long)\n2. Faster lobby refresh with a new caching mechanism\n3. Improved sign-in endpoint (with toggle) to prevent failures on unusual networks\n4. New background process keep-alive (notification + silent audio dual channel, configurable)\n5. Direct Steam friend invites from inside a lobby\n6. New online friend fetch with configurable interval\n7. New Steam lobby invite receiving (in-game and menus) with dedicated UI and high configurability\n8. New dual login protocol settings (Network tab, default 443)\n9. Direct reconnect retry after failure; new refresh sign-in button on the main menu\n10. Improved config menu layout with space reserved for future options\n11. New Settings tab in the lobby list\n12. In-game plain-text Steam friend chat (configurable)\n13. Persist lobby list settings\n14. New spectator mode and player-name/friend buttons (highly customizable)\n15. Completed missing title art\n16. Full translation update\n17. Improved join/create lobby logic to prevent network stalls\n18. New fun tips in waiting dialogs (configurable)\n19. Version bump, preparation for Rain Meadow 1.17\n20. Improved announcement fetching and fixed fetch/download failures\n21. Consolidated and added all keybind settings into one tab (highly customizable)\n22. Fixed profile cards: view/open/add Steam friend with locally cached info\n23. Improved downloads: fingerprint comparison and download only changed files\n24. New met-player record patch (configurable)\n25. New auto-translation system (follow game language or select manually, API required, highly customizable)\n26. Fixed the three broken mod info edit buttons\n27. New startup silent sign-in (configurable) to avoid repeated sign-in\n28. Fixed client crash caused by host loading errors\n29. UI polish\n30. New custom chat prefix\n31. Improved update system with Update all / Update changed files only choices",
@@ -89,15 +89,15 @@
       },
       {
         "path": "illustrations/rainmeadow introroll/titleandground.png",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.0.31/titleandground-2.0.31.png",
-        "sha256": "ec9b63f9f4956f912b17d767a4e6575d2910eea1298dc7a4a3310d59b710444f",
-        "size": 230305
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live/titleandground-2.2.9.png",
+        "sha256": "b0a609fd0d8d4d7cf776eb9b858cf5c60e562cfa5f441905a58b71d5e1640c16",
+        "size": 170761
       },
       {
         "path": "illustrations/rainmeadow introroll/baked.png",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.0.31/baked-2.0.31.png",
-        "sha256": "807322924ea228438b25af879f91b7d92ebea9fb148682ce214c3cfd80ba35b3",
-        "size": 333871
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live/baked-2.2.9.png",
+        "sha256": "4a306421ba264db57e211ca43c13b5c7aee7d3e0fee3a049583f81f7440d0153",
+        "size": 312142
       },
       {
         "path": "illustrations/rainmeadowtitle/title_chi.png",
@@ -128,7 +128,7 @@
   },
   "release": {
     "latest": "0.1.16.3",
-    "noticeVersion": "22",
+    "noticeVersion": "23",
     "force": false,
     "title": "雨甸PE 2.2大型更新",
     "title_en": "Rain Meadow PE 2.2 Major Update",
@@ -198,15 +198,15 @@
       },
       {
         "path": "illustrations/rainmeadow introroll/titleandground.png",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.0.31/titleandground-2.0.31.png",
-        "sha256": "ec9b63f9f4956f912b17d767a4e6575d2910eea1298dc7a4a3310d59b710444f",
-        "size": 230305
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live/titleandground-2.2.9.png",
+        "sha256": "b0a609fd0d8d4d7cf776eb9b858cf5c60e562cfa5f441905a58b71d5e1640c16",
+        "size": 170761
       },
       {
         "path": "illustrations/rainmeadow introroll/baked.png",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.0.31/baked-2.0.31.png",
-        "sha256": "807322924ea228438b25af879f91b7d92ebea9fb148682ce214c3cfd80ba35b3",
-        "size": 333871
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live/baked-2.2.9.png",
+        "sha256": "4a306421ba264db57e211ca43c13b5c7aee7d3e0fee3a049583f81f7440d0153",
+        "size": 312142
       },
       {
         "path": "illustrations/rainmeadowtitle/title_chi.png",
