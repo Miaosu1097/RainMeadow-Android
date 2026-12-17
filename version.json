@@ -30,8 +30,8 @@
       {
         "path": "plugins/Rain Meadow.dll",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/RainMeadow-android-2.2.9.dll",
-        "sha256": "0f7afbb3e811ac876048fc30b86e57032abf49fe33520135b807f0f8469b287f",
-        "size": 2536448
+        "sha256": "81496c90990bb90307fccde757e9214c2ff2ac44dd3841a9d40c96fd8386a992",
+        "size": 2538496
       },
       {
         "path": "text/text_chi/strings.txt",
@@ -103,8 +103,8 @@
       {
         "path": "plugins/Rain Meadow.dll",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/RainMeadow-android-2.2.9.dll",
-        "sha256": "0f7afbb3e811ac876048fc30b86e57032abf49fe33520135b807f0f8469b287f",
-        "size": 2536448
+        "sha256": "81496c90990bb90307fccde757e9214c2ff2ac44dd3841a9d40c96fd8386a992",
+        "size": 2538496
       },
       {
         "path": "text/text_chi/strings.txt",
