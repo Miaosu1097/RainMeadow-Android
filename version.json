@@ -30,50 +30,50 @@
       {
         "path": "plugins/Rain Meadow.dll",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/RainMeadow-android-2.2.9.dll",
-        "sha256": "81496c90990bb90307fccde757e9214c2ff2ac44dd3841a9d40c96fd8386a992",
-        "size": 2538496
+        "sha256": "d64557fca1ad2e4c738a58590e6d4574849efcd599e2eba970f43c8ea9704dd4",
+        "size": 2540544
       },
       {
         "path": "text/text_chi/strings.txt",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/text_chi-2.2.9.txt",
-        "sha256": "737b09f9ef63b9e7c9e41bd63c972ed3e3fa57692bf3a41bfda29efbc0cb01f9",
-        "size": 62726
+        "sha256": "42ec3eb27f60f1bef0d63a4e3b432d670cbdc40c31b1e359ac87577594f8acb2",
+        "size": 62986
       },
       {
         "path": "text/text_jap/strings.txt",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/text_jap-2.2.9.txt",
-        "sha256": "872b53557e72df9cd44b361470fe7159e59add5f4a761a99066b440597851533",
-        "size": 82872
+        "sha256": "bd0639a67dbc927b10a27089649839c7632d64c03180cbb9ab734ca7eb7b9c88",
+        "size": 83180
       },
       {
         "path": "text/text_kor/strings.txt",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/text_kor-2.2.9.txt",
-        "sha256": "4e93c409b7633e9303c3efe11b434d8868062d31b06ae61bdf03bf23eaac8241",
-        "size": 75809
+        "sha256": "7eb45462bafee47085500d1b14915f7a1f80eb7afedfee143205386e1131a7e2",
+        "size": 76066
       },
       {
         "path": "text/text_rus/strings.txt",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/text_rus-2.2.9.txt",
-        "sha256": "aef5901edfa8d169ebfc814998126ea4b01e152fcb682c6ff951c664838cbcc2",
-        "size": 107826
+        "sha256": "bea3a33092d8dcfb846efe963dd5f5c1e2114cd0aa0d4985f38efbb68fda7cc8",
+        "size": 108178
       },
       {
         "path": "text/text_spa/strings.txt",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/text_spa-2.2.9.txt",
-        "sha256": "fc00f4bc2dbb6db89f0ddc875d1966e2457b7d7f5b3304da68023d2aea29c9b7",
-        "size": 78196
+        "sha256": "352ebcb08df705ed2100f9b2d1457be6a36d45bd3a57a9c17ce762faaccc18aa",
+        "size": 78457
       },
       {
         "path": "text/text_fre/strings.txt",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/text_fre-2.2.9.txt",
-        "sha256": "758add15f0e9b96f01e7bc05802438afd8021c17bba47bda2a9707f6220c5f30",
-        "size": 79276
+        "sha256": "4917f22f3a13eb34c61221f58b79e471ab0c1ba5cd0ba48854220e66dacd3cf9",
+        "size": 79561
       },
       {
         "path": "text/text_por/strings.txt",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/text_por-2.2.9.txt",
-        "sha256": "8b06aff44bc4aec829405c0b5c030d4b1b97ad7930d61fb723ef9a63c6c2076d",
-        "size": 70325
+        "sha256": "5d3f1fda012cce0419794b1f01f37eefd3864e31740dea77ce53b0314f742354",
+        "size": 70580
       },
       {
         "path": "illustrations/rainmeadowtitle/shadow_english.png",
@@ -103,50 +103,50 @@
       {
         "path": "plugins/Rain Meadow.dll",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/RainMeadow-android-2.2.9.dll",
-        "sha256": "81496c90990bb90307fccde757e9214c2ff2ac44dd3841a9d40c96fd8386a992",
-        "size": 2538496
+        "sha256": "d64557fca1ad2e4c738a58590e6d4574849efcd599e2eba970f43c8ea9704dd4",
+        "size": 2540544
       },
       {
         "path": "text/text_chi/strings.txt",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/text_chi-2.2.9.txt",
-        "sha256": "737b09f9ef63b9e7c9e41bd63c972ed3e3fa57692bf3a41bfda29efbc0cb01f9",
-        "size": 62726
+        "sha256": "42ec3eb27f60f1bef0d63a4e3b432d670cbdc40c31b1e359ac87577594f8acb2",
+        "size": 62986
       },
       {
         "path": "text/text_jap/strings.txt",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/text_jap-2.2.9.txt",
-        "sha256": "872b53557e72df9cd44b361470fe7159e59add5f4a761a99066b440597851533",
-        "size": 82872
+        "sha256": "bd0639a67dbc927b10a27089649839c7632d64c03180cbb9ab734ca7eb7b9c88",
+        "size": 83180
       },
       {
         "path": "text/text_kor/strings.txt",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/text_kor-2.2.9.txt",
-        "sha256": "4e93c409b7633e9303c3efe11b434d8868062d31b06ae61bdf03bf23eaac8241",
-        "size": 75809
+        "sha256": "7eb45462bafee47085500d1b14915f7a1f80eb7afedfee143205386e1131a7e2",
+        "size": 76066
       },
       {
         "path": "text/text_rus/strings.txt",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/text_rus-2.2.9.txt",
-        "sha256": "aef5901edfa8d169ebfc814998126ea4b01e152fcb682c6ff951c664838cbcc2",
-        "size": 107826
+        "sha256": "bea3a33092d8dcfb846efe963dd5f5c1e2114cd0aa0d4985f38efbb68fda7cc8",
+        "size": 108178
       },
       {
         "path": "text/text_spa/strings.txt",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/text_spa-2.2.9.txt",
-        "sha256": "fc00f4bc2dbb6db89f0ddc875d1966e2457b7d7f5b3304da68023d2aea29c9b7",
-        "size": 78196
+        "sha256": "352ebcb08df705ed2100f9b2d1457be6a36d45bd3a57a9c17ce762faaccc18aa",
+        "size": 78457
       },
       {
         "path": "text/text_fre/strings.txt",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/text_fre-2.2.9.txt",
-        "sha256": "758add15f0e9b96f01e7bc05802438afd8021c17bba47bda2a9707f6220c5f30",
-        "size": 79276
+        "sha256": "4917f22f3a13eb34c61221f58b79e471ab0c1ba5cd0ba48854220e66dacd3cf9",
+        "size": 79561
       },
       {
         "path": "text/text_por/strings.txt",
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/text_por-2.2.9.txt",
-        "sha256": "8b06aff44bc4aec829405c0b5c030d4b1b97ad7930d61fb723ef9a63c6c2076d",
-        "size": 70325
+        "sha256": "5d3f1fda012cce0419794b1f01f37eefd3864e31740dea77ce53b0314f742354",
+        "size": 70580
       },
       {
         "path": "illustrations/rainmeadowtitle/shadow_english.png",

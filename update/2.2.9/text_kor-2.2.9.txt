@@ -1190,3 +1190,10 @@ Files in this update: {0}, total size {1}|이 업데이트의 파일: {0}, 총 �
 Files different from local: {0}, estimated download {1}|로컬과 다른 파일: {0}, 예상 다운로드 {1}
 Update all|모두 업데이트
 Update changed files only|변경된 파일만 업데이트
+Update|업데이트
+Total download: {0}|총 다운로드 수: {0}
+Total size: {0}|총 크기: {0}
+Files different from local: {0}|로컬과 다른 파일: {0}
+Estimated download: {0}|예상 다운로드: {0}
+{0} files|{0} 파일
+{0} items|{0} 항목

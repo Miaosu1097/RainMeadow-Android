@@ -1265,3 +1265,10 @@ Files in this update: {0}, total size {1}|Archivos en esta actualización: {0}, 
 Files different from local: {0}, estimated download {1}|Archivos diferentes al local: {0}, descarga estimada {1}
 Update all|Actualizar todo
 Update changed files only|Actualizar solo archivos modificados
+Update|Actualizar
+Total download: {0}|Descarga total: {0}
+Total size: {0}|Tamaño total: {0}
+Files different from local: {0}|Archivos diferentes al local: {0}
+Estimated download: {0}|Descarga estimada: {0}
+{0} files|Archivos {0}
+{0} items|{0} artículos

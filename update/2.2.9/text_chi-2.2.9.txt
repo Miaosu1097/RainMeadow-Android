@@ -1167,3 +1167,10 @@ Files different from local: {0}, estimated download {1}|其中与本地有区别
 Update all|全部更新
 Update changed files only|只更新改动文件
 Cancel|取消
+Update|更新
+Total download: {0}|全部更新共计下载：{0}
+Total size: {0}|累计大小：{0}
+Files different from local: {0}|其中与本地有区别的共计 {0}
+Estimated download: {0}|预计大小：{0}
+{0} files|{0}个文件
+{0} items|{0}项

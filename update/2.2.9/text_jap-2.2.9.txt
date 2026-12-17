@@ -1228,3 +1228,10 @@ Files in this update: {0}, total size {1}|このアップデートのファイ�
 Files different from local: {0}, estimated download {1}|ローカルとは異なるファイル: {0}、推定ダウンロード量 {1}
 Update all|すべて更新
 Update changed files only|変更されたファイルのみを更新する
+Update|アップデート
+Total download: {0}|合計ダウンロード数: {0}
+Total size: {0}|合計サイズ: {0}
+Files different from local: {0}|ローカルとは異なるファイル: {0}
+Estimated download: {0}|推定ダウンロード: {0}
+{0} files|{0} ファイル
+{0} items|{0} アイテム

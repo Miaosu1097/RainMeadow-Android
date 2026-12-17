@@ -1179,3 +1179,10 @@ Files in this update: {0}, total size {1}|Arquivos nesta atualização: {0}, tam
 Files different from local: {0}, estimated download {1}|Arquivos diferentes do local: {0}, download estimado {1}
 Update all|Atualizar tudo
 Update changed files only|Atualizar apenas arquivos alterados
+Update|Atualizar
+Total download: {0}|Download total: {0}
+Total size: {0}|Tamanho total: {0}
+Files different from local: {0}|Arquivos diferentes do local: {0}
+Estimated download: {0}|Download estimado: {0}
+{0} files|{0} arquivos
+{0} items|{0} itens

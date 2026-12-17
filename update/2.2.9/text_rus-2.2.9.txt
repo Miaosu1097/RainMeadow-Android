@@ -1271,3 +1271,10 @@ Files in this update: {0}, total size {1}|Файлы в этом обновле�
 Files different from local: {0}, estimated download {1}|Файлы, отличные от локальных: {0}, предполагаемая загрузка {1}.
 Update all|Обновить все
 Update changed files only|Обновлять только измененные файлы
+Update|Обновить
+Total download: {0}|Всего загрузок: {0}
+Total size: {0}|Общий размер: {0}
+Files different from local: {0}|Файлы, отличные от локальных: {0}
+Estimated download: {0}|Предполагаемая загрузка: {0}
+{0} files|{0} файлы
+{0} items|{0} элементов

@@ -1263,3 +1263,10 @@ Files in this update: {0}, total size {1}|Fichiers dans cette mise à jour : {0
 Files different from local: {0}, estimated download {1}|Fichiers différents du local : {0}, téléchargement estimé {1}
 Update all|Tout mettre à jour
 Update changed files only|Mettre à jour uniquement les fichiers modifiés
+Update|Mise à jour
+Total download: {0}|Téléchargement total : {0}
+Total size: {0}|Taille totale : {0}
+Files different from local: {0}|Fichiers différents du local : {0}
+Estimated download: {0}|Téléchargement estimé : {0}
+{0} files|Fichiers {0}
+{0} items|{0} articles
