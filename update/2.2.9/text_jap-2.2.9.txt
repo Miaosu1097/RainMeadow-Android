@@ -1235,3 +1235,8 @@ Files different from local: {0}|ローカルとは異なるファイル: {0}
 Estimated download: {0}|推定ダウンロード: {0}
 {0} files|{0} ファイル
 {0} items|{0} アイテム
+Update ready|アップデートの準備ができました
+Install and quit|インストールして終了する
+Install the verified update, then reopen the game.|検証済みのアップデートをインストールし、ゲームを再度開きます。
+Update failed|アップデートに失敗しました
+Full download|フルダウンロード

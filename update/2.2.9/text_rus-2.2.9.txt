@@ -1278,3 +1278,8 @@ Files different from local: {0}|Файлы, отличные от локальн
 Estimated download: {0}|Предполагаемая загрузка: {0}
 {0} files|{0} файлы
 {0} items|{0} элементов
+Update ready|Обновление готово
+Install and quit|Установить и выйти
+Install the verified update, then reopen the game.|Установите проверенное обновление, затем снова откройте игру.
+Update failed|Обновление не выполнено
+Full download|Полная загрузка

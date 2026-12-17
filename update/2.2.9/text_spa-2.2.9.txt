@@ -1272,3 +1272,8 @@ Files different from local: {0}|Archivos diferentes al local: {0}
 Estimated download: {0}|Descarga estimada: {0}
 {0} files|Archivos {0}
 {0} items|{0} artículos
+Update ready|Actualización lista
+Install and quit|Instalar y salir
+Install the verified update, then reopen the game.|Instala la actualización verificada y luego vuelve a abrir el juego.
+Update failed|La actualización falló
+Full download|Descarga completa

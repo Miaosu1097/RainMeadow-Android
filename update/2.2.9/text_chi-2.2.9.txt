@@ -1174,3 +1174,8 @@ Files different from local: {0}|其中与本地有区别的共计 {0}
 Estimated download: {0}|预计大小：{0}
 {0} files|{0}个文件
 {0} items|{0}项
+Update ready|更新已就绪
+Install and quit|安装并退出
+Install the verified update, then reopen the game.|安装已校验的更新后，请重新打开游戏。
+Update failed|更新失败
+Full download|下载完整包

@@ -1197,3 +1197,8 @@ Files different from local: {0}|로컬과 다른 파일: {0}
 Estimated download: {0}|예상 다운로드: {0}
 {0} files|{0} 파일
 {0} items|{0} 항목
+Update ready|업데이트 준비됨
+Install and quit|설치 및 종료
+Install the verified update, then reopen the game.|확인된 업데이트를 설치한 다음 게임을 다시 엽니다.
+Update failed|업데이트 실패
+Full download|전체 다운로드
