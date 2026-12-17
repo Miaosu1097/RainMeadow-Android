@@ -1,0 +1,9 @@
+Rain Meadow 1.16.3 (Rain World Android) - source snapshot
+
+Build: 2026-12-03 15:14  (Ubuntu build env)
+DLL : Rain Meadow.dll  2,275,840 B  sha256 cd6b6746bc05a27a...
+Changes in this snapshot (vs stable abc0b3f9):
+  - Online/RPCs.cs  Weapon_CreatureDeflect: try/finally -> try/catch (no exception escapes RPC loop)
+  - Online/RPCs.cs  Weapon_HitAnotherThrownWeapon: skip when either weapon already stuck (IsUnsafeForParry)
+  - OnlineUIComponents/SpectatorOverlay.cs: F7 / tap-anywhere spectator cycling (CycleSpectate)
+  - Online/AndroidExtras/: AndroidImeFix, UpdateChecker, AndroidFontFix (merged android extras)

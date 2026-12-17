@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 
 namespace RainMeadow;
@@ -51,6 +51,8 @@ internal sealed class AndroidChatButton : MonoBehaviour
         }
     }
 
+    private static bool Enabled { get { try { return RainMeadow.rainMeadowOptions?.ChatButtonEnabled?.Value ?? true; } catch { return true; } } }
+    private static bool FlickerOnPress { get { try { return RainMeadow.rainMeadowOptions?.ButtonFlickerOnPress?.Value ?? true; } catch { return true; } } }
     private static float ScalePct
     {
         get
@@ -133,7 +135,7 @@ internal sealed class AndroidChatButton : MonoBehaviour
 
     private void OnGUI()
     {
-        if (!chat.CanOpenAndroidChat || IsHidden || Event.current.type != EventType.Repaint) return;
+        if (!chat.CanOpenAndroidChat || IsHidden || !Enabled || (FlickerOnPress && finger != null) || Event.current.type != EventType.Repaint) return;
         Rect bounds = Bounds;
         style ??= new GUIStyle(GUI.skin.button);
         style.fontSize = Mathf.Max(12, Mathf.RoundToInt(bounds.height * 0.38f));
@@ -160,7 +162,7 @@ internal sealed class AndroidChatButton : MonoBehaviour
             return;
         }
 
-        if (!chat.CanOpenAndroidChat)
+        if (!chat.CanOpenAndroidChat || !Enabled)
         {
             finger = null;
             return;

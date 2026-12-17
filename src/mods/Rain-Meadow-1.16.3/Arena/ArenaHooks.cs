@@ -259,39 +259,11 @@ namespace RainMeadow
         private static float waitStartedAt = -1f;
         private static int waitForceLogs;
         private const float WaitTimeoutSeconds = 8f;
-        // ── 安卓防御（竞技场倒计时不显示）用的状态 ──
-        private static bool arenaTimerSelfHealed;
-        private static int arenaTimerHealAttempts;
+
         private void RainWorldGame_Update_ShortcutWaitForAllPlayers(On.RainWorldGame.orig_Update orig, RainWorldGame self)
         {
             if (isArenaMode(out var arenaOnline))
             {
-                // ── 安卓防御（竞技场倒计时不显示）──
-                // 成员端若 HUD 里压根没有 ArenaPrepTimer（HUD 在 isArenaMode 成立之前就初始化、
-                // 走了单机 HUD 路径），左上角会整局空白，且房主的倒数也因为拿不到 showMode 而受影响。
-                // 这里只在"准备阶段（setupTime>0）且确实没有部件"时补挂一次，绝不重复添加。
-                if (arenaOnline.arenaPrepTimer is null && !arenaTimerSelfHealed
-                    && arenaTimerHealAttempts < 3 && arenaOnline.setupTime > 0)
-                {
-                    try
-                    {
-                        HUD.HUD? hud = (self.cameras is not null && self.cameras.Length > 0) ? self.cameras[0].hud : null;
-                        ArenaGameSession? session = arenaOnline.ArenaSession;
-                        if (hud is not null && session is not null && !session.sessionEnded)
-                        {
-                            arenaTimerHealAttempts++;
-                            hud.AddPart(new ArenaPrepTimer(hud, hud.fContainers[0], arenaOnline, session));
-                            arenaTimerSelfHealed = arenaOnline.arenaPrepTimer is not null;
-                            if (arenaTimerSelfHealed)
-                                RainMeadow.Debug("[AndroidExtras] arena prep timer re-attached");
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        arenaTimerHealAttempts = 3;
-                        Error("[AndroidExtras] arena prep timer re-attach failed: " + e);
-                    }
-                }
                 if (arenaOnline.lobby.isOwner)
                 {
                     bool wasWaiting = arenaOnline.isWaitingForPlayersToLoad;
@@ -342,9 +314,6 @@ namespace RainMeadow
             else
             {
                 waitStartedAt = -1f;
-                // 离开竞技场后重置自愈状态，下一次进局会重新检测
-                arenaTimerSelfHealed = false;
-                arenaTimerHealAttempts = 0;
             }
 
             orig(self);

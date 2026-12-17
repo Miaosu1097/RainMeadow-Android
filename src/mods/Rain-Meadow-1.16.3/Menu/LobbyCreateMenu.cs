@@ -1,4 +1,4 @@
-// HACK
+﻿// HACK
 using BepInEx;
 using Menu;
 using Menu.Remix;
@@ -304,6 +304,7 @@ public class LobbyCreateMenu : SmartMenu
     private void ShowErrorDialog(string error)
     {
         if (popupDialog != null) HideDialog();
+        try { string t = Utils.Translate(error); if (!string.IsNullOrEmpty(t)) error = t; } catch { }
 
         popupDialog = new DialogBoxNotify(this, mainPage, error, "HIDE_DIALOG", new Vector2(manager.rainWorld.options.ScreenSize.x / 2f - 240f + (1366f - manager.rainWorld.options.ScreenSize.x) / 2f, 224f), new Vector2(480f, 320f));
         mainPage.subObjects.Add(popupDialog);

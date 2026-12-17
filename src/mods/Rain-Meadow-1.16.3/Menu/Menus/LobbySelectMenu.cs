@@ -1,8 +1,9 @@
-using System.Net;
+﻿using System.Net;
 #if MEADOW_STEAM_PROBE
 using System;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 #endif
 using Menu;
 using RainMeadow.UI.Components;
@@ -15,6 +16,7 @@ namespace RainMeadow.UI.Menus;
 
 public class LobbySelectMenu : SmartMenu
 {
+    internal static LobbySelectMenu? Instance;
     public LobbySelectMetadataPanel metadataPanel;
     public ProperlyAlignedMenuLabel statisticsLabel;
     /// <summary>左下角"当前手机雨甸版本号：X.X.X"（硬编码在 DLL 里，随包变化）。</summary>
@@ -36,6 +38,9 @@ public class LobbySelectMenu : SmartMenu
     private SteamLobbySession? steamIdentityRequest;
 #endif
     private bool restoreSteamSignIn = true;
+    private bool steamReconnectPending;
+    internal SteamLobbySession? SteamSession => steamSession;
+    internal void Notify(string text) => manager.ShowDialog(new NotifyDialog(manager, Translate(text), UIUtils.DIALOG_SIZE));
 #endif
     public DialogAsyncWaitCancellable? joiningDialog;
     public LobbyInfo? lastSelectedLobbyInfo;
@@ -56,6 +61,7 @@ public class LobbySelectMenu : SmartMenu
     {
         RainMeadow.DebugMe();
 
+        Instance = this;
         backTarget = ProcessManager.ProcessID.MainMenu;
 
         scene.AddIllustration(
@@ -207,6 +213,30 @@ public class LobbySelectMenu : SmartMenu
             JoinLobbyChecks(lobbyCardSelector.SelectedLobby!);
         };
 
+#if MEADOW_STEAM_PROBE
+        SimplerButton refreshLoginButton = new(
+            this,
+            mainPage,
+            Translate("Refresh sign-in"),
+            new Vector2(768, 50),
+            new Vector2(156, 30),
+            Translate("Refresh sign-in")
+        );
+        refreshLoginButton.OnClick += (btn) =>
+        {
+            try
+            {
+                // 与网络选项卡里的「Sign in to Steam」完全一致：直接打开自动登录对话框
+                networkPanel.OpenSteamSignInEntry();
+            }
+            catch (Exception e)
+            {
+                RainMeadow.Warn("refresh sign-in entry failed: " + e.GetType().Name);
+            }
+        };
+        mainPage.subObjects.Add(refreshLoginButton);
+#endif
+
         createButton = new(
             this,
             mainPage,
@@ -256,6 +286,7 @@ public class LobbySelectMenu : SmartMenu
         TabContainer.Tab filterTab = new(this, tabContainer);
         LobbySelectFiltersPanel filtersPanel = new(this, filterTab, Vector2.zero);
         filtersPanel.OnFilterUpdated += lobbyCardSelector.UpdateFilters;
+        filtersPanel.OnFilterChange();
         filterTab.AddObjects(filtersPanel);
         tabContainer.AddTab(filterTab, Translate("Filters"));
 
@@ -282,6 +313,18 @@ public class LobbySelectMenu : SmartMenu
         };
         networkTab.AddObjects(networkPanel);
         tabContainer.AddTab(networkTab, Translate("Network"));
+#if MEADOW_STEAM_PROBE
+        TabContainer.Tab inviteTab = new(this, tabContainer);
+        SimplerButton invitesButton = new(this, inviteTab, Translate("View received invites"),
+            new Vector2(16f, 420f), new Vector2(260f, 34f), Translate("Show all Steam invites received this session"));
+        invitesButton.OnClick += (_) => manager.ShowDialog(new SteamInviteHistoryDialog(manager));
+        inviteTab.AddObjects(invitesButton);
+        SimplerButton friendMsgButton = new(this, inviteTab, Translate("Friend messages"),
+            new Vector2(16f, 380f), new Vector2(260f, 34f), Translate("Steam friend messages"));
+        friendMsgButton.OnClick += (_) => manager.ShowDialog(new FriendListDialog(manager));
+        inviteTab.AddObjects(friendMsgButton);
+        tabContainer.AddTab(inviteTab, "雨甸PE");
+#endif
 
         mainPage.subObjects.AddRange([
             creditsButton,
@@ -366,6 +409,14 @@ public class LobbySelectMenu : SmartMenu
         steamSession?.Dispose();
 #endif
         steamSession = session;
+        SteamBrowserSession.Current = session;
+        try { AndroidOngoingNotice.Show("雨甸 PE", "Steam 已连接 · 后台运行中"); } catch { }
+        try
+        {
+            if (RainMeadow.rainMeadowOptions.PeKeepAliveAudio.Value) AndroidKeepAliveAudio.Start();
+            else AndroidKeepAliveAudio.Stop();
+        }
+        catch { }
         networkPanel.EnableManagedSteam();
         RefreshSteamRooms(session);
     }
@@ -375,6 +426,9 @@ public class LobbySelectMenu : SmartMenu
         restoreSteamSignIn = false;
         var session = steamSession;
         steamSession = null;
+        SteamBrowserSession.Current = null;
+        try { AndroidOngoingNotice.Hide(); } catch { }
+        try { AndroidKeepAliveAudio.Stop(); } catch { }
 #if MEADOW_STEAM_GAMEPLAY
         ManagedSteamGameplay.CloseSession(session);
 #else
@@ -386,6 +440,36 @@ public class LobbySelectMenu : SmartMenu
     private bool IsCurrentSteamView(SteamLobbySession session)
         => !steamMenuLifetime.IsCancellationRequested && ReferenceEquals(steamSession, session)
             && networkPanel.IsManagedSteamSelected;
+
+    private void TrySilentSteamRestore(string reason)
+    {
+        if (steamReconnectPending || steamMenuLifetime.IsCancellationRequested) return;
+        if (!SteamSilentSignIn.HasSavedLogin) return;
+        if (manager.dialog != null) return; // 已经有别的弹窗（含登录窗）在显示
+        steamReconnectPending = true;
+        try { networkPanel.RestoreSteamSignIn(); } catch { }
+        steamReconnectPending = false;
+    }
+
+    private async Task SilentSteamRestoreAsync(string reason)
+    {
+        try
+        {
+            var session = await SteamSilentSignIn.TryAsync(reason);
+            if (session == null) return;
+            if (steamMenuLifetime.IsCancellationRequested)
+            {
+                session.Dispose();
+                return;
+            }
+            UseSteamSession(session);
+        }
+        catch (Exception e)
+        {
+            RainMeadow.Warn("silent steam restore failed: " + e.GetType().Name + ": " + e.Message);
+        }
+        finally { steamReconnectPending = false; }
+    }
 
     private async void RefreshSteamRooms(SteamLobbySession session)
     {
@@ -551,7 +635,7 @@ public class LobbySelectMenu : SmartMenu
         {
             if (steamSession is not SteamLobbySession session || !session.IsConnected)
             {
-                manager.ShowDialog(new NotifyDialog(manager, "Sign in to Steam before joining.", UIUtils.DIALOG_SIZE));
+                manager.ShowDialog(new NotifyDialog(manager, Translate("Sign in to Steam before joining."), UIUtils.DIALOG_SIZE));
                 return false;
             }
             ManagedSteamGameplay.Activate(session);
@@ -652,7 +736,10 @@ public class LobbySelectMenu : SmartMenu
         if (ok)
             return;
 
-        string errorMessage = "Failed to join lobby:<LINE>" + error;
+        string localizedError = error;
+        try { localizedError = Utils.Translate(error); } catch { }
+        if (string.IsNullOrEmpty(localizedError)) localizedError = error;
+        string errorMessage = Translate("Failed to join lobby:") + "<LINE>" + localizedError;
         RainMeadow.Error(errorMessage);
 
         if (MatchmakingManager.lastJoinFailWasWrongPassword && lastJoinAttempt is LobbyInfo retryLobby)
@@ -665,6 +752,8 @@ public class LobbySelectMenu : SmartMenu
         else if (error != ERROR_Cancelled)
         {
             manager.ShowDialog(new NotifyDialog(manager, errorMessage, UIUtils.DIALOG_SIZE));
+            // 进房失败（常见：列表是缓存的，那个房间已经关了）→ 自动刷新列表，避免玩家再点同一个死房间
+            try { RefreshLobbyList(); } catch { }
         }
 
         // Stop any process/menu switch when an error occur 
@@ -679,15 +768,28 @@ public class LobbySelectMenu : SmartMenu
     {
         base.Update();
 #if MEADOW_STEAM_PROBE
-        if (restoreSteamSignIn && manager.dialog == null && manager.upcomingProcess == null)
+        if (restoreSteamSignIn && manager.dialog == null && manager.upcomingProcess == null && !StartupSilentLogin.InProgress)
         {
             restoreSteamSignIn = false;
+            UnityEngine.Debug.Log("[SteamAuto] restore-block: saved=" + SteamSilentSignIn.HasSavedLogin + " canTry=" + SteamSilentSignIn.CanTry + " tick=" + Environment.TickCount);
 #if MEADOW_STEAM_GAMEPLAY
-            if (ManagedSteamGameplay.BrowserSession is SteamLobbySession { IsConnected: true } previous)
+            if (SteamBrowserSession.Current is SteamLobbySession { IsConnected: true } reused)
+            {
+                // 持久登录：上次会话仍在（退出大厅时没关），直接复用 → 秒开
+                UnityEngine.Debug.Log("[SteamAuto] reuse browser session");
+                UseSteamSession(reused);
+            }
+            else if (ManagedSteamGameplay.BrowserSession is SteamLobbySession { IsConnected: true } previous)
+            {
                 UseSteamSession(previous);
+            }
             else
 #endif
+            if (SteamSilentSignIn.HasSavedLogin)
+            {
+                // 需要重新登录：弹回原来的登录悬浮窗（有进度显示）
                 networkPanel.RestoreSteamSignIn();
+            }
         }
 
         if (steamSession is SteamLobbySession session)
@@ -708,6 +810,9 @@ public class LobbySelectMenu : SmartMenu
                 session.Dispose();
 #endif
                 networkPanel.DisableManagedSteam();
+                if (ReferenceEquals(SteamBrowserSession.Current, session)) SteamBrowserSession.Current = null;
+                // 连接掉了（例如切后台被 Steam 断掉）：弹回登录悬浮窗自动重登（有进度可看）
+                TrySilentSteamRestore("disconnected");
             }
         }
         bool managedSteam = networkPanel.IsManagedSteamSelected;
@@ -809,13 +914,17 @@ public class LobbySelectMenu : SmartMenu
 #endif
         steamMenuLifetime.Cancel();
 #if MEADOW_STEAM_GAMEPLAY
-        if (!ManagedSteamGameplay.Owns(steamSession)) ManagedSteamGameplay.CloseSession(steamSession);
+        // 持久登录：菜单切换（退出大厅 / 进房间）都不主动断开会话。
+        // 注意：绝不能在 Owns（正在进房/在房）时关会话 —— 否则 ArenaOnlineLobbyMenu 拿不到 lobby 会每帧抛异常卡死。
+        if (steamSession is SteamLobbySession s && !ManagedSteamGameplay.Owns(s) && !SteamSilentSignIn.HasSavedLogin)
+            ManagedSteamGameplay.CloseSession(s);
 #else
         steamSession?.Dispose();
 #endif
         steamSession = null;
         steamMenuLifetime.Dispose();
 #endif
+        if (ReferenceEquals(Instance, this)) Instance = null;
         base.ShutDownProcess();
     }
 }

@@ -1,4 +1,4 @@
-#if MEADOW_STEAM_GAMEPLAY
+﻿#if MEADOW_STEAM_GAMEPLAY
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -15,6 +15,10 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
 {
     private static ManagedSteamGameplay? active;
     internal static SteamLobbySession? BrowserSession => active?.Session;
+    /// <summary>当前正在使用的 Steam 会话（大厅浏览或对局中）。</summary>
+    internal static SteamLobbySession? CurrentSession => active?.Session;
+    /// <summary>当前所在 Steam 大厅 id；0 表示不在任何大厅。</summary>
+    internal static ulong CurrentRoomId => active?.roomId ?? 0;
     internal static bool Owns(SteamLobbySession? session) =>
         session != null && active is ManagedSteamGameplay current && ReferenceEquals(current.Session, session) && current.roomId != 0;
     internal SteamLobbySession Session { get; }
@@ -33,6 +37,7 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
     private bool joined;
     private bool pumping;
     private ulong failedSendPeer;
+    private readonly Queue<string> pendingOwnEchoes = new();
     private int signalsSent;
     private int signalsReceived;
     private readonly byte[] packet = new byte[65536];
@@ -100,7 +105,15 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
     public override void SendChatMessage(string message)
     {
         if (!Session.Chat.TrySend(roomId, message))
+        {
             ChatLogManager.LogSystemMessage(RWCustom.Custom.rainWorld.inGameTranslator.Translate("Could not send chat message."));
+            return;
+        }
+        // Show our own message immediately instead of waiting for the Steam lobby echo.
+        if (pendingOwnEchoes.Count >= 64) pendingOwnEchoes.Dequeue();
+        pendingOwnEchoes.Enqueue(message ?? "");
+        if (OnlineManager.mePlayer != null)
+            RecieveChatMessage(OnlineManager.mePlayer, message);
     }
 
     public override void FilterMessage(ref string message) => message = textFilter.Apply(message);
@@ -155,8 +168,20 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
     internal async void CreateHostedLobby(LobbyVisibility visibility, string mode, string? password,
         int? maxPlayers, bool pinned, string? campaign)
     {
-        if (roomOperation != null || roomId != 0)
+        if (roomOperation != null)
             return;
+        if (roomId != 0)
+        {
+            // 上一次进房失败/取消后可能还残留一个未激活的 pending lobby（overworld 为 null），
+            // 会阻止创建房间；这里先清掉再继续创建。
+            if (OnlineManager.lobby != null && !OnlineManager.lobby.isAvailable)
+            {
+                UnityEngine.Debug.Log("[AndroidExtras] create: clearing stale pending lobby before create");
+                OnlineManager.LeaveLobby();
+                if (roomId != 0) return;
+            }
+            else return;
+        }
         if (!Session.IsConnected || Session.SteamAccountId == 0)
         {
             OnLobbyJoinedEvent(false, "Sign in to Steam before creating a lobby.");
@@ -248,11 +273,23 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
         {
             OnlineManager.currentlyJoiningLobby = lobby;
             await RefreshLocalPersonaAsync(attempt.Token);
+            var joinWatch = Stopwatch.StartNew();
+            UnityEngine.Debug.Log("[AndroidExtras] join: connecting transport...");
             opened = await AndroidSteamTransport.ConnectAsync(Session, attempt.Token);
             attempt.Token.ThrowIfCancellationRequested();
+            UnityEngine.Debug.Log("[AndroidExtras] join: transport ready " + joinWatch.ElapsedMilliseconds + "ms");
             Session.Signaling.Reset();
 
-            var joined = await Session.JoinRoomAsync(steamLobby.LobbyId, attempt.Token);
+            var joinTask = Session.JoinRoomAsync(steamLobby.LobbyId, attempt.Token);
+            while (!joinTask.IsCompleted)
+            {
+                if (attempt.IsCancellationRequested) throw new OperationCanceledException(attempt.Token);
+                if (!Session.IsConnected)
+                    throw new InvalidOperationException("Steam session closed. Sign in again.");
+                await Task.Delay(200);
+            }
+            var joined = await joinTask;
+            UnityEngine.Debug.Log("[AndroidExtras] join: lobby joined " + joinWatch.ElapsedMilliseconds + "ms");
             if (attempt.IsCancellationRequested)
             {
                 Session.LeaveRoom(steamLobby.LobbyId);
@@ -415,6 +452,12 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
         for (int i = 0; i < 32 && Session.Chat.TryReceive(out var chat); ++i)
         {
             if (!ReferenceEquals(net, transport)) return;
+            if (chat.sender == Session.SteamAccountId)
+            {
+                // Already displayed locally when sent; consume the matching echo to avoid duplicates.
+                if (pendingOwnEchoes.Count > 0) pendingOwnEchoes.Dequeue();
+                continue;
+            }
             if (FindPlayer(chat.sender) is OnlinePlayer sender && OnlineManager.lobby != null)
                 RecieveChatMessage(sender, chat.text);
         }
@@ -504,8 +547,12 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
             name = string.IsNullOrEmpty(persona) ? "Steam player" : persona;
         }
         public override string GetPersonaName() => DisplayName;
-        public override bool canOpenProfileLink => false;
-        public override void OpenProfileLink() { }
+        public override bool canOpenProfileLink => true;
+        public override void OpenProfileLink()
+        {
+            try { SteamProfileDialog.Open(steamID.m_SteamID, DisplayName); }
+            catch { }
+        }
     }
 
     private sealed class ManagedNetIO : NetIO

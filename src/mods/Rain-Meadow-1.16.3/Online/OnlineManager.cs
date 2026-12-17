@@ -371,17 +371,16 @@ namespace RainMeadow
             {
                 if (rid == "@overworld") return lobby.overworld;
                 if (rid == ".") return lobby;
-                if (lobby.overworld.isActive)
+                if (lobby.overworld != null && lobby.overworld.isActive && !string.IsNullOrEmpty(rid))
                 {
                     var split = rid.Split('.');
-                    if (lobby.overworld.worldSessions.TryGetValue(split[0], out var ws))
+                    if (split.Length > 0 && lobby.overworld.worldSessions.TryGetValue(split[0], out var ws))
                     {
                         if (split.Length >= 2 && ws.roomSessions.TryGetValue(split[1], out var rs))
                             return rs;
                         return ws;
                     }
                 }
-
             }
             RainMeadow.Error("resource not found : " + rid);
             RainMeadow.Stacktrace();

@@ -656,8 +656,11 @@ namespace RainMeadow
             var invite = new SimplerButton(this, pages[0], Translate("Invite Friends"), new(nextButton.pos.x + 80f, 50f), new(110, 35));
             invite.OnClick += (_) =>
             {
-                SimpleDialogBoxNotify dialogBox = new(this, pages[0], "Sorry, Steam direct invites are not available on mobile.", buttonText: "OKAY");
+#if MEADOW_STEAM_PROBE
+                InviteFriendsDialog.Open(this);
+#else
                 MatchmakingManager.currentInstance.OpenInvitationOverlay();
+#endif
             };
             pages[0].subObjects.Add(invite);
 

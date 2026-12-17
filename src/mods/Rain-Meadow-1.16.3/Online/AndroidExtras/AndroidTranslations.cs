@@ -374,6 +374,32 @@ namespace RainMeadow
                 // ── 游玩时长 ──
                 { "Playtime:", "游戏时长：" },
 
+                // ── 邀请好友面板 ──
+                { "Invite Friends", "邀请好友" },
+                { "Fetching friends...", "正在获取好友…" },
+                { "Online", "在线" },
+                { "friends", "位好友" },
+                { "Away", "离开" },
+                { "Snooze", "闲暇" },
+                { "Busy", "忙碌" },
+                { "Rain World", "雨世界" },
+                { "No friends online", "没有在线好友" },
+                { "Invite", "邀请" },
+                { "Invite sent", "已发送邀请" },
+                { "Invite failed", "邀请失败" },
+                { "Steam is not signed in.", "尚未登录 Steam。" },
+                { "You are not in a room.", "你当前不在房间中。" },
+
+                { "Refresh", "刷新" },
+
+                // ── 邀请面板：游戏状态/已邀请/刷新配置 ──
+                { "In Rain World", "在雨世界游戏中" },
+                { "Not in game", "未在游戏中" },
+                { "Invited", "已邀请" },
+                { "Swipe the list to scroll", "上下滑动列表进行滑动" },
+                { "Invite refresh timeout (seconds)", "邀请刷新等待秒数（秒）" },
+                { "How long to wait for friend presence when refreshing the invite list (2-30 seconds, default 5).", "刷新好友列表时等待好友状态返回的秒数（2~30 秒，默认 5）。" },
+
             };
 
         /// <summary>带变量的报错：正则 → 中文模板（{0}/{1} 为捕获组）</summary>

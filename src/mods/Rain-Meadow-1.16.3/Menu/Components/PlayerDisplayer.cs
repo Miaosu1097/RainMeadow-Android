@@ -18,8 +18,11 @@ namespace RainMeadow.UI.Components
             inviteFriends = this.AddSideButton("Meadow_Menu_InviteFriends", description: menu.Translate("Invite Friends"), signal: "INVITE_FRIENDS");
             inviteFriends.OnClick += (_) =>
             {
-                SimpleDialogBoxNotify dialogBox = new(menu, owner, "Sorry, Steam direct invites are not available on mobile.", buttonText: "OKAY");
+#if MEADOW_STEAM_PROBE
+                InviteFriendsDialog.Open(menu);
+#else
                 MatchmakingManager.currentInstance.OpenInvitationOverlay();
+#endif
             };
             refreshDisplayButtons = PopulatePlayerDisplays;
             UpdatePlayerList(onlinePlayers);

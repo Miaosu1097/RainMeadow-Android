@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Menu;
 using UnityEngine;
@@ -154,6 +154,7 @@ namespace RainMeadow
             internal string url;      // Opens the URL in a browser when set.
             internal bool isUpdate;   // Starts the update download when true.
             internal string action;   // "close" persists the read marker; "close_session" only hides for this launch.
+            internal Action onSelect; // Custom action: close the dialog, then run this callback.
         }
 
         // ============ Build ============
@@ -793,6 +794,14 @@ namespace RainMeadow
                         allowClose = true;   // 点更新后允许关闭本公告
                         CloseSelf();
                         if (onUpdate != null) onUpdate();
+                        return;
+                    }
+
+                    if (spec.onSelect != null)
+                    {
+                        allowClose = true;
+                        CloseSelf();
+                        spec.onSelect();
                         return;
                     }
 

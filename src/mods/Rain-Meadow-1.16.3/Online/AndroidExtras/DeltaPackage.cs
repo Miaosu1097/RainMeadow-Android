@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -31,8 +31,9 @@ namespace RainMeadow
             string revision = manifest.Value<string>("game_revision") ?? "";
             if (!ValidTag(baseTag) || !ValidTag(targetTag) || !ValidTag(revision) || baseTag == targetTag)
                 throw new InvalidDataException("Invalid base or target release.");
-            before = ReadFiles(manifest.Value<JObject>("base_files"));
-            after = ReadFiles(manifest.Value<JObject>("target_files"));
+            bool requireCore = !manifest.Value<bool>("optional_core");
+            before = ReadFiles(manifest.Value<JObject>("base_files"), requireCore);
+            after = ReadFiles(manifest.Value<JObject>("target_files"), requireCore);
             var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (string path in before.Keys.Union(after.Keys))
                 if (!paths.Add(path)) throw new InvalidDataException("Case-only renames require a full install.");
@@ -40,8 +41,19 @@ namespace RainMeadow
                 for (int slash = path.LastIndexOf('/'); slash >= 0; slash = path.LastIndexOf('/', slash - 1))
                     if (paths.Contains(path.Substring(0, slash)))
                         throw new InvalidDataException("File/directory changes require a full install.");
+            var forced = new HashSet<string>(StringComparer.Ordinal);
+            if (manifest["force_files"] is JArray forceArray)
+            {
+                foreach (var token in forceArray)
+                {
+                    if (token.Type != JTokenType.String || token.Value<string>() is not string name
+                        || !ValidPath(name) || !after.ContainsKey(name))
+                        throw new InvalidDataException("Invalid forced file in delta manifest.");
+                    forced.Add(name);
+                }
+            }
             changes = before.Keys.Union(after.Keys)
-                .Where(path => !before.TryGetValue(path, out var oldSha) ||
+                .Where(path => forced.Contains(path) || !before.TryGetValue(path, out var oldSha) ||
                                !after.TryGetValue(path, out var newSha) || oldSha != newSha)
                 .OrderBy(path => path == Plugin)
                 .ThenBy(path => path, StringComparer.Ordinal)
@@ -49,7 +61,9 @@ namespace RainMeadow
             if (changes.Count == 0) throw new InvalidDataException("Empty delta.");
         }
 
-        internal static Dictionary<string, string> ReadFiles(JObject? files)
+        internal static Dictionary<string, string> ReadFiles(JObject? files) => ReadFiles(files, true);
+
+        internal static Dictionary<string, string> ReadFiles(JObject? files, bool requireCore)
         {
             var result = new Dictionary<string, string>(StringComparer.Ordinal);
             if (files == null) throw new InvalidDataException("Missing file hashes.");
@@ -60,7 +74,7 @@ namespace RainMeadow
                     throw new InvalidDataException("Invalid file in delta manifest.");
                 result.Add(property.Name, sha);
             }
-            if (!result.ContainsKey(Plugin) || !result.ContainsKey("modinfo.json"))
+            if (requireCore && (!result.ContainsKey(Plugin) || !result.ContainsKey("modinfo.json")))
                 throw new InvalidDataException("Delta lacks files required by the mod loader.");
             return result;
         }
@@ -192,6 +206,8 @@ namespace RainMeadow
                     string target = Resolve(root, path);
                     if (after.ContainsKey(path))
                     {
+                        if (before.TryGetValue(path, out string oldSha) && oldSha == after[path] && File.Exists(target))
+                            continue;
                         string source = Resolve(work, "new-" + i);
                         if (FileHash(source) != after[path]) throw new InvalidDataException("Modified staged file.");
                         WriteFile(source, target);

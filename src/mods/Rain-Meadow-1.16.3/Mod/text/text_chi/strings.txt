@@ -924,3 +924,258 @@ Chat Button Toggle Key|聊天按钮隐藏/显示键
 Key that hides or shows the on-screen chat button.|隐藏或显示屏幕聊天按钮的按键。
 Horizontal position of the chat button. 0 = left edge, 50 = center, 100 = right edge.|聊天按钮的水平位置。0 = 最左，50 = 居中，100 = 最右。
 Vertical position of the chat button. 0 = bottom of the screen, 100 = top.|聊天按钮的垂直位置。0 = 屏幕最下方，100 = 最上方。
+Fetching friends...|正在获取好友…
+Online|在线
+friends|位好友
+Away|离开
+Snooze|闲暇
+Busy|忙碌
+Rain World|雨世界
+No friends online|没有在线好友
+Invite|邀请
+Invite sent|已发送邀请
+Invite failed|邀请失败
+Steam is not signed in.|Steam 未登录。
+You are not in a room.|你当前不在房间中。
+Refresh|刷新
+In Rain World|正在进行雨世界
+Not in game|未在游戏中
+Invited|已邀请
+Swipe the list to scroll|上下滑动列表进行滑动
+Invite refresh timeout (seconds)|邀请刷新等待秒数（秒）
+How long to wait for friend presence when refreshing the invite list (2-30 seconds, default 5).|刷新好友列表时等待好友状态返回的秒数（2~30 秒，默认 5）。
+Steam login via WebSocket (443)|Steam 登录使用 WebSocket (443)
+Off uses the original Steam protocol (TCP 27017). On uses WebSocket over port 443; try this if Steam cannot connect on your network.|关：原版 Steam 协议（TCP 27017）；开：WebSocket 443。若你的网络连不上 Steam，试试打开。
+Play silent background audio (keep-alive)|后台静音音频保活
+Keeps the app considered as playing audio so Android is less likely to freeze or kill it in the background. Does not take audio focus.|让系统认为应用正在播放音频，减少被后台冻结或杀死的概率；不会抢占音频焦点。
+Retry|重试
+Try both Steam login protocols|双协议登录（失败自动切换）
+When the preferred protocol fails, automatically try the other one (WebSocket 443 <-> original TCP 27017). The checkbox above decides which is tried first.|首选协议失败时自动尝试另一种（WebSocket 443 <-> 原版 TCP 27017）。上面的复选框决定先试哪一个。
+Login protocol|登录协议
+You received an invite from a friend!|您收到好友的邀请！
+From friend |来自好友 
+invites you to join |邀请您加入 
+'s |的
+ room |房间 
+If declining, reply:|如果拒绝，回复
+Confirm|确定
+Decline|拒绝
+From mobile: |【来自移动端】
+View received invites|查看收到的邀请
+Show all Steam invites received this session|显示本次启动以来收到的所有 Steam 邀请
+Received invites|收到的邀请
+No invites received yet.|暂时没有收到邀请
+Go|前往
+just now|刚刚
+{0} minutes ago|{0}分钟前
+{0} hours ago|{0}小时前
+{0} days ago|{0}天前
+That room no longer exists.|该房间不存在了
+Room info unavailable|房间信息读取失败
+Type reply…|输入回复…
+Failed to join lobby.<LINE>Lobby is full|加入房间失败。<LINE>房间已满
+Failed to join lobby:<LINE>Steam network configuration could not be downloaded.|加入房间失败：<LINE>无法下载 Steam 网络配置。
+Failed to join lobby:<LINE>Steam lobby join returned DoesntExist.|加入房间失败：<LINE>房间不存在。
+Steam network configuration could not be downloaded.|无法下载 Steam 网络配置。
+Steam lobby join returned DoesntExist.|房间不存在。
+Lobby is full|房间已满
+Failed to join lobby|加入房间失败
+PE Name|名称
+PE Spectate|旁观
+Button Settings|按钮设置
+Chat Button|聊天按钮
+Name Button|名称按钮
+Spectate Button|旁观按钮
+Keys|按键
+Position X|横向位置
+Position Y|纵向位置
+Size|大小
+Opacity|透明度
+Toggle Key|显示/隐藏快捷键
+Invites this session|本次启动累计
+Invite Friend|好友
+Invite Time|时间
+Invite Room|房间
+Invite Action|操作
+Friend messages|好友消息
+Steam friend messages|Steam好友私聊
+Message notification|消息通知
+sent you a message|向你发送了一条消息
+Reply|回复
+Ignore|本次忽略
+Don't show again|不再提示
+Chat with|与…的聊天
+FriendChatSelf|我
+Send|发送
+Message is empty|消息为空
+Send failed|发送失败
+(No messages)|（暂无消息）
+No friends|没有好友
+Friends|好友
+Unread|未读
+Offline|离线
+Refreshing...|刷新中…
+Loading...|加载中…
+Back|返回
+FriendChatInvitedGame|邀请了你去玩游戏！
+FriendChatPreviewHint|预览框：输入文本并点确定或回车显示在此，点发送发送此消息
+Messages|消息
+InviteGameNotifyLabel|游戏内提示邀请
+InvitePopupLabel|是否显示邀请弹窗
+Chat with {0}|与 {0} 的聊天
+Showing latest 10|仅显示最近 10 条
+FriendChatEnabledLabel|全局接收好友消息
+FriendChatPopupLabel|主界面弹窗提示
+FriendChatGameNotifyLabel|游戏内提示消息
+FriendChatHistoryLabel|保留聊天历史记录
+FriendChatKeyLabel|游戏内打开消息面板键
+FriendChatCacheLabel|缓存好友消息
+Friend Button|好友按钮
+Enable virtual button|启用虚拟按键
+Pass through to game|穿透到游戏
+Flicker buttons on press|按压时闪现按钮(通用)
+Friend|好友
+Status|状态
+Level|等级
+Region|地区
+Member since|注册时间
+Real name|真实姓名
+Bio|简介
+SteamID64|SteamID64
+Open profile|打开主页
+Add friend|加为好友
+Add failed|添加失败
+Already friends|已是好友
+Request sent|好友申请已发送
+Cannot add self|不能添加自己
+Friend requests|好友申请
+No pending friend requests|没有待处理的好友申请
+Accept|同意
+Fetching profile...|正在读取玩家资料…
+Profile is private or unavailable|资料未公开或读取失败
+Accepted, confirm in Steam if needed|已同意，如未生效请到 Steam 确认
+Declined (ignored on Steam)|已拒绝（Steam 端已忽略）
+Decline failed|拒绝失败
+Met count|遇见次数
+Open friends|打开好友
+Avatar download is disabled in settings|设置中已关闭玩家头像下载
+RecordMetPlayersLabel|记录相遇的玩家
+DownloadPlayerAvatarsLabel|下载玩家头像
+Refresh sign-in|刷新登录状态
+Downloading avatar...|正在下载头像数据…
+Avatar download failed|头像下载失败
+Show fun tips|显示趣味小提示
+Translation|翻译
+Enable automatic translation|启用自动翻译
+Receive translation target language|接收翻译目标语言
+Translate my outgoing messages|翻译自己发出的消息
+Outgoing translation target language|发出消息翻译目标语言
+Translation display style|翻译显示样式
+Translation API URL|翻译 API 地址
+Translation API key|翻译 API 密钥
+Translation model|翻译模型
+Follow game language|跟随游戏语言
+Chinese|中文
+English|英语
+Japanese|日语
+Korean|韩语
+Russian|俄语
+Spanish|西班牙语
+French|法语
+Portuguese|葡萄牙语
+Brackets|括号
+Separator|制表符
+Double send|双发送
+Strong replace|强替换
+OpenAI-compatible API URL (base URL or full endpoint)|兼容 OpenAI 的 API 地址（可填基础地址或完整的 /chat/completions 地址）
+API key for translation service|翻译服务的 API 密钥
+Model name used for translation (e.g. deepseek-chat, gpt-4o-mini)|翻译使用的模型名（如 deepseek-chat、gpt-4o-mini）
+Failed to join lobby:|加入房间失败：
+Something went wrong...|出了点问题…
+Steam join timed out or was cancelled.|Steam 加入房间超时或已取消。
+Steam lobby creation timed out or was cancelled.|Steam 创建房间超时或已取消。
+Steam session closed. Sign in again.|Steam 会话已断开，请重新登录。
+Sign in to Steam before joining.|加入前请先登录 Steam。
+Sign in to Steam before creating a lobby.|创建房间前请先登录 Steam。
+Steam join is unavailable.|无法加入房间（Steam 不可用）。
+Steam lobby has no remote host.|房间没有远程房主。
+Cancelled|已取消
+Test translation|测试翻译
+Test result: |测试结果：
+The Steam connection closed.|Steam 连接已断开。
+Steam P2P connection to the host closed.|与房主的 Steam P2P 连接已断开。
+Steam P2P could not establish a connection to the host.|Steam P2P 无法与房主建立连接。
+Steam P2P could not reach the host directly. This build cannot use Steam relay.|Steam P2P 无法直连房主，此版本无法使用 Steam 中继。
+LAN host did not answer.|局域网房主没有响应。
+Failed to join local game...|加入本地游戏失败…
+Steam did not return your profile name. Please try again.|Steam 未返回你的用户名，请重试。
+Steam did not return the new lobby ID.|Steam 未返回新房间 ID。
+Steam did not confirm this account as the new lobby owner.|Steam 未确认该账号为新房间房主。
+Steam server lookup failed (HTTP {0}).|Steam 服务器查询失败（HTTP {0}）。
+Steam server lookup failed ({0}).|Steam 服务器查询失败（{0}）。
+Steam QR display failed ({0}).|Steam 二维码显示失败（{0}）。
+Steam authentication returned {0}. Re-enter your password to retry.|Steam 认证返回 {0}，请重新输入密码重试。
+Steam sign-in failed during this step ({0}).|Steam 登录在此步骤失败（{0}）。
+Show or hide random fun tips in waiting and profile windows.|是否在等待窗与玩家资料窗显示随机趣味小提示。
+Record players you meet in rooms; shows encounter count on their profile.|记录在房间里遇到的玩家，并在其资料卡显示遇见次数。
+Download a player's Steam avatar and keep it locally (only when you open their profile).|下载并本地保存玩家 Steam 头像（仅当你打开该玩家资料时才下载）。
+Enable automatic translation for in-game chat.|为游戏内聊天启用自动翻译。
+Language for translating received chat messages. Follow game language uses the game's language.|接收消息翻译到的语言。“跟随游戏语言”使用游戏当前语言。
+Also translate the messages you send (using the outgoing target language below).|同时翻译自己发出的消息（使用下方的发出目标语言）。
+Language that your outgoing chat messages are translated into.|自己发出的聊天消息翻译成的目标语言。
+How translated messages are displayed or sent.|翻译结果的显示/发送方式。
+Send a test message to the translation API and show the result.|向翻译 API 发送一条测试消息并显示结果。
+Reset this virtual button's position, size, opacity and hotkey to defaults.|将该虚拟按钮的位置、大小、透明度和热键恢复默认。
+Flicker (hide) the virtual button while it is pressed (applies to all buttons).|按住时让虚拟按钮暂时隐藏（对所有按钮生效）。
+Open meadow-highimpactmods.txt for editing.|打开 meadow-highimpactmods.txt 进行编辑。
+Open meadow-bannedmods.txt for editing.|打开 meadow-bannedmods.txt 进行编辑。
+Open meadow-whitelistmods.txt for editing.|打开 meadow-whitelistmods.txt 进行编辑。
+Could not open the file automatically. Copied to:|无法自动打开文件，已复制到：
+Splice|拼接
+Show translation latency|显示翻译延迟
+Show translation marker|显示翻译标志
+Aggressive mode|激进模式
+Translation marker text|翻译标志文本
+Custom format (%a = original, %b = translation)|自定义格式（%a=原文，%b=译文）
+Translation timeout (seconds)|翻译超时（秒）
+Just refreshed. Please wait a moment.|刚刷新过，请稍等片刻。
+Append the translation latency like (516ms) after translated text.|在译文末尾追加翻译延迟，例如 (516ms)。
+Put a marker before translated text.|在译文前方加上翻译标志。
+Translate short slang and abbreviations by meaning (e.g. afk).|让 AI 按含义翻译极短俚语和缩写（如 afk）。
+Text used as the translation marker (default [翻译]).|作为翻译标志的文本（默认 [翻译]）。
+Used when style is Custom. %a = original, %b = translated text (with marker/delay).|自定义样式下生效：%a=原文，%b=译文（含标志/延迟）。
+Discard a translation if it takes longer than this many seconds.|超过该秒数仍未返回的翻译将直接舍弃。
+Custom format|自定义格式
+Persist lobby filters|是否持久保存配置
+Save lobby filter settings (public lobbies only, lobby gamemode, lobby mods) across restarts. Turning this off resets them to defaults and stops saving changes.|开启后，筛选页的「仅公开房间」「房间游戏模式」「房间模组」会被保存并在重启后恢复；关闭后不再保存，并将这些筛选重置为默认。
+Enable startup silent login|启用启动静默登录
+Try silent Steam sign-in when the game menu appears. Failure is silent; the lobby will show the normal sign-in dialog if needed.|游戏菜单出现时尝试静默登录 Steam。失败时不提示，进入联机大厅时仍会按原逻辑弹出登录窗。
+Startup silent login delay (seconds)|启动静默登录延迟（秒）
+Delay in seconds after the menu appears before trying silent login (default 1.5).|游戏菜单出现后等待多少秒再尝试静默登录（默认 1.5 秒）。
+Edit|编辑
+Chat prefix|发言前缀
+Prefix every chat message you send with the text below (default [PE]).|在自己发出的每条聊天消息最前面加上下面的文本（默认 [PE]）。
+Chat prefix text|发言前缀文本
+Test result:|测试结果：
+Update files|更新文件
+Local files match the update files!|本地和更新的文件没有任何差异！
+Update anyway?|是否还要覆盖更新？
+Estimated total size: {0}|总大小预计为 {0}
+Overwrite all|全部覆盖更新
+Files in this update: {0}, total size {1}|全部更新共需下载 {0} 个文件，总大小 {1}
+Files different from local: {0}, estimated download {1}|其中与本地有区别的有 {0} 项，预计下载 {1}
+Update all|全部更新
+Update changed files only|只更新改动文件
+Cancel|取消
+Update|更新
+Total download: {0}|全部更新共计下载：{0}
+Total size: {0}|累计大小：{0}
+Files different from local: {0}|其中与本地有区别的共计 {0}
+Estimated download: {0}|预计大小：{0}
+{0} files|{0}个文件
+{0} items|{0}项
+Update ready|更新已就绪
+Install and quit|安装并退出
+Install the verified update, then reopen the game.|安装已校验的更新后，请重新打开游戏。
+Update failed|更新失败
+Full download|下载完整包

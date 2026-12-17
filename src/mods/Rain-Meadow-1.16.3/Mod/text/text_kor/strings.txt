@@ -798,3 +798,407 @@ Chat Button Toggle Key|채팅 버튼 표시 전환 키
 Key that hides or shows the on-screen chat button.|화면 채팅 버튼을 숨기거나 표시하는 키입니다.
 Horizontal position of the chat button. 0 = left edge, 50 = center, 100 = right edge.|채팅 버튼의 가로 위치입니다. 0 = 왼쪽 끝, 50 = 가운데, 100 = 오른쪽 끝.
 Vertical position of the chat button. 0 = bottom of the screen, 100 = top.|채팅 버튼의 세로 위치입니다. 0 = 화면 맨 아래, 100 = 맨 위.
+Fetching friends...|친구 불러오는 중…
+Online|온라인
+friends|명
+Away|자리 비움
+Snooze|잠수
+Busy|바쁨
+Rain World|Rain World
+No friends online|온라인 친구가 없습니다
+Invite|초대
+Invite sent|초대함
+Invite failed|초대 실패
+Steam is not signed in.|Steam에 로그인하지 않았습니다.
+You are not in a room.|현재 방에 있지 않습니다.
+Refresh|새로고침
+In Rain World|레인월드 플레이 중
+Not in game|게임 중 아님
+Invited|초대됨
+Swipe the list to scroll|목록을 위아래로 밀어 스크롤
+Invite refresh timeout (seconds)|초대 새로고침 대기 초(초)
+How long to wait for friend presence when refreshing the invite list (2-30 seconds, default 5).|친구 목록 새로고침 시 대기하는 초(2~30초, 기본 5).
+Steam login via WebSocket (443)|Steam 로그인에 WebSocket (443) 사용
+Off uses the original Steam protocol (TCP 27017). On uses WebSocket over port 443; try this if Steam cannot connect on your network.|끄기: 원래 Steam 프로토콜(TCP 27017). 켜기: WebSocket 443. Steam에 연결되지 않으면 켜 보세요.
+Play silent background audio (keep-alive)|백그라운드 무음 오디오 재생(유지)
+Keeps the app considered as playing audio so Android is less likely to freeze or kill it in the background. Does not take audio focus.|앱이 오디오를 재생 중으로 인식되어 백그라운드에서 얼거나 종료될 확률이 줄어듭니다. 오디오 포커스는 사용하지 않습니다.
+Retry|재시도
+Try both Steam login protocols|Steam 로그인 두 프로토콜 모두 시도
+When the preferred protocol fails, automatically try the other one (WebSocket 443 <-> original TCP 27017). The checkbox above decides which is tried first.|우선 프로토콜이 실패하면 다른 프로토콜을 자동으로 시도합니다(WebSocket 443 <-> 원래 TCP 27017). 어느 것을 먼저 시도할지는 위의 체크박스로 정합니다.
+Login protocol|로그인 프로토콜
+PE Name|이름
+PE Spectate|관전
+Button Settings|버튼 설정
+Chat Button|채팅 버튼
+Name Button|이름 버튼
+Spectate Button|관전 버튼
+Keys|키
+Position X|가로 위치
+Position Y|세로 위치
+Size|크기
+Opacity|불투명도
+Toggle Key|표시/숨김 단축키
+Reset|초기화
+Invites this session|이번 실행 누적
+Invite Friend|친구
+Invite Time|시간
+Invite Room|방
+Invite Action|작업
+Friend messages|친구 메시지
+Steam friend messages|Steam 친구 채팅
+Message notification|메시지 알림
+sent you a message|님이 메시지를 보냈습니다
+Reply|답장
+Ignore|이번엔 무시
+Don't show again|다시 알리지 않음
+Chat with|…와의 대화
+FriendChatSelf|나
+Type reply…|답장 입력…
+Send|보내기
+Message is empty|메시지가 비었습니다
+Send failed|전송 실패
+(No messages)|(메시지 없음)
+No friends|친구 없음
+Friends|친구
+Unread|읽지 않음
+Offline|오프라인
+Refreshing...|새로 고침 중…
+Loading...|불러오는 중…
+Back|뒤로
+FriendChatInvitedGame|게임에 초대했습니다!
+FriendChatPreviewHint|미리보기: 텍스트 입력 후 확인/Enter로 여기 표시, 보내기로 전송
+Messages|메시지
+InviteGameNotifyLabel|게임 내 초대 알림
+InvitePopupLabel|초대 팝업 표시
+Chat with {0}|{0}와의 대화
+Showing latest 10|최근 10개만 표시
+FriendChatEnabledLabel|친구 메시지 전역 수신
+FriendChatPopupLabel|메인 화면 팝업 알림
+FriendChatGameNotifyLabel|게임 내 메시지 알림
+FriendChatHistoryLabel|채팅 기록 보관
+FriendChatKeyLabel|게임 내 메시지 패널 키
+FriendChatCacheLabel|친구 메시지 캐시
+Friend Button|친구 버튼
+Enable virtual button|가상 버튼 사용
+Pass through to game|게임으로 통과
+Flicker buttons on press|누르면 버튼 숨김(공통)
+Friend|친구
+Status|상태
+Level|레벨
+Region|지역
+Member since|가입일
+Real name|실명
+Bio|소개
+SteamID64|SteamID64
+Open profile|프로필 열기
+Add friend|친구 추가
+Add failed|추가 실패
+Already friends|이미 친구입니다
+Request sent|친구 요청을 보냈습니다
+Cannot add self|자신은 추가할 수 없습니다
+Friend requests|친구 요청
+No pending friend requests|대기 중인 친구 요청이 없습니다
+Accept|수락
+Decline|거절
+Fetching profile...|프로필을 불러오는 중…
+Profile is private or unavailable|프로필이 비공개이거나 불러올 수 없습니다
+Accepted, confirm in Steam if needed|수락했습니다. 반영되지 않으면 Steam에서 확인하세요
+Declined (ignored on Steam)|거절했습니다(Steam에서 무시됨)
+Decline failed|거절 실패
+Met count|만난 횟수
+Open friends|친구 목록 열기
+Avatar download is disabled in settings|설정에서 플레이어 아바타 다운로드가 꺼져 있습니다
+RecordMetPlayersLabel|만난 플레이어 기록
+DownloadPlayerAvatarsLabel|플레이어 아바타 다운로드
+Refresh sign-in|로그인 상태 새로고침
+Downloading avatar...|아바타 다운로드 중…
+Avatar download failed|아바타 다운로드 실패
+Show fun tips|재미있는 팁 표시
+Translation|번역
+Enable automatic translation|자동 번역 사용
+Receive translation target language|받은 메시지 번역 대상 언어
+Translate my outgoing messages|내가 보내는 메시지 번역
+Outgoing translation target language|보내는 메시지 번역 대상 언어
+Translation display style|번역 표시 스타일
+Translation API URL|번역 API URL
+Translation API key|번역 API 키
+Translation model|번역 모델
+Follow game language|게임 언어 따르기
+Chinese|중국어
+English|영어
+Japanese|일본어
+Korean|한국어
+Russian|러시아어
+Spanish|스페인어
+French|프랑스어
+Portuguese|포르투갈어
+Brackets|괄호
+Separator|구분자
+Double send|이중 전송
+Strong replace|강제 교체
+OpenAI-compatible API URL (base URL or full endpoint)|OpenAI 호환 API URL(기본 URL 또는 전체 /chat/completions 주소)
+API key for translation service|번역 서비스 API 키
+Model name used for translation (e.g. deepseek-chat, gpt-4o-mini)|번역에 사용할 모델 이름(예: deepseek-chat, gpt-4o-mini)
+Failed to join lobby:|로비 참가 실패:
+Something went wrong...|문제가 발생했습니다…
+Steam join timed out or was cancelled.|Steam 로비 참가가 시간 초과되었거나 취소되었습니다.
+Steam lobby creation timed out or was cancelled.|Steam 로비 생성이 시간 초과되었거나 취소되었습니다.
+Steam session closed. Sign in again.|Steam 세션이 끊어졌습니다. 다시 로그인하세요.
+Sign in to Steam before joining.|참가하기 전에 Steam에 로그인하세요.
+Sign in to Steam before creating a lobby.|로비를 만들기 전에 Steam에 로그인하세요.
+Steam join is unavailable.|참가할 수 없습니다(Steam 사용 불가).
+Steam lobby has no remote host.|로비에 원격 호스트가 없습니다.
+Cancelled|취소됨
+Lobby is full|로비가 가득 찼습니다
+Test translation|번역 테스트
+Test result: |테스트 결과: 
+The Steam connection closed.|Steam 연결이 끊어졌습니다.
+Steam P2P connection to the host closed.|호스트와의 Steam P2P 연결이 끊어졌습니다.
+Steam P2P could not establish a connection to the host.|Steam P2P로 호스트에 연결할 수 없습니다.
+Steam P2P could not reach the host directly. This build cannot use Steam relay.|Steam P2P로 호스트에 직접 연결할 수 없습니다. 이 빌드는 Steam 릴레이를 사용할 수 없습니다.
+LAN host did not answer.|LAN 호스트가 응답하지 않습니다.
+Failed to join local game...|로컬 게임 참가 실패…
+Steam did not return your profile name. Please try again.|Steam이 프로필 이름을 반환하지 않았습니다. 다시 시도하세요.
+Steam did not return the new lobby ID.|Steam이 새 로비 ID를 반환하지 않았습니다.
+Steam did not confirm this account as the new lobby owner.|Steam이 이 계정을 새 로비 소유자로 확인하지 않았습니다.
+Show or hide random fun tips in waiting and profile windows.|대기 창과 프로필 창에 무작위 재미있는 팁을 표시할지 여부.
+Record players you meet in rooms; shows encounter count on their profile.|방에서 만난 플레이어를 기록하고 프로필에 만난 횟수를 표시합니다.
+Download a player's Steam avatar and keep it locally (only when you open their profile).|플레이어의 Steam 아바타를 다운로드해 로컬에 저장합니다(프로필을 열 때만).
+Enable automatic translation for in-game chat.|게임 내 채팅 자동 번역을 켭니다.
+Language for translating received chat messages. Follow game language uses the game's language.|받은 채팅을 번역할 언어. 게임 언어 따르기는 게임의 현재 언어를 사용합니다.
+Also translate the messages you send (using the outgoing target language below).|내가 보내는 메시지도 번역합니다(아래 발신 대상 언어 사용).
+Language that your outgoing chat messages are translated into.|내가 보내는 채팅을 번역할 대상 언어.
+How translated messages are displayed or sent.|번역된 메시지의 표시/전송 방식.
+Send a test message to the translation API and show the result.|번역 API에 테스트 메시지를 보내고 결과를 표시합니다.
+Reset this virtual button's position, size, opacity and hotkey to defaults.|이 가상 버튼의 위치, 크기, 투명도, 단축키를 기본값으로 되돌립니다.
+Flicker (hide) the virtual button while it is pressed (applies to all buttons).|누르는 동안 가상 버튼을 숨깁니다(모든 버튼 공통).
+Open meadow-highimpactmods.txt for editing.|meadow-highimpactmods.txt를 열어 편집합니다.
+Open meadow-bannedmods.txt for editing.|meadow-bannedmods.txt를 열어 편집합니다.
+Open meadow-whitelistmods.txt for editing.|meadow-whitelistmods.txt를 열어 편집합니다.
+Could not open the file automatically. Copied to:|파일을 자동으로 열 수 없습니다. 복사 위치:
+Splice|이어붙이기
+Show translation latency|번역 지연 표시
+Show translation marker|번역 표시 표시
+Aggressive mode|적극 모드
+Translation marker text|번역 표시 텍스트
+Custom format (%a = original, %b = translation)|사용자 지정 형식(%a=원문, %b=번역문)
+Translation timeout (seconds)|번역 시간 초과(초)
+Just refreshed. Please wait a moment.|방금 새로고침했습니다. 잠시 후 다시 시도하세요.
+Append the translation latency like (516ms) after translated text.|번역문 끝에 (516ms) 같은 번역 지연을 붙입니다.
+Put a marker before translated text.|번역문 앞에 번역 표시를 붙입니다.
+Translate short slang and abbreviations by meaning (e.g. afk).|짧은 은어/약어를 의미에 맞게 번역합니다(예: afk).
+Text used as the translation marker (default [翻译]).|번역 표시로 사용할 텍스트(기본 [翻译]).
+Used when style is Custom. %a = original, %b = translated text (with marker/delay).|사용자 지정 형식에서 사용: %a=원문, %b=번역문(표시/지연 포함).
+Discard a translation if it takes longer than this many seconds.|이 시간(초)을 초과한 번역은 버립니다.
+Custom format|사용자 지정 형식
+Persist lobby filters|로비 설정 영구 저장
+Save lobby filter settings (public lobbies only, lobby gamemode, lobby mods) across restarts. Turning this off resets them to defaults and stops saving changes.|로비 필터 설정(공개 로비만, 게임 모드, 로비 모드)을 재시작 후에도 저장합니다. 끄면 기본값으로 초기화되고 저장을 멈춥니다.
+Enable startup silent login|시작 시 자동 로그인 사용
+Try silent Steam sign-in when the game menu appears. Failure is silent; the lobby will show the normal sign-in dialog if needed.|게임 메뉴가 나타나면 Steam 자동 로그인을 시도합니다. 실패해도 알리지 않으며, 로비에서 필요 시 일반 로그인 창을 표시합니다.
+Startup silent login delay (seconds)|시작 자동 로그인 지연(초)
+Delay in seconds after the menu appears before trying silent login (default 1.5).|메뉴 표시 후 자동 로그인을 시도하기까지 기다리는 시간(초, 기본 1.5).
+Edit|편집
+Chat prefix|발언 접두어
+Prefix every chat message you send with the text below (default [PE]).|보내는 모든 채팅 메시지 앞에 아래 텍스트를 붙입니다(기본 [PE]).
+Chat prefix text|발언 접두어 텍스트
+ - New Game| - 새로운 게임
+(Attempt <NUM>)|(<NUM> 시도)
+<NAME> network interface is |<NAME> 네트워크 인터페이스는 
+<TEAMNAME> WINS!|<TEAMNAME> 승리!
+<USERNAME> WINS!|<USERNAME> 승리!
+[MSC]: Points required to buy an electric spear|[MSC] : 전기창 구매에 필요한 포인트
+[Watcher]: Points required to buy a boomerang|[왓처] : 부메랑 구매에 필요한 포인트
+Aggressive AI:|공격적인 AI:
+Android keyboard unavailable.|안드로이드 키보드를 사용할 수 없습니다.
+April Fool's!|만우절!
+asphyxiated.|질식.
+BACK|뒤로
+bee hives and scavenger bombs are disabled|벌통과 청소용 폭탄은 비활성화됩니다.
+Bee hives and scavenger bombs follow vanilla spawn behavior|벌통과 청소부 폭탄은 바닐라 생성 동작을 따릅니다.
+CANCEL|취소
+Cannot join a lobby from this screen. Return to the main menu and try again.|이 화면에서는 로비에 참가할 수 없습니다. 기본 메뉴로 돌아가서 다시 시도하세요.
+Cheats are disabled in this lobby.|이 로비에서는 치트가 비활성화되어 있습니다.
+Clear playlist|재생목록 지우기
+Coins remaining:|남은 코인:
+COINS:|동전:
+Could not send chat message.|채팅 메시지를 보낼 수 없습니다.
+Creature limit before waves pause|웨이브가 일시 중지되기 전의 생물 제한
+Creatures are vicious and aggressive|생물은 사악하고 공격적입니다.
+CREDITS|크레딧
+Current Campaign: |현재 캠페인: 
+Custom colors|맞춤 색상
+Days remaining|남은 일수
+Directly connect to a local IP|로컬 IP에 직접 연결
+Disabled Error Logging in chat.|채팅에서 오류 로깅을 비활성화했습니다.
+Drown Settings|익사 설정
+Eating contest|먹기대회
+Enabled Error Logging in chat.|채팅에서 오류 로깅을 활성화했습니다.
+Event days remaining:|남은 이벤트 일수:
+Event Gags:|이벤트 개그:
+EVERYONE DROWNED!|모두 익사했습니다!
+EVERYONE ESCAPED!|모두 탈출했어요!
+Failed import|가져오기 실패
+Failed to restart the game automatically.|게임을 자동으로 다시 시작하지 못했습니다.
+For Steam: Restart your game. If Rain Meadow doesn't update automatically, resubscribe to force an update.<LINE><LINE>For Other Platforms: Visit our GitHub releases page to download the latest release.<LINE><LINE>Updating won't affect your save data.|Steam의 경우: 게임을 다시 시작하세요. Rain Meadow가 자동으로 업데이트되지 않으면 다시 구독하여 강제로 업데이트하세요.<LINE><LINE>기타 플랫폼의 경우: GitHub 릴리스 페이지를 방문하여 최신 릴리스를 다운로드하세요.<LINE><LINE>업데이트는 저장 데이터에 영향을 미치지 않습니다.
+GAME OVER|게임 종료
+hit the ground too hard thanks to|덕분에 땅에 너무 세게 부딪혔어요
+How many waves before creature cleanup|생물 정리 전 웨이브 수
+HOW TO UPDATE|업데이트 방법
+HUE|색조
+IT'S A DRAW!|무승부입니다!
+Kick player from lobby|로비에서 플레이어 추방
+Kill & survive to buy your escape<LINE><LINE>Turn off Spear Hits for Co-Op|죽이고 살아남아 탈출을 구매하세요<LINE><LINE>협동을 위해 창 히트 기능을 끄세요
+LIT|조명
+LOADING|로딩 중
+LOADING...|로드 중...
+Missing DLC Mods that have to be enabled: |활성화해야 할 누락된 DLC 모드: 
+Mods that have to be disabled: |비활성화해야 하는 모드: 
+Mods that have to be enabled: |활성화해야 하는 모드: 
+Mods that have to be installed: |설치해야 하는 모드: 
+MSC|MSC
+MSC + Watcher|MSC + 감시자
+Mute player|플레이어 음소거
+NEVER MIND|신경쓰지 마세요
+No matching Steam rooms|일치하는 스팀룸이 없습니다.
+No rain|비 없음
+Normal Rain World AI|일반 비 월드 AI
+number|번호
+OK|알았어
+ok|알았어
+Pinned:|고정됨:
+PLAYER|플레이어
+Player vs player deathmatch|플레이어 대 플레이어 데스매치
+Players will rotate through all slugcats|플레이어는 모든 슬러그캣을 순환합니다.
+Players: <num_p>|플레이어: <num_p>
+Please restart it manually to finish applying the mod changes.|모드 변경 사항 적용을 완료하려면 수동으로 다시 시작하세요.
+Points required to buy a ... rock?|... 바위를 구입하는 데 필요한 포인트는?
+Points required to buy a respawn|리스폰 구매에 필요한 포인트
+Points required to buy a scav bomb|스캐브 폭탄 구매에 필요한 포인트
+Points required to buy a spear|창 구입에 필요한 포인트
+Points required to buy an explosive spear|폭발성 창 구매에 필요한 포인트
+Points required to open dens|굴 오픈에 필요한 포인트
+Press any button to continue|계속하려면 아무 버튼이나 누르세요.
+Rain Meadow Anniversary|비 초원 기념일
+Rain Meadow version <NEW_VERSION> is now available.<LINE><LINE>Update to join the newest lobbies and get the latest features & fixes.|이제 Rain Meadow 버전 <NEW_VERSION>을(를) 사용할 수 있습니다.<LINE><LINE>업데이트하여 최신 로비에 참여하고 최신 기능 및 수정 사항을 받으세요.
+Rain Timer:|레인 타이머:
+Remove level from playlist|재생목록에서 레벨 삭제
+Requesting Steam lobbies...|Steam 로비 요청 중...
+RESTART|다시 시작
+Restore Default|기본값 복원
+ROUND|라운드
+SAT|토
+SCORE|점수
+SESSION ENDED!|세션이 종료되었습니다!
+Show each player's team total instead of their own score in the results|결과에 자신의 점수 대신 각 플레이어의 팀 합계 표시
+SOME PLAYERS ESCAPED!|일부 플레이어가 탈출했습니다!
+Sort by fullest lobby|가장 많은 로비를 기준으로 정렬
+Special event|특별 이벤트
+Special event:|특별 이벤트:
+Starting match in|경기 시작 시간
+STORE|스토어
+Store keybind|키 바인딩 저장
+Survive,|살아남다,
+Team Totals:|팀 총계:
+This address is possibly not local to your current network.<LINE>If so, This is very unstable and will most likely NOT work<LINE>Are you SURE you know what you're doing?|이 주소는 현재 네트워크의 로컬 주소가 아닐 수 있습니다.<LINE>그렇다면 매우 불안정하며 작동하지 않을 가능성이 높습니다.<LINE>무슨 일을 하고 있는지 확실히 알고 계십니까?
+tried to swim in burning liquid to escape|탈출하기 위해 불타는 액체 속에서 수영을 시도했습니다.
+Unmute player|플레이어 음소거 해제
+View Rain Meadow credits|Rain Meadow 크레딧 보기
+Wait for others to shelter or rescue you or press |다른 사람들이 당신을 보호하거나 구해줄 때까지 기다리거나 누르십시오. 
+was drowned by a|익사했다
+was swallowed by the walls thanks to|덕분에 벽에 삼켜졌어
+Wildlife:|야생동물:
+YES|예
+YOU ARE POOR|당신은 가난하다
+You aren't allowed to play as this slugcat|당신은 이 슬러그캣으로 플레이할 수 없습니다
+You could have saved them.|당신은 그들을 구할 수도 있었습니다.
+You just won 1,000 Meadow coins!!|방금 메도우 코인 1,000개를 획득하셨습니다!!
+Vanilla Settings|바닐라 설정
+Scoring|채점
+Dens|굴
+Empty Death Score|빈 사망 점수
+Import & Export|가져오기 및 내보내기
+Settings:|설정:
+Copy|복사
+Import|가져오기
+Export|수출
+Monk Spawns With Fruit|수도사가 과일을 가지고 산란하다
+Artificer Stun Range Multiplier|기술병 기절 범위 배수
+Artificer Parry Range Multiplier|기술병 패리 범위 승수
+Artificer Parry Leniency|기술병 패리 관대함
+Sort by emptiest lobby|가장 비어 있는 로비를 기준으로 정렬
+Change Team|팀 변경
+The Steam invite feature is currently unstable, and may not work properly. Consider using a public lobby with a password instead.|Steam 초대 기능은 현재 불안정하여 제대로 작동하지 않을 수 있습니다. 대신 비밀번호가 있는 공공 로비를 이용하는 것을 고려해 보세요.
+Gorbo Spawns Egg When Unable to Spear|고르보는 창을 낼 수 없을 때 알을 생성합니다.
+Drown|익사
+Multiplier on how far Artificer can stun other players compared to vanilla range , Default: 0,5|Artificer가 바닐라 범위와 비교하여 다른 플레이어를 기절시킬 수 있는 거리에 대한 배율, 기본값: 0,5
+Load match settings from your clipboard|클립보드에서 경기 설정 로드
+Copy match settings to your clipboard|경기 설정을 클립보드에 복사
+Info|정보
+Refresh the lobby list|로비 목록 새로 고침
+Artificer Explosion Capacity:|기술병 폭발 용량:
+Artificer Parry Leniency:|기술병 패리 관대함:
+Artificer Parry Range Multiplier:|기술병 패리 범위 승수:
+Artificer Stun Range Multiplier:|기술병 기절 범위 배수:
+Copy the level playlist to your clipboard|레벨 재생 목록을 클립보드에 복사하세요
+Copy the match settings to your clipboard|매치 설정을 클립보드에 복사하세요
+Empty Death Score:|빈 사망 점수:
+Gives Artificer more leniency frames in the concussive blast's parry|뇌진탕 폭발의 패리에서 Artificer에게 더 많은 관대함 프레임을 제공합니다.
+How far Artificer can parry from compared to vanilla range. Default: 0.3|바닐라 범위와 비교하여 Artificer가 얼마나 멀리 막을 수 있는지입니다. 기본값: 0.3
+Load a level playlist from your clipboard|클립보드에서 레벨 재생 목록을 로드하세요
+Monk Spawns With Fruit:|수도사가 과일을 가지고 산란:
+Monk starts each arena round holding a dangle fruit|수도사는 매달린 과일을 들고 각 경기장 라운드를 시작합니다.
+Multiplier on how far Artificer can stun other players compared to vanilla range. Default: 0.5|바닐라 범위와 비교하여 Artificer가 다른 플레이어를 얼마나 멀리 기절시킬 수 있는지에 대한 승수입니다. 기본값: 0.5
+Points lost from self-inflicted death|자해로 인해 손실된 포인트
+How far Artificer can parry from compared to vanilla range , Default: 0,3|Artificer가 바닐라 범위와 비교하여 얼마나 멀리 막을 수 있는지, 기본값: 0,3
+Death|죽음
+System|시스템
+Warn|경고
+Error|오류
+Debug|디버그
+You received an invite from a friend!|친구로부터 초대를 받았습니다!
+From friend |친구로부터 
+invites you to join |당신을 초대합니다 
+'s |의 
+ room | 방 
+If declining, reply:|거절하는 경우 다음과 같이 답장하세요.
+Confirm|확인
+From mobile: |모바일에서: 
+View received invites|받은 초대 보기
+Show all Steam invites received this session|이 세션에서 받은 모든 Steam 초대 표시
+Received invites|초대를 받았습니다
+No invites received yet.|아직 받은 초대가 없습니다.
+Go|이동
+just now|지금 막
+{0} minutes ago|{0}분 전
+{0} hours ago|{0}시간 전
+{0} days ago|{0}일 전
+That room no longer exists.|그 방은 더 이상 존재하지 않습니다.
+Room info unavailable|객실 정보를 이용할 수 없습니다
+Failed to join lobby.<LINE>Lobby is full|로비에 참가하지 못했습니다.<LINE>로비가 가득 찼습니다.
+Failed to join lobby:<LINE>Steam network configuration could not be downloaded.|로비에 참여하지 못했습니다:<LINE>Steam 네트워크 구성을 다운로드할 수 없습니다.
+Failed to join lobby:<LINE>Steam lobby join returned DoesntExist.|로비에 참가하지 못했습니다:<LINE>Steam 로비 참가가 DoesntExist를 반환했습니다.
+Steam network configuration could not be downloaded.|Steam 네트워크 구성을 다운로드할 수 없습니다.
+Steam lobby join returned DoesntExist.|Steam 로비 참여가 DoesntExist를 반환했습니다.
+Failed to join lobby|로비에 참여하지 못했습니다.
+Test result:|테스트 결과: 
+Update files|파일 업데이트
+Local files match the update files!|로컬 파일이 업데이트 파일과 일치합니다!
+Update anyway?|그래도 업데이트하시겠습니까?
+Estimated total size: {0}|예상 총 크기: {0}
+Overwrite all|모두 덮어쓰기
+Files in this update: {0}, total size {1}|이 업데이트의 파일: {0}, 총 크기 {1}
+Files different from local: {0}, estimated download {1}|로컬과 다른 파일: {0}, 예상 다운로드 {1}
+Update all|모두 업데이트
+Update changed files only|변경된 파일만 업데이트
+Update|업데이트
+Total download: {0}|총 다운로드 수: {0}
+Total size: {0}|총 크기: {0}
+Files different from local: {0}|로컬과 다른 파일: {0}
+Estimated download: {0}|예상 다운로드: {0}
+{0} files|{0} 파일
+{0} items|{0} 항목
+Update ready|업데이트 준비됨
+Install and quit|설치 및 종료
+Install the verified update, then reopen the game.|확인된 업데이트를 설치한 다음 게임을 다시 엽니다.
+Update failed|업데이트 실패
+Full download|전체 다운로드

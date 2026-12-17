@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Menu;
 using Menu.Remix;
@@ -26,6 +26,8 @@ class LobbySelectFiltersPanel : PositionedMenuObject, CheckBox.IOwnCheckBox
         modFilterComboBox;
     public OpUpdown sizeFilterTextBox;
     public RestorableCheckbox publicLobbiesOnlyCheckBox;
+    public RestorableCheckbox persistFiltersCheckBox;
+    private bool resetting;
 
     public event OnFilterUpdateHandler? OnFilterUpdated;
 
@@ -33,10 +35,13 @@ class LobbySelectFiltersPanel : PositionedMenuObject, CheckBox.IOwnCheckBox
     public bool publicOnly;
 
     public const string PUBLIC_FILTER = "public_lobbies_only";
+    public const string PERSIST_FILTER = "persist_lobby_filters";
 
     public LobbySelectFiltersPanel(Menu.Menu menu, MenuObject owner, Vector2 pos)
         : base(menu, owner, pos)
     {
+        bool persist = PePrefs.PersistLobbyFilters;
+        publicOnly = persist && PePrefs.PublicLobbiesOnly;
         tabWrapper = new(menu, this);
         int textSpacing = 130; // I'm not even joking this number might not even matter cause this UI keeps doing whatever it wants
         Vector2 positioner = new(145, 450);
@@ -83,7 +88,6 @@ class LobbySelectFiltersPanel : PositionedMenuObject, CheckBox.IOwnCheckBox
             false
         );
         sizeFilterLabel.label.alignment = FLabelAlignment.Left;
-
         positioner.y -= 40;
 
         List<ListItem> filterEnumNames =
@@ -98,8 +102,10 @@ class LobbySelectFiltersPanel : PositionedMenuObject, CheckBox.IOwnCheckBox
         ];
         filterEnumNames.Add(new ListItem("__any", menu.Translate("Any")));
 
+        string startGamemode = persist ? PePrefs.LobbyFilterGamemode : "__any";
+        if (!filterEnumNames.Any(li => li.name == startGamemode)) startGamemode = "__any";
         gamemodeFilterComboBox = new OpComboBox2(
-            new Configurable<string>("__any"),
+            new Configurable<string>(startGamemode),
             positioner,
             140f,
             filterEnumNames
@@ -107,7 +113,11 @@ class LobbySelectFiltersPanel : PositionedMenuObject, CheckBox.IOwnCheckBox
         {
             description = menu.Translate("Filter for a specific lobby gamemode"),
         };
-        gamemodeFilterComboBox.OnChange += OnFilterChange;
+        gamemodeFilterComboBox.OnChange += () =>
+        {
+            if (!resetting && PePrefs.PersistLobbyFilters) PePrefs.LobbyFilterGamemode = gamemodeFilterComboBox.value;
+            OnFilterChange();
+        };
 
         gamemodeFilterLabel = new(
             menu,
@@ -141,8 +151,10 @@ class LobbySelectFiltersPanel : PositionedMenuObject, CheckBox.IOwnCheckBox
             );
         }
 
+        string startMods = persist ? PePrefs.LobbyFilterMods : "Any";
+        if (!requiredModsList.Any(li => li.name == startMods)) startMods = "Any";
         modFilterComboBox = new OpComboBox2(
-            new Configurable<string>("Any"),
+            new Configurable<string>(startMods),
             positioner,
             140f,
             requiredModsList
@@ -150,7 +162,11 @@ class LobbySelectFiltersPanel : PositionedMenuObject, CheckBox.IOwnCheckBox
         {
             description = menu.Translate("Filter lobbies for specific mods"),
         };
-        modFilterComboBox.OnChange += OnFilterChange;
+        modFilterComboBox.OnChange += () =>
+        {
+            if (!resetting && PePrefs.PersistLobbyFilters) PePrefs.LobbyFilterMods = modFilterComboBox.value;
+            OnFilterChange();
+        };
 
         modFilterLabel = new MenuLabel(
             menu,
@@ -162,11 +178,24 @@ class LobbySelectFiltersPanel : PositionedMenuObject, CheckBox.IOwnCheckBox
         );
         sizeFilterLabel.label.alignment = FLabelAlignment.Left;
 
+        positioner.y -= 40;
+        persistFiltersCheckBox = new RestorableCheckbox(
+            menu,
+            this,
+            this,
+            positioner + new Vector2(58, 0),
+            181,
+            menu.Translate("Persist lobby filters"),
+            PERSIST_FILTER,
+            description: menu.Translate("Save lobby filter settings (public lobbies only, lobby gamemode, lobby mods) across restarts. Turning this off resets them to defaults and stops saving changes.")
+        );
+
         new PatchedUIelementWrapper(tabWrapper, gamemodeFilterComboBox);
         new PatchedUIelementWrapper(tabWrapper, modFilterComboBox);
         this.SafeAddSubobjects(
             tabWrapper,
             publicLobbiesOnlyCheckBox,
+            persistFiltersCheckBox,
             gamemodeFilterLabel,
             sizeFilterLabel,
             modFilterLabel
@@ -193,6 +222,8 @@ class LobbySelectFiltersPanel : PositionedMenuObject, CheckBox.IOwnCheckBox
     {
         if (box.IDString == PUBLIC_FILTER)
             return publicOnly;
+        else if (box.IDString == PERSIST_FILTER)
+            return PePrefs.PersistLobbyFilters;
         else
             return false;
     }
@@ -200,7 +231,30 @@ class LobbySelectFiltersPanel : PositionedMenuObject, CheckBox.IOwnCheckBox
     public void SetChecked(CheckBox box, bool c)
     {
         if (box.IDString == PUBLIC_FILTER)
+        {
             publicOnly = c;
+            if (PePrefs.PersistLobbyFilters) PePrefs.PublicLobbiesOnly = c;
+        }
+        else if (box.IDString == PERSIST_FILTER)
+        {
+            PePrefs.PersistLobbyFilters = c;
+            if (!c)
+            {
+                PePrefs.ResetLobbyFilters();
+                resetting = true;
+                try
+                {
+                    publicOnly = false;
+                    sizeFilterTextBox.valueInt = 99;
+                    gamemodeFilterComboBox.value = "__any";
+                    modFilterComboBox.value = "Any";
+                }
+                catch { }
+                finally { resetting = false; }
+            }
+            OnFilterChange();
+            return;
+        }
         OnFilterChange();
     }
 }

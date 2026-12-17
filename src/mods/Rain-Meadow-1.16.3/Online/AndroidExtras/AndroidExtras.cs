@@ -66,6 +66,10 @@ namespace RainMeadow
             try { AndroidImeFix.Install(); }
             catch (Exception e) { UnityEngine.Debug.LogError("[AndroidExtras] imefix install failed: " + e); }
 
+            // Steam 登录界面的补充汉化（中文环境下才生效）
+            try { AndroidTranslations.Install(); }
+            catch (Exception e) { UnityEngine.Debug.LogError("[AndroidExtras] translations install failed: " + e); }
+
             orig(self);
         }
     }

@@ -246,6 +246,21 @@ namespace RainMeadow
                 new RMOverlayHUDMenu(self).AddOverlayHUD();
                 Debug("Rain Meadow Overlay HUD had been added");
             }
+            // 修复：离开对局（直接回主菜单 / 被踢回菜单等）时聊天 HUD 没被清理，会残留遮挡菜单。
+            // 只要当前主循环不是游戏，就把聊天 HUD 拆掉（正常的菜单切换也会调用，幂等）。
+            try
+            {
+                if (self.currentMainLoop is not RainWorldGame
+                    && RMOverlayHUDMenu.TryGetOverlay(out var overlayHud)
+                    && overlayHud.chatHud is not null)
+                {
+                    overlayHud.DestroyChatHUD();
+                }
+            }
+            catch { }
+#if MEADOW_STEAM_PROBE
+            try { SteamInviteService.Tick(self); } catch { }
+#endif
         }
 
         public void BackgroundOptionsMenu_PopulateButtons(On.MoreSlugcats.BackgroundOptionsMenu.orig_PopulateButtons orig, MoreSlugcats.BackgroundOptionsMenu self)
@@ -941,7 +956,7 @@ namespace RainMeadow
                 if (!(OnlineManager.netIO is SteamNetIO) && !showed_no_steam_warning)
                 {
                     showed_no_steam_warning = true;
-                    self.manager.ShowDialog(new DialogNotify(self.LongTranslate("Steam is not currently available. Some features of Rain Meadow have been disabled."), self.manager,
+                    self.manager.ShowDialog(new DialogNotify(self.LongTranslate("You need to sign in to Steam and own the game to use the full lobby browser."), self.manager,
                         () => self.manager.RequestMainProcessSwitch(Ext_ProcessID.LobbySelectMenu)));
                     return;
                 }

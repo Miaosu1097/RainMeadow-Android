@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -34,13 +34,20 @@ namespace RainMeadow
                 || m.Contains("do not match the target release", StringComparison.OrdinalIgnoreCase)
                 || m.Contains("changed during download", StringComparison.OrdinalIgnoreCase))
                 return "base";
+            if (m.Contains("ENOSPC", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("No space left", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("space", StringComparison.OrdinalIgnoreCase))
+                return "space";
             if (m.Contains("Unauthorized", StringComparison.OrdinalIgnoreCase)
                 || m.Contains("denied", StringComparison.OrdinalIgnoreCase)
-                || m.Contains("space", StringComparison.OrdinalIgnoreCase)
-                || m.Contains("IOException", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("Permission", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("EACCES", StringComparison.OrdinalIgnoreCase)
+                || m.Contains("Read-only", StringComparison.OrdinalIgnoreCase))
+                return "permission";
+            if (m.Contains("IOException", StringComparison.OrdinalIgnoreCase)
                 || m.Contains("being used", StringComparison.OrdinalIgnoreCase)
                 || m.Contains("sharing violation", StringComparison.OrdinalIgnoreCase)
-                || m.Contains("Permission", StringComparison.OrdinalIgnoreCase))
+                || m.Contains("locked", StringComparison.OrdinalIgnoreCase))
                 return "write";
             if (m.Contains("Unsafe", StringComparison.OrdinalIgnoreCase)
                 || m.Contains("Reserved manifest target", StringComparison.OrdinalIgnoreCase)
@@ -64,9 +71,15 @@ namespace RainMeadow
                 case "base":
                     return en ? "Local mod files were modified, so the incremental update cannot be applied. Download the full package."
                               : "本地模组文件已被改动，无法增量更新，请下载完整安装包。";
+                case "space":
+                    return en ? "Not enough free storage space to install the update. Free some space and retry."
+                              : "存储空间不足，无法安装更新。请清理空间后重试。";
+                case "permission":
+                    return en ? "No write permission for an update folder or file. Check mod folder permissions and retry."
+                              : "更新目录或文件没有写入权限，请检查模组目录权限后重试。";
                 case "write":
-                    return en ? "Could not write the update files. Check free space and folder permissions, then restart and retry."
-                              : "写入更新文件失败：可能是存储空间不足或目录权限问题，请重启后重试。";
+                    return en ? "Could not write the update files. A file may be in use or the folder cannot be written; restart and retry."
+                              : "写入更新文件失败：文件可能被占用或目录不可写，请重启后重试。";
                 case "network":
                     return en ? "Could not download the update. Check the network connection, restart and retry."
                               : "更新下载失败：请检查网络连接，重启后重试。";
@@ -101,6 +114,12 @@ namespace RainMeadow
 
         private static void BeginDownload()
         {
+            retryOffer = null;
+            if (noticeDialogShownAt > 0f && Time.realtimeSinceStartup - noticeDialogShownAt < 0.75f)
+            {
+                UnityEngine.Debug.Log("[AndroidExtras] update tap ignored: notice dialog just opened");
+                return;
+            }
             if (deltaPreparing || deltaConfirm || manifestInstall is { IsCompleted: false }) return;
 
             string? installedTag = AndroidReleaseUpdate.InstalledTag;
@@ -125,8 +144,8 @@ namespace RainMeadow
             }
             deltaPreparing = true;
             updatePlan = null;
-            host.StartCoroutine(DownloadAnnouncedUpdate(root, noticeUpdateTag!, installedTag!,
-                installedBuild, revision!));
+            pendingUpdateOffer = null;
+            host.StartCoroutine(PrepareAnnouncedUpdateComparison(root, noticeUpdateTag!, installedTag!, revision!));
         }
 
         private static void BeginManifestDownload()
@@ -145,7 +164,8 @@ namespace RainMeadow
                 return;
             }
             deltaPreparing = true;
-            host.StartCoroutine(DownloadManifestTargets(root));
+            pendingUpdateOffer = null;
+            host.StartCoroutine(PrepareManifestUpdateComparison(root));
         }
 
         private static AndroidCancelDialog? manifestDialog;
@@ -449,32 +469,44 @@ namespace RainMeadow
         private static void ShowDeltaConfirmation(ProcessManager pm)
         {
             deltaConfirm = false;
-            bool en = PreferEnglish();
-            var buttons = new List<AnnoncementDialog.ButtonSpec>
+            if (pm == null) return;
+            string title = UpdateLoc("Update ready", "更新已就绪");
+            string body = UpdateLoc("Install the verified update, then reopen the game.",
+                "安装已校验的更新后，请重新打开游戏。");
+            string[] labels =
             {
-                new AnnoncementDialog.ButtonSpec { isUpdate = true, text = en ? "Install and quit" : "安装并退出" },
-                new AnnoncementDialog.ButtonSpec { text = en ? "Cancel" : "取消" },
+                UpdateLoc("Install and quit", "安装并退出"),
+                UpdateLoc("Cancel", "取消"),
             };
-            var dialog = new AnnoncementDialog(pm, en ? "Android update ready" : "安卓更新已就绪",
-                noticeUpdateTag ?? "",
-                en ? "Install the verified update, then reopen the game."
-                   : "安装已校验的更新后，请重新打开游戏。",
-                "", buttons, ApplyDelta, _ =>
+            Action[] actions =
+            {
+                ApplyDelta,
+                () =>
                 {
                     if (ModRoot() is string root) TryDiscardDelta(root);
                     updatePlan = null;
-                });
-            pm.ShowDialog(dialog);
-            dialog.Build();
+                    stagedSelectedPackage = null;
+                    stagedSelectedRoot = null;
+                },
+            };
+            pm.ShowDialog(new UpdateChoiceDialog(pm, title, body, labels, actions));
         }
-
         private static void ApplyDelta()
         {
             try
             {
-                if (ModRoot() is not string root || updatePlan == null)
+                if (ModRoot() is not string root || (updatePlan == null && stagedSelectedPackage == null))
                     throw new IOException("Could not find the staged update.");
-                updatePlan.Install(root);
+                if (stagedSelectedPackage != null)
+                {
+                    stagedSelectedPackage.Apply(root);
+                    stagedSelectedPackage = null;
+                    stagedSelectedRoot = null;
+                }
+                else
+                {
+                    updatePlan.Install(root);
+                }
                 MarkNoticeRead();
                 Application.Quit();
             }
@@ -482,29 +514,42 @@ namespace RainMeadow
             {
                 deltaFailKind = ClassifyFailure(error.GetType().Name + ": " + error.Message);
                 deltaFailReason = FailureText(deltaFailKind, PreferEnglish());
-                deltaFailed = true;
                 UnityEngine.Debug.LogError("[AndroidExtras] Delta update failed (" + deltaFailKind + "): " + error.Message);
+                if (noticeForced)
+                {
+                    stagedSelectedPackage = null;
+                    stagedSelectedRoot = null;
+                    ShowForcedUpdateRetry(deltaFailReason);
+                }
+                else
+                {
+                    deltaFailed = true;
+                }
             }
         }
 
         private static void ShowDeltaFailure(ProcessManager pm)
         {
             deltaFailed = false;
-            bool en = PreferEnglish();
-            var buttons = new List<AnnoncementDialog.ButtonSpec>
+            if (pm == null) return;
+            string title = UpdateLoc("Update failed", "更新失败");
+            string body = string.IsNullOrEmpty(deltaFailReason)
+                ? FailureText(deltaFailKind, PreferEnglish())
+                : deltaFailReason;
+            string[] labels =
             {
-                new AnnoncementDialog.ButtonSpec
-                {
-                    url = ReleaseRoot + "/tag/" + noticeUpdateTag,
-                    text = en ? "Full download" : "下载完整包",
-                },
-                new AnnoncementDialog.ButtonSpec { text = en ? "Close" : "关闭" },
+                UpdateLoc("Retry", "重试"),
+                UpdateLoc("Full download", "下载完整包"),
+                UpdateLoc("Close", "关闭"),
             };
-            var dialog = new AnnoncementDialog(pm, en ? "Android update failed" : "安卓更新失败", "",
-                string.IsNullOrEmpty(deltaFailReason) ? FailureText(deltaFailKind, en) : deltaFailReason,
-                "", buttons, () => { });
-            pm.ShowDialog(dialog);
-            dialog.Build();
+            string url = ReleaseRoot;
+            Action[] actions =
+            {
+                RetryFailedUpdate,
+                () => { try { Application.OpenURL(url); } catch { } },
+                () => { },
+            };
+            pm.ShowDialog(new UpdateChoiceDialog(pm, title, body, labels, actions));
         }
     }
 }

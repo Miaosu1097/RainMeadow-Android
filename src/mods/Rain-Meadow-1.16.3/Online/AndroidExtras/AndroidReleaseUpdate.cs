@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -31,6 +31,7 @@ namespace RainMeadow
         internal string? PreviousTag { get; }
         internal Dictionary<string, string> Files { get; }
         internal Dictionary<string, string>? PreviousFiles { get; }
+        internal Dictionary<string, long> Sizes { get; }
         internal long FullSize { get; }
         internal long DeltaSize { get; }
         internal string? DeltaHash { get; }
@@ -59,6 +60,7 @@ namespace RainMeadow
             Tag = tag;
             Build = build;
             Files = DeltaPackage.ReadFiles(manifest.Value<JObject>("files"));
+            Sizes = ReadSizes(manifest.Value<JObject>("sizes"), Files);
             (FullSize, _) = ReadAsset(manifest.Value<JObject>("full"));
 
             if (manifest.Value<JObject>("previous") is not JObject previous) return;
@@ -70,6 +72,21 @@ namespace RainMeadow
                 (DeltaSize, DeltaHash) = ReadAsset(asset);
             if ((DeltaHash != null) != Files.Any(file => !Matches(PreviousFiles, file.Key, file.Value)))
                 throw new InvalidDataException("The delta asset does not match the changed files.");
+        }
+
+        private static Dictionary<string, long> ReadSizes(JObject? sizes, Dictionary<string, string> files)
+        {
+            var result = new Dictionary<string, long>(StringComparer.Ordinal);
+            if (sizes == null) return result;
+            foreach (var property in sizes.Properties())
+            {
+                if (!files.ContainsKey(property.Name)) continue;
+                if (property.Value.Type != JTokenType.Integer) throw new InvalidDataException("Invalid file size in update manifest.");
+                long size = property.Value.Value<long>();
+                if (size < 0) throw new InvalidDataException("Invalid file size in update manifest.");
+                result[property.Name] = size;
+            }
+            return result;
         }
 
         private static (long size, string sha256) ReadAsset(JObject? asset)

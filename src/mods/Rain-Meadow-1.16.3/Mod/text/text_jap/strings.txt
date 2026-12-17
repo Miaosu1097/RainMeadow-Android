@@ -885,3 +885,358 @@ Chat Button Toggle Key|チャットボタン表示切替キー
 Key that hides or shows the on-screen chat button.|画面上のチャットボタンを隠す／表示するキー。
 Horizontal position of the chat button. 0 = left edge, 50 = center, 100 = right edge.|チャットボタンの横位置。0 = 左端、50 = 中央、100 = 右端。
 Vertical position of the chat button. 0 = bottom of the screen, 100 = top.|チャットボタンの縦位置。0 = 画面最下部、100 = 最上部。
+Fetching friends...|フレンドを取得中…
+Online|オンライン
+friends|人
+Away|離席中
+Snooze|放置中
+Busy|取り込み中
+Rain World|Rain World
+No friends online|オンラインのフレンドはいません
+Invite|招待
+Invite sent|招待を送信しました
+Invite failed|招待失敗
+Steam is not signed in.|Steamにサインインしていません。
+You are not in a room.|ロビーに参加していません。
+Refresh|更新
+In Rain World|雨世界プレイ中
+Not in game|ゲームをしていません
+Invited|招待済み
+Swipe the list to scroll|リストを上下にスワイプしてスクロール
+Invite refresh timeout (seconds)|招待更新の待機秒数（秒）
+How long to wait for friend presence when refreshing the invite list (2-30 seconds, default 5).|フレンド一覧を更新するときに待つ秒数（2〜30秒、既定5）。
+Steam login via WebSocket (443)|Steam ログインに WebSocket (443) を使用
+Off uses the original Steam protocol (TCP 27017). On uses WebSocket over port 443; try this if Steam cannot connect on your network.|オフ：元の Steam プロトコル（TCP 27017）。オン：WebSocket 443。Steam に接続できない場合はオンにしてください。
+Play silent background audio (keep-alive)|バックグラウンドの無音オーディオ再生（常駐）
+Keeps the app considered as playing audio so Android is less likely to freeze or kill it in the background. Does not take audio focus.|アプリがオーディオを再生中と認識され、バックグラウンドで凍結・終了されにくくなります。オーディオフォーカスは取得しません。
+Retry|再試行
+Try both Steam login protocols|Steam ログインの両プロトコルを試す
+When the preferred protocol fails, automatically try the other one (WebSocket 443 <-> original TCP 27017). The checkbox above decides which is tried first.|優先プロトコルが失敗したら、もう一方を自動的に試します（WebSocket 443 <-> 元の TCP 27017）。どちらを先に試すかは上のチェックボックスで決まります。
+Login protocol|ログインプロトコル
+PE Name|名前
+PE Spectate|観覧
+Button Settings|ボタン設定
+Chat Button|チャットボタン
+Name Button|名前ボタン
+Spectate Button|観戦ボタン
+Keys|キー
+Position X|横位置
+Position Y|縦位置
+Size|サイズ
+Opacity|不透明度
+Toggle Key|表示/非表示ショートカット
+Reset|リセット
+Invites this session|今回の起動中
+Invite Friend|フレンド
+Invite Time|時間
+Invite Room|部屋
+Invite Action|操作
+Friend messages|フレンドメッセージ
+Steam friend messages|Steamフレンドとのチャット
+Message notification|メッセージ通知
+sent you a message|がメッセージを送信しました
+Reply|返信
+Ignore|今回は無視
+Don't show again|今後表示しない
+Chat with|…とのチャット
+FriendChatSelf|自分
+Type reply…|返信を入力…
+Send|送信
+Message is empty|メッセージが空です
+Send failed|送信失敗
+(No messages)|（メッセージなし）
+No friends|フレンドなし
+Friends|フレンド
+Unread|未読
+Offline|オフライン
+Refreshing...|更新中…
+Loading...|読み込み中…
+Back|戻る
+FriendChatInvitedGame|ゲームに招待しました！
+FriendChatPreviewHint|プレビュー：テキストを入力して決定かEnterでここに表示、送信で送信
+Messages|メッセージ
+InviteGameNotifyLabel|ゲーム内で招待を通知
+InvitePopupLabel|招待ポップアップを表示
+Chat with {0}|{0} とのチャット
+Showing latest 10|最新10件のみ表示
+FriendChatEnabledLabel|フレンドメッセージを全体で受信
+FriendChatPopupLabel|メイン画面でポップアップ通知
+FriendChatGameNotifyLabel|ゲーム内でメッセージを通知
+FriendChatHistoryLabel|チャット履歴を保存
+FriendChatKeyLabel|ゲーム内でメッセージ欄を開くキー
+FriendChatCacheLabel|フレンドメッセージをキャッシュ
+Friend Button|フレンドボタン
+Enable virtual button|仮想ボタンを有効化
+Pass through to game|ゲームに透過
+Flicker buttons on press|押すとボタンを隠す(共通)
+Friend|フレンド
+Status|ステータス
+Level|レベル
+Region|地域
+Member since|登録日
+Real name|本名
+Bio|自己紹介
+SteamID64|SteamID64
+Open profile|プロフィールを開く
+Add friend|フレンド追加
+Add failed|追加に失敗しました
+Already friends|すでにフレンドです
+Request sent|フレンド申請を送信しました
+Cannot add self|自分は追加できません
+Friend requests|フレンド申請
+No pending friend requests|未処理のフレンド申請はありません
+Accept|承認
+Decline|拒否
+Fetching profile...|プロフィールを取得中…
+Profile is private or unavailable|プロフィールは非公開か取得できません
+Accepted, confirm in Steam if needed|承認しました。未反映なら Steam で確認してください
+Declined (ignored on Steam)|拒否しました（Steam 側で無視）
+Decline failed|拒否に失敗しました
+Met count|出会った回数
+Open friends|フレンドを開く
+Avatar download is disabled in settings|設定でアバターのダウンロードが無効です
+RecordMetPlayersLabel|出会ったプレイヤーを記録
+DownloadPlayerAvatarsLabel|プレイヤーのアバターをダウンロード
+Refresh sign-in|ログイン状態を更新
+Downloading avatar...|アバターをダウンロード中…
+Avatar download failed|アバターのダウンロードに失敗しました
+Show fun tips|楽しいヒントを表示
+Translation|翻訳
+Enable automatic translation|自動翻訳を有効にする
+Receive translation target language|受信メッセージの翻訳先言語
+Translate my outgoing messages|自分の送信メッセージを翻訳する
+Outgoing translation target language|送信メッセージの翻訳先言語
+Translation display style|翻訳の表示スタイル
+Translation API URL|翻訳 API URL
+Translation API key|翻訳 API キー
+Translation model|翻訳モデル
+Follow game language|ゲームの言語に従う
+Chinese|中国語
+English|英語
+Japanese|日本語
+Korean|韓国語
+Russian|ロシア語
+Spanish|スペイン語
+French|フランス語
+Portuguese|ポルトガル語
+Brackets|括弧
+Separator|区切り記号
+Double send|二重送信
+Strong replace|強制置換
+OpenAI-compatible API URL (base URL or full endpoint)|OpenAI 互換の API URL（ベース URL または完全な /chat/completions エンドポイント）
+API key for translation service|翻訳サービスの API キー
+Model name used for translation (e.g. deepseek-chat, gpt-4o-mini)|翻訳に使うモデル名（例: deepseek-chat、gpt-4o-mini）
+Failed to join lobby:|ロビーへの参加に失敗しました：
+Something went wrong...|問題が発生しました…
+Steam join timed out or was cancelled.|Steam ロビーへの参加がタイムアウトまたはキャンセルされました。
+Steam lobby creation timed out or was cancelled.|Steam ロビーの作成がタイムアウトまたはキャンセルされました。
+Steam session closed. Sign in again.|Steam セッションが切断されました。再度サインインしてください。
+Sign in to Steam before joining.|参加する前に Steam にサインインしてください。
+Sign in to Steam before creating a lobby.|ロビーを作成する前に Steam にサインインしてください。
+Steam join is unavailable.|参加できません（Steam が利用できません）。
+Steam lobby has no remote host.|ロビーにリモートホストがいません。
+Cancelled|キャンセル
+Lobby is full|ロビーが満員です
+Test translation|翻訳テスト
+Test result: |テスト結果：
+The Steam connection closed.|Steam 接続が切断されました。
+Steam P2P connection to the host closed.|ホストとの Steam P2P 接続が切断されました。
+Steam P2P could not establish a connection to the host.|Steam P2P でホストに接続できませんでした。
+Steam P2P could not reach the host directly. This build cannot use Steam relay.|Steam P2P でホストに直接接続できません。このビルドは Steam リレーを使用できません。
+LAN host did not answer.|LAN ホストが応答しませんでした。
+Failed to join local game...|ローカルゲームへの参加に失敗しました…
+Steam did not return your profile name. Please try again.|Steam がプロフィール名を返しませんでした。もう一度お試しください。
+Steam did not return the new lobby ID.|Steam が新しいロビー ID を返しませんでした。
+Steam did not confirm this account as the new lobby owner.|Steam がこのアカウントを新しいロビーのホストとして確認しませんでした。
+Show or hide random fun tips in waiting and profile windows.|待機ウィンドウとプロフィールにランダムなヒントを表示するかどうか。
+Record players you meet in rooms; shows encounter count on their profile.|ルームで出会ったプレイヤーを記録し、プロフィールに出会った回数を表示します。
+Download a player's Steam avatar and keep it locally (only when you open their profile).|プレイヤーの Steam アバターをダウンロードして保存します（プロフィールを開いた時のみ）。
+Enable automatic translation for in-game chat.|ゲーム内チャットの自動翻訳を有効にします。
+Language for translating received chat messages. Follow game language uses the game's language.|受信したチャットの翻訳先言語。ゲームの言語に従う場合はゲームの言語を使用します。
+Also translate the messages you send (using the outgoing target language below).|自分が送信するメッセージも翻訳します（下の送信先言語を使用）。
+Language that your outgoing chat messages are translated into.|自分の送信チャットを翻訳する先の言語。
+How translated messages are displayed or sent.|翻訳されたメッセージの表示・送信方法。
+Send a test message to the translation API and show the result.|翻訳 API にテストメッセージを送信して結果を表示します。
+Reset this virtual button's position, size, opacity and hotkey to defaults.|この仮想ボタンの位置・サイズ・透明度・ホットキーを初期値に戻します。
+Flicker (hide) the virtual button while it is pressed (applies to all buttons).|押している間、仮想ボタンを一時的に非表示にします（全ボタン共通）。
+Open meadow-highimpactmods.txt for editing.|meadow-highimpactmods.txt を開いて編集します。
+Open meadow-bannedmods.txt for editing.|meadow-bannedmods.txt を開いて編集します。
+Open meadow-whitelistmods.txt for editing.|meadow-whitelistmods.txt を開いて編集します。
+Could not open the file automatically. Copied to:|ファイルを自動で開けませんでした。コピー先：
+Splice|連結
+Show translation latency|翻訳の遅延を表示
+Show translation marker|翻訳マークを表示
+Aggressive mode|アグレッシブモード
+Translation marker text|翻訳マークのテキスト
+Custom format (%a = original, %b = translation)|カスタム形式（%a=原文、%b=訳文）
+Translation timeout (seconds)|翻訳タイムアウト（秒）
+Just refreshed. Please wait a moment.|更新しました。少し待ってから再度お試しください。
+Append the translation latency like (516ms) after translated text.|訳文の末尾に翻訳遅延 (516ms) のように追加します。
+Put a marker before translated text.|訳文の先頭に翻訳マークを付けます。
+Translate short slang and abbreviations by meaning (e.g. afk).|短いスラングや略語を意味で翻訳します（例: afk）。
+Text used as the translation marker (default [翻译]).|翻訳マークに使うテキスト（既定 [翻译]）。
+Used when style is Custom. %a = original, %b = translated text (with marker/delay).|カスタム形式で使用：%a=原文、%b=訳文（マーク/遅延含む）。
+Discard a translation if it takes longer than this many seconds.|この秒数を超えた翻訳結果は破棄します。
+Custom format|カスタム形式
+Persist lobby filters|ロビー設定を保存する
+Save lobby filter settings (public lobbies only, lobby gamemode, lobby mods) across restarts. Turning this off resets them to defaults and stops saving changes.|ロビーのフィルター設定（公開ロビーのみ、ゲームモード、ロビーモッド）を再起動後も保存します。オフにすると設定を初期化し、保存を停止します。
+Enable startup silent login|起動時のサイレントログインを有効にする
+Try silent Steam sign-in when the game menu appears. Failure is silent; the lobby will show the normal sign-in dialog if needed.|ゲームメニュー表示時に Steam のサイレントサインインを試します。失敗しても通知せず、ロビーで必要に応じて通常のサインイン画面を表示します。
+Startup silent login delay (seconds)|起動時サイレントログインの遅延（秒）
+Delay in seconds after the menu appears before trying silent login (default 1.5).|メニュー表示後、サイレントログインを試すまでの待ち時間（秒、既定 1.5）。
+Edit|編集
+Chat prefix|発言プレフィックス
+Prefix every chat message you send with the text below (default [PE]).|送信する各チャットメッセージの先頭に下のテキストを付けます（既定 [PE]）。
+Chat prefix text|発言プレフィックスのテキスト
+ - New Game| - 新しいゲーム
+(Attempt <NUM>)|(<NUM> を試みます)
+<NAME> network interface is |<NAME> ネットワーク インターフェイスは 
+<TEAMNAME> WINS!|<TEAMNAME> 勝ちました!
+<USERNAME> WINS!|<USERNAME> 勝ちました!
+Aggressive AI:|アグレッシブな AI:
+Android keyboard unavailable.|Android キーボードは使用できません。
+April Fool's!|エイプリルフール！
+asphyxiated.|窒息した。
+bee hives and scavenger bombs are disabled|蜂の巣とスカベンジャー爆弾は無効になります
+Bee hives and scavenger bombs follow vanilla spawn behavior|蜂の巣とスカベンジャー爆弾はバニラのスポーン動作に従います
+CANCEL|キャンセル
+Cannot join a lobby from this screen. Return to the main menu and try again.|この画面からはロビーに参加できません。メインメニューに戻って再試行してください。
+Clear playlist|プレイリストをクリアする
+Coins remaining:|残りのコイン:
+COINS:|コイン:
+Could not send chat message.|チャットメッセージを送信できませんでした。
+Creature limit before waves pause|波が止まる前のクリーチャーの制限
+Creatures are vicious and aggressive|生き物は凶暴で攻撃的です
+CREDITS|クレジット
+Current Campaign: |現在のキャンペーン: 
+Custom colors|カスタムカラー
+Days remaining|残り日数
+Directly connect to a local IP|ローカルIPに直接接続する
+Disabled Error Logging in chat.|チャットでのエラーログを無効にしました。
+Eating contest|大食いコンテスト
+Enabled Error Logging in chat.|チャットでのエラーログを有効にしました。
+Event days remaining:|イベントの残り日数:
+Event Gags:|イベントギャグ:
+EVERYONE DROWNED!|全員が溺死した！
+EVERYONE ESCAPED!|みんな逃げた！
+Failed import|インポートに失敗しました
+Failed to restart the game automatically.|ゲームの自動再起動に失敗しました。
+For Steam: Restart your game. If Rain Meadow doesn't update automatically, resubscribe to force an update.<LINE><LINE>For Other Platforms: Visit our GitHub releases page to download the latest release.<LINE><LINE>Updating won't affect your save data.|Steam の場合: ゲームを再起動します。 Rain Meadow が自動的に更新されない場合は、再登録して強制的に更新してください。<LINE><LINE>その他のプラットフォームの場合: GitHub リリース ページにアクセスして最新リリースをダウンロードしてください。<LINE><LINE>更新してもセーブ データには影響しません。
+GAME OVER|ゲームオーバー
+hit the ground too hard thanks to|おかげで地面に強く打ちすぎた
+HOW TO UPDATE|アップデート方法
+HUE|色相
+Kick player from lobby|プレイヤーをロビーから追い出す
+LIT|点灯
+LOADING...|読み込み中...
+Missing DLC Mods that have to be enabled: |有効にする必要がある欠落している DLC Mod: 
+Mods that have to be disabled: |無効にする必要がある MOD: 
+Mods that have to be enabled: |有効にする必要がある MOD: 
+Mods that have to be installed: |インストールする必要があるMOD: 
+MSC|MSC
+NEVER MIND|気にしないでください
+No matching Steam rooms|一致するスチームルームはありません
+No rain|雨が降らない
+Normal Rain World AI|ノーマルレインワールドAI
+number|番号
+OK|OK
+ok|わかりました
+Pinned:|ピン留め:
+PLAYER|プレイヤー
+Player vs player deathmatch|プレイヤー対プレイヤーのデスマッチ
+Players will rotate through all slugcats|プレイヤーはすべての slugcat をローテーションします。
+Players: <num_p>|プレイヤー: <num_p>
+Please restart it manually to finish applying the mod changes.|MOD の変更の適用を完了するには、手動で再起動してください。
+Press any button to continue|続行するにはいずれかのボタンを押してください
+Rain Meadow Anniversary|レインメドウ記念日
+Rain Meadow version <NEW_VERSION> is now available.<LINE><LINE>Update to join the newest lobbies and get the latest features & fixes.|Rain Meadow バージョン <NEW_VERSION> が利用可能になりました。<LINE><LINE>更新して最新のロビーに参加し、最新の機能と修正を入手してください。
+Remove level from playlist|プレイリストからレベルを削除する
+Requesting Steam lobbies...|Steam ロビーをリクエストしています...
+RESTART|再起動
+Restore Default|デフォルトに戻す
+ROUND|ラウンド
+SAT|土
+SCORE|スコア
+Show each player's team total instead of their own score in the results|結果に各プレイヤーのスコアではなくチームの合計を表示します
+SOME PLAYERS ESCAPED!|一部のプレイヤーが逃げました!
+Special event|特別イベント
+Special event:|特別イベント:
+STORE|ストア
+This address is possibly not local to your current network.<LINE>If so, This is very unstable and will most likely NOT work<LINE>Are you SURE you know what you're doing?|このアドレスは、現在のネットワークに対してローカルではない可能性があります。<LINE>もしそうなら、これは非常に不安定で、動作しない可能性が高くなります<LINE>自分が何をしているのか本当にわかっていますか?
+tried to swim in burning liquid to escape|燃える液体の中を泳いで逃げようとした
+View Rain Meadow credits|レイン・メドウのクレジットを見る
+Wait for others to shelter or rescue you or press |他の人があなたを保護したり救助したり、報道したりするのを待ちます 
+was drowned by a|によって溺死した
+was swallowed by the walls thanks to|おかげで壁に飲み込まれました
+Wildlife:|野生動物:
+YES|はい
+YOU ARE POOR|あなたは貧しいです
+You aren't allowed to play as this slugcat|あなたはこのナメクジとしてプレイすることを許可されていません
+You could have saved them.|あなたなら彼らを救えたかもしれない。
+You just won 1,000 Meadow coins!!|メドウコイン 1,000 枚を獲得しました!!
+Empty Death Score|空のデススコア
+Export|エクスポート
+Monk Spawns With Fruit|モンクが果物を持ってスポーンする
+Artificer Parry Leniency|工匠パリー・リニエンシー
+Change Team|チームを変更する
+The Steam invite feature is currently unstable, and may not work properly. Consider using a public lobby with a password instead.|Steam の招待機能は現在不安定であり、正しく動作しない可能性があります。代わりに、パスワード付きのパブリック ロビーを使用することを検討してください。
+Gorbo Spawns Egg When Unable to Spear|ゴルボは槍ができないときに卵をスポーンします
+Multiplier on how far Artificer can stun other players compared to vanilla range , Default: 0,5|バニラの範囲と比較して、Artificer が他のプレイヤーをどの程度気絶させることができるかの乗数、デフォルト: 0,5
+Copy match settings to your clipboard|一致設定をクリップボードにコピーします
+Info|情報
+Refresh the lobby list|ロビーリストを更新する
+Artificer Explosion Capacity:|工匠の爆発能力:
+Artificer Parry Range Multiplier:|Artificer パリー範囲乗数:
+Artificer Stun Range Multiplier:|アーティフィサーのスタン範囲乗数:
+How far Artificer can parry from compared to vanilla range. Default: 0.3|バニラの範囲と比較して、アーティフィサーが受け流すことができる距離。デフォルト: 0.3
+How far Artificer can parry from compared to vanilla range , Default: 0,3|バニラの範囲と比較して Artificer がパリィできる距離、デフォルト: 0,3
+Warn|警告する
+Error|エラー
+Debug|デバッグ
+You received an invite from a friend!|友達から招待状が届きました！
+From friend |友人から 
+invites you to join |あなたを参加に招待します 
+'s |さんの 
+ room | 部屋 
+If declining, reply:|拒否する場合は、次のように返信します。
+Confirm|確認する
+From mobile: |携帯電話から: 
+View received invites|受信した招待状を表示する
+Show all Steam invites received this session|このセッションを受け取ったすべての Steam 招待を表示
+Received invites|受け取った招待状
+No invites received yet.|まだ招待状を受け取っていません。
+Go|行く
+just now|たった今
+{0} minutes ago|{0}分前
+{0} hours ago|{0}時間前
+{0} days ago|{0}日前
+That room no longer exists.|その部屋はもう存在しません。
+Room info unavailable|部屋情報がありません
+Failed to join lobby.<LINE>Lobby is full|ロビーに参加できませんでした。<LINE>ロビーはいっぱいです
+Failed to join lobby:<LINE>Steam network configuration could not be downloaded.|ロビーに参加できませんでした:<LINE>Steam ネットワーク設定をダウンロードできませんでした。
+Failed to join lobby:<LINE>Steam lobby join returned DoesntExist.|ロビーに参加できませんでした:<LINE>Steam ロビー参加が DoesntExist を返しました。
+Steam network configuration could not be downloaded.|Steam ネットワーク設定をダウンロードできませんでした。
+Steam lobby join returned DoesntExist.|Steam ロビー参加が DoesntExist を返しました。
+Failed to join lobby|ロビーに参加できませんでした
+Test result:|テスト結果：
+Update files|ファイルを更新する
+Local files match the update files!|ローカル ファイルはアップデート ファイルと一致します。
+Update anyway?|とにかくアップデートしますか？
+Estimated total size: {0}|推定合計サイズ: {0}
+Overwrite all|すべて上書き
+Files in this update: {0}, total size {1}|このアップデートのファイル: {0}、合計サイズ {1}
+Files different from local: {0}, estimated download {1}|ローカルとは異なるファイル: {0}、推定ダウンロード量 {1}
+Update all|すべて更新
+Update changed files only|変更されたファイルのみを更新する
+Update|アップデート
+Total download: {0}|合計ダウンロード数: {0}
+Total size: {0}|合計サイズ: {0}
+Files different from local: {0}|ローカルとは異なるファイル: {0}
+Estimated download: {0}|推定ダウンロード: {0}
+{0} files|{0} ファイル
+{0} items|{0} アイテム
+Update ready|アップデートの準備ができました
+Install and quit|インストールして終了する
+Install the verified update, then reopen the game.|検証済みのアップデートをインストールし、ゲームを再度開きます。
+Update failed|アップデートに失敗しました
+Full download|フルダウンロード

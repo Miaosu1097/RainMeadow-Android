@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -11,6 +11,23 @@ namespace RainMeadow;
 
 public class RainMeadowOptions : OptionInterface
 {
+    // Remix only marks a config as changed when a bound UIconfig changes its value.
+    // Our text values are edited through AndroidTextEditor, so keep hidden proxies to drive
+    // Remix's dirty tracking / Apply button while still allowing non-ASCII text.
+    private sealed class HiddenTextConfigProxy : UIconfig
+    {
+        public HiddenTextConfigProxy(ConfigurableBase cfg, string? initial)
+            : base(cfg, new Vector2(0f, 0f), new Vector2(1f, 1f))
+        {
+            Hidden = true;
+            greyedOut = true;
+            if (initial != null && initial != _value) value = initial;
+        }
+        public override bool CurrentlyFocusableMouse => false;
+        public override bool CurrentlyFocusableNonMouse => false;
+        public override void Update() { }
+        public override void GrafUpdate(float timeStacker) { }
+    }
     public readonly Configurable<KeyCode> FriendsListKey;
     public readonly Configurable<bool> ShowFriends;
     public readonly Configurable<bool> MinimalistSlugIcon;
@@ -22,6 +39,79 @@ public class RainMeadowOptions : OptionInterface
         public readonly Configurable<int> ChatButtonScalePct;      // 大小 20~250（默认 100 = 当前大小）
         public readonly Configurable<int> ChatButtonAlphaPct;      // 透明度 0~100（默认 100 = 当前值）
         public readonly Configurable<KeyCode> ChatButtonToggleKey; // 隐藏/显示按钮的热键
+        public readonly Configurable<int> NameButtonXPct;
+        public readonly Configurable<int> NameButtonYPct;
+        public readonly Configurable<int> NameButtonScalePct;
+        public readonly Configurable<int> NameButtonAlphaPct;
+        public readonly Configurable<KeyCode> NameButtonToggleKey;
+        public readonly Configurable<int> SpecButtonXPct;
+        public readonly Configurable<int> SpecButtonYPct;
+        public readonly Configurable<int> SpecButtonScalePct;
+        public readonly Configurable<int> SpecButtonAlphaPct;
+        public readonly Configurable<KeyCode> SpecButtonToggleKey;
+        public readonly Configurable<bool> InviteGameNotify;
+        public readonly Configurable<bool> InvitePopup;
+        public readonly Configurable<bool> FriendChatEnabled;
+        public readonly Configurable<bool> FriendChatPopup;
+        public readonly Configurable<bool> FriendChatGameNotify;
+        public readonly Configurable<bool> FriendChatHistory;
+        public readonly Configurable<KeyCode> FriendChatKey;
+        public readonly Configurable<bool> FriendChatCache;
+        public readonly Configurable<bool> RecordMetPlayers;
+        public readonly Configurable<bool> DownloadPlayerAvatars;
+        public readonly Configurable<bool> ShowFunTips;
+        public readonly Configurable<bool> AutoTranslateEnabled;
+        public readonly Configurable<string> AutoTranslateReceiveLanguage;
+        public readonly Configurable<bool> AutoTranslateReflect;
+        public readonly Configurable<string> AutoTranslateTargetLanguage;
+        public readonly Configurable<string> AutoTranslateStyle;
+        public readonly Configurable<string> TranslationApiUrl;
+        public readonly Configurable<string> TranslationApiKey;
+        public readonly Configurable<string> TranslationApiModel;
+    public readonly Configurable<bool> AutoTranslateShowDelay;
+    public readonly Configurable<bool> AutoTranslateShowMarker;
+    public readonly Configurable<string> AutoTranslateMarker;
+    public readonly Configurable<string> AutoTranslateCustomFormat;
+    public readonly Configurable<bool> AutoTranslateAggressive;
+    public readonly Configurable<int> AutoTranslateTimeoutSeconds;
+    public readonly Configurable<bool> StartupSilentLoginEnabled;
+    public readonly Configurable<float> StartupSilentLoginDelaySeconds;
+    public readonly Configurable<bool> ChatPrefixEnabled;
+    public readonly Configurable<string> ChatPrefixText;
+        private OpLabel? translateTestLabel;
+    private string translateTestShown = "";
+    private OpLabel? markerValueLabel;
+    private OpLabel? customFormatValueLabel;
+    private string markerValueShown = "";
+    private string customFormatValueShown = "";
+    private AndroidTextEditor? optionEditor;
+    private OpLabel? chatPrefixValueLabel;
+    private string chatPrefixValueShown = "";
+    private HiddenTextConfigProxy? chatPrefixProxy;
+    private HiddenTextConfigProxy? markerProxy;
+    private HiddenTextConfigProxy? customFormatProxy;
+    public readonly Configurable<int> FriendButtonXPct;
+        public readonly Configurable<int> FriendButtonYPct;
+        public readonly Configurable<int> FriendButtonScalePct;
+        public readonly Configurable<int> FriendButtonAlphaPct;
+        public readonly Configurable<KeyCode> FriendButtonToggleKey;
+        public readonly Configurable<bool> ChatButtonEnabled;
+        public readonly Configurable<bool> NameButtonEnabled;
+        public readonly Configurable<bool> SpecButtonEnabled;
+        public readonly Configurable<bool> FriendButtonEnabled;
+        public readonly Configurable<bool> ChatButtonPassThrough;
+        public readonly Configurable<bool> NameButtonPassThrough;
+        public readonly Configurable<bool> SpecButtonPassThrough;
+        public readonly Configurable<bool> FriendButtonPassThrough;
+        public readonly Configurable<bool> ButtonFlickerOnPress;
+        /// <summary>邀请好友面板：刷新好友列表的等待秒数（2~30，默认 5）。</summary>
+        public readonly Configurable<int> InviteRefreshSeconds;
+        /// <summary>PE 独有：Steam 登录走 WebSocket(443)。关（默认）= 原版旧协议 TCP 27017。</summary>
+        public readonly Configurable<bool> PeSteamWebSocketLogin;
+        /// <summary>PE 独有：后台静音音频保活（默认开）。</summary>
+        public readonly Configurable<bool> PeKeepAliveAudio;
+        /// <summary>PE 独有：双协议登录（首选协议失败后自动换另一种，默认开）。</summary>
+        public readonly Configurable<bool> PeSteamTryBothProtocols;
     public readonly Configurable<bool> SlugcatCustomToggle;
     public readonly Configurable<bool> ReadyToContinueToggle;
     public readonly Configurable<bool> FriendViewClickToActivate;
@@ -218,6 +308,63 @@ public class RainMeadowOptions : OptionInterface
         ChatButtonScalePct = config.Bind("ChatButtonScalePct", 100, new ConfigAcceptableRange<int>(20, 250));
         ChatButtonAlphaPct = config.Bind("ChatButtonAlphaPct", 100, new ConfigAcceptableRange<int>(0, 100));
         ChatButtonToggleKey = config.Bind("ChatButtonToggleKey", KeyCode.F8);
+        NameButtonXPct = config.Bind("NameButtonXPct", 50, new ConfigAcceptableRange<int>(0, 100));
+        NameButtonYPct = config.Bind("NameButtonYPct", 100, new ConfigAcceptableRange<int>(0, 100));
+        NameButtonScalePct = config.Bind("NameButtonScalePct", 100, new ConfigAcceptableRange<int>(20, 250));
+        NameButtonAlphaPct = config.Bind("NameButtonAlphaPct", 100, new ConfigAcceptableRange<int>(0, 100));
+        NameButtonToggleKey = config.Bind("NameButtonToggleKey", KeyCode.F7);
+        SpecButtonXPct = config.Bind("SpecButtonXPct", 8, new ConfigAcceptableRange<int>(0, 100));
+        SpecButtonYPct = config.Bind("SpecButtonYPct", 100, new ConfigAcceptableRange<int>(0, 100));
+        SpecButtonScalePct = config.Bind("SpecButtonScalePct", 100, new ConfigAcceptableRange<int>(20, 250));
+        SpecButtonAlphaPct = config.Bind("SpecButtonAlphaPct", 100, new ConfigAcceptableRange<int>(0, 100));
+        SpecButtonToggleKey = config.Bind("SpecButtonToggleKey", KeyCode.F6);
+        InviteGameNotify = config.Bind("InviteGameNotify", true);
+        InvitePopup = config.Bind("InvitePopup", true);
+        FriendChatEnabled = config.Bind("FriendChatEnabled", true);
+        FriendChatPopup = config.Bind("FriendChatPopup", true);
+        FriendChatGameNotify = config.Bind("FriendChatGameNotify", true);
+        FriendChatHistory = config.Bind("FriendChatHistory", true);
+        FriendChatKey = config.Bind("FriendChatKey", KeyCode.F10);
+        FriendChatCache = config.Bind("FriendChatCache", true);
+        RecordMetPlayers = config.Bind("RecordMetPlayers", true);
+        DownloadPlayerAvatars = config.Bind("DownloadPlayerAvatars", true);
+        ShowFunTips = config.Bind("ShowFunTips", true);
+        AutoTranslateEnabled = config.Bind("AutoTranslateEnabled", false);
+        AutoTranslateReceiveLanguage = config.Bind("AutoTranslateReceiveLanguage", "follow");
+        AutoTranslateReflect = config.Bind("AutoTranslateReflect", false);
+        AutoTranslateTargetLanguage = config.Bind("AutoTranslateTargetLanguage", "eng");
+        AutoTranslateStyle = config.Bind("AutoTranslateStyle", "bracket");
+        TranslationApiUrl = config.Bind("TranslationApiUrl", "");
+        TranslationApiKey = config.Bind("TranslationApiKey", "");
+        TranslationApiModel = config.Bind("TranslationApiModel", "");
+        AutoTranslateShowDelay = config.Bind("AutoTranslateShowDelay", false);
+        AutoTranslateShowMarker = config.Bind("AutoTranslateShowMarker", false);
+        AutoTranslateMarker = config.Bind("AutoTranslateMarker", "[翻译]");
+        AutoTranslateCustomFormat = config.Bind("AutoTranslateCustomFormat", "%a %b");
+        AutoTranslateAggressive = config.Bind("AutoTranslateAggressive", false);
+        AutoTranslateTimeoutSeconds = config.Bind("AutoTranslateTimeoutSeconds", 6);
+        StartupSilentLoginEnabled = config.Bind("StartupSilentLoginEnabled", true);
+        StartupSilentLoginDelaySeconds = config.Bind("StartupSilentLoginDelaySeconds", 1.5f);
+        ChatPrefixEnabled = config.Bind("ChatPrefixEnabled", false);
+        ChatPrefixText = config.Bind("ChatPrefixText", "[PE]");
+        FriendButtonXPct = config.Bind("FriendButtonXPct", 92, new ConfigAcceptableRange<int>(0, 100));
+        FriendButtonYPct = config.Bind("FriendButtonYPct", 100, new ConfigAcceptableRange<int>(0, 100));
+        FriendButtonScalePct = config.Bind("FriendButtonScalePct", 100, new ConfigAcceptableRange<int>(20, 300));
+        FriendButtonAlphaPct = config.Bind("FriendButtonAlphaPct", 100, new ConfigAcceptableRange<int>(10, 100));
+        FriendButtonToggleKey = config.Bind("FriendButtonToggleKey", KeyCode.F5);
+        ChatButtonEnabled = config.Bind("ChatButtonEnabled", true);
+        NameButtonEnabled = config.Bind("NameButtonEnabled", true);
+        SpecButtonEnabled = config.Bind("SpecButtonEnabled", true);
+        FriendButtonEnabled = config.Bind("FriendButtonEnabled", true);
+        ChatButtonPassThrough = config.Bind("ChatButtonPassThrough", true);
+        NameButtonPassThrough = config.Bind("NameButtonPassThrough", true);
+        SpecButtonPassThrough = config.Bind("SpecButtonPassThrough", true);
+        FriendButtonPassThrough = config.Bind("FriendButtonPassThrough", true);
+        ButtonFlickerOnPress = config.Bind("ButtonFlickerOnPress", true);
+        InviteRefreshSeconds = config.Bind("InviteRefreshSeconds", 5, new ConfigAcceptableRange<int>(2, 30));
+        PeSteamWebSocketLogin = config.Bind("PeSteamWebSocketLogin", true);
+        PeKeepAliveAudio = config.Bind("PeKeepAliveAudio", true);
+        PeSteamTryBothProtocols = config.Bind("PeSteamTryBothProtocols", true);
         SlugcatCustomToggle = config.Bind("SlugToggle", false);
         ReadyToContinueToggle = config.Bind("ContinueToggle", false);
         FriendViewClickToActivate = config.Bind("FriendViewHoldOrToggle", false);
@@ -385,6 +532,56 @@ public class RainMeadowOptions : OptionInterface
         new ListItem("1", "Greedy"),
     };
 
+    private List<ListItem> TranslationLanguageList(bool includeFollow)
+    {
+        var list = new List<ListItem>();
+        if (includeFollow) list.Add(new ListItem("follow", Translate("Follow game language")));
+        list.Add(new ListItem("chi", Translate("Chinese")));
+        list.Add(new ListItem("eng", Translate("English")));
+        list.Add(new ListItem("jap", Translate("Japanese")));
+        list.Add(new ListItem("kor", Translate("Korean")));
+        list.Add(new ListItem("rus", Translate("Russian")));
+        list.Add(new ListItem("spa", Translate("Spanish")));
+        list.Add(new ListItem("fre", Translate("French")));
+        list.Add(new ListItem("por", Translate("Portuguese")));
+        return list;
+    }
+
+    private void OpenMeadowConfigFile(string fileName)
+    {
+        string path = null;
+        try { path = AssetManager.ResolveFilePath(fileName); } catch { }
+        if (string.IsNullOrEmpty(path) || !File.Exists(path))
+        {
+            try { path = Path.Combine(Custom.RootFolderDirectory(), fileName); } catch { }
+        }
+        Menu.Menu? menu = null;
+        try { menu = RWCustom.Custom.rainWorld?.processManager?.currentMainLoop as Menu.Menu; } catch { }
+        AndroidFileOpen.TryOpen(menu, path);
+    }
+
+    private void OpenOptionEditor(string title, string initial, int limit, Action<string?> onDone)
+    {
+        try { optionEditor?.Dispose(); } catch { }
+        optionEditor = null;
+        try
+        {
+            optionEditor = AndroidTextEditor.TryOpen(title, initial ?? "", false, TouchScreenKeyboardType.Default, limit, text =>
+            {
+                optionEditor = null;
+                try { onDone(text); } catch { }
+            });
+            if (optionEditor == null)
+            {
+                try { UnityEngine.Debug.LogWarning("[AndroidExtras] option editor unavailable"); } catch { }
+            }
+        }
+        catch (Exception e)
+        {
+            try { UnityEngine.Debug.LogWarning("[AndroidExtras] option editor failed: " + e.GetType().Name); } catch { }
+        }
+    }
+
     public override void Initialize()
     {
         try
@@ -397,8 +594,20 @@ public class RainMeadowOptions : OptionInterface
             OpTab onlineTab = new OpTab(this, Translate("Gameplay"));
             OpTab chatTab = new OpTab(this, Translate("Chat"));
             OpTab peTab = new OpTab(this, Translate("PE settings"));
+            OpTab keyTab = new OpTab(this, Translate("Keys"));
+            OpTab msgTab = new OpTab(this, Translate("Messages"));
+            OpTab translateTab = new OpTab(this, Translate("Translation"));
+            msgTab.AddItems(new UIelement[] { new OpCheckBox(InviteGameNotify, new Vector2(10f, 570f)), new OpLabel(45f, 575f, Translate("InviteGameNotifyLabel")), new OpCheckBox(InvitePopup, new Vector2(10f, 520f)), new OpLabel(45f, 525f, Translate("InvitePopupLabel")),
+                new OpCheckBox(FriendChatEnabled, new Vector2(10f, 470f)), new OpLabel(45f, 475f, Translate("FriendChatEnabledLabel")),
+                new OpCheckBox(FriendChatPopup, new Vector2(10f, 420f)), new OpLabel(45f, 425f, Translate("FriendChatPopupLabel")),
+                new OpCheckBox(FriendChatGameNotify, new Vector2(10f, 370f)), new OpLabel(45f, 375f, Translate("FriendChatGameNotifyLabel")),
+                new OpCheckBox(FriendChatHistory, new Vector2(10f, 320f)), new OpLabel(45f, 325f, Translate("FriendChatHistoryLabel")),
+                new OpKeyBinder(FriendChatKey, new Vector2(10f, 255f), new Vector2(150f, 30f)), new OpLabel(175f, 265f, Translate("FriendChatKeyLabel")),
+                new OpCheckBox(FriendChatCache, new Vector2(10f, 200f)), new OpLabel(45f, 205f, Translate("FriendChatCacheLabel")),
+                new OpCheckBox(RecordMetPlayers, new Vector2(10f, 150f)) { description = Translate("Record players you meet in rooms; shows encounter count on their profile.") }, new OpLabel(45f, 155f, Translate("RecordMetPlayersLabel")),
+                new OpCheckBox(DownloadPlayerAvatars, new Vector2(10f, 102f)) { description = Translate("Download a player's Steam avatar and keep it locally (only when you open their profile).") }, new OpLabel(45f, 107f, Translate("DownloadPlayerAvatarsLabel")) });
 
-            Tabs = new OpTab[] { opTab, meadowTab, arenaTab, storyTab, lanTab, onlineTab, chatTab, peTab };
+            Tabs = new OpTab[] { opTab, meadowTab, arenaTab, storyTab, lanTab, onlineTab, chatTab, peTab, msgTab, translateTab, keyTab };
 
 
             // Gameplay Tab
@@ -500,9 +709,9 @@ public class RainMeadowOptions : OptionInterface
 
 
                 new OpLabel(10f, 490f, RWCustom.Custom.ReplaceLineDelimeters(Translate("Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within. A non-empty whitelist replaces the banned list."))),
-                editSyncRequiredModsButton = new OpSimpleButton(new Vector2(10f, 450f), new Vector2(150f, 30f), Translate("Edit High-Impact Mods")),
-                editBannedModsButton = new OpSimpleButton(new Vector2(185f, 450f), new Vector2(150f, 30f), Translate("Edit Banned Mods")),
-                editWhitelistModsButton = new OpSimpleButton(new Vector2(360f, 450f), new Vector2(150f, 30f), Translate("Edit Whitelist")),
+                editSyncRequiredModsButton = new OpSimpleButton(new Vector2(10f, 450f), new Vector2(150f, 30f), Translate("Edit High-Impact Mods")) { description = Translate("Open meadow-highimpactmods.txt for editing.") },
+                editBannedModsButton = new OpSimpleButton(new Vector2(185f, 450f), new Vector2(150f, 30f), Translate("Edit Banned Mods")) { description = Translate("Open meadow-bannedmods.txt for editing.") },
+                editWhitelistModsButton = new OpSimpleButton(new Vector2(360f, 450f), new Vector2(150f, 30f), Translate("Edit Whitelist")) { description = Translate("Open meadow-whitelistmods.txt for editing.") },
 
 
                 new OpLabel(10, 420, Translate("Playtesting Gift")),
@@ -583,36 +792,27 @@ public class RainMeadowOptions : OptionInterface
                 try
                 {
                     RainMeadowModManager.GetRequiredMods();
-                    System.Diagnostics.Process.Start(AssetManager.ResolveFilePath(RainMeadowModManager.SyncRequiredModsFileName));
+                    OpenMeadowConfigFile(RainMeadowModManager.SyncRequiredModsFileName);
                 }
-                catch (Exception e)
-                {
-                    RainMeadow.Error(e);
-                }
+                catch (Exception e) { RainMeadow.Error(e); }
             };
             editBannedModsButton.OnClick += _ =>
             {
                 try
                 {
                     RainMeadowModManager.GetBannedMods();
-                    System.Diagnostics.Process.Start(AssetManager.ResolveFilePath(RainMeadowModManager.BannedOnlineModsFileName));
+                    OpenMeadowConfigFile(RainMeadowModManager.BannedOnlineModsFileName);
                 }
-                catch (Exception e)
-                {
-                    RainMeadow.Error(e);
-                }
+                catch (Exception e) { RainMeadow.Error(e); }
             };
             editWhitelistModsButton.OnClick += _ =>
             {
                 try
                 {
                     RainMeadowModManager.GetWhitelistedMods();
-                    System.Diagnostics.Process.Start(AssetManager.ResolveFilePath(RainMeadowModManager.WhitelistedModsFileName));
+                    OpenMeadowConfigFile(RainMeadowModManager.WhitelistedModsFileName);
                 }
-                catch (Exception e)
-                {
-                    RainMeadow.Error(e);
-                }
+                catch (Exception e) { RainMeadow.Error(e); }
             };
             opTab.AddItems(GeneralUIArrPlayerOptions);
 
@@ -884,26 +1084,261 @@ public class RainMeadowOptions : OptionInterface
             chatTab.AddItems(OnlineChatSettings);
 
             // ── PE 设置（安卓移植版独有）──
+            var chatPrefixEditButton = new OpSimpleButton(new Vector2(168f, 40f), new Vector2(80f, 28f), Translate("Edit")) { description = Translate("Prefix every chat message you send with the text below (default [PE]).") };
+            var chatPrefixProxyLocal = new HiddenTextConfigProxy(ChatPrefixText, ChatPrefixText.Value ?? "");
+            chatPrefixProxy = chatPrefixProxyLocal;
+            chatPrefixEditButton.OnClick += (_) => OpenOptionEditor(Translate("Chat prefix text"), chatPrefixProxyLocal.value ?? "", 32, value => { if (value != null) chatPrefixProxyLocal.value = value; });
             UIelement[] OnlinePESettings =
             [
                 new OpLabel(10f, 580f, Translate("PE settings"), true),
                 new OpLabel(10f, 552f, Translate("Chinese-style titles")),
-                new OpCheckBox(PeChineseTitle, 10f, 526f),
+                new OpCheckBox(PeChineseTitle, 10f, 526f) { description = Translate("When enabled, the top titles of Rain Meadow UI screens are drawn in Chinese style.") },
                 new OpLabel(40f, 530f, Translate("When enabled, the top titles of Rain Meadow UI screens are drawn in Chinese style.")),
 
-                // ── 屏幕聊天按钮（紧凑排版）──
-                new OpLabel(10f, 440f, Translate("Chat Button Position") + "  X"),
-                new OpSlider(ChatButtonXPct, new Vector2(10f, 412f), 280) { description = Translate("Horizontal position of the chat button. 0 = left edge, 50 = center, 100 = right edge.") },
-                new OpLabel(10f, 376f, Translate("Chat Button Position") + "  Y"),
-                new OpSlider(ChatButtonYPct, new Vector2(10f, 348f), 280) { description = Translate("Vertical position of the chat button. 0 = bottom of the screen, 100 = top.") },
-                new OpLabel(10f, 312f, Translate("Chat Button Size (0.2 - 2.5)")),
-                new OpSlider(ChatButtonScalePct, new Vector2(10f, 284f), 280) { description = Translate("Size of the on-screen chat button. 100 = default size.") },
-                new OpLabel(10f, 248f, Translate("Chat Button Opacity (0 - 100)")),
-                new OpSlider(ChatButtonAlphaPct, new Vector2(10f, 220f), 280) { description = Translate("Opacity of the on-screen chat button. 100 = fully visible, 0 = invisible.") },
-                new OpLabel(10f, 184f, Translate("Chat Button Toggle Key")),
-                new OpKeyBinder(ChatButtonToggleKey, new Vector2(10f, 154f), new Vector2(150f, 30f)) { description = Translate("Key that hides or shows the on-screen chat button.") },
+                // ── 邀请好友面板：刷新等待秒数 ──
+                new OpLabel(10f, 470f, Translate("Invite refresh timeout (seconds)")),
+                new OpTextBox(InviteRefreshSeconds, new Vector2(10f, 440f), 120f)
+                {
+                    accept = OpTextBox.Accept.Int,
+                    description = Translate("How long to wait for friend presence when refreshing the invite list (2-30 seconds, default 5).")
+                },
+                // ── 后台静音音频保活 ──
+                new OpLabel(10f, 380f, Translate("Play silent background audio (keep-alive)")),
+                new OpCheckBox(PeKeepAliveAudio, 10f, 352f)
+                {
+                    description = Translate("Keeps the app considered as playing audio so Android is less likely to freeze or kill it in the background. Does not take audio focus.")
+                },
+                // ── 悬浮窗趣味小提示 ──
+                new OpLabel(10f, 300f, Translate("Show fun tips")),
+                new OpCheckBox(ShowFunTips, 10f, 272f) { description = Translate("Show or hide random fun tips in waiting and profile windows.") },
+                // ── 启动时静默登录 ──
+                new OpLabel(10f, 225f, Translate("Enable startup silent login")),
+                new OpCheckBox(StartupSilentLoginEnabled, 10f, 197f) { description = Translate("Try silent Steam sign-in when the game menu appears. Failure is silent; the lobby will show the normal sign-in dialog if needed.") },
+                new OpLabel(10f, 150f, Translate("Startup silent login delay (seconds)")),
+                new OpTextBox(StartupSilentLoginDelaySeconds, new Vector2(10f, 118f), 120f)
+                {
+                    accept = OpTextBox.Accept.Float,
+                    maxLength = 4,
+                    description = Translate("Delay in seconds after the menu appears before trying silent login (default 1.5).")
+                },
+                // ── 发言前缀 ──
+                new OpLabel(10f, 70f, Translate("Chat prefix")),
+                new OpCheckBox(ChatPrefixEnabled, 10f, 42f) { description = Translate("Prefix every chat message you send with the text below (default [PE]).") },
+                chatPrefixValueLabel = new OpLabel(new Vector2(52f, 46f), new Vector2(108f, 24f), "", FLabelAlignment.Left),
+                chatPrefixEditButton,
+                chatPrefixProxyLocal,
             ];
             peTab.AddItems(OnlinePESettings);
+
+            // ── 自动翻译（游戏内聊天）──
+            var translateTestButton = new OpSimpleButton(new Vector2(260f, 270f), new Vector2(180f, 30f), Translate("Test translation")) { description = Translate("Send a test message to the translation API and show the result.") };
+            translateTestButton.OnClick += (_) => ChatTranslationService.RunTest();
+            translateTestLabel = new OpLabel(260f, 238f, "");
+            var markerEditButton = new OpSimpleButton(new Vector2(500f, 165f), new Vector2(80f, 28f), Translate("Edit")) { description = Translate("Text used as the translation marker (default [翻译]).") };
+            var markerProxyLocal = new HiddenTextConfigProxy(AutoTranslateMarker, AutoTranslateMarker.Value ?? "");
+            markerProxy = markerProxyLocal;
+            markerEditButton.OnClick += (_) => OpenOptionEditor(Translate("Translation marker text"), markerProxyLocal.value ?? "", 64, value => { if (value != null) markerProxyLocal.value = value; });
+            markerValueLabel = new OpLabel(260f, 172f, "");
+            var customFormatEditButton = new OpSimpleButton(new Vector2(500f, 100f), new Vector2(80f, 28f), Translate("Edit")) { description = Translate("Used when style is Custom. %a = original, %b = translated text (with marker/delay).") };
+            var customFormatProxyLocal = new HiddenTextConfigProxy(AutoTranslateCustomFormat, AutoTranslateCustomFormat.Value ?? "%a %b");
+            customFormatProxy = customFormatProxyLocal;
+            customFormatEditButton.OnClick += (_) => OpenOptionEditor(Translate("Custom format (%a = original, %b = translation)"), customFormatProxyLocal.value ?? "%a %b", 100, value => { if (value != null) customFormatProxyLocal.value = value; });
+            customFormatValueLabel = new OpLabel(260f, 107f, "");
+            UIelement[] TranslationSettings =
+            [
+                new OpLabel(10f, 580f, Translate("Translation"), true),
+
+                new OpLabel(10f, 545f, Translate("Enable automatic translation")),
+                new OpCheckBox(AutoTranslateEnabled, new Vector2(10f, 515f)) { description = Translate("Enable automatic translation for in-game chat.") },
+
+                new OpLabel(10f, 475f, Translate("Receive translation target language")),
+                new OpComboBox2(AutoTranslateReceiveLanguage, new Vector2(10f, 440f), 210f, TranslationLanguageList(true))
+                {
+                    colorEdge = Menu.MenuColorEffect.rgbWhite,
+                    description = Translate("Language for translating received chat messages. Follow game language uses the game's language.")
+                },
+
+                new OpLabel(10f, 400f, Translate("Translate my outgoing messages")),
+                new OpCheckBox(AutoTranslateReflect, new Vector2(10f, 370f)) { description = Translate("Also translate the messages you send (using the outgoing target language below).") },
+
+                new OpLabel(10f, 330f, Translate("Outgoing translation target language")),
+                new OpComboBox2(AutoTranslateTargetLanguage, new Vector2(10f, 295f), 210f, TranslationLanguageList(false))
+                {
+                    colorEdge = Menu.MenuColorEffect.rgbWhite,
+                    description = Translate("Language that your outgoing chat messages are translated into.")
+                },
+
+                new OpLabel(10f, 255f, Translate("Translation display style")),
+                new OpComboBox2(AutoTranslateStyle, new Vector2(10f, 220f), 210f, new List<ListItem>
+                {
+                    new ListItem("bracket", Translate("Brackets")),
+                    new ListItem("splice", Translate("Splice")),
+                    new ListItem("custom", Translate("Custom format")),
+                    new ListItem("double", Translate("Double send")),
+                    new ListItem("replace", Translate("Strong replace")),
+                })
+                {
+                    colorEdge = Menu.MenuColorEffect.rgbWhite,
+                    description = Translate("How translated messages are displayed or sent.")
+                },
+
+                // 左列新增控件
+                new OpLabel(10f, 170f, Translate("Show translation latency")),
+                new OpCheckBox(AutoTranslateShowDelay, new Vector2(10f, 142f)) { description = Translate("Append the translation latency like (516ms) after translated text.") },
+
+                new OpLabel(10f, 105f, Translate("Show translation marker")),
+                new OpCheckBox(AutoTranslateShowMarker, new Vector2(10f, 77f)) { description = Translate("Put a marker before translated text.") },
+
+                new OpLabel(10f, 42f, Translate("Aggressive mode")),
+                new OpCheckBox(AutoTranslateAggressive, new Vector2(10f, 15f)) { description = Translate("Translate short slang and abbreviations by meaning (e.g. afk).") },
+
+                // 右列新增控件（中文/特殊符号输入用系统输入框，避免 Remix OpTextBox 只允许 ASCII）
+                new OpLabel(260f, 200f, Translate("Translation marker text")),
+                markerValueLabel,
+                markerEditButton,
+                new OpLabel(260f, 135f, Translate("Custom format (%a = original, %b = translation)")),
+                customFormatValueLabel,
+                customFormatEditButton,
+                new OpLabel(260f, 68f, Translate("Translation timeout (seconds)")),
+                new OpTextBox(AutoTranslateTimeoutSeconds, new Vector2(260f, 36f), 100f)
+                {
+                    accept = OpTextBox.Accept.Int,
+                    maxLength = 2,
+                    description = Translate("Discard a translation if it takes longer than this many seconds.")
+                },
+
+                new OpLabel(260f, 545f, Translate("Translation API URL")),
+                new OpTextBox(TranslationApiUrl, new Vector2(260f, 505f), 320f)
+                {
+                    maxLength = 300,
+                    description = Translate("OpenAI-compatible API URL (base URL or full endpoint)")
+                },
+                new OpLabel(260f, 465f, Translate("Translation API key")),
+                new OpTextBox(TranslationApiKey, new Vector2(260f, 425f), 320f)
+                {
+                    maxLength = 300,
+                    description = Translate("API key for translation service")
+                },
+                new OpLabel(260f, 385f, Translate("Translation model")),
+                new OpTextBox(TranslationApiModel, new Vector2(260f, 345f), 320f)
+                {
+                    maxLength = 120,
+                    description = Translate("Model name used for translation (e.g. deepseek-chat, gpt-4o-mini)")
+                },
+                translateTestButton,
+                translateTestLabel,
+                markerProxyLocal,
+                customFormatProxyLocal,
+            ];
+            translateTab.AddItems(TranslationSettings);
+            UIelement[] KeySettings =
+            [
+                new OpLabel(10.0f, 560f, Translate("Chat Button")),
+                new OpLabel(10.0f, 524f, Translate("Position X")),
+                new OpSlider(ChatButtonXPct, new Vector2(10.0f, 496f), 130),
+                new OpLabel(10.0f, 456f, Translate("Position Y")),
+                new OpSlider(ChatButtonYPct, new Vector2(10.0f, 428f), 130),
+                new OpLabel(10.0f, 388f, Translate("Size")),
+                new OpSlider(ChatButtonScalePct, new Vector2(10.0f, 360f), 130),
+                new OpLabel(10.0f, 320f, Translate("Opacity")),
+                new OpSlider(ChatButtonAlphaPct, new Vector2(10.0f, 292f), 130),
+                new OpLabel(10.0f, 250f, Translate("Toggle Key")),
+                new OpKeyBinder(ChatButtonToggleKey, new Vector2(10.0f, 222f), new Vector2(120f, 28f)),
+                new OpCheckBox(ChatButtonEnabled, new Vector2(10.0f, 170f)),
+                new OpLabel(42.0f, 178f, Translate("Enable virtual button")),
+                new OpCheckBox(ChatButtonPassThrough, new Vector2(10.0f, 125f)),
+                new OpLabel(42.0f, 133f, Translate("Pass through to game")),
+                new OpLabel(160.0f, 560f, Translate("Name Button")),
+                new OpLabel(160.0f, 524f, Translate("Position X")),
+                new OpSlider(NameButtonXPct, new Vector2(160.0f, 496f), 130),
+                new OpLabel(160.0f, 456f, Translate("Position Y")),
+                new OpSlider(NameButtonYPct, new Vector2(160.0f, 428f), 130),
+                new OpLabel(160.0f, 388f, Translate("Size")),
+                new OpSlider(NameButtonScalePct, new Vector2(160.0f, 360f), 130),
+                new OpLabel(160.0f, 320f, Translate("Opacity")),
+                new OpSlider(NameButtonAlphaPct, new Vector2(160.0f, 292f), 130),
+                new OpLabel(160.0f, 250f, Translate("Toggle Key")),
+                new OpKeyBinder(NameButtonToggleKey, new Vector2(160.0f, 222f), new Vector2(120f, 28f)),
+                new OpCheckBox(NameButtonEnabled, new Vector2(160.0f, 170f)),
+                new OpLabel(192.0f, 178f, Translate("Enable virtual button")),
+                new OpCheckBox(NameButtonPassThrough, new Vector2(160.0f, 125f)),
+                new OpLabel(192.0f, 133f, Translate("Pass through to game")),
+                new OpLabel(310.0f, 560f, Translate("Spectate Button")),
+                new OpLabel(310.0f, 524f, Translate("Position X")),
+                new OpSlider(SpecButtonXPct, new Vector2(310.0f, 496f), 130),
+                new OpLabel(310.0f, 456f, Translate("Position Y")),
+                new OpSlider(SpecButtonYPct, new Vector2(310.0f, 428f), 130),
+                new OpLabel(310.0f, 388f, Translate("Size")),
+                new OpSlider(SpecButtonScalePct, new Vector2(310.0f, 360f), 130),
+                new OpLabel(310.0f, 320f, Translate("Opacity")),
+                new OpSlider(SpecButtonAlphaPct, new Vector2(310.0f, 292f), 130),
+                new OpLabel(310.0f, 250f, Translate("Toggle Key")),
+                new OpKeyBinder(SpecButtonToggleKey, new Vector2(310.0f, 222f), new Vector2(120f, 28f)),
+                new OpCheckBox(SpecButtonEnabled, new Vector2(310.0f, 170f)),
+                new OpLabel(342.0f, 178f, Translate("Enable virtual button")),
+                new OpCheckBox(SpecButtonPassThrough, new Vector2(310.0f, 125f)),
+                new OpLabel(342.0f, 133f, Translate("Pass through to game")),
+                new OpLabel(460.0f, 560f, Translate("Friend Button")),
+                new OpLabel(460.0f, 524f, Translate("Position X")),
+                new OpSlider(FriendButtonXPct, new Vector2(460.0f, 496f), 130),
+                new OpLabel(460.0f, 456f, Translate("Position Y")),
+                new OpSlider(FriendButtonYPct, new Vector2(460.0f, 428f), 130),
+                new OpLabel(460.0f, 388f, Translate("Size")),
+                new OpSlider(FriendButtonScalePct, new Vector2(460.0f, 360f), 130),
+                new OpLabel(460.0f, 320f, Translate("Opacity")),
+                new OpSlider(FriendButtonAlphaPct, new Vector2(460.0f, 292f), 130),
+                new OpLabel(460.0f, 250f, Translate("Toggle Key")),
+                new OpKeyBinder(FriendButtonToggleKey, new Vector2(460.0f, 222f), new Vector2(120f, 28f)),
+                new OpCheckBox(FriendButtonEnabled, new Vector2(460.0f, 170f)),
+                new OpLabel(492.0f, 178f, Translate("Enable virtual button")),
+                new OpCheckBox(FriendButtonPassThrough, new Vector2(460.0f, 125f)),
+                new OpLabel(492.0f, 133f, Translate("Pass through to game")),
+            ];
+            keyTab.AddItems(KeySettings);
+            var uiSliders = KeySettings.OfType<OpSlider>().ToArray();
+            var uiBinders = KeySettings.OfType<OpKeyBinder>().ToArray();
+            var reset0 = new OpSimpleButton(new Vector2(10.0f, 70f), new Vector2(130f, 28f), Translate("Reset")) { description = Translate("Reset this virtual button's position, size, opacity and hotkey to defaults.") };
+            reset0.OnClick += _ =>
+            {
+                if (uiSliders.Length > 0) uiSliders[0].value = "50";
+                if (uiSliders.Length > 1) uiSliders[1].value = "0";
+                if (uiSliders.Length > 2) uiSliders[2].value = "100";
+                if (uiSliders.Length > 3) uiSliders[3].value = "100";
+                if (uiBinders.Length > 0) uiBinders[0].value = "F8";
+            };
+            keyTab.AddItems(reset0);
+            var reset1 = new OpSimpleButton(new Vector2(160.0f, 70f), new Vector2(130f, 28f), Translate("Reset")) { description = Translate("Reset this virtual button's position, size, opacity and hotkey to defaults.") };
+            reset1.OnClick += _ =>
+            {
+                if (uiSliders.Length > 4) uiSliders[4].value = "50";
+                if (uiSliders.Length > 5) uiSliders[5].value = "100";
+                if (uiSliders.Length > 6) uiSliders[6].value = "100";
+                if (uiSliders.Length > 7) uiSliders[7].value = "100";
+                if (uiBinders.Length > 1) uiBinders[1].value = "F7";
+            };
+            keyTab.AddItems(reset1);
+            var reset2 = new OpSimpleButton(new Vector2(310.0f, 70f), new Vector2(130f, 28f), Translate("Reset")) { description = Translate("Reset this virtual button's position, size, opacity and hotkey to defaults.") };
+            reset2.OnClick += _ =>
+            {
+                if (uiSliders.Length > 8) uiSliders[8].value = "8";
+                if (uiSliders.Length > 9) uiSliders[9].value = "100";
+                if (uiSliders.Length > 10) uiSliders[10].value = "100";
+                if (uiSliders.Length > 11) uiSliders[11].value = "100";
+                if (uiBinders.Length > 2) uiBinders[2].value = "F6";
+            };
+            keyTab.AddItems(reset2);
+            var reset3 = new OpSimpleButton(new Vector2(460.0f, 70f), new Vector2(130f, 28f), Translate("Reset")) { description = Translate("Reset this virtual button's position, size, opacity and hotkey to defaults.") };
+            reset3.OnClick += _ =>
+            {
+                if (uiSliders.Length > 12) uiSliders[12].value = "92";
+                if (uiSliders.Length > 13) uiSliders[13].value = "100";
+                if (uiSliders.Length > 14) uiSliders[14].value = "100";
+                if (uiSliders.Length > 15) uiSliders[15].value = "100";
+                if (uiBinders.Length > 3) uiBinders[3].value = "F5";
+            };
+            keyTab.AddItems(reset3);
+            keyTab.AddItems(new OpCheckBox(ButtonFlickerOnPress, new Vector2(10f, 22f)) { description = Translate("Flicker (hide) the virtual button while it is pressed (applies to all buttons).") });
+            keyTab.AddItems(new OpLabel(42f, 30f, Translate("Flicker buttons on press")));
         }
 
         catch (Exception ex)
@@ -914,6 +1349,43 @@ public class RainMeadowOptions : OptionInterface
 
     public override void Update()
     {
+        try
+        {
+            if (optionEditor != null) optionEditor.Update();
+            if (markerValueLabel != null)
+            {
+                string mv = (markerProxy != null ? markerProxy.value : AutoTranslateMarker.Value) ?? "";
+                string shown = string.IsNullOrEmpty(mv) ? "—" : mv;
+                if (shown.Length > 16) shown = shown.Substring(0, 16) + "…";
+                if (markerValueLabel.text != shown) { markerValueShown = shown; markerValueLabel.text = shown; }
+            }
+            if (customFormatValueLabel != null)
+            {
+                string fv = (customFormatProxy != null ? customFormatProxy.value : AutoTranslateCustomFormat.Value) ?? "";
+                string shown = string.IsNullOrEmpty(fv) ? "—" : fv;
+                if (shown.Length > 16) shown = shown.Substring(0, 16) + "…";
+                if (customFormatValueLabel.text != shown) { customFormatValueShown = shown; customFormatValueLabel.text = shown; }
+            }
+            if (chatPrefixValueLabel != null)
+            {
+                string pv = (chatPrefixProxy != null ? chatPrefixProxy.value : ChatPrefixText.Value) ?? "";
+                string shown = string.IsNullOrEmpty(pv) ? "—" : pv;
+                if (shown.Length > 6) shown = shown.Substring(0, 6) + "…";
+                if (chatPrefixValueLabel.text != shown) { chatPrefixValueShown = shown; chatPrefixValueLabel.text = shown; }
+            }
+            if (translateTestLabel != null)
+            {
+                string s = ChatTranslationService.TestStatus ?? "";
+                if (s != translateTestShown)
+                {
+                    translateTestShown = s;
+                    string shown = s;
+                    if (shown.Length > 44) shown = shown.Substring(0, 44) + "…";
+                    translateTestLabel.text = string.IsNullOrEmpty(shown) ? "" : Translate("Test result:") + " " + shown;
+                }
+            }
+        }
+        catch { }
     }
 
     private const string DefaultLobbyMusic = "Woodback"; // Happy One Year, Meadow

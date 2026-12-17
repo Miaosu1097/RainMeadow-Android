@@ -332,7 +332,7 @@ namespace RainMeadow
                     }
                     msg += coinBoast;
                 }
-                MatchmakingManager.currentInstance.SendChatMessage(msg);
+                ChatTranslationService.SendChatMessage(msg);
                 foreach (var player in OnlineManager.players)
                 {
                     player.InvokeRPC(RPCs.UpdateUsernameTemporarily, msg);

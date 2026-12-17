@@ -1,4 +1,4 @@
-#if MEADOW_STEAM_PROBE
+﻿#if MEADOW_STEAM_PROBE
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -164,6 +164,9 @@ namespace RainMeadow
                     throw new SteamResultException("Steam login", login.Result);
 
                 var session = new SteamLobbySession(client, result);
+                try { session.RequestOfflineFriendMessages(); } catch { }
+                // 登录成功先拉一遍好友在线状态并缓存（邀请面板用）
+                try { _ = session.RefreshFriendStatesAsync(CancellationToken.None); } catch { }
                 update("Signed in to Steam.");
                 transferred = true;
                 return session;
@@ -178,9 +181,14 @@ namespace RainMeadow
         private static async Task<SteamClient> ConnectAsync(
             IReadOnlyList<ServerRecord>? tcpServers, CancellationToken cancellationToken)
         {
+            // 若 TLS 探针（SslStream Tls12）能成，就走 443 WebSocket
             var configuration = SteamConfiguration.Create(builder => builder
-                .WithProtocolTypes(tcpServers == null ? ProtocolTypes.WebSocket : ProtocolTypes.Tcp)
+                .WithProtocolTypes(SteamServerDirectory.UseWebSocketLogin ? ProtocolTypes.WebSocket : ProtocolTypes.Tcp)
                 .WithConnectionTimeout(TimeSpan.FromSeconds(8)));
+
+            // 注意：千万不要在这里做 TCP 探活（connect 后立即 close）——
+            // 实测 Steam CM 会把这种“连了就跑”的连接视为异常，后续连接直接回 0 字节（EOF），
+            // 2.0.47 的登录失败就是被这个预筛坑的。
 
             int count = tcpServers?.Count ?? 1;
             for (int i = 0; i < count; i++)
@@ -192,7 +200,7 @@ namespace RainMeadow
                 client.AddHandler(new SteamLobbyChat());
 #endif
                 using var attempt = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-                attempt.CancelAfter(TimeSpan.FromSeconds(10));
+                attempt.CancelAfter(TimeSpan.FromSeconds(6));
                 try
                 {
                     client.Connect(tcpServers?[i]);
@@ -266,14 +274,23 @@ namespace RainMeadow
         internal const uint RainWorldAppId = 312520;
         private readonly SteamClient client;
         private readonly SteamMatchmaking matchmaking;
+        // 好友状态（自己维护，避免 SteamKit2 的 Presence 门控把在线擦成离线）
+        private readonly SteamFriends? friends;
+        private readonly Dictionary<ulong, PersonaSnapshot> persona = new Dictionary<ulong, PersonaSnapshot>();
+        private readonly HashSet<ulong> everOnline = new HashSet<ulong>();
         private SteamLoginTicket? loginTicket;
         private int disposed;
 
+        internal static SteamLobbySession? Latest;
+        internal readonly DateTime CreatedUtc = DateTime.UtcNow;
         internal SteamLobbySession(SteamClient client, SteamLoginTicket? loginTicket = null)
         {
             this.client = client;
             matchmaking = client.GetHandler<SteamMatchmaking>()!;
+            friends = client.GetHandler<SteamFriends>();
+            try { friends?.SetPersonaState(EPersonaState.Online); } catch { }
             this.loginTicket = loginTicket;
+            Latest = this;
 #if MEADOW_STEAM_GAMEPLAY
             AnnouncePlaying();
 #endif
@@ -300,13 +317,379 @@ namespace RainMeadow
         internal bool IsConnected => Volatile.Read(ref disposed) == 0 && client.IsConnected;
         internal ulong SteamAccountId => client.SteamID?.ConvertToUInt64() ?? 0;
 
+        internal string FriendPersonaName(SteamID id)
+        {
+            try { return friends?.GetFriendPersonaName(id) ?? ""; } catch { return ""; }
+        }
+        internal async Task<SteamLobbySummary?> GetLobbyInfoAsync(ulong lobbyId, CancellationToken token)
+        {
+            try
+            {
+                token.ThrowIfCancellationRequested();
+                if (!IsConnected) return null;
+                var job = matchmaking.GetLobbyData(RainWorldAppId, new SteamID(lobbyId));
+                if (job == null) return null;
+                var res = await SteamLobbyProbe.WaitForReply(job.ToTask(), "Steam lobby info", token).ConfigureAwait(false);
+                var lobby = res.Lobby;
+                if (lobby == null) return null;
+                return new SteamLobbySummary(lobbyId, lobby.Metadata, lobby.NumMembers, lobby.MaxMembers);
+            }
+            catch { return null; }
+        }
+        internal void RequestOfflineFriendMessages()
+        {
+            try { friends?.RequestOfflineMessages(); } catch { }
+        }
+        internal void RequestFriendMessageHistory(ulong steamId)
+        {
+            try { friends?.RequestMessageHistory(new SteamID(steamId)); } catch { }
+        }
+        internal bool SendFriendChat(ulong steamId, string text)
+        {
+            try
+            {
+                if (!IsConnected || friends == null) return false;
+                friends.SendChatMessage(new SteamID(steamId), EChatEntryType.ChatMsg, text);
+                return true;
+            }
+            catch { return false; }
+        }
+        internal bool AddFriend(ulong id)
+        {
+            try
+            {
+                if (!IsConnected || friends == null || id == 0) return false;
+                friends.AddFriend(new SteamID(id));
+                UnityEngine.Debug.Log("[AndroidExtras] add friend sent: " + id);
+                return true;
+            }
+            catch (Exception e)
+            {
+                UnityEngine.Debug.Log("[AndroidExtras] add friend fail: " + e.GetType().Name);
+                return false;
+            }
+        }
+        internal bool IgnoreFriend(ulong id)
+        {
+            try
+            {
+                if (!IsConnected || friends == null || id == 0) return false;
+                friends.IgnoreFriend(new SteamID(id), true);
+                UnityEngine.Debug.Log("[AndroidExtras] ignore friend sent: " + id);
+                return true;
+            }
+            catch (Exception e)
+            {
+                UnityEngine.Debug.Log("[AndroidExtras] ignore friend fail: " + e.GetType().Name);
+                return false;
+            }
+        }
+        internal EFriendRelationship RelationshipOf(ulong id)
+        {
+            try { return friends != null ? friends.GetFriendRelationship(new SteamID(id)) : EFriendRelationship.None; }
+            catch { return EFriendRelationship.None; }
+        }
+        internal void RequestFriendInfo(ulong id)
+        {
+            try { friends?.RequestFriendInfo(new SteamID(id)); } catch { }
+        }
+        internal byte[]? AvatarHashOf(ulong id)
+        {
+            try { return friends?.GetFriendAvatar(new SteamID(id)); } catch { return null; }
+        }
+        internal Task<SteamFriends.ProfileInfoCallback> RequestProfileInfoAsync(ulong id)
+        {
+            if (friends == null) throw new InvalidOperationException("Steam friends handler unavailable.");
+            return friends.RequestProfileInfo(new SteamID(id)).ToTask();
+        }
+
         internal void Pump()
         {
             ICallbackMsg? callback;
             while (Volatile.Read(ref disposed) == 0 && (callback = client.GetCallback(freeLast: true)) != null)
             {
-                if (callback is SteamClient.DisconnectedCallback or SteamUser.LoggedOffCallback)
+                if (callback is SteamClient.DisconnectedCallback disc)
+                {
+                    UnityEngine.Debug.Log("[java-ws] session disconnected: userInitiated=" + disc.UserInitiated);
                     Dispose();
+                }
+                else if (callback is SteamUser.LoggedOffCallback off)
+                {
+                    UnityEngine.Debug.Log("[java-ws] session logged off: result=" + off.Result);
+                    Dispose();
+                }
+                else if (callback is SteamFriends.PersonaStateCallback personaState)
+                    OnPersonaState(personaState);
+                else if (callback is SteamFriends.ChatInviteCallback chatInvite)
+                    SteamInviteService.OnChatInvite(this, chatInvite);
+                else if (callback is SteamFriends.FriendMsgCallback friendMsg)
+                    FriendChatSteam.OnIncoming(this, friendMsg);
+                else if (callback is SteamFriends.FriendMsgEchoCallback friendEcho)
+                    FriendChatSteam.OnEcho(friendEcho);
+                else if (callback is SteamFriends.FriendMsgHistoryCallback friendHist)
+                    FriendChatSteam.OnHistory(this, friendHist);
+                else if (callback is SteamFriends.FriendsListCallback friendsList)
+                    OnFriendsList(friendsList);
+                else if (callback is SteamFriends.FriendAddedCallback friendAdded)
+                    OnFriendAdded(friendAdded);
+            }
+        }
+
+        // ============ 好友列表 / 邀请 ============
+        internal sealed class SteamFriendInfo
+        {
+            internal ulong Id;
+            internal string Name = "";
+            internal EPersonaState State;
+            internal uint AppId;
+        }
+
+        private int personaLogged;
+        private int personaAcceptedLogged;
+
+        private sealed class PersonaSnapshot
+        {
+            internal string Name = "";
+            internal uint State;
+            internal uint AppId;
+            internal bool HasStatus;
+        }
+
+        private void OnPersonaState(SteamFriends.PersonaStateCallback callback)
+        {
+            try
+            {
+                ulong id = callback.FriendID.ConvertToUInt64();
+                if (id == 0) return;
+                try { if (!string.IsNullOrEmpty(callback.Name)) FriendRequestStore.OnPersona(id, callback.Name); } catch { }
+                try { SteamProfileStore.OnPersona(id, callback.Name, callback.AvatarHash, false); } catch { }
+                try { MetPlayerStore.OnPersona(id, callback.Name); } catch { }
+                if (!persona.TryGetValue(id, out var snap))
+                {
+                    snap = new PersonaSnapshot();
+                    persona[id] = snap;
+                }
+                if (!string.IsNullOrEmpty(callback.Name)) snap.Name = callback.Name;
+                // 只有带 Status 位的才是真实状态；登录时那批 flags=0 的空壳必须忽略，
+                // 否则会把已知的 Online 擦成 Offline。
+                // 有些响应里 flags 不带 Status 位但 state/app 是有效值（非离线），也接受
+                bool hasStatus = (callback.StatusFlags & EClientPersonaStateFlag.Status) != 0
+                                 || callback.State != EPersonaState.Offline
+                                 || callback.GameAppID != 0;
+                if (personaLogged < 20)
+                {
+                    personaLogged++;
+                    UnityEngine.Debug.Log("[AndroidExtras] persona: " + callback.Name + " state=" + callback.State
+                        + " app=" + callback.GameAppID + " flags=" + callback.StatusFlags + " accepted=" + hasStatus);
+                }
+                else if (hasStatus && personaAcceptedLogged < 10)
+                {
+                    personaAcceptedLogged++;
+                    UnityEngine.Debug.Log("[AndroidExtras] persona ok: " + callback.Name + " state=" + callback.State
+                        + " app=" + callback.GameAppID + " flags=" + callback.StatusFlags);
+                }
+                if (hasStatus)
+                {
+                    snap.State = (uint)callback.State;
+                    snap.AppId = callback.GameAppID;
+                    snap.HasStatus = true;
+                }
+            }
+            catch { }
+        }
+
+        private void OnFriendsList(SteamFriends.FriendsListCallback cb)
+        {
+            try { FriendRequestStore.SyncFromFriendsList(cb); } catch { }
+            try
+            {
+                foreach (var req in FriendRequestStore.PendingNeedingName())
+                {
+                    friends?.RequestFriendInfo(new SteamID((ulong)req.SteamId));
+                }
+            }
+            catch { }
+        }
+
+        private void OnFriendAdded(SteamFriends.FriendAddedCallback cb)
+        {
+            try
+            {
+                ulong id = cb.SteamID != null ? cb.SteamID.ConvertToUInt64() : 0;
+                UnityEngine.Debug.Log("[AndroidExtras] friend added: id=" + id + " result=" + cb.Result + " name=" + cb.PersonaName);
+                if (id == 0) return;
+                SteamProfileStore.OnFriendAdded(id, cb.Result);
+                if (cb.Result == EResult.OK)
+                {
+                    if (!string.IsNullOrEmpty(cb.PersonaName)) SteamProfileStore.CacheName(id, cb.PersonaName);
+                    FriendRequestStore.Mark(id, 1);
+                }
+            }
+            catch { }
+        }
+
+        internal void FriendSnapshot(ulong id, out EPersonaState state, out uint appId)
+        {
+            state = EPersonaState.Offline;
+            appId = 0;
+            try
+            {
+                if (persona.TryGetValue(id, out var snap))
+                {
+                    state = (EPersonaState)snap.State;
+                    appId = snap.AppId;
+                }
+            }
+            catch { }
+        }
+
+        /// <summary>逐个请求好友状态（150ms 间隔，批量请求 Steam 只回一部分）。</summary>
+        internal async Task RefreshFriendStatesAsync(CancellationToken token, bool force = false, float totalSeconds = 0f)
+        {
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            try
+            {
+                if (!IsConnected || friends == null) return;
+                const EClientPersonaStateFlag flags =
+                    EClientPersonaStateFlag.PlayerName |
+                    EClientPersonaStateFlag.Presence |
+                    EClientPersonaStateFlag.GameExtraInfo |
+                    EClientPersonaStateFlag.LastSeen;
+                int count = friends.GetFriendCount();
+                for (int i = 0; i < count && !token.IsCancellationRequested; i++)
+                {
+                    // 超出等待窗口就不再发新请求，剩下时间继续收包
+                    if (totalSeconds > 0f && sw.Elapsed.TotalSeconds >= totalSeconds) break;
+                    try
+                    {
+                        var id = friends.GetFriendByIndex(i);
+                        bool known = !force && persona.TryGetValue(id.ConvertToUInt64(), out var snap) && snap.HasStatus;
+                        if (!known) friends.RequestFriendInfo(id, flags);
+                    }
+                    catch { }
+                    try { await Task.Delay(80, token).ConfigureAwait(false); }
+                    catch (OperationCanceledException) { break; }
+                }
+                // 把等待窗口填满：持续收包直到满 totalSeconds（而不是提前结束）
+                if (totalSeconds > 0f)
+                {
+                    double remainMs = totalSeconds * 1000.0 - sw.Elapsed.TotalMilliseconds;
+                    if (remainMs > 0)
+                    {
+                        try { await Task.Delay((int)remainMs, token).ConfigureAwait(false); }
+                        catch (OperationCanceledException) { }
+                    }
+                }
+                else
+                {
+                    try { await Task.Delay(1200).ConfigureAwait(false); } catch { }
+                }
+                int accepted = 0;
+                foreach (var kv in persona) if (kv.Value.HasStatus) accepted++;
+                UnityEngine.Debug.Log("[AndroidExtras] steam friends refreshed: " + GetOnlineFriends().Count + "/" + count
+                                      + " online, persona=" + accepted + ", waited=" + (int)sw.ElapsedMilliseconds + "ms");
+            }
+            catch (Exception e)
+            {
+                UnityEngine.Debug.LogWarning("[AndroidExtras] steam friends refresh: " + e.Message);
+            }
+        }
+
+        internal int FriendCount()
+        {
+            try { return friends?.GetFriendCount() ?? 0; } catch { return 0; }
+        }
+
+        /// <summary>取在线好友（离线的不返回）；正在玩雨世界的排最前。</summary>
+        internal List<SteamFriendInfo> GetOnlineFriends() => GetFriendsListCore(false);
+        /// <summary>初始 + 刷新得到的在线好友并集（之后离线的好友仍保留，State=Offline）。</summary>
+        internal List<SteamFriendInfo> GetFriendsUnion() => GetFriendsListCore(true);
+        private List<SteamFriendInfo> GetFriendsListCore(bool union)
+        {
+            var list = new List<SteamFriendInfo>();
+            try
+            {
+                if (!IsConnected || friends == null) return list;
+                int count = friends.GetFriendCount();
+                for (int i = 0; i < count; i++)
+                {
+                    var id = friends.GetFriendByIndex(i);
+                    ulong raw = id.ConvertToUInt64();
+                    string name = "";
+                    EPersonaState state = EPersonaState.Offline;
+                    uint appId = 0;
+                    try { name = friends.GetFriendPersonaName(id) ?? ""; } catch { }
+                    try { state = friends.GetFriendPersonaState(id); } catch { }
+                    try
+                    {
+                        var played = friends.GetFriendGamePlayed(id);
+                        if (played != null) appId = played.AppID;
+                    }
+                    catch { }
+                    if (persona.TryGetValue(raw, out var snap) && snap.HasStatus)
+                    {
+                        state = (EPersonaState)snap.State;
+                        appId = snap.AppId;
+                        if (!string.IsNullOrEmpty(snap.Name)) name = snap.Name;
+                    }
+                    if (state == EPersonaState.Offline)
+                    {
+                        if (!union || !everOnline.Contains(raw)) continue;
+                    }
+                    else everOnline.Add(raw);
+                    if (string.IsNullOrEmpty(name)) name = raw.ToString();
+                    list.Add(new SteamFriendInfo { Id = raw, Name = name, State = state, AppId = appId });
+                }
+            }
+            catch (Exception e)
+            {
+                UnityEngine.Debug.LogWarning("[AndroidExtras] steam friends list: " + e.Message);
+            }
+            try
+            {
+                var sb = new System.Text.StringBuilder();
+                sb.Append("[AndroidExtras] steam friends: total=").Append(friends?.GetFriendCount() ?? 0)
+                  .Append(" online=").Append(list.Count);
+                int dumped = 0;
+                int fcount = friends?.GetFriendCount() ?? 0;
+                for (int i = 0; i < fcount && dumped < 5; i++)
+                {
+                    try
+                    {
+                        var fid = friends.GetFriendByIndex(i);
+                        sb.Append(" | ").Append(friends.GetFriendPersonaName(fid))
+                          .Append(':').Append(friends.GetFriendPersonaState(fid))
+                          .Append(":app").Append(friends.GetFriendGamePlayed(fid)?.AppID ?? 0);
+                        dumped++;
+                    }
+                    catch { }
+                }
+                UnityEngine.Debug.Log(sb.ToString());
+            }
+            catch { }
+            list.Sort((a, b) =>
+            {
+                int ka = a.AppId == RainWorldAppId ? 0 : 1;
+                int kb = b.AppId == RainWorldAppId ? 0 : 1;
+                if (ka != kb) return ka - kb;
+                return string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase);
+            });
+            return list;
+        }
+
+        /// <summary>把好友邀请到自己当前所在的 Steam 大厅（对方点提示即可直接加入）。</summary>
+        internal bool InviteToLobby(ulong lobbyId, ulong targetSteamId)
+        {
+            try
+            {
+                if (!IsConnected || lobbyId == 0 || targetSteamId == 0) return false;
+                matchmaking.InviteToLobby(RainWorldAppId, new SteamID(lobbyId), new SteamID(targetSteamId));
+                return true;
+            }
+            catch (Exception e)
+            {
+                UnityEngine.Debug.LogWarning("[AndroidExtras] steam invite: " + e.Message);
+                return false;
             }
         }
 
@@ -551,6 +934,7 @@ namespace RainMeadow
 
         public void Dispose()
         {
+            if (ReferenceEquals(Latest, this)) Latest = null;
             if (Interlocked.Exchange(ref disposed, 1) == 0)
             {
                 TakeLoginTicket();

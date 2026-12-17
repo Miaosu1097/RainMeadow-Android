@@ -1,8 +1,10 @@
-#if MEADOW_STEAM_PROBE
+﻿#if MEADOW_STEAM_PROBE
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using BepInEx.Logging;
 using Menu.Remix.MixedUI;
 using Menu;
@@ -17,21 +19,66 @@ namespace RainMeadow
 {
     internal sealed class SteamProbeDialog : Dialog
     {
+        // 443 WebSocket CM：27017 的 TCP 在国内被干扰（能连上但收不到握手包）
         private const string DirectoryUrl =
-            "https://api.steampowered.com/ISteamDirectory/GetCMListForConnect/v1/?cellid=0&cmtype=netfilter&maxcount=3";
+            "https://api.steampowered.com/ISteamDirectory/GetCMListForConnect/v1/?cellid=0&cmtype=websockets&maxcount=8";
+        // 目录接口时常超时/500；cm0~cm4 早就废了（403 / DNS 无解析），
+        // 改用实测可用的 steamserver.net 主机名（这些主机的 443 都提供 wss://…/cmsocket/）
+        private static readonly string[] FallbackHosts =
+        {
+            "cmp1-hkg1.steamserver.net",
+            "cmp2-hkg1.steamserver.net",
+            "cmp3-hkg1.steamserver.net",
+            "cmp1-vie1.steamserver.net",
+            "cmp2-vie1.steamserver.net",
+            "cmp1-fra1.steamserver.net",
+            "cmp2-fra1.steamserver.net",
+            "cmp1-fra2.steamserver.net",
+            "cmp1-tyo3.steamserver.net",
+            "cmp2-tyo3.steamserver.net",
+            "cmp1-ord1.steamserver.net",
+            "cmp2-ord1.steamserver.net",
+            "cmp1-atl3.steamserver.net",
+            "cmp2-atl3.steamserver.net",
+            "cmp1-sea1.steamserver.net",
+            "cmp2-sea1.steamserver.net",
+            "cmp2-seo1.steamserver.net",
+        };
+        private int lookupAttempts;
 
         private static readonly ManualLogSource Log = BepInEx.Logging.Logger.CreateLogSource("Rain Meadow Steam");
+
+        // 诊断用：把 SteamKit2 内部的 WebSocket/握手日志转进 BepInEx，
+        // 否则连接异常只会被它自己吞掉（我们只能拿到外层的 InvalidOperationException）。
+        static SteamProbeDialog()
+        {
+            try
+            {
+                SteamKit2.DebugLog.Enabled = true;
+                SteamKit2.DebugLog.AddListener((category, message) =>
+                    Log.LogInfo("[SK] " + category + ": " + message));
+                AndroidJavaSteamConn.Install();
+            }
+            catch { }
+        }
         private readonly Action<SteamLobbySession> onSignedIn;
         private readonly SimpleButton? accountButton;
         private readonly SimpleButton? passwordButton;
         private readonly SimpleButton? signInButton;
         private readonly SimpleButton? guardButton;
         private readonly MenuLabel statusLabel;
+        private readonly MenuLabel protocolLabel;
         private readonly SteamCredentialInput? credentialInput;
         private readonly CancellationTokenSource lifetime = new();
         private AuthSessionDetails? pendingCredentials;
         private SteamLoginTicket? pendingSavedLogin;
         private bool busy;
+        // 双协议 / 重试相关
+        private bool attemptUseWebSocket;
+        private bool secondProtocolTried;
+        private SteamLoginTicket? savedTicketForRetry;
+        private AuthSessionDetails? credentialsForRetry;
+        private bool autoRetryAvailable;
         private readonly string atlasName = "RainMeadowSteamQR_" + Guid.NewGuid().ToString("N");
         private readonly Vector2 qrCenter;
         private UnityWebRequest? directory;
@@ -48,9 +95,12 @@ namespace RainMeadow
             : base("", new Vector2(600f, 440f), manager)
         {
             this.onSignedIn = onSignedIn;
+            attemptUseWebSocket = SteamServerDirectory.PreferredWebSocket;
+            SteamServerDirectory.ProtocolOverride = attemptUseWebSocket;
             qrCenter = new Vector2(pos.x + size.x / 2f, pos.y + 198f);
             AddLabel(useCredentials ? "Steam sign-in" : "Steam QR sign-in", size.x / 2f, 395f, big: true);
             statusLabel = AddLabel("", size.x / 2f, useCredentials ? 135f : 355f);
+            protocolLabel = AddLabel("", size.x / 2f, useCredentials ? 162f : 380f);
 
             var close = AddButton("Close", "CLOSE", useCredentials ? 430f : 240f, 26f, 120f);
             selectedObject = close;
@@ -74,7 +124,22 @@ namespace RainMeadow
                 pendingSavedLogin = savedLogin;
                 StartLookup();
             }
-            statusLabel.text = status;
+            statusLabel.text = AndroidTranslations.T(status);
+            try
+            {
+                string tip = FunTips.Pick();
+                if (!string.IsNullOrEmpty(tip))
+                {
+                    float tipY = useCredentials ? 364f : 70f;
+                    var tipLabel = new MenuLabel(this, dialogPage, tip, pos + new Vector2(size.x / 2f, tipY), Vector2.zero, false);
+                    tipLabel.label.alignment = FLabelAlignment.Center;
+                    tipLabel.label.anchorX = 0.5f;
+                    tipLabel.label.scale = useCredentials ? 1.0f : 0.88f;
+                    tipLabel.label.color = new Color(0.72f, 0.72f, 0.78f);
+                    dialogPage.subObjects.Add(tipLabel);
+                }
+            }
+            catch { }
         }
 
         private MenuLabel AddLabel(string text, float x, float y, bool big = false)
@@ -109,8 +174,8 @@ namespace RainMeadow
             SetStatus(pendingSavedLogin != null
                 ? "Restoring saved Steam sign-in…"
                 : "Looking up Steam connection servers…");
-            directory = UnityWebRequest.Get(DirectoryUrl);
-            directory.timeout = 12;
+            directory = UnityWebRequest.Get(SteamServerDirectory.UseWebSocketLogin ? DirectoryUrl : SteamServerDirectory.DirectoryUrlTcp);
+            directory.timeout = 6;
             directory.redirectLimit = 0;
             lookup = directory.SendWebRequest();
         }
@@ -147,7 +212,19 @@ namespace RainMeadow
                 bool canEdit = !busy && !input.IsEditing && !lifetime.IsCancellationRequested;
                 accountButton!.buttonBehav.greyedOut = !canEdit;
                 passwordButton!.buttonBehav.greyedOut = !canEdit;
-                signInButton!.buttonBehav.greyedOut = !canEdit || input.AccountName.Length == 0 || !input.HasPassword;
+                if (autoRetryAvailable)
+                {
+                    // 自动登录（缓存 token）失败 → 按钮变为“重新尝试”并可直接点
+                    signInButton!.buttonBehav.greyedOut = !canEdit;
+                    var retryLabel = Translate("Retry");
+                    if (signInButton.menuLabel.text != retryLabel) signInButton.menuLabel.text = retryLabel;
+                }
+                else
+                {
+                    signInButton!.buttonBehav.greyedOut = !canEdit || input.AccountName.Length == 0 || !input.HasPassword;
+                    var signInLabel = Translate("Sign in");
+                    if (signInButton.menuLabel.text != signInLabel) signInButton.menuLabel.text = signInLabel;
+                }
                 guardButton!.buttonBehav.greyedOut = !input.HasGuardRequest || input.IsEditing;
                 var accountText = input.AccountName.Length == 0
                     ? Translate("Enter account name")
@@ -159,8 +236,10 @@ namespace RainMeadow
                     passwordButton.menuLabel.text = passwordText;
             }
 
-            if (statusLabel.text != status)
-                statusLabel.text = status;
+                var protoText = Translate("Login protocol") + ": " + (attemptUseWebSocket ? "WebSocket (443)" : "TCP (27017)");
+            if (protocolLabel.text != protoText) protocolLabel.text = protoText;
+            if (statusLabel.text != AndroidTranslations.T(status))
+                statusLabel.text = AndroidTranslations.T(status);
         }
 
         private void FinishLookup()
@@ -168,24 +247,74 @@ namespace RainMeadow
             lookup = null;
             using var request = directory!;
             directory = null;
-            if (request.result != UnityWebRequest.Result.Success)
+            bool ws = SteamServerDirectory.UseWebSocketLogin;
+            var hosts = new List<string>();
+            var tcpServers = new List<ServerRecord>();
+            if (request.result == UnityWebRequest.Result.Success)
             {
-                FinishAttempt("Steam server lookup failed (HTTP " + request.responseCode + ").");
+                try
+                {
+                    var available = JObject.Parse(request.downloadHandler.text)["response"]?["serverlist"] as JArray;
+                    if (available != null)
+                    {
+                        foreach (var entry in available)
+                        {
+                            string? endpoint = (string?)entry["endpoint"];
+                            if (string.IsNullOrEmpty(endpoint)) continue;
+                            if (ws)
+                            {
+                                int colon = endpoint.LastIndexOf(':');
+                                if (colon <= 0) continue;
+                                string host = endpoint.Substring(0, colon);
+                                if (!hosts.Contains(host)) hosts.Add(host);
+                            }
+                            else if (ServerRecord.TryCreateSocketServer(endpoint, out var rec) && rec != null)
+                            {
+                                tcpServers.Add(rec);
+                            }
+                        }
+                    }
+                }
+                catch (Exception error)
+                {
+                    Log.LogWarning("Steam server lookup parse failed (" + error.GetType().Name + ").");
+                }
+            }
+            else
+            {
+                Log.LogWarning("Steam server lookup failed (HTTP " + request.responseCode + "): " + request.error);
+            }
+            bool empty = ws ? hosts.Count == 0 : tcpServers.Count == 0;
+            if (empty && lookupAttempts < 1)
+            {
+                lookupAttempts++;
+                Log.LogWarning("Steam server lookup empty, retry " + lookupAttempts + "/2.");
+                StartLookup();
                 return;
             }
-
             try
             {
-                var available = JObject.Parse(request.downloadHandler.text)["response"]?["serverlist"] as JArray;
-                var servers = available?.Select(entry =>
-                    (string?)entry["type"] == "netfilter"
-                        && (string?)entry["endpoint"] is string endpoint
-                        && ServerRecord.TryCreateSocketServer(endpoint, out var server) ? server : null)
-                    .OfType<ServerRecord>().Take(3).ToArray();
-                if (servers == null || servers.Length == 0)
-                    throw new InvalidDataException("Steam returned no TCP servers.");
-
-                RunSignIn(servers, lifetime.Token);
+                if (ws)
+                {
+                    int before = hosts.Count;
+                    foreach (var h in FallbackHosts) if (!hosts.Contains(h)) hosts.Add(h);
+                    if (before == 0) Log.LogWarning("Steam server lookup empty, falling back to " + hosts.Count + " built-in hosts.");
+                    var take = SteamServerDirectory.PreferNearby(hosts).Take(4).ToArray();
+                    Log.LogInfo("Steam CM hosts (websocket/443): " + string.Join(", ", take));
+                    RunSignIn(take.Select(ServerRecord.CreateWebSocketServer).ToArray(), lifetime.Token);
+                }
+                else
+                {
+                    if (tcpServers.Count == 0)
+                    {
+                        foreach (var ep in SteamServerDirectory.FallbackTcpEndpoints)
+                            if (ServerRecord.TryCreateSocketServer(ep, out var rec) && rec != null) tcpServers.Add(rec);
+                        Log.LogWarning("Steam server lookup empty, falling back to " + tcpServers.Count + " built-in TCP endpoints.");
+                    }
+                    var take = tcpServers.Take(4).ToArray();
+                    Log.LogInfo("Steam CM endpoints (tcp): " + string.Join(", ", take.Select(s => s.EndPoint?.ToString() ?? "?").ToArray()));
+                    RunSignIn(take, lifetime.Token);
+                }
             }
             catch (Exception error)
             {
@@ -193,21 +322,101 @@ namespace RainMeadow
             }
         }
 
+        // 诊断：Mono 的 TLS 到底能不能做 TLS1.2（UnityTls? 显式 SslProtocols.Tls12?）
+        private static string ChainStr(Exception e)
+        {
+            var s = e.GetType().FullName + ": " + e.Message;
+            for (var i = e.InnerException; i != null; i = i.InnerException)
+                s += " || " + i.GetType().FullName + ": " + i.Message;
+            return s;
+        }
+
+        private static async Task TlsProbeAsync(string[] hosts)
+        {
+            try
+            {
+                var fact = Type.GetType("Mono.Net.Security.MonoTlsProviderFactory, System");
+                var gp = fact?.GetMethod("GetProvider", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic,
+                    null, Type.EmptyTypes, null);
+                var prov = gp?.Invoke(null, null);
+                var name = prov?.GetType().GetProperty("Name")?.GetValue(prov, null);
+                var ut = Type.GetType("Mono.Unity.UnityTls, System");
+                var sup = ut?.GetProperty("IsSupported", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public)?.GetValue(null, null);
+                Log.LogInfo("[TlsProbe] provider=" + (name ?? "?") + " unityTlsSupported=" + (sup ?? "?"));
+            }
+            catch (Exception e) { Log.LogWarning("[TlsProbe] provider info fail: " + ChainStr(e)); }
+
+            foreach (var host in hosts.Take(2))
+            {
+                await Task.Run(() =>
+                {
+                    try
+                    {
+                        using var tcp = new System.Net.Sockets.TcpClient();
+                        tcp.Connect(host, 443);
+                        if (!tcp.Connected) { Log.LogWarning("[TlsProbe] tcp not connected " + host); return; }
+                        using var ssl = new System.Net.Security.SslStream(tcp.GetStream(), false);
+                        ssl.AuthenticateAsClient(host, null, System.Security.Authentication.SslProtocols.Tls12, false);
+                        string info = "proto=" + ssl.SslProtocol + " cipher=" + ssl.CipherAlgorithm + "/" + ssl.CipherStrength;
+                        Log.LogInfo("[TlsProbe] SslStream Tls12 OK " + host + " " + info);
+                        try { ssl.Close(); } catch { }
+                    }
+                    catch (Exception e)
+                    {
+                        Log.LogWarning("[TlsProbe] SslStream Tls12 FAIL " + host + " :: " + ChainStr(e));
+                    }
+                }).ConfigureAwait(false);
+            }
+        }
+        private static AuthSessionDetails CloneCredentials(AuthSessionDetails src) => new AuthSessionDetails
+        {
+            Username = src.Username,
+            Password = src.Password,
+            DeviceFriendlyName = src.DeviceFriendlyName,
+            IsPersistentSession = src.IsPersistentSession,
+            Authenticator = src.Authenticator,
+        };
+
+        // 双协议：首选协议失败后，如果开启“双协议登录”就换另一种协议再试一次
+        private bool TrySwitchProtocol(bool wasSaved)
+        {
+            if (secondProtocolTried) return false;
+            if (lifetime.IsCancellationRequested) return false;
+            bool tryBoth;
+            try { tryBoth = RainMeadow.rainMeadowOptions.PeSteamTryBothProtocols.Value; }
+            catch { tryBoth = true; }
+            if (!tryBoth) return false;
+            secondProtocolTried = true;
+            attemptUseWebSocket = !attemptUseWebSocket;
+            SteamServerDirectory.ProtocolOverride = attemptUseWebSocket;
+            lookupAttempts = 0;
+            pendingSavedLogin = wasSaved ? savedTicketForRetry : null;
+            pendingCredentials = wasSaved || credentialsForRetry == null ? null : CloneCredentials(credentialsForRetry);
+            Log.LogInfo("steam login: switch protocol -> " + (attemptUseWebSocket ? "WebSocket(443)" : "TCP(27017)"));
+            StartLookup();
+            return true;
+        }
+
         private async void RunSignIn(ServerRecord[] servers, CancellationToken token)
         {
             var savedLogin = pendingSavedLogin;
             pendingSavedLogin = null;
+            if (savedLogin != null) savedTicketForRetry = savedLogin;
+            bool success = false;
             try
             {
                 SteamLobbySession? session;
                 if (savedLogin != null)
                 {
+                    Log.LogInfo("java-ws: path=saved-token");
                     session = await SteamLobbyProbe.RunWithSavedLoginAsync(SetStatus, savedLogin, token, servers);
                 }
                 else if (pendingCredentials is AuthSessionDetails credentials)
                 {
+                    Log.LogInfo("java-ws: path=credentials");
                     pendingCredentials = null;
-                    session = await SteamLobbyProbe.RunWithCredentialsAsync(SetStatus, credentials, token, servers);
+                    credentialsForRetry = CloneCredentials(credentials);
+                    session = await SteamLobbyProbe.RunWithCredentialsAsync(SetStatus, CloneCredentials(credentialsForRetry), token, servers);
                 }
                 else
                 {
@@ -220,7 +429,6 @@ namespace RainMeadow
                         },
                         false, token, servers);
                 }
-
                 if (session == null)
                     return;
                 if (token.IsCancellationRequested)
@@ -228,9 +436,13 @@ namespace RainMeadow
                     session.Dispose();
                     return;
                 }
-
                 var ticket = session.TakeLoginTicket();
                 bool saved = savedLogin != null || ticket != null && SteamSavedLogin.Save(ticket);
+                success = true;
+                autoRetryAvailable = false;
+                savedTicketForRetry = null;
+                credentialsForRetry = null;
+                SteamServerDirectory.ProtocolOverride = null;
                 manager.StopSideProcess(this);
                 onSignedIn(session);
                 if (!saved)
@@ -267,11 +479,17 @@ namespace RainMeadow
             }
             catch (Exception error)
             {
+                Log.LogWarning("sign-in failed: " + error.ToString());
                 SetFailure($"Steam sign-in failed during this step ({error.GetType().Name}).\n{status}");
             }
             finally
             {
                 FinishAttempt();
+                if (!success && !token.IsCancellationRequested)
+                {
+                    if (savedLogin != null) autoRetryAvailable = true;
+                    TrySwitchProtocol(savedLogin != null);
+                }
             }
         }
 
@@ -337,28 +555,46 @@ namespace RainMeadow
                 case "GUARD":
                     credentialInput?.EditGuardCode();
                     break;
+                case "SIGN_IN" when !busy && autoRetryAvailable && !lifetime.IsCancellationRequested:
+                    // 自动登录失败后的“重新尝试”：直接用保存的 token 重试（不用关窗重开）
+                    autoRetryAvailable = false;
+                    attemptUseWebSocket = SteamServerDirectory.PreferredWebSocket;
+                    secondProtocolTried = false;
+                    SteamServerDirectory.ProtocolOverride = attemptUseWebSocket;
+                    pendingSavedLogin = savedTicketForRetry;
+                    StartLookup();
+                    break;
                 case "SIGN_IN" when !busy && credentialInput is { HasPassword: true } input
                     && !input.IsEditing && input.AccountName.Length > 0 && !lifetime.IsCancellationRequested:
                     pendingCredentials = input.TakeCredentials();
                     StartLookup();
                     break;
                 case "CLOSE":
-                    manager.StopSideProcess(this);
+                    try { manager.StopSideProcess(this); }
+                    catch (Exception e) { Log.LogWarning("close failed: " + e); }
                     break;
             }
         }
 
         public override void ShutDownProcess()
         {
-            lifetime.Cancel();
-            credentialInput?.Close();
-            FinishAttempt();
-            lifetime.Dispose();
-            directory?.Abort();
-            directory?.Dispose();
+            // 注意：ProcessManager.StopSideProcess 是“先 ShutDownProcess() 成功才把 dialog 置空”。
+            // 这里若任何一步抛异常，manager.dialog 就永远清不掉 → 对话框关不了、菜单卡死。
+            // 所以全部包 try/catch，base.ShutDownProcess() 必调。
+            try
+            {
+                lifetime.Cancel();
+            }
+            catch (Exception e) { Log.LogWarning("shutdown: cancel " + e.GetType().Name + ": " + e.Message); }
+            try { credentialInput?.Close(); } catch { }
+            try { FinishAttempt(); } catch { }
+            try { lifetime.Dispose(); } catch { }
+            try { directory?.Abort(); } catch { }
+            try { directory?.Dispose(); } catch { }
             directory = null;
             lookup = null;
-            ClearQr();
+            try { SteamServerDirectory.ProtocolOverride = null; } catch { }
+            try { ClearQr(); } catch (Exception e) { Log.LogWarning("shutdown: clearqr " + e.GetType().Name + ": " + e.Message); }
             base.ShutDownProcess();
         }
     }

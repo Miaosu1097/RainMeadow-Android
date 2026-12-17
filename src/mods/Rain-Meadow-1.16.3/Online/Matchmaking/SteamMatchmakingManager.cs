@@ -69,6 +69,9 @@ namespace RainMeadow
             public override string DisplayName { get => UsernameGenerator.StreamerModeName(name); }
             public override void OpenProfileLink()
             {
+#if MEADOW_STEAM_PROBE
+                try { SteamProfileDialog.Open(steamID.m_SteamID, DisplayName); return; } catch { }
+#endif
                 string url = $"https://steamcommunity.com/profiles/{steamID}";
                 SteamFriends.ActivateGameOverlayToWebPage(url);
             }
@@ -103,6 +106,7 @@ namespace RainMeadow
 #pragma warning restore IDE0052 // Remove unread private members
 
         private CSteamID me;
+        private readonly Queue<string> pendingOwnEchoes = new();
         public CSteamID lobbyID { get; private set; }
 
         public SteamMatchmakingManager()
@@ -386,8 +390,15 @@ namespace RainMeadow
         {
             byte[] msgBytes = System.Text.Encoding.UTF8.GetBytes(message);
             bool outputted = SteamMatchmaking.SendLobbyChatMsg(lobbyID, msgBytes, msgBytes.Length);
-
-            if (!outputted) RainMeadow.Debug($"Failed to send message: {msgBytes} {msgBytes.Length}");
+            if (!outputted)
+            {
+                RainMeadow.Debug($"Failed to send message: {msgBytes} {msgBytes.Length}");
+                return;
+            }
+            if (pendingOwnEchoes.Count >= 64) pendingOwnEchoes.Dequeue();
+            pendingOwnEchoes.Enqueue(message ?? "");
+            if (OnlineManager.mePlayer != null)
+                RecieveChatMessage(OnlineManager.mePlayer, message);
         }
 
         private void LobbyChatMessageReceived(LobbyChatMsg_t callback)
@@ -398,6 +409,11 @@ namespace RainMeadow
 
             string message = System.Text.Encoding.UTF8.GetString(msgData, 0, msgDataLength);
             RainMeadow.Debug($"Message from {SteamFriends.GetFriendPersonaName(senderID)}: {message}");
+            if (senderID == me)
+            {
+                if (pendingOwnEchoes.Count > 0) pendingOwnEchoes.Dequeue();
+                return;
+            }
             RecieveChatMessage(GetPlayerSteam(senderID.m_SteamID), message);
         }
 

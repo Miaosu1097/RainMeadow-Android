@@ -26,13 +26,13 @@ namespace RainMeadow
             this.token = token;
         }
 
-        internal void EditAccount() => Open("Steam account name", AccountName, false, value =>
+        internal void EditAccount() => Open(AndroidTranslations.T("Steam account name"), AccountName, false, value =>
         {
             if (value != null)
                 AccountName = value.Trim();
         });
 
-        internal void EditPassword() => Open("Steam password", "", true, value =>
+        internal void EditPassword() => Open(AndroidTranslations.T("Steam password"), "", true, value =>
         {
             if (value != null)
                 password = value;
@@ -91,7 +91,7 @@ namespace RainMeadow
             if (answer == null || answer.Task.IsCompleted)
                 return;
 
-            Open("Steam Guard code", "", true, value =>
+            Open(AndroidTranslations.T("Steam Guard code"), "", true, value =>
             {
                 if (!string.IsNullOrWhiteSpace(value))
                     answer.TrySetResult(value!.Trim());

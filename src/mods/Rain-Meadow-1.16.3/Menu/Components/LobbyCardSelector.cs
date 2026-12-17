@@ -282,7 +282,8 @@ public class LobbyCardSelector : ButtonScroller, SelectOneButton.SelectOneButton
             ProperlyAlignedMenuLabel gamemodeLabel = new(
                 menu,
                 this,
-                lobbyInfo.mode,
+                // 房间类型（Arena / Meadow / Story）是内部模式名，不经过 Translate，这里补译
+                AndroidTranslations.T(lobbyInfo.mode),
                 new Vector2(10, 38),
                 Vector2.zero,
                 false

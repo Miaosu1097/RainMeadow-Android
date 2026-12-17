@@ -23,6 +23,20 @@ public class DialogAsyncWaitCancellable : DialogAsyncWait
         selectedObject = continueButton;
         dialogPage.lastSelectedObject = continueButton;
         continueButton.buttonBehav.greyedOut = true;
+        try
+        {
+            string tip = FunTips.Pick();
+            if (!string.IsNullOrEmpty(tip))
+            {
+                var tipLabel = new MenuLabel(this, dialogPage, tip, pos + new Vector2(size.x / 2f, size.y - 34f), Vector2.zero, false);
+                tipLabel.label.alignment = FLabelAlignment.Center;
+                tipLabel.label.anchorX = 0.5f;
+                tipLabel.label.scale = 1.0f;
+                tipLabel.label.color = new Color(0.72f, 0.72f, 0.78f);
+                dialogPage.subObjects.Add(tipLabel);
+            }
+        }
+        catch { }
     }
 
     public override void Update()

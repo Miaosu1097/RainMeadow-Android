@@ -51,6 +51,13 @@ namespace RainMeadow
             base.Draw(timeStacker);
 
             if (OnlineManager.lobby != null && Input.GetKeyDown(RainMeadow.rainMeadowOptions.SpectatorKey.Value))
+                ToggleSpectator();
+            spectatorOverlay?.GrafUpdate(timeStacker);
+            holidayStoreOverlay?.GrafUpdate(timeStacker);
+        }
+        public void ToggleSpectator()
+        {
+            if (OnlineManager.lobby == null) return;
             {
                 if (spectatorOverlay == null)
                 {
@@ -76,8 +83,6 @@ namespace RainMeadow
                     isActive = false;
                 }
             }
-            spectatorOverlay?.GrafUpdate(timeStacker);
-            holidayStoreOverlay?.GrafUpdate(timeStacker);
         }
 
         public void SpectateCreature(AbstractCreature critter)

@@ -987,3 +987,299 @@ Chat Button Toggle Key|Клавиша скрытия кнопки чата
 Key that hides or shows the on-screen chat button.|Клавиша, скрывающая или показывающая кнопку чата.
 Horizontal position of the chat button. 0 = left edge, 50 = center, 100 = right edge.|Горизонтальное положение кнопки чата. 0 — левый край, 50 — центр, 100 — правый край.
 Vertical position of the chat button. 0 = bottom of the screen, 100 = top.|Вертикальное положение кнопки чата. 0 — низ экрана, 100 — верх.
+Fetching friends...|Загрузка друзей…
+Online|В сети
+friends|друзей
+Away|Отошёл
+Snooze|Бездействие
+Busy|Занят
+Rain World|Rain World
+No friends online|Нет друзей в сети
+Invite|Пригласить
+Invite sent|Приглашение отправлено
+Invite failed|Не удалось пригласить
+Steam is not signed in.|Вход в Steam не выполнен.
+You are not in a room.|Вы не находитесь в лобби.
+Refresh|Обновить
+In Rain World|Играет в Rain World
+Not in game|Не в игре
+Invited|Приглашён
+Swipe the list to scroll|Проведите по списку для прокрутки
+Invite refresh timeout (seconds)|Таймаут обновления приглашений (сек)
+How long to wait for friend presence when refreshing the invite list (2-30 seconds, default 5).|Сколько секунд ждать статусы друзей при обновлении списка (2–30, по умолчанию 5).
+Steam login via WebSocket (443)|Вход в Steam через WebSocket (443)
+Off uses the original Steam protocol (TCP 27017). On uses WebSocket over port 443; try this if Steam cannot connect on your network.|Выкл: исходный протокол Steam (TCP 27017). Вкл: WebSocket 443. Включите, если Steam не подключается в вашей сети.
+Play silent background audio (keep-alive)|Фоновое воспроизведение тишины (поддержание активности)
+Keeps the app considered as playing audio so Android is less likely to freeze or kill it in the background. Does not take audio focus.|Система считает приложение проигрывающим аудио, поэтому реже замораживает или закрывает его в фоне. Аудиофокус не захватывается.
+Retry|Повторить
+Try both Steam login protocols|Пробовать оба протокола входа в Steam
+When the preferred protocol fails, automatically try the other one (WebSocket 443 <-> original TCP 27017). The checkbox above decides which is tried first.|Если предпочтительный протокол не сработал, автоматически пробуется другой (WebSocket 443 <-> исходный TCP 27017). Какой из них первый — задаёт флажок выше.
+Login protocol|Протокол входа
+PE Name|Имя
+PE Spectate|Наблюдение
+Button Settings|Настройки кнопок
+Chat Button|Кнопка чата
+Name Button|Кнопка имени
+Spectate Button|Кнопка наблюдения
+Keys|Клавиши
+Position X|Позиция X
+Position Y|Позиция Y
+Size|Размер
+Opacity|Прозрачность
+Toggle Key|Клавиша показа/скрытия
+Reset|Сброс
+Invites this session|За этот запуск
+Invite Friend|Друг
+Invite Time|Время
+Invite Room|Комната
+Invite Action|Действие
+Friend messages|Сообщения друзей
+Steam friend messages|Чат с друзьями Steam
+Message notification|Уведомление
+sent you a message|отправил(а) сообщение
+Reply|Ответить
+Ignore|Игнорировать
+Don't show again|Больше не показывать
+Chat with|Чат с
+FriendChatSelf|Я
+Type reply…|Введите ответ…
+Send|Отправить
+Message is empty|Пустое сообщение
+Send failed|Не удалось отправить
+(No messages)|(Нет сообщений)
+No friends|Нет друзей
+Friends|Друзья
+Unread|Непрочитано
+Offline|Не в сети
+Refreshing...|Обновление…
+Loading...|Загрузка…
+Back|Назад
+FriendChatInvitedGame|приглашает вас поиграть!
+FriendChatPreviewHint|Предпросмотр: введите текст и нажмите ОК/Enter, затем «Отправить»
+Messages|Сообщения
+InviteGameNotifyLabel|Уведомлять о приглашениях в игре
+InvitePopupLabel|Показывать окно приглашения
+Chat with {0}|Чат с {0}
+Showing latest 10|Показаны последние 10
+FriendChatEnabledLabel|Глобально принимать сообщения друзей
+FriendChatPopupLabel|Показывать всплывающее окно
+FriendChatGameNotifyLabel|Уведомлять о сообщениях в игре
+FriendChatHistoryLabel|Сохранять историю чата
+FriendChatKeyLabel|Клавиша открытия панели в игре
+FriendChatCacheLabel|Кэшировать сообщения друзей
+Friend Button|Кнопка друзей
+Enable virtual button|Включить кнопку
+Pass through to game|Пропускать в игру
+Flicker buttons on press|Скрывать кнопки при нажатии (общее)
+Friend|Друзья
+Status|Статус
+Level|Уровень
+Region|Регион
+Member since|Дата регистрации
+Real name|Настоящее имя
+Bio|О себе
+SteamID64|SteamID64
+Open profile|Открыть профиль
+Add friend|Добавить в друзья
+Add failed|Не удалось добавить
+Already friends|Уже в друзьях
+Request sent|Заявка отправлена
+Cannot add self|Нельзя добавить себя
+Friend requests|Заявки в друзья
+No pending friend requests|Нет ожидающих заявок
+Accept|Принять
+Decline|Отклонить
+Fetching profile...|Профиль загружается…
+Profile is private or unavailable|Профиль закрыт или недоступен
+Accepted, confirm in Steam if needed|Принято; если не сработало — проверьте в Steam
+Declined (ignored on Steam)|Отклонено (игнор в Steam)
+Decline failed|Не удалось отклонить
+Met count|Встречи
+Open friends|Открыть друзей
+Avatar download is disabled in settings|Загрузка аватаров игроков отключена в настройках
+RecordMetPlayersLabel|Запоминать встреченных игроков
+DownloadPlayerAvatarsLabel|Загружать аватары игроков
+Refresh sign-in|Обновить вход
+Downloading avatar...|Загрузка аватара…
+Avatar download failed|Не удалось загрузить аватар
+Show fun tips|Показывать забавные советы
+Translation|Перевод
+Enable automatic translation|Включить автоперевод
+Receive translation target language|Язык перевода входящих сообщений
+Translate my outgoing messages|Переводить мои исходящие сообщения
+Outgoing translation target language|Язык перевода исходящих сообщений
+Translation display style|Стиль отображения перевода
+Translation API URL|URL API перевода
+Translation API key|Ключ API перевода
+Translation model|Модель перевода
+Follow game language|Как в игре
+Chinese|Китайский
+English|Английский
+Japanese|Японский
+Korean|Корейский
+Russian|Русский
+Spanish|Испанский
+French|Французский
+Portuguese|Португальский
+Brackets|Скобки
+Separator|Разделитель
+Double send|Двойная отправка
+Strong replace|Полная замена
+OpenAI-compatible API URL (base URL or full endpoint)|URL API, совместимого с OpenAI (базовый URL или полный адрес /chat/completions)
+API key for translation service|API-ключ сервиса перевода
+Model name used for translation (e.g. deepseek-chat, gpt-4o-mini)|Название модели перевода (напр. deepseek-chat, gpt-4o-mini)
+Failed to join lobby:|Не удалось войти в лобби:
+Something went wrong...|Что-то пошло не так…
+Steam join timed out or was cancelled.|Вход через Steam превысил время ожидания или был отменён.
+Steam lobby creation timed out or was cancelled.|Создание лобби Steam превысило время ожидания или было отменено.
+Steam session closed. Sign in again.|Сессия Steam закрыта. Войдите снова.
+Sign in to Steam before joining.|Войдите в Steam перед входом в лобби.
+Sign in to Steam before creating a lobby.|Войдите в Steam перед созданием лобби.
+Steam join is unavailable.|Вход недоступен (Steam недоступен).
+Steam lobby has no remote host.|В лобби нет удалённого хоста.
+Cancelled|Отменено
+Lobby is full|Лобби заполнено
+Test translation|Проверить перевод
+Test result: |Результат: 
+The Steam connection closed.|Соединение со Steam закрыто.
+Steam P2P connection to the host closed.|P2P-соединение Steam с хостом закрыто.
+Steam P2P could not establish a connection to the host.|Не удалось установить P2P-соединение Steam с хостом.
+Steam P2P could not reach the host directly. This build cannot use Steam relay.|Не удалось напрямую связаться с хостом по Steam P2P. Эта сборка не поддерживает ретранслятор Steam.
+LAN host did not answer.|Хост LAN не ответил.
+Failed to join local game...|Не удалось присоединиться к локальной игре…
+Steam did not return your profile name. Please try again.|Steam не вернул имя профиля. Попробуйте снова.
+Steam did not return the new lobby ID.|Steam не вернул ID нового лобби.
+Steam did not confirm this account as the new lobby owner.|Steam не подтвердил этот аккаунт как владельца нового лобби.
+Show or hide random fun tips in waiting and profile windows.|Показывать ли случайные советы в окнах ожидания и профиле.
+Record players you meet in rooms; shows encounter count on their profile.|Запоминать игроков, встреченных в комнатах, и показывать число встреч в их профиле.
+Download a player's Steam avatar and keep it locally (only when you open their profile).|Загружать и сохранять аватар Steam игрока (только при открытии его профиля).
+Enable automatic translation for in-game chat.|Включить автоперевод для игрового чата.
+Language for translating received chat messages. Follow game language uses the game's language.|Язык перевода входящих сообщений. «Как в игре» использует язык игры.
+Also translate the messages you send (using the outgoing target language below).|Также переводить ваши исходящие сообщения (используя язык ниже).
+Language that your outgoing chat messages are translated into.|Язык, на который переводятся ваши исходящие сообщения.
+How translated messages are displayed or sent.|Способ отображения или отправки перевода.
+Send a test message to the translation API and show the result.|Отправить тестовое сообщение в API перевода и показать результат.
+Reset this virtual button's position, size, opacity and hotkey to defaults.|Сбросить положение, размер, прозрачность и горячую клавишу этой кнопки.
+Flicker (hide) the virtual button while it is pressed (applies to all buttons).|Скрывать виртуальную кнопку при нажатии (для всех кнопок).
+Open meadow-highimpactmods.txt for editing.|Открыть meadow-highimpactmods.txt для редактирования.
+Open meadow-bannedmods.txt for editing.|Открыть meadow-bannedmods.txt для редактирования.
+Open meadow-whitelistmods.txt for editing.|Открыть meadow-whitelistmods.txt для редактирования.
+Could not open the file automatically. Copied to:|Не удалось открыть файл автоматически. Скопировано в:
+Splice|Склейка
+Show translation latency|Показывать задержку перевода
+Show translation marker|Показывать метку перевода
+Aggressive mode|Агрессивный режим
+Translation marker text|Текст метки перевода
+Custom format (%a = original, %b = translation)|Свой формат (%a — оригинал, %b — перевод)
+Translation timeout (seconds)|Таймаут перевода (сек)
+Just refreshed. Please wait a moment.|Только что обновлено. Подождите немного.
+Append the translation latency like (516ms) after translated text.|Добавлять задержку перевода вроде (516ms) в конец перевода.
+Put a marker before translated text.|Ставить метку перед переводом.
+Translate short slang and abbreviations by meaning (e.g. afk).|Переводить короткий сленг и аббревиатуры по смыслу (напр. afk).
+Text used as the translation marker (default [翻译]).|Текст метки перевода (по умолчанию [翻译]).
+Used when style is Custom. %a = original, %b = translated text (with marker/delay).|Для стиля «Свой»: %a — оригинал, %b — перевод (с меткой/задержкой).
+Discard a translation if it takes longer than this many seconds.|Отбрасывать перевод, если он занимает больше указанных секунд.
+Custom format|Свой формат
+Persist lobby filters|Сохранять настройки лобби
+Save lobby filter settings (public lobbies only, lobby gamemode, lobby mods) across restarts. Turning this off resets them to defaults and stops saving changes.|Сохранять фильтры лобби (только публичные, режим, моды лобби) между запусками. При отключении фильтры сбрасываются и перестают сохраняться.
+Enable startup silent login|Тихий вход при запуске
+Try silent Steam sign-in when the game menu appears. Failure is silent; the lobby will show the normal sign-in dialog if needed.|Попытаться тихо войти в Steam при появлении меню. При неудаче сообщение не показывается; в лобби появится обычное окно входа.
+Startup silent login delay (seconds)|Задержка тихого входа (сек)
+Delay in seconds after the menu appears before trying silent login (default 1.5).|Задержка в секундах после появления меню перед тихим входом (по умолчанию 1.5).
+Edit|Изменить
+Chat prefix|Префикс сообщений
+Prefix every chat message you send with the text below (default [PE]).|Добавлять ниже указанный текст в начало каждого отправляемого сообщения (по умолчанию [PE]).
+Chat prefix text|Текст префикса сообщений
+ - New Game| - Новая игра
+<NAME> network interface is |Сетевой интерфейс <NAME> 
+Android keyboard unavailable.|Клавиатура Android недоступна.
+Cannot join a lobby from this screen. Return to the main menu and try again.|Невозможно присоединиться к лобби с этого экрана. Вернитесь в главное меню и повторите попытку.
+Could not send chat message.|Не удалось отправить сообщение в чат.
+Creature limit before waves pause|Предел существ до остановки волн
+CREDITS|КРЕДИТЫ
+Current Campaign: |Текущая кампания: 
+EVERYONE DROWNED!|ВСЕ УТОНЕЛИ!
+EVERYONE ESCAPED!|ВСЕ УБЕЖАЛИ!
+Failed to restart the game automatically.|Не удалось автоматически перезапустить игру.
+For Steam: Restart your game. If Rain Meadow doesn't update automatically, resubscribe to force an update.<LINE><LINE>For Other Platforms: Visit our GitHub releases page to download the latest release.<LINE><LINE>Updating won't affect your save data.|Для Steam: перезапустите игру. Если Rain Meadow не обновляется автоматически, подпишитесь повторно, чтобы принудительно установить обновление.<LINE><LINE>Для других платформ: посетите нашу страницу выпусков GitHub, чтобы загрузить последнюю версию.<LINE><LINE>Обновление не повлияет на ваши данные сохранения.
+GAME OVER|ИГРА ЗАКОНЧЕНА
+HOW TO UPDATE|КАК ОБНОВИТЬ
+Missing DLC Mods that have to be enabled: |Отсутствующие моды DLC, которые необходимо включить: 
+Mods that have to be disabled: |Моды, которые нужно отключить: 
+Mods that have to be enabled: |Моды, которые необходимо включить: 
+Mods that have to be installed: |Моды, которые необходимо установить: 
+NEVER MIND|НЕ ВАЖНО
+No matching Steam rooms|Нет подходящих паровых комнат.
+Please restart it manually to finish applying the mod changes.|Пожалуйста, перезапустите его вручную, чтобы завершить применение изменений мода.
+Rain Meadow version <NEW_VERSION> is now available.<LINE><LINE>Update to join the newest lobbies and get the latest features & fixes.|Теперь доступна версия Rain Meadow <NEW_VERSION>.<LINE><LINE>Обновите, чтобы присоединиться к новейшим лобби и получить новейшие функции и исправления.
+Requesting Steam lobbies...|Запрос лобби Steam...
+ROUND|КРУГЛЫЙ
+Show each player's team total instead of their own score in the results|Показывать общий результат команды каждого игрока вместо его собственного счета в результатах.
+SOME PLAYERS ESCAPED!|НЕКОТОРЫЕ ИГРОКИ СБЕЖАЛИ!
+Team Totals:|Итоги команды:
+This address is possibly not local to your current network.<LINE>If so, This is very unstable and will most likely NOT work<LINE>Are you SURE you know what you're doing?|Возможно, этот адрес не является локальным для вашей текущей сети.<LINE>Если да, то это очень нестабильно и, скорее всего, НЕ будет работать<LINE>Вы УВЕРЕНЫ, что знаете, что делаете?
+Wait for others to shelter or rescue you or press |Подождите, пока другие приютят или спасут вас, или нажмите 
+YES|ДА
+Empty Death Score|Пустой счет смерти
+Export|Экспорт
+Monk Spawns With Fruit|Монах появляется с фруктами
+Artificer Parry Leniency|Ремесленник Парри Снисходительность
+Change Team|Сменить команду
+The Steam invite feature is currently unstable, and may not work properly. Consider using a public lobby with a password instead.|Функция приглашения Steam в настоящее время нестабильна и может работать некорректно. Вместо этого рассмотрите возможность использования публичного лобби с паролем.
+Gorbo Spawns Egg When Unable to Spear|Горбо порождает яйцо, когда не может нанести удар копьем
+Drown|Утопить
+Multiplier on how far Artificer can stun other players compared to vanilla range , Default: 0,5|Множитель того, насколько далеко Artificer может оглушить других игроков по сравнению с обычным диапазоном. По умолчанию: 0,5.
+Copy match settings to your clipboard|Скопируйте настройки соответствия в буфер обмена.
+Info|Информация
+Refresh the lobby list|Обновить список лобби
+Artificer Explosion Capacity:|Взрывная мощность Ремесленника:
+Artificer Parry Range Multiplier:|Множитель дальности парирования Artificer:
+Artificer Stun Range Multiplier:|Множитель дальности оглушения Ремесленника:
+How far Artificer can parry from compared to vanilla range , Default: 0,3|Насколько далеко Artificer может парировать по сравнению с ванильным диапазоном. По умолчанию: 0,3.
+You received an invite from a friend!|Вы получили приглашение от друга!
+From friend |От друга 
+invites you to join |приглашает вас присоединиться 
+'s |'s 
+ room | комната 
+If declining, reply:|В случае отказа ответьте:
+Confirm|Подтвердить
+From mobile: |С мобильного: 
+View received invites|Посмотреть полученные приглашения
+Show all Steam invites received this session|Показать все приглашения Steam, полученные в этом сеансе
+Received invites|Полученные приглашения
+No invites received yet.|Приглашения пока не получены.
+Go|Иди
+just now|только что
+{0} minutes ago|{0} минут назад
+{0} hours ago|{0} часов назад
+{0} days ago|{0} дней назад
+That room no longer exists.|Этой комнаты больше не существует.
+Room info unavailable|Информация о номере недоступна.
+Failed to join lobby.<LINE>Lobby is full|Не удалось присоединиться к лобби.<LINE>Лобби заполнено
+Failed to join lobby:<LINE>Steam network configuration could not be downloaded.|Не удалось присоединиться к лобби:<LINE>Не удалось загрузить конфигурацию сети Steam.
+Failed to join lobby:<LINE>Steam lobby join returned DoesntExist.|Не удалось присоединиться к лобби: <LINE>Присоединение к лобби Steam вернуло сообщение «Не существует».
+Steam network configuration could not be downloaded.|Не удалось загрузить конфигурацию сети Steam.
+Steam lobby join returned DoesntExist.|Присоединение к лобби Steam вернуло DoesntExist.
+Failed to join lobby|Не удалось присоединиться к лобби
+Test result:|Результат: 
+Update files|Обновить файлы
+Local files match the update files!|Локальные файлы соответствуют файлам обновления!
+Update anyway?|Все равно обновить?
+Estimated total size: {0}|Предполагаемый общий размер: {0}.
+Overwrite all|Перезаписать все
+Files in this update: {0}, total size {1}|Файлы в этом обновлении: {0}, общий размер {1}.
+Files different from local: {0}, estimated download {1}|Файлы, отличные от локальных: {0}, предполагаемая загрузка {1}.
+Update all|Обновить все
+Update changed files only|Обновлять только измененные файлы
+Update|Обновить
+Total download: {0}|Всего загрузок: {0}
+Total size: {0}|Общий размер: {0}
+Files different from local: {0}|Файлы, отличные от локальных: {0}
+Estimated download: {0}|Предполагаемая загрузка: {0}
+{0} files|{0} файлы
+{0} items|{0} элементов
+Update ready|Обновление готово
+Install and quit|Установить и выйти
+Install the verified update, then reopen the game.|Установите проверенное обновление, затем снова откройте игру.
+Update failed|Обновление не выполнено
+Full download|Полная загрузка

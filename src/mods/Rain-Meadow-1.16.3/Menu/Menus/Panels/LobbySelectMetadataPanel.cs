@@ -98,10 +98,10 @@ public class LobbySelectMetadataPanel : PositionedMenuObject
         lobbyNameLabel.text = name;
         lobbyNameLabel.pos = positioner;
 
-        gamemodeLabel.text = lobbyInfo.mode;
-        if (lobbyInfo.activeTimeline != "")
-            gamemodeLabel.text +=
-                $" - {SlugcatStats.getSlugcatName(new SlugcatStats.Name(lobbyInfo.activeTimeline))}";
+        gamemodeLabel.text = AndroidTranslations.T(lobbyInfo.mode);
+if (lobbyInfo.activeTimeline != "")
+                gamemodeLabel.text +=
+                    $" - {AndroidTranslations.T(SlugcatStats.getSlugcatName(new SlugcatStats.Name(lobbyInfo.activeTimeline)))}";
         gamemodeLabel.pos = positioner + spacing;
 
         hasPasswordLabel.text = menu.Translate(lobbyInfo.hasPassword ? "Private" : "Public");

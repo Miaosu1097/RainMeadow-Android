@@ -1,4 +1,4 @@
-#if MEADOW_STEAM_GAMEPLAY
+﻿#if MEADOW_STEAM_GAMEPLAY
 using System;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -140,22 +140,73 @@ internal sealed class AndroidSteamTransport : IDisposable
         var transport = new AndroidSteamTransport(session.SteamAccountId);
         try
         {
-            using var request = UnityWebRequest.Get("https://api.steampowered.com/ISteamApps/GetSDRConfig/v1?appid=312520");
-            request.timeout = 12;
-            request.redirectLimit = 0;
-            var operation = request.SendWebRequest();
-            while (!operation.isDone)
-                await Task.Delay(25, token);
-            token.ThrowIfCancellationRequested();
-            if (request.result != UnityWebRequest.Result.Success || request.downloadedBytes > 1024 * 1024)
+            // 缓存优先：SDR 配置（CA 证书）很少变化。以前每次进房都先联网下载（5 次 x 15s），
+            // 国内网络下 api.steampowered.com 经常超时，导致进房等 17 秒甚至 45 秒超时失败。
+            // 现在有本地缓存就直接用，只有没有缓存时才短超时下载（最多 2 次 x 8s）。
+            var transportLog = BepInEx.Logging.Logger.CreateLogSource("Rain Meadow Steam");
+            string? cachePath = null;
+            try { cachePath = Path.Combine(Application.persistentDataPath, "sdr_config_cache.json"); } catch { }
+            byte[]? configBytes = null;
+            bool haveCache = false;
+            try
+            {
+                if (cachePath != null && File.Exists(cachePath))
+                {
+                    var cached = File.ReadAllBytes(cachePath);
+                    var cachedCfg = JObject.Parse(Encoding.UTF8.GetString(cached));
+                    if (cachedCfg.Value<bool?>("success") == true && cachedCfg["certs"] is JArray crts && crts.Count > 0)
+                    {
+                        configBytes = cached;
+                        haveCache = true;
+                        transportLog.LogInfo("SDR config: using local cache (skip network).");
+                    }
+                }
+            }
+            catch { }
+            if (!haveCache)
+            {
+                UnityWebRequest? request = null;
+                try
+                {
+                    for (int attempt = 0; attempt < 2; attempt++)
+                    {
+                        request?.Dispose();
+                        request = UnityWebRequest.Get("https://api.steampowered.com/ISteamApps/GetSDRConfig/v1?appid=312520");
+                        request.timeout = 8;
+                        request.redirectLimit = 0;
+                        var started = DateTime.UtcNow;
+                        var operation = request.SendWebRequest();
+                        while (!operation.isDone)
+                            await Task.Delay(25, token);
+                        token.ThrowIfCancellationRequested();
+                        if (request.result == UnityWebRequest.Result.Success && request.downloadedBytes <= 1024 * 1024)
+                        {
+                            try
+                            {
+                                var probe = JObject.Parse(request.downloadHandler.text);
+                                if (probe.Value<bool?>("success") == true && probe["certs"] is JArray prts && prts.Count > 0)
+                                {
+                                    configBytes = request.downloadHandler.data;
+                                    try { if (cachePath != null) File.WriteAllBytes(cachePath, configBytes); } catch { }
+                                    transportLog.LogInfo("SDR config downloaded in " + (int)(DateTime.UtcNow - started).TotalMilliseconds + "ms (attempt " + (attempt + 1) + ").");
+                                    break;
+                                }
+                            }
+                            catch { }
+                        }
+                        else
+                        {
+                            transportLog.LogWarning("SDR config download failed (attempt " + (attempt + 1) + "): " + request.error);
+                        }
+                        if (attempt == 1) break;
+                        await Task.Delay(300, token);
+                    }
+                }
+                finally { request?.Dispose(); }
+            }
+            if (configBytes == null)
                 throw new InvalidOperationException("Steam network configuration could not be downloaded.");
-
-            var config = JObject.Parse(request.downloadHandler.text);
-            if (config.Value<bool?>("success") != true || config["certs"] is not JArray roots || roots.Count == 0)
-                throw new InvalidOperationException("Steam network configuration has no certificate chain.");
-
 #if MEADOW_STEAM_SDR
-            byte[] configBytes = request.downloadHandler.data;
             if (transport.sdrConfig(configBytes, configBytes.Length, transport.error) != 1)
                 throw transport.Failure("Valve rejected the Steam relay configuration.");
 

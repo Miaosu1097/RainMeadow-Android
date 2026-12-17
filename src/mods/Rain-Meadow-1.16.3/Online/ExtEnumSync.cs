@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -724,7 +724,14 @@ public static class MeadowExtEnumSync
             entry = compressedExtEnum.GetValueFromIndex(index);
         }
         entry = entry is null ? ExtEnum<T>.values.GetEntry(index) : entry;
-        if (entry is null) { RainMeadow.Error($"Couldn't find enum index {index} from enum type {typeof(T).FullName}. Mapped Enum ? {mapped}. Numbers of entries : {(mapped ? compressedExtEnum.entriesMap.Count : ExtEnum<T>.values.Count)}"); }
+        if (entry is null)
+        {
+            RainMeadow.Error($"Couldn't find enum index {index} from enum type {typeof(T).FullName}. Mapped Enum ? {mapped}. Numbers of entries : {(mapped ? compressedExtEnum.entriesMap.Count : ExtEnum<T>.values.Count)}");
+            // 容错：不同主机可能注册了额外/不同顺序的 ExtEnum 值，不能因为一个枚举对不上
+            // 就抛异常导致整个 LobbyState 反序列化失败（之前会卡死进房并报 Something went wrong）。
+            // 退回本地第一个合法值，保证流继续解析。
+            entry = ExtEnum<T>.values?.GetEntry(0) ?? "";
+        }
         return entry;
     }
 

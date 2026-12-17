@@ -780,3 +780,414 @@ Chat Button Toggle Key|Tecla para ocultar o botão de chat
 Key that hides or shows the on-screen chat button.|Tecla que oculta ou mostra o botão de chat.
 Horizontal position of the chat button. 0 = left edge, 50 = center, 100 = right edge.|Posição horizontal do botão de chat. 0 = borda esquerda, 50 = centro, 100 = borda direita.
 Vertical position of the chat button. 0 = bottom of the screen, 100 = top.|Posição vertical do botão de chat. 0 = parte inferior, 100 = topo.
+Fetching friends...|Carregando amigos…
+Online|Online
+friends|amigos
+Away|Ausente
+Snooze|Inativo
+Busy|Ocupado
+Rain World|Rain World
+No friends online|Nenhum amigo online
+Invite|Convidar
+Invite sent|Convite enviado
+Invite failed|Falha no convite
+Steam is not signed in.|Steam não está conectado.
+You are not in a room.|Você não está em uma sala.
+Refresh|Atualizar
+In Rain World|Jogando Rain World
+Not in game|Não está jogando
+Invited|Convidado
+Swipe the list to scroll|Deslize a lista para rolar
+Invite refresh timeout (seconds)|Tempo de atualização (segundos)
+How long to wait for friend presence when refreshing the invite list (2-30 seconds, default 5).|Quantos segundos esperar o status dos amigos ao atualizar (2-30, padrão 5).
+Steam login via WebSocket (443)|Login da Steam via WebSocket (443)
+Off uses the original Steam protocol (TCP 27017). On uses WebSocket over port 443; try this if Steam cannot connect on your network.|Desligado: protocolo original da Steam (TCP 27017). Ligado: WebSocket 443. Ative se a Steam não conectar na sua rede.
+Play silent background audio (keep-alive)|Reproduzir áudio silencioso em segundo plano (manter ativo)
+Keeps the app considered as playing audio so Android is less likely to freeze or kill it in the background. Does not take audio focus.|Faz o sistema considerar o app como reproduzindo áudio, reduzindo a chance de congelar ou encerrar em segundo plano. Não toma o foco de áudio.
+Retry|Tentar novamente
+Try both Steam login protocols|Tentar ambos os protocolos de login da Steam
+When the preferred protocol fails, automatically try the other one (WebSocket 443 <-> original TCP 27017). The checkbox above decides which is tried first.|Se o protocolo preferido falhar, tenta automaticamente o outro (WebSocket 443 <-> TCP 27017 original). A caixa acima decide qual vem primeiro.
+Login protocol|Protocolo de login
+PE Name|Nome
+PE Spectate|Espectador
+Button Settings|Configurações de botões
+Chat Button|Botão de chat
+Name Button|Botão de nome
+Spectate Button|Botão de espectador
+Keys|Teclas
+Position X|Posição X
+Position Y|Posição Y
+Size|Tamanho
+Opacity|Opacidade
+Toggle Key|Atalho mostrar/ocultar
+Reset|Redefinir
+Invites this session|Nesta sessão
+Invite Friend|Amigo
+Invite Time|Hora
+Invite Room|Sala
+Invite Action|Ação
+Friend messages|Mensagens de amigos
+Steam friend messages|Chat com amigos da Steam
+Message notification|Notificação de mensagem
+sent you a message|enviou uma mensagem
+Reply|Responder
+Ignore|Ignorar
+Don't show again|Não mostrar novamente
+Chat with|Chat com
+FriendChatSelf|Eu
+Type reply…|Digite uma resposta…
+Send|Enviar
+Message is empty|Mensagem vazia
+Send failed|Falha ao enviar
+(No messages)|(Sem mensagens)
+No friends|Sem amigos
+Friends|Amigos
+Unread|Não lido
+Offline|Offline
+Refreshing...|Atualizando…
+Loading...|Carregando…
+Back|Voltar
+FriendChatInvitedGame|convidou você para jogar!
+FriendChatPreviewHint|Prévia: digite e pressione OK/Enter; Enviar para enviar
+Messages|Mensagens
+InviteGameNotifyLabel|Avisar convites no jogo
+InvitePopupLabel|Mostrar janela de convite
+Chat with {0}|Chat com {0}
+Showing latest 10|Mostrando as últimas 10
+FriendChatEnabledLabel|Receber mensagens de amigos globalmente
+FriendChatPopupLabel|Popup na tela principal
+FriendChatGameNotifyLabel|Avisar mensagens no jogo
+FriendChatHistoryLabel|Salvar histórico de chat
+FriendChatKeyLabel|Tecla para abrir mensagens no jogo
+FriendChatCacheLabel|Armazenar mensagens em cache
+Friend Button|Botão de amigos
+Enable virtual button|Ativar botão virtual
+Pass through to game|Passar para o jogo
+Flicker buttons on press|Ocultar botões ao pressionar (geral)
+Friend|Amigos
+Status|Status
+Level|Nível
+Region|Região
+Member since|Membro desde
+Real name|Nome real
+Bio|Biografia
+SteamID64|SteamID64
+Open profile|Abrir perfil
+Add friend|Adicionar amigo
+Add failed|Falha ao adicionar
+Already friends|Já são amigos
+Request sent|Pedido enviado
+Cannot add self|Não é possível adicionar a si mesmo
+Friend requests|Pedidos de amizade
+No pending friend requests|Nenhum pedido pendente
+Accept|Aceitar
+Decline|Recusar
+Fetching profile...|Carregando perfil…
+Profile is private or unavailable|Perfil privado ou indisponível
+Accepted, confirm in Steam if needed|Aceito; confirme no Steam se necessário
+Declined (ignored on Steam)|Recusado (ignorado no Steam)
+Decline failed|Falha ao recusar
+Met count|Encontros
+Open friends|Abrir amigos
+Avatar download is disabled in settings|O download de avatares está desativado nas configurações
+RecordMetPlayersLabel|Registrar jogadores encontrados
+DownloadPlayerAvatarsLabel|Baixar avatares de jogadores
+Refresh sign-in|Atualizar login
+Downloading avatar...|Baixando avatar…
+Avatar download failed|Falha ao baixar o avatar
+Show fun tips|Mostrar dicas divertidas
+Translation|Tradução
+Enable automatic translation|Ativar tradução automática
+Receive translation target language|Idioma de destino das mensagens recebidas
+Translate my outgoing messages|Traduzir minhas mensagens enviadas
+Outgoing translation target language|Idioma de destino das mensagens enviadas
+Translation display style|Estilo de exibição da tradução
+Translation API URL|URL da API de tradução
+Translation API key|Chave da API de tradução
+Translation model|Modelo de tradução
+Follow game language|Seguir idioma do jogo
+Chinese|Chinês
+English|Inglês
+Japanese|Japonês
+Korean|Coreano
+Russian|Russo
+Spanish|Espanhol
+French|Francês
+Portuguese|Português
+Brackets|Colchetes
+Separator|Separador
+Double send|Envio duplo
+Strong replace|Substituição total
+OpenAI-compatible API URL (base URL or full endpoint)|URL da API compatível com OpenAI (URL base ou endpoint /chat/completions completo)
+API key for translation service|Chave da API do serviço de tradução
+Model name used for translation (e.g. deepseek-chat, gpt-4o-mini)|Nome do modelo usado para tradução (ex.: deepseek-chat, gpt-4o-mini)
+Failed to join lobby:|Falha ao entrar no lobby:
+Something went wrong...|Algo deu errado…
+Steam join timed out or was cancelled.|A entrada no Steam expirou ou foi cancelada.
+Steam lobby creation timed out or was cancelled.|A criação do lobby Steam expirou ou foi cancelada.
+Steam session closed. Sign in again.|A sessão Steam foi encerrada. Faça login novamente.
+Sign in to Steam before joining.|Faça login no Steam antes de entrar.
+Sign in to Steam before creating a lobby.|Faça login no Steam antes de criar um lobby.
+Steam join is unavailable.|Não é possível entrar (Steam indisponível).
+Steam lobby has no remote host.|O lobby não tem anfitrião remoto.
+Cancelled|Cancelado
+Lobby is full|O lobby está cheio
+Test translation|Testar tradução
+Test result: |Resultado: 
+The Steam connection closed.|A conexão Steam foi fechada.
+Steam P2P connection to the host closed.|A conexão P2P Steam com o anfitrião foi fechada.
+Steam P2P could not establish a connection to the host.|O Steam P2P não conseguiu conectar ao anfitrião.
+Steam P2P could not reach the host directly. This build cannot use Steam relay.|O Steam P2P não conseguiu conectar diretamente ao anfitrião. Esta versão não pode usar retransmissão Steam.
+LAN host did not answer.|O anfitrião da LAN não respondeu.
+Failed to join local game...|Falha ao entrar no jogo local…
+Steam did not return your profile name. Please try again.|O Steam não retornou seu nome de perfil. Tente novamente.
+Steam did not return the new lobby ID.|O Steam não retornou o ID do novo lobby.
+Steam did not confirm this account as the new lobby owner.|O Steam não confirmou esta conta como dona do novo lobby.
+Show or hide random fun tips in waiting and profile windows.|Mostrar ou ocultar dicas aleatórias nas janelas de espera e perfis.
+Record players you meet in rooms; shows encounter count on their profile.|Registrar jogadores encontrados em salas e mostrar a contagem de encontros no perfil.
+Download a player's Steam avatar and keep it locally (only when you open their profile).|Baixar e salvar o avatar Steam de um jogador (apenas ao abrir o perfil).
+Enable automatic translation for in-game chat.|Ativar tradução automática do chat do jogo.
+Language for translating received chat messages. Follow game language uses the game's language.|Idioma para traduzir mensagens recebidas. Seguir idioma do jogo usa o idioma atual do jogo.
+Also translate the messages you send (using the outgoing target language below).|Traduzir também suas mensagens enviadas (usando o idioma de destino abaixo).
+Language that your outgoing chat messages are translated into.|Idioma para o qual suas mensagens enviadas são traduzidas.
+How translated messages are displayed or sent.|Como as mensagens traduzidas são exibidas ou enviadas.
+Send a test message to the translation API and show the result.|Enviar uma mensagem de teste à API de tradução e mostrar o resultado.
+Reset this virtual button's position, size, opacity and hotkey to defaults.|Redefinir posição, tamanho, opacidade e tecla deste botão virtual.
+Flicker (hide) the virtual button while it is pressed (applies to all buttons).|Ocultar o botão virtual enquanto pressionado (vale para todos).
+Open meadow-highimpactmods.txt for editing.|Abrir meadow-highimpactmods.txt para edição.
+Open meadow-bannedmods.txt for editing.|Abrir meadow-bannedmods.txt para edição.
+Open meadow-whitelistmods.txt for editing.|Abrir meadow-whitelistmods.txt para edição.
+Could not open the file automatically. Copied to:|Não foi possível abrir o arquivo automaticamente. Copiado para:
+Splice|Colar
+Show translation latency|Mostrar latência da tradução
+Show translation marker|Mostrar marcador de tradução
+Aggressive mode|Modo agressivo
+Translation marker text|Texto do marcador de tradução
+Custom format (%a = original, %b = translation)|Formato personalizado (%a = original, %b = tradução)
+Translation timeout (seconds)|Tempo limite da tradução (segundos)
+Just refreshed. Please wait a moment.|Acabou de atualizar. Aguarde um momento.
+Append the translation latency like (516ms) after translated text.|Adicionar a latência da tradução como (516ms) ao final do texto traduzido.
+Put a marker before translated text.|Colocar um marcador antes do texto traduzido.
+Translate short slang and abbreviations by meaning (e.g. afk).|Traduzir gírias e abreviações curtas pelo significado (ex.: afk).
+Text used as the translation marker (default [翻译]).|Texto usado como marcador de tradução (padrão [翻译]).
+Used when style is Custom. %a = original, %b = translated text (with marker/delay).|Usado no estilo Personalizado: %a = original, %b = tradução (com marcador/latência).
+Discard a translation if it takes longer than this many seconds.|Descartar a tradução se levar mais do que estes segundos.
+Custom format|Formato personalizado
+Persist lobby filters|Salvar filtros de lobby
+Save lobby filter settings (public lobbies only, lobby gamemode, lobby mods) across restarts. Turning this off resets them to defaults and stops saving changes.|Salvar os filtros do lobby (apenas públicos, modo de jogo, mods do lobby) entre reinícios. Ao desativar, eles voltam ao padrão e param de ser salvos.
+Enable startup silent login|Ativar login silencioso na inicialização
+Try silent Steam sign-in when the game menu appears. Failure is silent; the lobby will show the normal sign-in dialog if needed.|Tenta login silencioso no Steam ao aparecer o menu. Se falhar, nada é exibido; o lobby mostrará o diálogo normal se necessário.
+Startup silent login delay (seconds)|Atraso do login silencioso (segundos)
+Delay in seconds after the menu appears before trying silent login (default 1.5).|Atraso em segundos após o menu aparecer antes de tentar o login silencioso (padrão 1,5).
+Edit|Editar
+Chat prefix|Prefixo de mensagem
+Prefix every chat message you send with the text below (default [PE]).|Adicionar o texto abaixo ao início de cada mensagem enviada (padrão [PE]).
+Chat prefix text|Texto do prefixo de mensagem
+Sorry, Steam direct invites are not available on mobile.|Desculpe, os convites diretos do Steam não estão disponíveis no celular.
+ - New Game| - Novo jogo
+(Attempt <NUM>)|(Tentativa <NUM>)
+<NAME> network interface is |<NAME> interface de rede é 
+<TEAMNAME> WINS!|<TEAMNAME> GANHA!
+<USERNAME> WINS!|<USERNAME> GANHA!
+[MSC]: Points required to buy an electric spear|[MSC]: Pontos necessários para comprar uma lança elétrica
+[Watcher]: Points required to buy a boomerang|[Observador]: Pontos necessários para comprar um bumerangue
+Aggressive AI:|IA agressiva:
+Android keyboard unavailable.|Teclado Android indisponível.
+April Fool's!|Primeiro de Abril!
+asphyxiated.|asfixiado.
+BACK|VOLTAR
+bee hives and scavenger bombs are disabled|colmeias de abelhas e bombas necrófagas estão desativadas
+Bee hives and scavenger bombs follow vanilla spawn behavior|Colmeias de abelhas e bombas necrófagas seguem o comportamento de desova de baunilha
+CANCEL|CANCELAR
+Cannot join a lobby from this screen. Return to the main menu and try again.|Não é possível entrar em um lobby nesta tela. Volte ao menu principal e tente novamente.
+Cheats are disabled in this lobby.|Cheats estão desativados neste lobby.
+Clear playlist|Limpar lista de reprodução
+Coins remaining:|Moedas restantes:
+COINS:|MOEDAS:
+Could not send chat message.|Não foi possível enviar mensagem de bate-papo.
+Creature limit before waves pause|Limite de criaturas antes da pausa das ondas
+Creatures are vicious and aggressive|As criaturas são cruéis e agressivas
+CREDITS|CRÉDITOS
+Current Campaign: |Campanha atual: 
+Custom colors|Cores personalizadas
+Days remaining|Dias restantes
+Directly connect to a local IP|Conecte-se diretamente a um IP local
+Disabled Error Logging in chat.|Log de erros desativado no bate-papo.
+Drown Settings|Configurações de afogamento
+Eating contest|Concurso de comida
+Enabled Error Logging in chat.|Registro de erros ativado no bate-papo.
+Event days remaining:|Dias restantes do evento:
+Event Gags:|Gags do evento:
+EVERYONE DROWNED!|TODOS SE AFOGAM!
+EVERYONE ESCAPED!|TODOS ESCAPARAM!
+Failed|Falha
+Failed import|Falha na importação
+Failed to restart the game automatically.|Falha ao reiniciar o jogo automaticamente.
+For Steam: Restart your game. If Rain Meadow doesn't update automatically, resubscribe to force an update.<LINE><LINE>For Other Platforms: Visit our GitHub releases page to download the latest release.<LINE><LINE>Updating won't affect your save data.|Para Steam: reinicie o jogo. Se Rain Meadow não atualizar automaticamente, inscreva-se novamente para forçar uma atualização.<LINE><LINE>Para outras plataformas: visite nossa página de lançamentos do GitHub para baixar a versão mais recente.<LINE><LINE>A atualização não afetará seus dados salvos.
+GAME OVER|FIM DO JOGO
+hit the ground too hard thanks to|bateu no chão com muita força graças a
+How many waves before creature cleanup|Quantas ondas antes da limpeza da criatura
+HOW TO UPDATE|COMO ATUALIZAR
+HUE|MATIZ
+IT'S A DRAW!|É UM SORTEIO!
+Kick player from lobby|Expulsar jogador do lobby
+Kill & survive to buy your escape<LINE><LINE>Turn off Spear Hits for Co-Op|Mate e sobreviva para comprar sua fuga<LINE><LINE>Desative Spear Hits para Co-Op
+LIT|ACESO
+LOADING|CARREGANDO
+LOADING...|CARREGANDO...
+Missing DLC Mods that have to be enabled: |Mods DLC ausentes que precisam ser ativados: 
+Mods that have to be disabled: |Mods que devem ser desativados: 
+Mods that have to be enabled: |Mods que devem ser habilitados: 
+Mods that have to be installed: |Mods que precisam ser instalados: 
+MSC|MSC
+MSC + Watcher|MSC + Observador
+Mute player|Silenciar jogador
+NEVER MIND|NUNCA IMPORTA
+No matching Steam rooms|Nenhuma sala Steam correspondente
+No rain|Sem chuva
+Normal den behavior|Comportamento normal da toca
+Normal Rain World AI|IA do mundo da chuva normal
+number|número
+OK|OK
+ok|ok
+Pinned:|Fixado:
+PLAYER|JOGADOR
+Player vs player deathmatch|Deathmatch jogador contra jogador
+Players will rotate through all slugcats|Os jogadores irão rodar por todos os slugcats
+Players: <num_p>|Jogadores: <num_p>
+Please restart it manually to finish applying the mod changes.|Reinicie-o manualmente para terminar de aplicar as alterações do mod.
+Points required to buy a ... rock?|Pontos necessários para comprar uma... pedra?
+Points required to buy a respawn|Pontos necessários para comprar um respawn
+Points required to buy a scav bomb|Pontos necessários para comprar uma bomba scav
+Points required to buy a spear|Pontos necessários para comprar uma lança
+Points required to buy an explosive spear|Pontos necessários para comprar uma lança explosiva
+Points required to open dens|Pontos necessários para abrir tocas
+Press any button to continue|Pressione qualquer botão para continuar
+Rain Meadow Anniversary|Aniversário de Rain Meadow
+Rain Meadow version <NEW_VERSION> is now available.<LINE><LINE>Update to join the newest lobbies and get the latest features & fixes.|A versão Rain Meadow <NEW_VERSION> já está disponível.<LINE><LINE>Atualize para ingressar nos lobbies mais recentes e obter os recursos e correções mais recentes.
+Rain Timer:|Temporizador de chuva:
+Remove level from playlist|Remover nível da playlist
+Requesting Steam lobbies...|Solicitando lobbies do Steam...
+RESTART|REINICIAR
+Restore Default|Restaurar padrão
+ROUND|REDONDA
+SAT|SÁBADO
+SCORE|PONTUAÇÃO
+SESSION ENDED!|SESSÃO TERMINADA!
+Show each player's team total instead of their own score in the results|Mostrar o total da equipe de cada jogador em vez de sua própria pontuação nos resultados
+SOME PLAYERS ESCAPED!|ALGUNS JOGADORES ESCAPARAM!
+Sort by fullest lobby|Classificar por lobby mais completo
+Special event|Evento especial
+Special event:|Evento especial:
+Starting match in|Começando a partida em
+STORE|LOJA
+Store keybind|Armazenar atalho de teclado
+Survive,|Sobreviver,
+Team Totals:|Totais da equipe:
+This address is possibly not local to your current network.<LINE>If so, This is very unstable and will most likely NOT work<LINE>Are you SURE you know what you're doing?|Este endereço possivelmente não é local para sua rede atual.<LINE>Se sim, isso é muito instável e provavelmente NÃO funcionará<LINE>Tem CERTEZA de que sabe o que está fazendo?
+tried to swim in burning liquid to escape|tentei nadar em líquido ardente para escapar
+Unmute player|Ativar som do jogador
+View Rain Meadow credits|Ver créditos de Rain Meadow
+Wait for others to shelter or rescue you or press |Espere que outros o abriguem ou resgatem ou pressione 
+was drowned by a|foi afogado por um
+was swallowed by the walls thanks to|foi engolido pelas paredes graças a
+Wildlife:|Vida Selvagem:
+YES|SIM
+YOU ARE POOR|VOCÊ É POBRE
+You aren't allowed to play as this slugcat|Você não tem permissão para jogar como este slugcat
+You could have saved them.|Você poderia tê-los salvado.
+You just won 1,000 Meadow coins!!|Você acabou de ganhar 1.000 moedas Meadow!!
+Vanilla Settings|Configurações de baunilha
+Scoring|Pontuação
+Dens|Tocas
+Empty Death Score|Pontuação de Morte Vazia
+Import & Export|Importar e Exportar
+Settings:|Configurações:
+Copy|Copiar
+Import|Importar
+Export|Exportar
+Monk Spawns With Fruit|Monge surge com frutas
+Artificer Stun Range Multiplier|Multiplicador de Alcance de Atordoamento do Artífice
+Artificer Parry Range Multiplier|Multiplicador de Alcance de Aparo do Artífice
+Artificer Parry Leniency|Artífice Parry Leniência
+Sort by emptiest lobby|Classificar por lobby mais vazio
+Change Team|Mudar equipe
+The Steam invite feature is currently unstable, and may not work properly. Consider using a public lobby with a password instead.|O recurso de convite do Steam está instável no momento e pode não funcionar corretamente. Considere usar um lobby público com uma senha.
+Gorbo Spawns Egg When Unable to Spear|Gorbo gera ovo quando não consegue lançar
+Drown|Afogar
+Multiplier on how far Artificer can stun other players compared to vanilla range , Default: 0,5|Multiplicador de quão longe o Artífice pode atordoar outros jogadores em comparação com o alcance padrão, Padrão: 0,5
+Load match settings from your clipboard|Carregue as configurações de correspondência da sua área de transferência
+Copy match settings to your clipboard|Copie as configurações de correspondência para sua área de transferência
+PE settings|Configurações de EP
+Info|Informações
+Refresh the lobby list|Atualizar a lista de lobby
+Chinese-style titles|Títulos de estilo chinês
+When enabled, the top titles of Rain Meadow UI screens are drawn in Chinese style.|Quando ativado, os principais títulos das telas da UI do Rain Meadow são desenhados em estilo chinês.
+Artificer Explosion Capacity:|Capacidade de Explosão do Artífice:
+Artificer Parry Leniency:|Leniência do Artífice Parry:
+Artificer Parry Range Multiplier:|Multiplicador de alcance de desvio do artífice:
+Artificer Stun Range Multiplier:|Multiplicador de alcance de atordoamento do artífice:
+Copy the level playlist to your clipboard|Copie a lista de reprodução de níveis para sua área de transferência
+Copy the match settings to your clipboard|Copie as configurações de correspondência para sua área de transferência
+Empty Death Score:|Pontuação de Morte Vazia:
+Gives Artificer more leniency frames in the concussive blast's parry|Dá ao Artífice mais molduras de clemência na defesa da explosão concussiva
+How far Artificer can parry from compared to vanilla range. Default: 0.3|A que distância o Artificer pode aparar em comparação com o alcance vanilla. Padrão: 0,3
+Load a level playlist from your clipboard|Carregue uma lista de reprodução de nível da sua área de transferência
+Monk Spawns With Fruit:|Monge surge com frutas:
+Monk starts each arena round holding a dangle fruit|Monk começa cada rodada na arena segurando uma fruta pendurada
+Multiplier on how far Artificer can stun other players compared to vanilla range. Default: 0.5|Multiplicador de até que ponto o Artífice pode atordoar outros jogadores em comparação com o alcance padrão. Padrão: 0,5
+Points lost from self-inflicted death|Pontos perdidos por morte autoinfligida
+How far Artificer can parry from compared to vanilla range , Default: 0,3|A que distância o Artificer pode aparar em comparação com o alcance vanilla, Padrão: 0,3
+Death|Morte
+System|Sistema
+Warn|Avisar
+Error|Erro
+Debug|Depurar
+Playtime:|Hora de brincar:
+You received an invite from a friend!|Você recebeu um convite de um amigo!
+From friend |De amigo 
+invites you to join |convida você para participar 
+'s |de 
+ room | quarto 
+If declining, reply:|Se recusar, responda:
+Confirm|Confirmar
+From mobile: |Do celular: 
+View received invites|Ver convites recebidos
+Show all Steam invites received this session|Mostrar todos os convites do Steam recebidos nesta sessão
+Received invites|Convites recebidos
+No invites received yet.|Nenhum convite recebido ainda.
+Go|Vá
+just now|agora mesmo
+{0} minutes ago|{0} minutos atrás
+{0} hours ago|{0} horas atrás
+{0} days ago|{0} dias atrás
+That room no longer exists.|Essa sala não existe mais.
+Room info unavailable|Informações do quarto indisponíveis
+Failed to join lobby.<LINE>Lobby is full|Falha ao entrar no lobby.<LINE>O lobby está cheio
+Failed to join lobby:<LINE>Steam network configuration could not be downloaded.|Falha ao entrar no lobby:<LINE>Não foi possível baixar a configuração da rede Steam.
+Failed to join lobby:<LINE>Steam lobby join returned DoesntExist.|Falha ao entrar no lobby:<LINE>A entrada no lobby do Steam retornou NãoExiste.
+Steam network configuration could not be downloaded.|Não foi possível baixar a configuração da rede Steam.
+Steam lobby join returned DoesntExist.|A entrada no lobby do Steam retornou DoesntExist.
+Failed to join lobby|Falha ao entrar no lobby
+Test result:|Resultado: 
+Update files|Atualizar arquivos
+Local files match the update files!|Os arquivos locais correspondem aos arquivos de atualização!
+Update anyway?|Atualizar mesmo assim?
+Estimated total size: {0}|Tamanho total estimado: {0}
+Overwrite all|Substituir tudo
+Files in this update: {0}, total size {1}|Arquivos nesta atualização: {0}, tamanho total {1}
+Files different from local: {0}, estimated download {1}|Arquivos diferentes do local: {0}, download estimado {1}
+Update all|Atualizar tudo
+Update changed files only|Atualizar apenas arquivos alterados
+Update|Atualizar
+Total download: {0}|Download total: {0}
+Total size: {0}|Tamanho total: {0}
+Files different from local: {0}|Arquivos diferentes do local: {0}
+Estimated download: {0}|Download estimado: {0}
+{0} files|{0} arquivos
+{0} items|{0} itens
+Update ready|Atualização pronta
+Install and quit|Instalar e sair
+Install the verified update, then reopen the game.|Instale a atualização verificada e reabra o jogo.
+Update failed|Falha na atualização
+Full download|Download completo

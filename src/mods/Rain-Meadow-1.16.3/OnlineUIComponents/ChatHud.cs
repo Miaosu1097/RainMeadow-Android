@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using HUD;
 using UnityEngine;
 
@@ -12,6 +12,9 @@ namespace RainMeadow
         private ChatLogOverlay? chatLogOverlay;
         private ChatInputOverlay? chatInputOverlay;
         private readonly AndroidChatButton? androidChatButton;
+        private readonly AndroidNameButton? androidNameButton;
+        private readonly AndroidSpectateButton? androidSpectateButton;
+        private readonly AndroidFriendButton? androidFriendButton;
         public bool chatInputActive => chatInputOverlay is not null;
         public bool showChatLog = false;
 
@@ -34,6 +37,15 @@ namespace RainMeadow
             {
                 androidChatButton = Futile.instance.gameObject.AddComponent<AndroidChatButton>();
                 androidChatButton.Initialize(this, hud.rainWorld.inGameTranslator.Translate("Chat"));
+                androidNameButton = Futile.instance.gameObject.AddComponent<AndroidNameButton>();
+                androidNameButton.Initialize(game, hud.rainWorld.inGameTranslator.Translate("PE Name"));
+                androidNameButton.Bind(() => CanOpenAndroidChat);
+                androidSpectateButton = Futile.instance.gameObject.AddComponent<AndroidSpectateButton>();
+                androidSpectateButton.Initialize(game, hud.rainWorld.inGameTranslator.Translate("PE Spectate"));
+                androidSpectateButton.Bind(() => CanOpenAndroidChat);
+                androidFriendButton = Futile.instance.gameObject.AddComponent<AndroidFriendButton>();
+                androidFriendButton.Initialize(game, hud.rainWorld.inGameTranslator.Translate("Friend"));
+                androidFriendButton.Bind(() => CanOpenAndroidChat);
             }
             if (!ChatLogManager.shownChatTutorial)
             {
@@ -222,6 +234,21 @@ namespace RainMeadow
             {
                 androidChatButton.enabled = false;
                 UnityEngine.Object.Destroy(androidChatButton);
+            }
+            if (androidNameButton != null)
+            {
+                androidNameButton.enabled = false;
+                UnityEngine.Object.Destroy(androidNameButton);
+            }
+            if (androidSpectateButton != null)
+            {
+                androidSpectateButton.enabled = false;
+                UnityEngine.Object.Destroy(androidSpectateButton);
+            }
+            if (androidFriendButton != null)
+            {
+                androidFriendButton.enabled = false;
+                UnityEngine.Object.Destroy(androidFriendButton);
             }
             if (chatInputOverlay != null) ShutDownChatInput();
             if (chatLogOverlay != null) ShutDownChatLog();

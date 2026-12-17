@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -26,6 +26,16 @@ namespace RainMeadow
             "https://api.github.com/repos/Miaosu1097/RainMeadow-Android/contents/version.json";
         private const string VersionRawUrl =
             "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/version.json";
+
+        private static string VersionRequestUrl(string url)
+        {
+            try
+            {
+                return url + (url.Contains("?") ? "&" : "?") + "nocache="
+                    + DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            }
+            catch { return url; }
+        }
 
         private static readonly string[] VersionUrls =
         {
@@ -59,6 +69,7 @@ namespace RainMeadow
         private static float noticeFps = 8f;
 
         private static bool hasNotice;
+        private static float noticeDialogShownAt = -1f;
         // 玩家主动点"公告"按钮时为 true：忽略"已读/不再显示"，强制弹一次
         private static bool forceShow;
         private static Menu.Dialog forceDialog;
@@ -126,6 +137,7 @@ namespace RainMeadow
             internal string path;
             internal string url;
             internal string sha256;
+            internal long size;
         }
         private static readonly List<ManifestTarget> noticeTargets = new();
         private static string noticeDownloadUrl;
@@ -421,7 +433,7 @@ namespace RainMeadow
             for (int i = 0; i < VersionUrls.Length; i++)
             {
                 if (!forceShow || suppressShow) yield break;   // 玩家已取消
-                string url = VersionUrls[i];
+                string url = VersionRequestUrl(VersionUrls[i]);
                 forceSourceIndex = i + 1;
                 forceSourceHost = HostOf(url);
                 forceSourceDeadline = Time.realtimeSinceStartup + ForceSourceTimeoutSeconds;
@@ -491,6 +503,9 @@ namespace RainMeadow
             orig(self);
             try
             {
+#if MEADOW_STEAM_PROBE
+                try { StartupSilentLogin.Tick(self); } catch { }
+#endif
                 if (!IsMenuReady(self)) return;
                 // ── 主动"公告"：等待窗一直保持到公告真正弹出（含图片下载阶段）──
                 if (forceShow)
@@ -578,7 +593,12 @@ namespace RainMeadow
             if (string.IsNullOrWhiteSpace(url)) return url;
             const string raw = "https://raw.githubusercontent.com/";
             if (url.StartsWith(raw, StringComparison.OrdinalIgnoreCase))
+            {
+                if (!url.Contains("nocache="))
+                    url += (url.Contains("?") ? "&" : "?") + "nocache="
+                        + DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
                 return "https://gh-proxy.com/" + url;
+            }
             // Release 资产（releases/download/<tag>/<file>）同样走代理，国内才拉得到。
             // 这样公告的 targets 可以直接指向"某个 tag 的 release 资产"，产物不可变、可寻址。
             const string gh = "https://github.com/";
@@ -608,7 +628,7 @@ namespace RainMeadow
         {
             for (int i = 0; i < VersionUrls.Length; i++)
             {
-                string url = VersionUrls[i];
+                string url = VersionRequestUrl(VersionUrls[i]);
                 string body;
                 float t0 = Time.realtimeSinceStartup;
                 using (var req = UnityWebRequest.Get(url))
@@ -785,6 +805,7 @@ namespace RainMeadow
                         path = path.Trim(),
                         url = entry.Value<string>("url"),
                         sha256 = entry.Value<string>("sha256"),
+                        size = entry.Value<long?>("size") ?? 0,
                     });
                 }
             }
@@ -916,6 +937,7 @@ namespace RainMeadow
                     noticeForced);
                 if (!dialog.Build()) return;
                 pm.ShowDialog(dialog);
+                noticeDialogShownAt = Time.realtimeSinceStartup;
                 shown = true;
                 // 公告真正弹出了，这时才收尾
                 contentDialogShown = true;

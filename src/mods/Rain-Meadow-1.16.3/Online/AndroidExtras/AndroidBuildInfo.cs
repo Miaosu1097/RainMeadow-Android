@@ -1,4 +1,4 @@
-namespace RainMeadow
+﻿namespace RainMeadow
 {
     /// <summary>
     /// 安卓移植版（PE）自身的构建版本号。
@@ -10,7 +10,7 @@ namespace RainMeadow
     internal static class AndroidBuildInfo
     {
         /// <summary>当前手机雨甸版本号（源码常量，随 DLL 一起变）。</summary>
-        internal const string PeVersion = "2.0.31";
+        internal const string PeVersion = "2.2.9";
 
         /// <summary>把 "2.0.10" 这类版本号解析成可比较的整数序列；失败返回 null。</summary>
         internal static int[] Parse(string version)

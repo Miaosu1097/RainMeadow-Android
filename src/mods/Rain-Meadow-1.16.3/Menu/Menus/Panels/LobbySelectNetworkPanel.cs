@@ -1,8 +1,9 @@
-using System;
+﻿using System;
 using System.Linq;
 using Menu;
 using Menu.Remix;
 using Menu.Remix.MixedUI;
+using Menu.Remix.MixedUI.ValueTypes;
 using RainMeadow.UI.Components.Patched;
 using RainMeadow.UI.Dialogs;
 using UnityEngine;
@@ -25,7 +26,22 @@ class LobbySelectNetworkPanel : PositionedMenuObject
     private SimplerButton? steamIdentityButton;
 #endif
     private SimplerButton? steamSignInButton;
+    private MenuTabWrapper tabWrapper;
     private bool managedSteamAvailable;
+
+    private static void BindConfigCheckBox(OpCheckBox box, Configurable<bool> config)
+    {
+        try { box.ShowConfig(); } catch { }
+        box.OnValueChanged += (cfg, value, oldValue) =>
+        {
+            try
+            {
+                config.Value = box.GetValueBool();
+                RainMeadow.rainMeadowOptions._SaveConfigFile();
+            }
+            catch { }
+        };
+    }
     internal bool IsManagedSteamSelected => managedSteamAvailable
         && domainComboBox.value == MatchmakingManager.MatchMakingDomain.Steam.value;
 #endif
@@ -33,7 +49,7 @@ class LobbySelectNetworkPanel : PositionedMenuObject
     public LobbySelectNetworkPanel(Menu.Menu menu, MenuObject owner, Vector2 pos)
         : base(menu, owner, pos)
     {
-        MenuTabWrapper tabWrapper = new(menu, this);
+        tabWrapper = new MenuTabWrapper(menu, this);
 
         directConnectButton = new SimplerButton(
             menu,
@@ -99,15 +115,15 @@ class LobbySelectNetworkPanel : PositionedMenuObject
     private void AddSteamButtons(Menu.Menu menu)
     {
         steamSignInButton = new SimplerButton(menu, this, menu.Translate("Sign in to Steam"), new Vector2(20, 335),
-            new Vector2(220f, 30f), "Sign in and confirm with Steam Guard on this phone");
+            new Vector2(220f, 30f), AndroidTranslations.T("Sign in and confirm with Steam Guard on this phone"));
         steamSignInButton.OnClick += _ => OpenSteamSignIn(SteamSavedLogin.Load());
 
         var qr = new SimplerButton(menu, this, menu.Translate("Sign in with Steam QR code"), new Vector2(20, 295),
-            new Vector2(220f, 30f), "Sign in with Steam Guard on another device");
+            new Vector2(220f, 30f), AndroidTranslations.T("Sign in with Steam Guard on another device"));
         qr.OnClick += _ => menu.manager.ShowDialog(new SteamProbeDialog(menu.manager, useCredentials: false, SignedIn));
 
         var signOut = new SimplerButton(menu, this, menu.Translate("Sign out of Steam"), new Vector2(20, 255),
-            new Vector2(220f, 30f), "Disconnect from Steam and remove the saved sign-in from this device");
+            new Vector2(220f, 30f), AndroidTranslations.T("Disconnect from Steam and remove the saved sign-in from this device"));
         signOut.OnClick += _ =>
         {
             bool cleared = SteamSavedLogin.Clear();
@@ -119,6 +135,32 @@ class LobbySelectNetworkPanel : PositionedMenuObject
             }
         };
         subObjects.AddRange([steamSignInButton, qr, signOut]);
+
+        OpCheckBox webSocketBox = new OpCheckBox(RainMeadow.rainMeadowOptions.PeSteamWebSocketLogin, new Vector2(16f, 200f))
+        {
+            description = menu.Translate("Off uses the original Steam protocol (TCP 27017). On uses WebSocket over port 443; try this if Steam cannot connect on your network.")
+        };
+        BindConfigCheckBox(webSocketBox, RainMeadow.rainMeadowOptions.PeSteamWebSocketLogin);
+        new PatchedUIelementWrapper(tabWrapper, webSocketBox);
+        ProperlyAlignedMenuLabel webSocketLabel = new(menu, this, menu.Translate("Steam login via WebSocket (443)"),
+            new Vector2(50f, 206f), new Vector2(250f, 20f), false);
+        OpCheckBox bothProtocolsBox = new OpCheckBox(RainMeadow.rainMeadowOptions.PeSteamTryBothProtocols, new Vector2(16f, 162f))
+        {
+            description = menu.Translate("When the preferred protocol fails, automatically try the other one (WebSocket 443 <-> original TCP 27017). The checkbox above decides which is tried first.")
+        };
+        BindConfigCheckBox(bothProtocolsBox, RainMeadow.rainMeadowOptions.PeSteamTryBothProtocols);
+        new PatchedUIelementWrapper(tabWrapper, bothProtocolsBox);
+        ProperlyAlignedMenuLabel bothProtocolsLabel = new(menu, this, menu.Translate("Try both Steam login protocols"),
+            new Vector2(50f, 168f), new Vector2(260f, 20f), false);
+        OpCheckBox translateBox = new OpCheckBox(RainMeadow.rainMeadowOptions.AutoTranslateEnabled, new Vector2(16f, 124f))
+        {
+            description = menu.Translate("Enable automatic translation for in-game chat.")
+        };
+        BindConfigCheckBox(translateBox, RainMeadow.rainMeadowOptions.AutoTranslateEnabled);
+        new PatchedUIelementWrapper(tabWrapper, translateBox);
+        ProperlyAlignedMenuLabel translateLabel = new(menu, this, menu.Translate("Enable automatic translation"),
+            new Vector2(50f, 130f), new Vector2(260f, 20f), false);
+        subObjects.AddRange([webSocketLabel, bothProtocolsLabel, translateLabel]);
 #if !MEADOW_STEAM_GAMEPLAY
         steamIdentityButton = new SimplerButton(menu, this, "Check Steam Network ID", new Vector2(20, 215),
             new Vector2(220f, 30f), "Request a Rain World networking certificate for this Steam account");
@@ -132,6 +174,12 @@ class LobbySelectNetworkPanel : PositionedMenuObject
     {
         if (steamSignInButton != null && !managedSteamAvailable && SteamSavedLogin.Load() is SteamLoginTicket saved)
             OpenSteamSignIn(saved);
+    }
+
+    /// <summary>联机大厅主界面「刷新登录状态」入口：与网络页「Sign in to Steam」完全同一个登录对话框/自动登录流程。</summary>
+    internal void OpenSteamSignInEntry()
+    {
+        OpenSteamSignIn(SteamSavedLogin.Load());
     }
 
     private void OpenSteamSignIn(SteamLoginTicket? saved)
