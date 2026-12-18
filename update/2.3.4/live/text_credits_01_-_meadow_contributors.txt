@@ -1,0 +1,107 @@
+﻿<T>RAIN MEADOW PE
+<T>PE description: ported from the PC Rain Meadow mod to Android. Steam sign-in is required for online play; everything else matches the PC version.
+<T>Feedback: mc109727981@163.com
+<T>Original port & production: mistake568
+<T>Later production, bug fixes, maintenance: Miaosu1097
+<T>Announcement art & illustrations: PP4wuzz, Miaosu1097
+<T>Brazilian Portuguese translation: huntersyrdem, PP4wuzz
+<T>Chinese translation: mistake568, Miaosu1097
+
+<T>Rain Meadow is a unique multiplayer engine for a unique game. Nothing else would fit. - Henpemaz
+<T>Meadow is a gamemode inspired by the game of same name from Might & Delight. It's a buggy, barely playable game, that one can fall in love with. Sounds familiar?
+<T>This mod and all its features were brought to you by really awesome people from the community.
+
+<T>RAIN MEADOW TEAM
+
+Henpemaz
+Project Lead, Concept, Engine Design, Network Design, Meadow Mode
+
+UO
+Story Lead, Arena Lead, Networking
+
+Wolfycatt (Ana)
+Lead Artist, Meadow Mode
+
+Intikus
+Lead Audio Designer, Rain Meadow Soundtrack
+
+InvalidUnits
+Programming, Gameplay, Networking Lead, UI, LAN Support
+
+Noircatto
+Programming, Engine, Networking
+
+A1iex
+Programming, UI Design
+
+notchoc
+Programming, Gameplay, Engine, Story
+
+DustyLemny
+Programming, Story, Arena, UI
+
+Timbits
+Programming, UI Design, Menus
+
+Zedreus
+Programming, UI, Story
+
+CaptainRedstone
+Programming, Meadow Mode, Story
+
+Elizabeth
+Programming, Story, UI
+
+EdEnStone
+Programming, Arena, Cosmetics, QOL
+
+niacdoial
+Programming, LAN Support
+
+r3nsen
+Programming, Expedition Lead, Story
+
+Saddest
+Programming, UI, Chat
+
+None
+Programming, Gameplay, Chat, Media
+
+OneLetterShor
+Programming, Gameplay, Arena, QOL, Water for the Hunter
+
+FranklyGD
+Programming, Engine
+
+phanie_
+Illustration
+
+MC41Games
+Programming, Menus
+
+Pudgy Turtle
+Programming, Gameplay, Networking
+
+BitiLope
+Programming, Story
+
+Silvyger
+Programming, Arena
+
+HelloThere
+Programming, Sound
+
+Vigaro
+Programming, Menus
+
+WillowWisp
+Programming, Story
+
+ForthFora
+Programming, Mod Sync
+
+ddemile
+Programming, Mod Sync
+
+Persondotexe
+Programming, Mod Sync
