@@ -1,0 +1,23 @@
+ManifestFileVersion: 0
+CRC: 700632630
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 34a7c2126f7385c5bf3848c1ea29aae4
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 68c985bf88fecc38b460cdb825182138
+HashAppended: 0
+ClassTypes:
+- Class: 48
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Shaders/RippleDeathNoDistort.shader
+- Assets/Shaders/RM_GoldenSkin.shader
+- Assets/Shaders/RM_SceneHidden.shader
+- Assets/Shaders/RippleSpawnBodyColored.shader
+- Assets/Shaders/RM_NightSkySkin.shader
+- Assets/Shaders/RM_LeveIltem.shader
+- Assets/Shaders/RippleGlowColored.shader
+Dependencies: []
