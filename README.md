@@ -5,8 +5,8 @@
 **把电脑端的「雨甸」联机模组搬到手机上 —— 和电脑玩家同房游戏。**
 
 <a href="../../releases/latest"><img src="https://img.shields.io/badge/下载-Download%20ZIP-58C2D2?style=for-the-badge&logo=android&logoColor=white&labelColor=2b2633" alt="Download"></a>
-<img src="https://img.shields.io/badge/雨甸版本-0.1.16.3-58C2D2?style=for-the-badge&labelColor=2b2633" alt="Rain Meadow 0.1.16.3">
-<img src="https://img.shields.io/badge/PE版本-2.0.30-58C2D2?style=for-the-badge&labelColor=2b2633" alt="PE build">
+<img src="https://img.shields.io/badge/雨甸版本-0.1.17.0-58C2D2?style=for-the-badge&labelColor=2b2633" alt="Rain Meadow 0.1.17.0">
+<img src="https://img.shields.io/badge/PE版本-2.3.4-58C2D2?style=for-the-badge&labelColor=2b2633" alt="PE build">
 <img src="https://img.shields.io/badge/需要-Steam%20账号-1b1722?style=for-the-badge&labelColor=2b2633" alt="Steam required">
 <img src="https://img.shields.io/badge/许可-MIT-1b1722?style=for-the-badge&labelColor=2b2633" alt="MIT">
 

@@ -1,0 +1,69 @@
+using System.IO;
+using System.Linq;
+using MonoMod.Utils;
+
+namespace RainMeadow
+{
+    public class RequestJoinPacket : Packet
+    {
+        public string LanUserName = "";
+        public override Type type => Type.RequestJoin;
+
+        public RequestJoinPacket() {}
+        public RequestJoinPacket(string name) {
+            LanUserName = name;
+        }
+
+        public override void Process()
+        {
+            RainMeadow.DebugMe();
+            if (OnlineManager.lobby != null && MatchmakingManager.currentDomain == MatchmakingManager.MatchMakingDomain.LAN)
+            {
+                var matchmaker = (LANMatchmakingManager)MatchmakingManager.instances[MatchmakingManager.MatchMakingDomain.LAN];
+
+                var guest = processingPlayer;
+                if (!OnlineManager.lobby.isOwner) return;
+                if (!OnlineManager.players.Contains(guest) && matchmaker.maxplayercount > 0
+                    && OnlineManager.players.Count(p => !p.hasLeft) >= matchmaker.maxplayercount)
+                {
+                    matchmaker.RejectFullLobby(guest);
+                    return;
+                }
+
+                if (LanUserName.Length > 0) {
+                    guest.id.name = LanUserName;
+                }
+
+                // Tell everyone else about them
+                RainMeadow.Debug("Telling client they got in.");
+                matchmaker.SendObservedEndpoint(guest);
+                matchmaker.AcknoledgeLANPlayer(guest);
+
+                // Tell them they are in
+                OnlineManager.netIO.SendP2P(guest, new JoinLobbyPacket(
+                    matchmaker.maxplayercount,
+                    "LAN Lobby",
+                    OnlineManager.lobby.hasPassword,
+                    OnlineManager.lobby.gameModeType.value,
+                    OnlineManager.players.Count,
+                    RainMeadowModManager.ModArrayToString(RainMeadowModManager.GetRequiredMods()),
+                    RainMeadowModManager.ModArrayToString(RainMeadowModManager.GetBannedMods()),
+                    RainMeadowModManager.ModArrayToString(RainMeadowModManager.GetWhitelistedMods().ToArray())
+                ),NetIO.SendType.Reliable);
+
+            }
+        }
+
+        public override void Serialize(BinaryWriter writer)
+        {
+            base.Serialize(writer);
+            writer.WriteNullTerminatedString(LanUserName);
+        }
+
+        public override void Deserialize(BinaryReader reader)
+        {
+            base.Deserialize(reader);
+            LanUserName = reader.ReadNullTerminatedString();
+        }
+    }
+}

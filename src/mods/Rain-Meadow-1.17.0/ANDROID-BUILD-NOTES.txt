@@ -1,0 +1,9 @@
+Rain Meadow 1.17.0 (Rain World Android) - source snapshot
+PE build: 2.3.4  (Ubuntu build env)
+DLL : Rain Meadow.dll  2,736,128 B  sha256 e9b34b31c33d89a8...
+Sync: upstream Rain Meadow 1.17.0 source merged, then Android/PE patch set applied.
+Changes in this snapshot (vs upstream 1.17.0):
+  - Online/AndroidExtras/: PE android extras (update checker/announcement dialog, auto translation,
+    cloud/Steam login, lobby music player, font fixes, broadcast, cancel dialog, etc.)
+  - Android / touch / layout adaptations for phone screens and 7 language strings
+  - Expedition mode fixes, auto-translation fixes, PE version number 2.3.4 (AndroidBuildInfo.PeVersion)

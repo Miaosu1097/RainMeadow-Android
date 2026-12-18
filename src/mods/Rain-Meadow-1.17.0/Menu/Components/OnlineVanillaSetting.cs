@@ -1,0 +1,57 @@
+using Menu;
+using RainMeadow.UI.Components.Configurables;
+
+namespace RainMeadow.UI.Components;
+
+public class VanillaSetting : OnlineSlugcatSettings<VanillaSetting>
+{
+    public const string MonkShieldDescription = "When activated, Monk will spawn with a dangle fruit,"
+        + OnlineSettingDescription.LINEBREAK + "which can blocks incoming spears."
+        + OnlineSettingDescription.LINEBREAK + "When throwing, Monk will prioritize throwing"
+        + OnlineSettingDescription.LINEBREAK + "weapons over the fruit."
+        + OnlineSettingDescription.LINEBREAK + "Monk will also make the dangle fruit automatically face"
+        + OnlineSettingDescription.LINEBREAK + "where you're heading.";
+    public override string Name => "Vanilla Settings";
+    static VanillaSetting()
+    {
+        AddSlugcatSettingsConfigurable(new(
+            "Monk Spawns With Fruit",
+            SlugcatStats.Name.Yellow,
+            RainMeadow.rainMeadowOptions.ArenaMonkShield,
+            nameof(ArenaOnlineGameMode.arenaMonkShield),
+            "Monk starts each arena round holding a dangle fruit")
+        );
+        AddSlugcatSettingsConfigurable(new(
+            "Nightcat Abilities",
+            SlugcatStats.Name.Night,
+            RainMeadow.rainMeadowOptions.ArenaNightcatChanges,
+            nameof(ArenaOnlineGameMode.nightcatChangesEnabled),
+            "If off, play with Vanilla Nightcat")
+        );
+        AddSlugcatSettingsConfigurable(new(
+            "Nightcat Poison Duration",
+            SlugcatStats.Name.Night,
+            RainMeadow.rainMeadowOptions.ArenaNightcatPoisonDuration,
+            nameof(ArenaOnlineGameMode.nightcatPoisonDuration),
+            "How long the poison cloud from Nightcat's knife lingers, in seconds. Default: 10s")
+        );
+        AddSlugcatSettingsConfigurable(new(
+            "Nightcat Poison Radius %",
+            SlugcatStats.Name.Night,
+            RainMeadow.rainMeadowOptions.ArenaNightcatPoisonRadius,
+            nameof(ArenaOnlineGameMode.nightcatPoisonRadius),
+            "Size of the poison cloud from Nightcat's knife, in percentage. Default: 100%")
+        );
+        AddSlugcatSettingsConfigurable(new(
+            "Nightcat Knife Cooldown",
+            SlugcatStats.Name.Night,
+            RainMeadow.rainMeadowOptions.ArenaNightcatBombCooldown,
+            nameof(ArenaOnlineGameMode.nightcatBombCooldown),
+            "Seconds after drawing a knife until the next one is ready. Default: 20s")
+        );
+    }
+    public VanillaSetting(Menu.Menu menu, MenuObject owner) : base(menu, owner)
+    {
+        AddDescriptionToElement(MonkShieldDescription, GetSettingParameter(RainMeadow.rainMeadowOptions.ArenaMonkShield));
+    }
+}

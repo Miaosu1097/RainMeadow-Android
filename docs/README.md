@@ -11,7 +11,8 @@
 
 | 目录或文件 | 用途 |
 |:--|:--|
-| `src/mods/Rain-Meadow-1.16.3/` | Rain Meadow 移植源码。`Online/AndroidExtras/` 包含内置的 Android 扩展。 |
+| `src/mods/Rain-Meadow-1.17.0/` | Rain Meadow 1.17.0 移植源码（PE 2.3.4）。`Online/AndroidExtras/` 包含内置的 Android 扩展。 |
+| `src/mods/Rain-Meadow-1.16.3/` | Rain Meadow 1.16.3 旧版移植源码（PE 2.2.9 及以前）。 |
 | `src/mods/Android-IME/` | Android 输入法桥接。 |
 | `companion/` | 可以单独构建的配套模组。 |
 | `tools/rain-meadow/` | 构建、IL 验证、着色器和打包工具。 |

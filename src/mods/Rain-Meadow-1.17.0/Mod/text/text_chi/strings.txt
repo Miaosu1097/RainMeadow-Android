@@ -1,0 +1,1533 @@
+﻿henpemaz_rainmeadow-name|雨甸PE
+Sorry, Steam direct invites are not available on mobile.|抱歉，移动端无法进行 Steam 直接邀请服务
+MeadowPE.intro|雨甸PE，是由电脑端“雨甸”模组移植而来，用于给移动端玩家提供联机服务！<LINE>它的使用和电脑端一致，不同的是 移植端你需要登录 Steam 账号才能进行在线远程联机。<LINE><LINE>雨甸PE 由以下玩家共同构成<LINE>雨甸 PE 致敬名单：<LINE>-主移植、制作：mistake568<LINE>-后制作、BUG修复、更新维护：Miaosu1097<LINE>-公告绘制、美术：PP4wuzz、Miaosu1097<LINE>-巴西葡萄牙语翻译：huntersyrdem, PP4wuzz<LINE>-中文翻译：mistake568、Miaosu1097<LINE><LINE>如果你在游玩“雨甸PE”的过程中，出现了 bug 和漏洞错误，请反馈给我们！<LINE>我们的邮箱：mc109727981@163.com<LINE><LINE>
+henpemaz_rainmeadow-description|为手机版移植的雨甸多人游戏项目，登录 Steam 账号后即可进行远程在线联机
+MEADOW|联机
+Lobby Mode|房间游戏模式
+All|全部
+Public Lobbies Only|仅公开房间
+Max Lobby Size|房间容量上限
+Lobby Mods|房间模组
+Unfiltered|全部
+Exact order|精确顺序
+Any order|任意顺序
+Direct Connect|直接连接
+Direct Connection is only available in the Local Matchmaker|仅在局域网中支持直连
+Lobby Domain|房间服务器
+Local|局域网
+Router|路由器
+Steam|Steam
+Failed to join lobby.<LINE> Lobby is full|加入房间失败。<LINE> 房间已满。
+Failed to join lobby.<LINE>|加入房间失败。<LINE>
+Password Required|需要密码
+Wrong password!|密码错误！
+Joining lobby...|正在加入房间...
+Online:|在线:
+Lobbies:|房间:
+Rain Meadow Version:|雨甸版本:
+Credits|制作组
+Search Lobbies|搜索房间
+Click to join|点击加入
+<USERNAME>'s Lobby|<USERNAME>的房间
+Private|私密
+max|上限
+player|玩家
+players|玩家
+Sort by Ping|按延迟排序
+Sort A to Z|按A-Z排序
+Sort Z to A|按Z-A排序
+Sort by Fullest Lobby|按最满房间排序
+Sort by Emptiest Lobby|按最空房间排序
+Unknown Sorting Method|未知排序方法
+Refresh list|刷新列表
+CREATE!|创建！
+Mode:|模式:
+Meadow|牧原
+A peaceful mode about exploring around and discovering little secrets, together or on<LINE>your own.|一个关于探索周遭和发掘秘密的和平模式，团队协作或独自游玩。
+Story|剧情
+Adventure together with friends in the world of Rain World, fight together and die<LINE>together.|与朋友一同在雨世界的世界里冒险，一起战斗，一起死亡。
+Arena|竞技场
+Fight against unforgiving creatures and foes where only the strong survive.|与无情的生物和敌人战斗，唯强者生。
+Visibility:|可见性:
+Public|公开
+Friends Only|仅好友可见
+Invite Only|仅邀请
+Password|密码
+Lobby Password|房间密码
+Player max:|玩家上限:
+Maximum number of players that can be in the lobby (up to 32)|房间可容纳的人数上限【至多32人】
+Creating lobby...|正在创建房间...
+Timeline:|时间线:
+Spear|矛大师
+Anniversary Gags:|周年庆乐子:
+Locked|锁定
+ENTER|进入
+Tint color|色彩
+Tint amount|色彩强度
+SKINS|皮肤
+SLUGCAT|蛞蝓猫
+Survivor|求生者
+Monk|僧侣
+Hunter|猎人
+Fluffy|毛毛
+Night|夜猫
+LIZARD|蜥蜴
+Pink|粉色
+Blue|蓝色
+Yellow|黄色
+Red|红色
+Black|黑色
+Axo|白蝾螈
+Sala|黑蝾螈
+Cyan|青色
+Fluffers|毛茸茸
+CICADA|蝉乌贼
+White|白色
+Dark|黑色
+SCAVENGER|拾荒者
+Twigs|细枝
+Acorn|橡果
+Oak|橡树
+Shrub|灌木
+Branches|树枝
+Sage|鼠尾草
+Cherry|樱桃
+Lavender|薰衣草
+Peppermint|薄荷
+Juniper|杜松
+NOODLEFLY|面条蝇
+Lily|百合
+Rose|玫瑰
+Poppy|罂粟
+Lotus|莲花
+Lilac|丁香
+Petunia|矮牵牛
+Jasmine|茉莉
+Gardenia|栀子
+EGGBUG|蛋虫
+Citrus|柑橘
+Blueberry|蓝莓
+Kiwi|猕猴桃
+Mango|芒果
+Dragonfruit|火龙果
+LANTERN MOUSE|光鼠
+Saphire|蓝宝石
+Ruby|红宝石
+Acquamarine|海蓝宝石
+Citrine|黄水晶
+Emerald|翡翠
+Quartz|石英
+Amethyst|紫水晶
+Opal|蛋白石
+Garnet|石榴石
+New character!|新角色！
+CLEAR|清除
+CONTINUE|继续
+Close this menu|关闭此菜单
+TO HUB|返回中心
+Teleport to the closest hub|传送至最近的中心
+TO OUTSKIRTS|返回郊区
+Teleport to outskirts|传送至郊区
+PASSAGE|传送
+Passage to another shelter|传送至其他避难所
+UNSTUCK|脱离
+Teleport to a nearby pipe|传送至最近的管道
+LOBBY|房间
+Go back to the charater selection screen|返回选择角色屏幕
+QUIT|退出
+Exit back to the main menu|返回主菜单
+Hub zone volume|中心区音量
+Display names|显示名称
+Collision|碰撞
+New character unlocked|新角色已解锁
+New emote unlocked|新表情已解锁
+New skin unlocked|新皮肤已解锁
+Eye color|眼睛颜色
+Selected Slugcat|选择实际游玩蛞蝓猫
+Press on the button to open/close the slugcat selection list|点击按钮打开/关闭蛞蝓猫选择列表
+Current Campaign:|当前角色线:
+- New Game| - 新游戏
+Unknonw Region|未知区域
+Invite Friends|邀请好友
+Friendly Fire|友伤
+Require Campaign Slugcat|强制时间线蛞蝓猫
+Sync Save|同步主机存档
+Restart game|重新开始
+PLAYERS|玩家
+Press again to ban player!|再次点击可封禁玩家！
+Wait for others to shelter or rescue you or press|等待他人进入避难所或自杀，按下
+to spectate|以旁观
+READY|准备
+ME|我
+Got All<LINE>ScugSlots!!|蛞蝓猫老虎机<LINE>已满！！
+Joining<LINE>soon!|即将<LINE>加入！
+Ready!|准备就绪！
+Selecting<LINE>Slugcat|正在选择<LINE>蛞蝓猫
+In Game!|游戏中！
+Showing players in thumbnail view|缩略图显示玩家
+Showing players in list view|列表显示玩家
+Current Mode:|当前模式:
+Do some wacky stuff around here!|在这里做些疯狂的事！
+Free For All|自由混战
+Trust no one. Last scug standing wins|不要相信任何人，站到最后的蛞蝓猫获胜
+Team Battle|团队战
+Choose a faction. Last team standing wins.|选择阵营，站到最后的队伍获胜
+Challenge|挑战
+Pit yourself against a series of challenges|投身于重重挑战之中
+Join Team "<TEAMNAME>"|加入队伍"<TEAMNAME>"
+POST-GAME STATS|赛后统计
+WINS|胜利
+KILLS|击杀
+DEATHS|死亡
+RESET|重置
+This game mode doesnt have any info to give|此游戏模式没有信息可提供
+Ready:|准备:
+Playlist Progress:|游戏列表进度:
+WAIT FOR OTHERS|等待其他人
+FORCE READY|强制准备
+LOBBY WILL LOCK|房间将锁定
+JOIN?|加入？
+QUEUED TO JOIN|排队加入
+READY?|准备？
+UNREADY|取消准备
+WAITING|等待中
+Ready up to join the host when the match begins|比赛开始时准备加入主机
+START MATCH!|开始比赛！
+Waiting for others...|等待其他人……
+Waiting for host...|等待主机……
+Welcome to Arena Online!<LINE>All players must ready up to begin.|欢迎来到在线竞技场！<LINE>所有玩家必须准备好才能开始游戏。
+Exit to Lobby Select|退出到房间列表
+Click to open <TABNAME> tab|点击打开<TABNAME>标签
+Arena Playlist|竞技场游玩列表
+Search for levels|搜索关卡
+Search levels|搜索关卡
+Match Settings|比赛设置
+Spears Hit:|长矛命中:
+Overseers Show:|显示监视者:
+Overseer Spectators spawn in-game|监视者会在游戏中生成
+Overseer Spectators do not spawn in-game|监视者不会在游戏中生成
+Repeat Rooms:|房间重复次数:
+Invite friends|邀请朋友
+Item Stealing|物品偷窃
+Players can steal items from each other|玩家可以互相偷窃物品
+Players cannot steal items from each other|玩家不能互相偷窃物品
+Join In Progress|中途加入
+Players can join each round|玩家可以中途加入
+Players can only join at the first round|玩家只能在第一回合加入
+Better Hitbox|更好的碰撞箱
+Thrown weapons are corrected to prevent no-clips|修正投掷武器防止穿模
+Thrown weapons follow vanilla behaviour|投掷武器遵循原版行为
+Piggybacking|背起玩家
+Players cannot piggyback each other|玩家不能背起其他玩家
+Players can piggyback each other|玩家可以背起其他玩家
+Bombs|炸弹生成
+Scavenger bombs follow vanilla spawn behavior|遵循原版生成炸弹
+No scavenger bombs spawn|不会生成炸弹
+Bees|蜂巢生成
+Bee hives follow vanilla spawn behavior|遵循原版生成蜂巢
+No beehives spawn|不会生成蜂巢
+Corpse grab|抓起尸体
+Players can grab dead players|玩家可以抓起其他玩家的尸体
+Players cannot grab dead players|玩家不能抓起其他玩家的尸体
+Countdown Timer:|倒计时:
+How long the grace timer at the beginning of rounds lasts for. Default 5s.|每回合开始时的和平时间，默认为5秒。
+Arena Game Mode:|竞技场游戏模式:
+The game mode for this match|本场比赛的游戏模式
+Slugcat Abilities|蛞蝓猫能力
+Select Settings|选择设置
+MSC Settings|更多蛞蝓猫扩展包设置
+Watcher Settings|观望者设置
+Go to <SETTINGSNAME> Page|前往 <SETTINGSNAME>
+Return to Select Settings Page|返回 选择设置
+Watcher Camo Duration:|观望者伪装持续时间:
+How long Watcher's abilities last for. Default: 12s|观望者能力持续时间，默认为12秒
+Watcher Ripple Level:|观望者涟漪等级:
+Updates Watcher's ripple level. Ranges from 1 to 9. Default: 1|设置观望者的涟漪等级，范围1到9，默认为1
+Weaver Watcher:|编织者观望者:
+Your watcher has synced weaver cosmetics|你的观望者拥有编织者外观
+Your watcher has synced normal cosmetics|你的观望者拥有普通外观
+Voidkeeper:|虚空守护者:
+Summon amoebas at the cost of your camo timer|消耗伪装持续时间来生成阿米巴
+Amoeba summoning is disabled lobby-wide|房间禁止生成阿米巴
+Voidkeeper Amoeba Duration:|虚空守护者阿米巴持续时长:
+Amoeba duration time in seconds|阿米巴持续时长，以秒为单位
+Void's Vengeance:|虚空的复仇:
+Amoeba's direction is influenced by pointing|阿米巴的方向受指向方向影响
+Amoebas chase targets at-will|阿米巴会随意追逐目标
+How many explosions Artificer can use before cooldown|工匠在冷却前可用的爆炸次数
+Disable Mauling:|禁用撕咬:
+Prevent Artificer and <PAINCATNAME> from mauling|阻止工匠和<PAINCATNAME>撕咬
+Disable Artificer Stun:|禁用工匠眩晕:
+Prevent Artificer from stunning other players|阻止工匠眩晕其他玩家
+Sain't:|圣徒技能:
+Disable Saint ascendance ability, but allow it to throw spears|禁用圣徒超度能力，但允许其投掷长矛
+Saint Ascendance Duration:|圣徒超度能力持续时间:
+How long Saint's ascendance ability lasts for. Default: 3s|圣徒超度能力持续时间，默认为3秒
+<PAINCATNAME> gets egg at 0 throw skill:|<PAINCATNAME>在无法投矛时获得蛋:
+If <PAINCATNAME> spawns with 0 throw skill, also spawn with Eggzer0|如果<PAINCATNAME>以0投掷技能（无法投矛）的状态生成，也会生成Eggzer0
+<PAINCATNAME> can always throw spears:|<PAINCATNAME>总能投掷长矛:
+Always allow <PAINCATNAME> to throw spears, even if throw skill is 0|允许<PAINCATNAME>总是能投掷长矛，即使投掷技能为0
+<PAINCATNAME> sometimes gets a friend:|<PAINCATNAME>有时获得朋友:
+Allow <PAINCATNAME> to rarely spawn with a little friend|允许<PAINCATNAME>偶尔带着小伙伴生成
+Arena Settings|竞技场设置
+Food Score:|食物分值:
+Food points multiplier|食物分数倍率
+Spear Hit Score:|矛击分值:
+Points a spear is worth (non-lethal)|每次长矛（非致命）攻击所获分数
+Kill Score:|击杀分值:
+Points a kill is worth|每次击杀所获分数
+Survival Score:|生存分值:
+Points for surviving inside the shelter|每次于避难所生还所获分数
+Empty Kill Score:|空头击杀分值:
+Points for other players if someone dies without a killer|若某人死亡且没有凶手，其他玩家可获得的分数
+Unlock Dens:|解锁避难所:
+Points required to unlock dens|解锁避难所所需要的分数
+Den Entry:|避难所开启:
+Den entry behavior|避难所开启条件
+Score|得分
+Standard|标准
+Always|永远
+Den Ejection:|避难所弹射:
+Dens eject and block players after some time|避难所在一段时间过后，弹出并拦截玩家
+Playlist:|游玩列表:
+Copy playlist to clipboard|复制游玩列表到剪贴板
+Copied|已复制
+Import playlist from clipboard|从剪贴板导入游玩列表
+Imported|已导入
+Team Settings|队伍设置
+TEAM|队伍
+Team Lerp Color:|队伍过渡颜色:
+Friendly Fire:|友伤:
+How much do you want team color to show on players? From 0 to 1|你想在玩家身上显示多深的队伍颜色？可输入0到1
+You cant color without Remix on!|没有开启Remix无法着色！
+Challenge ID|挑战编号
+Challenge Settings|挑战设置
+Waiting|等待中
+Prepare for combat,|准备战斗，
+Prepare for war,|准备战争，
+Winner!|胜利者！
+<TEAMNAME> WIN!|<TEAMNAME>获胜！
+Unknown user|未知用户
+TO LOBBY|返回房间
+View Post-Game Stats|查看赛后统计
+View Current Mode Info|查看当前模式信息
+Customize your colors|自定义颜色
+Go to Slugcat Selection Page|前往蛞蝓猫选择页面
+This user is the lobby host|此用户是房主
+Back To Lobby|返回房间
+Go back to main lobby|返回大厅
+You have been unreadied. Switch back to re-ready yourself automatically|你已取消准备，再次切换来自动重新准备
+The match is starting in <COUNTDOWN>! Ready up!!|比赛将在<COUNTDOWN>后开始！准备！！
+THE NIGHTCAT|夜猫
+THE FARTIFICER|屁匠
+THE SLUGPUP|蛞蝓猫幼崽
+THE UNKNOWN|未知
+CHOOSE YOUR CHARACTER|选择你的蛞蝓猫
+Unknown|未知
+THE OVERSEER|监视者
+Observe without peril|置身事外，静观其变
+Your enemies close in around you, but it won't be like your first time.<LINE>Snatch your spear and rock.|敌人环伺，但这已不再像初见那时。<LINE>握紧你的长矛和石头。
+Remember: they struck first, so you'll need to hit back harder.|记住:他们先手相犯，所以你要加倍奉还。
+Afflicted from the beginning, and a fighter to the end.<LINE>Show them the meaning of suffering.|生来罹难，战至终章。<LINE>向他们展现苦难的意义。
+Observe all weakness - then strike while cloaked in shadows.|观察所有弱点——然后在阴影掩护下出击。
+Your tale of twist and turns is near-complete.<LINE>Crush this one last quest.|你曲折的旅程将近完结。<LINE>完成这最后的任务。
+An explosive personality and unmatched anger.<LINE>Maul and detonate your way to vengeance.|爆裂的个性和不可匹敌的愤怒。<LINE>用撕咬和轰炸开辟你的复仇之路。
+A gnawing hunger grows inside you. Feed it with spears.|一种生长着的饥渴在你体内啃食，用长矛来满足它吧。
+In a world lacking purpose, perhaps you've finally found yours.<LINE>Move quickly so it's not lost.|在这个没有意义的世界里，你或许终于找到了目标。<LINE>动作要快，莫要放走。
+The spear is a weak vessel. Shape the world<LINE>from the markings of your mind.|长矛只是脆弱的容器，要用你心灵的印记改变世界。
+The mind is a weak vessel. Show your prowess<LINE>by the spear in your hand.|心灵只是脆弱的容器，要用你手中的长矛展示本领。
+Desperate. Fearful. Violent.|绝望、恐惧、暴力。
+Open: Voices. Choice. Burdened.<LINE>Closed: Whispers. Convergence. Drowning.<LINE>Open: Echoes. Clarity. Weightless.|开放:声音、选择、重负。<LINE>关闭:低语、汇聚、沉没。<LINE>开放:回声、清明、失重。
+Am I Warrior from the past, or a Messiah from the future?|我是来自过去的战士，还是来自未来的救世主？
+Am I Cat Searching for many, or a Mouse searching for one?|我是寻找众多的猫，还是寻找唯一的老鼠？
+<LINE>Am I a doomed Samaritan, or an Anomaly across time and space?|<LINE>我是注定失败的善者，还是跨越时空的异常？
+<LINE>Am I doomed a Samaritan, or am I forever stuck in your shadow?|<LINE>我注定要做善者，还是永远困在你的阴影里？
+<LINE>I do not know, for I am not one. I am many.|<LINE>我不知道，因为我并非独自，也非唯一。
+Those who walk a single path may find great treasure.<LINE>Those who wander many paths will find great truth.|循一条路的人可能发现宝藏，<LINE>而探多条路的人会找到真相。
+With no attachments left, withdrawal is the only option.<LINE>Hide and strike with care before that, too, is taken away.|再无依凭，唯有撤退。<LINE>在一切被夺走之前，隐匿行踪，谨慎出击。
+Paincat|怪猫
+PAINCAT|怪猫
+Inv|Inv
+INV|INV
+Enot|Enot
+ENOT|ENOT
+Sofanthiel|Sofanthiel
+SOFANTHIEL|SOFANTHIEL
+Gorbo|Gorbo
+GORBO|GORBO
+???|???
+You have been through hell and back, but now, it's<LINE>time to atone for your sins in your past cycles.|你已经经历了地狱，但现在，是时候为你过去的循环赎罪了。
+...why are you here|...你为什么在这里呢
+Thanks, Andrew.|谢谢，安德鲁。
+.kcor dna raeps ruoy hctanS<LINE>.emit tsrif ruoy ekil eb t'now ti tub ,uoy dnuora ni esolc seimene ruoY|。头石和矛长的你紧握<LINE>。时那见初像再不这已但，伺环人敌
+Welcome to tower of gains: where you'll be doing heavy lifting for the<LINE>duration of your stay. I hope you've brought hydration, <USERNAME>!|欢迎来到收获之塔:在这里停留的时间你有些重活儿要干。<LINE>希望你带了水，<USERNAME>！
+$5 to unlock this description.|本描述需花费5美元解锁
+egg|蛋
+Seeking love will lead you down the<LINE>beautiful path of heartbreaking wrecks.|寻找爱情将带你走上<LINE>心碎残骸的美丽道路
+How much wood could a wood chuck chuck<LINE>if a wood chuck could chuck wood?|要是土拨鼠能拨土，<LINE>一只鼠能拨多少土？
+Feeling Lucky?<LINE>Try holding your slugcat portrait ;)|感到幸运？<LINE>按住你的蛞蝓猫头像试试看;)
+Did you know:<LINE>Meadow was released this Friday|你知道吗:<LINE>雨甸这周五发布了
+Did you know:<LINE>You're bad at Arena|你知道吗:<LINE>你在竞技场很菜
+Did you know:<LINE>There's more "Did you know"s.|你知道吗:<LINE>还有更多"你知道吗"
+Did you know:<LINE>This is the only "Did you know".|你知道吗:<LINE>这是唯一的"你知道吗"
+You will lose this round<LINE>Your body will not be found<LINE>6 feet underground|你会输掉这局<LINE>你的尸体将不被发现<LINE>在那六英尺地下
+"<USERNAME>, youre gonna get us both killed"|"<USERNAME>，你会把我们俩都害死"
+"no srsly wheres my egg"|"不说真的，的我的蛋在哪"
+"u dont need 2 be alone, bby."|"泥不需要孤单，北鼻！"
+"sometimes i wake up with a friend ive never met b4"|"有时早晨我会在未曾见过的朋友边上醒来"
+"i luv u <3"|"我爱你<3"
+WHY DID IT HAVE TO BE A VARIABLE<LINE>num2 IS LITERALLY 0|为什么非得是个变量？<LINE>num2明明写死了是0！
+Don't Care<LINE>Nuh<LINE>Yuh|无所谓<LINE>才怪<LINE>好吧
+Suddenly, the result rectangle failed to appear, you are softlocked.<LINE>What the hell.<LINE>I thought that glitch was fixed a while ago...|突然，结果框未能出现，你被软锁了。<LINE>什么鬼。<LINE>我以为那个Bug早就修好了……
+Ever thought about contributing to<LINE>https://github.com/henpemaz/Rain-Meadow?|想过给https://github.com/henpemaz/Rain-Meadow贡献吗？
+Be careful when selecting the Fartificer|选择屁匠时要小心
+am getting "among us potion at 3 am" vibes<LINE>add that /lh|哇有点“凌晨3点的among us药水”氛围<LINE>句末加扩号（轻快
+Playtesters<LINE>Are<LINE>Replaceable|游玩测试员<LINE>是<LINE>可替代的
+There's enough inv descriptions.<LINE>DOESNT FILL MY EMPTY STOMACH|有足足的inv简介。<LINE>但填不饱我空空的胃！
+"hiiii!"|"你好好好！"
+"i'm ded"|"我死了"
+bleh|呃
+inv? like invalidunits?|inv？就像invalidunits吗？
+Press and hold something on screen to spin the slots / Hope you brought green|按住屏幕上的某物来旋转老虎机 / 希望你带了钱来
+One, two three of a kind / Somewhere on this page you will find|一、二、凑齐三张同点 / 你会在这页某处找到
+A joke started from the Meadow Discord / Makes all players broke, and none can afford|发源自Meadow Discord的笑话 / 让所有玩家破产，没人负担得起
+SCUGSLOTS|蛞蝓猫老虎机
+LET'S ROLL!|开始吧！
+Oops, better luck next time!|哎呀，下次好运！
+Try your luck again!|再试试运气！
+99% of gamblers quit before they win big|99%的赌徒都在赢大钱前退出
+So Close! Keep trying!|很接近！继续尝试！
+Almost there!|快到了！
+Congratulations! You have achieved the ultimate gamble skill!!!|恭喜！你获得了终极赌博技能！！！
+Gahh?? Impossible?!|啊？？不可能？！
+You got a <SLUGCATNAME>!|你获得了<SLUGCATNAME>！
+Press '|按下'
+' to chat, press '|'来聊天，按下'
+' to toggle the chat log|'来切换聊天记录
+joined the game.|加入了游戏。
+tried to join the game but was kicked.|尝试加入游戏但被踢出。
+left the game.|离开了游戏。
+died.|死了。
+was crushed by the rain.|被雨水碾碎了。
+fell into the abyss.|坠入了深渊。
+drowned.|溺水了。
+hit the ground too hard.|落地过猛。
+was killed through unknown means.|被未知手段杀死了。
+tried to swim in burning liquid.|尝试在灼热的液体中游泳。
+spontaneously combusted.|自燃了。
+froze to death.|冻死了。
+was swallowed by the grass.|被舌草吞没。
+was swallowed by the walls.|被墙壁吞没。
+was electrocuted.|触电身亡。
+licked the power.|舔了电源。
+was consumed by the swarm.|被虫群吞噬。
+was electrocuted in the water.|在水中触电了。
+was obliterated by the sandstorm.|被沙暴摧毁。
+died from poison.|中毒身亡。
+was struck by lightning.|被闪电击中。
+was consumed by locusts.|被蝗虫吞噬。
+swam with the ripples.|随波逐流。
+experienced the force of fresh fruit.|体验到了新鲜水果的力量。
+was burnt to a crisp.|被烧焦了。
+was taken into the abyss by|被带入了无底深渊，凶手是
+was drowned by|淹死了，凶手是
+was slain by|被杀了，凶手是
+was ascended by|被超度了，凶手是
+was blown up by|被炸飞了，凶手是
+was zapped by a|被电击了，凶手是一只
+was ambushed by a|被伏击了，凶手是一只
+was taken by a|被带走了，凶手是一只
+was slain by a|被杀了，凶手是一只
+blew up.|爆炸了。
+Pink Lizard|粉蜥蜴
+Green Lizard|绿蜥蜴
+Blue Lizard|蓝蜥蜴
+Yellow Lizard|金蜥蜴
+White Lizard|白蜥蜴
+Red Lizard|烈焰蜥蜴
+Black Lizard|黑蜥蜴
+Salamander|蝾螈
+Cyan Lizard|青蜥蜴
+Leech|水蛭
+Sea Leech|海水蛭
+Snail|波动龟
+Vulture|秃鹫
+Garbage Worm|垃圾虫
+Lantern Mouse|光鼠
+Cicada A|白色蝉乌贼
+Cicada B|黑色蝉乌贼
+Jet Fish|蛙鱼
+Big Eel|利维坦
+Deer|雨鹿
+Tube Worm|管虫
+Daddy Long Legs|蓝长腿菌
+Brother Long Legs|黄长腿菌
+Tentacle Plant|红树
+Pole Mimic|拟态草
+Miros Bird|钢鸟
+Temple Guard|守卫
+Centipede|蜈蚣
+Red Centipede|烈焰蜈蚣
+Scavenger|拾荒者
+Centiwing|飞蜈蚣
+Small Centipede|小蜈蚣
+Overseer|监视者
+Vulture Grub|射线虫
+Big Spider|狼蛛
+Spitter Spider|烈焰狼蛛
+Egg Bug|蛋虫
+Small Needle|小面条蝇
+Big Needle|大面条蝇
+Drop Bug|落网虫
+King Vulture|魔王鹫
+Hazer|乌贼
+Miros Vulture|钢秃鹫
+Caramel Lizard|焦糖蜥蜴
+Eel|鳗蜥蜴
+Strawberry|草莓蜥蜴
+Mother Spider|蛛母
+Terror Long Legs|紫长腿菌
+Aquapede|水蜈蚣
+Stowaway Bug|偷渡虫
+Elite Scavenger|精英拾荒者
+Inspector|监察者
+Yeek|跃客
+Big Jellyfish|巨型水母
+Jungle Leech|丛林水蛭
+Hell Bug|火虫
+King Scavenger|拾荒者王
+Slugpup|蛞蝓猫幼崽
+Train Lizard|火车蜥蜴
+Barnacle|藤壶
+DrillCrab|钻蟹
+SandGrub|沙虫
+BigSandGrub|大沙虫
+BigMoth|大蛾
+SmallMoth|小蛾
+Box Worm|箱虫
+Fire Sprite|火精灵
+Rattler|震骨者
+SkyWhale|天空鲸
+ScavengerTemplar|拾荒者圣堂武士
+ScavengerDisciple|拾荒者门徒
+Loach|泥鳅
+Rot Behemoth|腐烂巨兽
+Blizzard Lizard|暴雪蜥蜴
+Basilisk Lizard|蛇怪蜥蜴
+Indigo Lizard|靛蓝蜥蜴
+Rat|老鼠
+Frog|青蛙
+Tardigrade|水熊虫
+Direct Connection...|直接连接……
+Password:|密码:
+Invalid Address, IP Address format should be xxx.xxx.xxx.xxx:port|无效地址，IP地址格式应为xxx.xxx.xxx.xxx:端口
+This address is possibly not local to your current network.|此地址可能不在你当前局域网中。
+If so, This is very unstable and will most likely NOT work|如果是这样，这将非常不稳定且很可能不起作用
+Are you SURE you know what you're doing?|你确定你清楚自己在做什么吗？
+LAN Lobby|局域网房间
+Nobody|没有人
+Your network interface(s) are|你的网络地址是:
+<NAME> network interface is|<NAME>的网络地址是:
+You are the owner of the lobby.|你是房间主机。
+This player is the owner of the lobby.|此玩家是房间主机。
+Players can “Direct Connect” to this lobby through your interface(s).|玩家可以通过你的网络地址“直接连接”到此房间。
+Players can “Direct Connect” to this lobby through their interface(s).|玩家可以通过他的网络地址“直接连接”到此房间。
+You cannot use this feature here.|你无法使用此功能。
+Error loading mods!|加载模组错误！
+A restart is required to finish applying the mod changes.|更改的模组需要重启方可应用。
+Restarting now...|正在重启……
+Mod Mismatch!|模组不匹配！
+Mods that have to be enabled:|需要启用的模组:
+Mods that have to be disabled:|需要禁用的模组:
+Mods that have to be installed:|需要安装的模组:
+Apply these changes now?|现在应用这些更改？
+A restart may take place to sync game objects|可能需要重启以同步游戏数据
+Warning: Differing Mod Load Orders!|警告：不同的模组加载顺序！
+This may cause unstable play.|这可能导致游戏不稳定。
+Reorder your mods now?|现在重新排序你的模组？
+Cannot join due to missing DLC!|由于缺少DLC无法加入！
+Missing DLC Mods that have to be enabled:|需要启用的缺失DLC模组:
+Note: These inputs are not used in Meadow mode|注意:这些按键在牧原模式中不可使用
+Global Mute|全局静音
+Show usernames|显示用户名
+Username Toggle|开关用户名
+Replace holding with toggling|用开关切换代替长按显示
+Key used for toggling spectator mode|切换旁观者模式的按键
+Stop Inputs While Spectating|旁观时暂停输入
+Pointing Key|指点按键
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within.|通过编辑以下文件控制客户端允许的模组。<LINE>内含相关说明。
+Edit High-Impact Mods|编辑高影响模组
+Edit Banned Mods|编辑禁止模组
+Chat Log Toggle|聊天记录切换
+Chat Talk Button|聊天说话按钮
+Chat Background Opacity|聊天框背景透明度
+Chat Inactivity Opacity|闲置聊天框透明度
+Chat Inactivity Timer|聊天框闲置计时器
+Show Ping|显示延迟
+Playtesting Gift|游玩测试礼物
+Anniversary Gift|周年庆礼物
+Chat Log On/Off|聊天记录开关
+Sound on Mention|提及声效
+Introroll|开场动画
+Vanilla|原版
+Downpour|倾盆大雨
+Watcher|观望者
+Lobby Music|房间音乐
+Downpour DLC is not activated, vanilla intro will be used instead|倾盆大雨DLC未激活，将使用原版开场
+Watcher DLC is not activated, vanilla intro will be used instead|观察者DLC未激活，将使用原版开场
+Player Menu Scroll Speed for Spectate, Story menu, Arena results.  Default: 5|旁观、故事菜单、竞技场结果的玩家菜单滚动速度，默认为5
+Disable Pause Menu Animation|禁用暂停菜单动画
+If selected, disables the sway animation in the pause menu|开启之后，将禁用暂停菜单的进场/出场动画
+Input “cheats” to access cheats|输入"cheats"打开作弊
+Just make sure not to ruin the fun for yourself...|只要确保不要破坏你自己的乐趣……
+Emote and skin unlocks will affect the currently selected character|表情和皮肤解锁将影响当前选择的角色
+Unlock Emote|解锁表情
+Unlock Skin|解锁皮肤
+Unlock Character|解锁角色
+Reset all progression|重置所有进度
+Match settings have been relocated to the arena lobby menu.<LINE>The remaining options just enable easter eggs.|比赛设置已重新定位到竞技场房间菜单。<LINE>其余选项只是启用彩蛋。
+The following option may contain spoilers for Saint's campaign.|以下选项可能包含圣徒剧情的剧透。
+OKIE DOKIE|好嘀~
+Slugpup: Rubicon background in select menu|使用魔方节点作为蛞蝓猫幼崽的选角页面背景
+Ready to shelter/gate|准备进入避难所/业力门
+If selected, usernames and icons will allways appear onscreen for slugcats in a gate or shelter.|如果选中，用户名和图标将始终显示在屏幕上的蛞蝓猫在门或避难所中。
+[Experimental Features]|[实验性功能]
+WARNING: Experimental features may cause data corruption, back up your saves|警告:实验性功能可能导致数据损坏，请备份你的存档
+Custom Story Slugcat:|自定义故事模式蛞蝓猫:
+If selected, hosts can choose slugcat campaigns that are unstable.|开启之后，将允许主机选择不稳定的蛞蝓猫模式。
+Steal items from other players in Story mode|故事模式中可偷取其他玩家的物品
+Gain achievements online|联机游玩时可获得成就
+Gameplay|游戏
+Streamer Mode|主播模式
+Me|自己
+Profanity Filter|脏话过滤
+Player Menu Scroll Speed for Spectate, Story Menu, Arena results. Default: $10|玩家菜单在旁观模式、剧情菜单及竞技场结果中的滚动速度，默认值：$10
+Everyone|所有人
+LAN|局域网
+Username|用户名
+UDP timeout (ms)|UDP超时（毫秒）
+UDP heartbeat (ms)|UDP心跳（毫秒）
+Cape Colors|斗篷颜色
+Default|默认
+Log Level|日志级别
+Player Menu Scroll Speed for Spectate, Story menu, Arena results.  Default: $10|旁观模式、故事菜单、竞技场结果的玩家页面滚动速度，默认为10
+Flair|风格
+Rain Meadow is a unique multiplayer engine for a unique game. Nothing else would fit. - Henpemaz|雨甸（Rain Meadow）是为一款独一无二的游戏打造的独特联机引擎，非它莫属。- Henpemaz
+Meadow is a gamemode inspired by the game of same name from Might&Delight. It's a buggy, barely playable game, that one can fall in love with. Sounds familiar?|Meadow是受Might&Delight的同名游戏启发的游戏模式。一款漏洞百出、勉强能玩的游戏，却能让人爱不释手。这听起来熟悉吗？
+This mod and all its features were brought to you by really awesome people from the community.|这个模组及其所有功能，皆由RW社区中一群超级棒的小伙伴为您呈现。
+Lead Developer|首席开发者
+Lead Artist|首席艺术家
+Lead Audio Designer|首席音频设计师
+Programming, engine|编程，引擎
+Programming, sound|编程，声音
+UI Design|UI设计
+Programming, menus|编程，菜单
+Programming, arena|编程，竞技场
+Programming, story|编程，故事
+Programming, modsync|编程，模组同步
+Programming, story, arena|编程，故事，竞技场
+Programming, UI, chat|编程，UI，聊天
+Illustration|插画
+Programming, UI, menus|编程，UI，菜单
+Programming, UI, story|编程，UI，故事
+Programming, UI, LAN|编程，UI，局域网
+Programming, gameplay|编程，游戏玩法
+Arena, story, UI|竞技场，故事，UI
+Programming, story, UI|编程，故事，UI
+Meadow, story|牧原，故事
+Thank you playtesters from the Rain Meadow discord as well.|也感谢来自Rain Meadow discord的游玩测试员们。
+Players|玩家
+CONFIRM|确认
+Leaving Lobby|离开房间
+You were removed from the previous online game|你已被移出房间
+This player does not have a profile.|此玩家没有个人资料
+You need to sign in to Steam and own the game to use the full lobby browser.|您需要登录Steam并且购买了游戏才能使用完整的房间列表功能
+Rain Meadow failed to start|在线游戏启动失败
+Rain Meadow: Please use an external mod to access Inv's campaign.|雨甸：请使用外部模组访问Inv的战役
+Sign in to Steam|登录 Steam
+Sign in with Steam QR code|Steam 扫码登录
+Sign out of Steam|退出 Steam 登录
+Steam sign-in|Steam 登录
+Steam QR sign-in|Steam 扫码登录
+Close|关闭
+Sign in|登录
+Steam account name|Steam 账号名
+Steam password|Steam 密码
+Steam Guard code|Steam 令牌验证码
+Enter account name|输入账号名
+Enter password|输入密码
+Enter Steam Guard code|输入 Steam 令牌验证码
+Enter code|输入验证码
+OKAY|确定
+Enter your account name and password to sign in.|请输入账号名和密码以登录。
+Restoring saved Steam sign-in…|正在恢复已保存的 Steam 登录…
+Restoring saved Steam sign-in...|正在恢复已保存的 Steam 登录…
+Looking up Steam connection servers…|正在查询 Steam 连接服务器…
+Looking up Steam connection servers...|正在查询 Steam 连接服务器…
+Connecting to Steam…|正在连接 Steam…
+Connecting to Steam...|正在连接 Steam…
+Waiting for Steam login…|等待 Steam 登录…
+Waiting for Steam login...|等待 Steam 登录…
+Signed in to Steam.|已登录 Steam。
+Requesting Steam Guard QR code…|正在请求 Steam 令牌二维码…
+Steam issued a sign-in QR challenge.|Steam 已下发登录二维码。
+Requesting Steam key and submitting encrypted credentials…|正在请求 Steam 密钥并提交加密凭据…
+Steam accepted the sign-in request. Checking Steam Guard…|Steam 已接受登录请求，正在检查令牌…
+Scan this code with Steam Guard on another device.|请用另一台设备上的 Steam 令牌扫描此二维码。
+Steam returned no TCP servers.|Steam 没有返回可用的 TCP 服务器。
+Steam sign-in cancelled or timed out. Reopen the dialog to retry.|Steam 登录已取消或超时，请重新打开对话框重试。
+Steam ended the active request. Re-enter your password to retry.|Steam 已结束当前请求，请重新输入密码重试。
+Steam rejected the saved sign-in. Sign in again to continue.|Steam 拒绝了已保存的登录，请重新登录后继续。
+Signed in to Steam. Could not save this sign-in.|已登录 Steam，但无法保存本次登录。
+Get the current code from Steam Guard, then tap Enter code.|请获取 Steam 令牌当前验证码，然后点击“输入验证码”。
+Code rejected. Get a fresh code from Steam Guard.|验证码被拒绝，请获取新的 Steam 令牌验证码。
+Check your email for the Steam Guard code.|请查看邮箱中的 Steam 令牌验证码。
+Code rejected. Check the Steam Guard email again.|验证码被拒绝，请重新查看 Steam 令牌邮件。
+Approve the sign-in in Steam Mobile, then return here.|请在 Steam 手机应用中确认登录，然后回到这里。
+Android keyboard unavailable. Enable Android Input Method and restart.|安卓键盘不可用，请启用 Android 输入法后重启游戏。
+Sign in and confirm with Steam Guard on this phone|在本手机上用 Steam 令牌确认登录
+Sign in with Steam Guard on another device|在另一台设备上用 Steam 令牌确认登录
+Disconnect from Steam and remove the saved sign-in from this device|断开 Steam 连接，并删除本机保存的登录信息
+No Lobby Selected|未选择房间
+Selected Lobby|已选房间
+Filters|筛选
+Lobby Gamemode|房间游戏模式
+Any|任意
+Cheats|作弊
+Cheats:|作弊：
+JOIN|加入
+Network|网络
+<PLAYER_COUNT>/<MAX_PLAYERS> Players|<PLAYER_COUNT>/<MAX_PLAYERS> 玩家
+Create a new lobby|创建新房间
+Join selected lobby|加入所选房间
+Refresh lobbies list|刷新房间列表
+Search lobbies by name|按名称搜索房间
+Click to view <LOBBY>|点击查看 <LOBBY>
+Click to join <LOBBY>|点击加入 <LOBBY>
+Filter for only public lobbies|只筛选公开房间
+Filter for a maximum lobby size|按房间最大人数筛选
+Filter for a specific lobby gamemode|按房间游戏模式筛选
+Filter lobbies for specific mods|按模组筛选房间
+Fetching announcement...|正在获取公告…
+Network error: failed to fetch the announcement.|网络错误：公告获取失败。
+Artificer|工匠
+Gourmand|美食家
+Rivulet|溪流
+Spearmaster|矛大师
+Saint|圣徒
+Nightcat|夜猫
+Mods to Install|需要安装的模组
+Mods to Enable|需要启用的模组
+Mods to Disable|需要禁用的模组
+Missing DLCs|缺失的 DLC
+Loading announcement images...|正在加载公告图片…
+If enabled, players will be allowed to use most Dev Tools cheats. Use with caution.|启用后玩家可以使用大部分开发者工具作弊，请谨慎使用。
+General|通用
+Chat|聊天
+Dev options|开发者选项
+Player Menu Scroll Speed for Spectate, Story menu, Arena results. Default: <SCROLLSPEED>|旁观、剧情菜单、竞技场结算界面的玩家菜单翻滚速度。默认：<SCROLLSPEED>
+Use simpler slugcat indicator icons above usernames|用户名上方使用更简洁的蛞蝓猫标识图标
+Nightsky Skin|夜空皮肤
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within. A non-empty whitelist replaces the banned list.|通过编辑下面的文件来决定哪些模组允许在客户端使用。<LINE>文件内附说明。白名单非空时会取代禁用列表。
+Edit Whitelist|编辑白名单
+Cosmetic|外观装饰
+Cosmetic Skin|装饰皮肤
+Cosmetic Color|装饰颜色
+Lobby Joining Extra Info|加入房间的额外信息
+Lobby Joining Timeout (seconds)|加入房间超时时间（秒）
+Enable Meadow Cosmetics|启用牧原装饰
+Toggle Show Score|切换显示分数
+Countdown Safety Time (ticks)|倒计时保险时间（刻）
+How long the countdown will wait for everyone to join. Default : 300 ticks (7.5s)|倒计时等待所有人加入的时长。默认：300 刻（7.5 秒）
+Arena Score Auto-Scroll|竞技场分数自动滚动
+Custom Chat Username Color|自定义聊天用户名颜色
+Sound On New Message|新消息提示音
+Death Notification|死亡通知
+Join Notification|加入通知
+Round Notification|回合通知
+Session Notification|会话通知
+Enable Chat Logging Toggle|启用聊天日志开关
+Enable chat logging toggle (enabled by SHIFT + [CHAT KEY]) to display incoming errors in the chat.|启用聊天日志开关（按住 SHIFT + 聊天键开启），用于在聊天框显示收到的错误信息。
+Text Downscroll|文字向下滚动
+Clear On New Session|新会话时清空
+None|无
+solid|纯色
+ - New Game| - 新游戏
+(Attempt <NUM>)|（第 <NUM> 次尝试）
+<NAME> network interface is |<NAME> 网络接口为 
+<TEAMNAME> WINS!|<TEAMNAME> 获胜！
+<USERNAME> WINS!|<USERNAME> 获胜！
+[MSC]: Points required to buy an electric spear|[MSC]：购买电矛所需点数
+[Watcher]: Points required to buy a boomerang|[观望者]：购买回旋镖所需点数
+Aggressive AI:|攻击性 AI：
+Android keyboard unavailable.|安卓键盘不可用。
+April Fool's!|愚人节！
+asphyxiated.|窒息而亡。
+BACK|返回
+bee hives and scavenger bombs are disabled|蜂巢与拾荒者炸弹已禁用
+Bee hives and scavenger bombs follow vanilla spawn behavior|蜂巢与拾荒者炸弹遵循原版生成规则
+CANCEL|取消
+Cannot join a lobby from this screen. Return to the main menu and try again.|无法在此界面加入房间，请返回主菜单后重试。
+Cheats are disabled in this lobby.|该房间已禁用作弊。
+Clear playlist|清空播放列表
+Coins remaining:|剩余金币：
+COINS:|金币：
+Could not send chat message.|无法发送聊天消息。
+Creature limit before waves pause|波次暂停前的生物数量上限
+Creatures are vicious and aggressive|生物残暴且具有攻击性
+CREDITS|制作名单
+Current Campaign: |当前战役：
+Custom colors|自定义颜色
+Days remaining|剩余天数
+Directly connect to a local IP|直接连接本地 IP
+Disabled Error Logging in chat.|已关闭聊天错误日志。
+Drown Settings|溺水模式设置
+Eating contest|吃货比赛
+Enabled Error Logging in chat.|已开启聊天错误日志。
+Event days remaining:|活动剩余天数：
+Event Gags:|节日彩蛋：
+EVERYONE DROWNED!|所有人都淹死了！
+EVERYONE ESCAPED!|所有人都逃出去了！
+Failed|失败
+Failed import|导入失败
+Failed to restart the game automatically.|自动重启游戏失败。
+For Steam: Restart your game. If Rain Meadow doesn't update automatically, resubscribe to force an update.<LINE><LINE>For Other Platforms: Visit our GitHub releases page to download the latest release.<LINE><LINE>Updating won't affect your save data.|Steam 版：请重启游戏。如果雨甸没有自动更新，请取消订阅再重新订阅以强制更新。<LINE><LINE>其它平台：请到我们的 GitHub Releases 页面下载最新版本。<LINE><LINE>更新不会影响你的存档。
+GAME OVER|游戏结束
+hit the ground too hard thanks to|因 … 摔得太重而死亡
+How many waves before creature cleanup|清理生物前的波次数
+HOW TO UPDATE|如何更新
+HUE|色相
+IT'S A DRAW!|平局！
+Kick player from lobby|将玩家移出房间
+Kill & survive to buy your escape<LINE><LINE>Turn off Spear Hits for Co-Op|击杀并生存以购买逃生机会<LINE><LINE>为合作模式关闭长矛伤害
+LIT|亮度
+LOADING|加载中
+LOADING...|加载中…
+Missing DLC Mods that have to be enabled: |需要启用的缺失 DLC 模组：
+Mods that have to be disabled: |需要禁用的模组：
+Mods that have to be enabled: |需要启用的模组：
+Mods that have to be installed: |需要安装的模组：
+MSC|MSC
+MSC + Watcher|MSC + 观望者
+Mute player|静音该玩家
+NEVER MIND|算了
+No matching Steam rooms|没有匹配的 Steam 房间
+No rain|无降雨
+Normal den behavior|正常的巢穴行为
+Normal Rain World AI|原版雨世界 AI
+number|数字
+OK|确定
+ok|确定
+Pinned:|固定：
+PLAYER|玩家
+Player vs player deathmatch|玩家对玩家死斗
+Players will rotate through all slugcats|玩家将轮流使用所有蛞蝓猫
+Players: <num_p>|玩家：<num_p>
+Please restart it manually to finish applying the mod changes.|请手动重启游戏，以完成模组更改的生效。
+Points required to buy a ... rock?|购买……石头？所需点数
+Points required to buy a respawn|购买重生所需点数
+Points required to buy a scav bomb|购买拾荒者炸弹所需点数
+Points required to buy a spear|购买长矛所需点数
+Points required to buy an explosive spear|购买炸弹矛所需点数
+Points required to open dens|开启巢穴所需点数
+Press any button to continue|按任意键继续
+Rain Meadow Anniversary|雨甸周年庆
+Rain Meadow version <NEW_VERSION> is now available.<LINE><LINE>Update to join the newest lobbies and get the latest features & fixes.|雨甸新版本 <NEW_VERSION> 已发布。<LINE><LINE>更新后即可加入最新的房间，并获得最新功能与修复。
+Rain Timer:|降雨计时：
+Remove level from playlist|从播放列表移除关卡
+Requesting Steam lobbies...|正在请求 Steam 房间…
+RESTART|重新开始
+Restore Default|恢复默认
+ROUND|回合
+SAT|饱和度
+SCORE|分数
+SESSION ENDED!|会话结束！
+Show each player's team total instead of their own score in the results|结算界面显示每名玩家所属队伍的总分，而不是个人分数
+SOME PLAYERS ESCAPED!|部分玩家逃出去了！
+Sort by fullest lobby|按房间人数排序
+Special event|特殊活动
+Special event:|特殊活动：
+Starting match in|比赛倒计时
+STORE|商店
+Store keybind|商店快捷键
+Survive,|生存，
+Team Totals:|队伍总分：
+This address is possibly not local to your current network.<LINE>If so, This is very unstable and will most likely NOT work<LINE>Are you SURE you know what you're doing?|这个地址可能不在你当前所在的局域网内。<LINE>如果是这样，连接会非常不稳定，很可能无法工作。<LINE>你确定要继续吗？
+tried to swim in burning liquid to escape|试图游过滚烫液体逃生时死亡
+Unmute player|取消静音
+View Rain Meadow credits|查看雨甸PE制作名单
+Wait for others to shelter or rescue you or press |等待其他玩家庇护或营救，或按 
+was drowned by a|被 … 淹死
+was swallowed by the walls thanks to|被 … 拖入墙中
+Wildlife:|野生生物：
+YES|是
+YOU ARE POOR|你破产了
+You aren't allowed to play as this slugcat|你不能使用这只蛞蝓猫
+You could have saved them.|你本可以救下他们。
+You just won 1,000 Meadow coins!!|你刚赢到 1,000 枚牧原金币！！
+Vanilla Settings|原版设置
+Scoring|计分
+Dens|避难所
+Empty Death Score|空巢死亡分数
+Import & Export|导入与导出
+Settings:|设置：
+Copy|复制
+Import|导入
+Export|导出
+Reset|重置
+Monk Spawns With Fruit|僧侣携带水果生成
+Artificer Stun Range Multiplier|工匠眩晕范围倍率
+Artificer Parry Range Multiplier|工匠格挡范围倍率
+Artificer Parry Leniency|工匠格挡宽容度
+Sort by emptiest lobby|按房间人数从少到多排序
+Change Team|切换队伍
+The Steam invite feature is currently unstable, and may not work properly. Consider using a public lobby with a password instead.|Steam 邀请功能目前不稳定，可能无法正常工作。建议改用带密码的公开房间。
+Gorbo Spawns Egg When Unable to Spear|Gorbo 无法投矛时会生成蛋
+Drown|溺水
+Multiplier on how far Artificer can stun other players compared to vanilla range , Default: 0,5|工匠眩晕其他玩家的距离相对原版范围的倍率。默认：0.5
+Load match settings from your clipboard|从剪贴板载入比赛设置
+Copy match settings to your clipboard|复制比赛设置到剪贴板
+PE settings|PE 设置
+Info|信息
+Refresh the lobby list|刷新房间列表
+Chinese-style titles|启用中文标题
+When enabled, the top titles of Rain Meadow UI screens are drawn in Chinese style.|勾选后某些 UI 界面的顶部标题会显示为中文风格
+Artificer Explosion Capacity:|工匠爆炸次数：
+Artificer Parry Leniency:|工匠格挡宽容度：
+Artificer Parry Range Multiplier:|工匠格挡范围倍率：
+Artificer Stun Range Multiplier:|工匠眩晕范围倍率：
+Copy the level playlist to your clipboard|复制关卡播放列表到剪贴板
+Copy the match settings to your clipboard|复制比赛设置到剪贴板
+Empty Death Score:|空巢死亡分数：
+Gives Artificer more leniency frames in the concussive blast's parry|增加工匠在爆炸冲击波格挡时的宽容帧数
+How far Artificer can parry from compared to vanilla range. Default: 0.3|工匠格挡的距离相对原版范围的倍率。默认：0.3
+Load a level playlist from your clipboard|从剪贴板载入关卡播放列表
+Monk Spawns With Fruit:|僧侣携带水果生成：
+Monk starts each arena round holding a dangle fruit|僧侣每回合开始时手持一个悬挂水果
+Multiplier on how far Artificer can stun other players compared to vanilla range. Default: 0.5|工匠眩晕其他玩家的距离相对原版范围的倍率。默认：0.5
+Points lost from self-inflicted death|因自伤死亡损失的点数
+How far Artificer can parry from compared to vanilla range , Default: 0,3|工匠格挡的距离相对原版范围的倍率。默认：0.3
+Death|死亡
+System|系统
+Warn|警告
+Error|错误
+Debug|调试
+Playtime:|游戏时长：
+Chat Button Position|聊天按钮位置
+Show at the top of the screen|显示在屏幕上方
+Checked: the chat button is drawn at the top of the screen. Unchecked: at the bottom.|勾选：聊天按钮显示在屏幕上方；不勾选：显示在下方
+Chat Button Size (0.2 - 2.5)|聊天按钮大小（0.2 - 2.5）
+Size of the on-screen chat button. 100 = default size.|屏幕聊天按钮的大小。100 = 默认大小。
+Chat Button Opacity (0 - 100)|聊天按钮透明度（0 - 100）
+Opacity of the on-screen chat button. 100 = fully visible, 0 = invisible.|屏幕聊天按钮的透明度。100 = 完全可见，0 = 完全透明。
+Chat Button Toggle Key|聊天按钮隐藏/显示键
+Key that hides or shows the on-screen chat button.|隐藏或显示屏幕聊天按钮的按键。
+Horizontal position of the chat button. 0 = left edge, 50 = center, 100 = right edge.|聊天按钮的水平位置。0 = 最左，50 = 居中，100 = 最右。
+Vertical position of the chat button. 0 = bottom of the screen, 100 = top.|聊天按钮的垂直位置。0 = 屏幕最下方，100 = 最上方。
+Fetching friends...|正在获取好友…
+Online|在线
+friends|位好友
+Away|离开
+Snooze|闲暇
+Busy|忙碌
+Rain World|雨世界
+No friends online|没有在线好友
+Invite|邀请
+Invite sent|已发送邀请
+Invite failed|邀请失败
+Steam is not signed in.|Steam 未登录。
+You are not in a room.|你当前不在房间中。
+Refresh|刷新
+In Rain World|正在进行雨世界
+Not in game|未在游戏中
+Invited|已邀请
+Swipe the list to scroll|上下滑动列表进行滑动
+Invite refresh timeout (seconds)|邀请刷新等待秒数（秒）
+How long to wait for friend presence when refreshing the invite list (2-30 seconds, default 5).|刷新好友列表时等待好友状态返回的秒数（2~30 秒，默认 5）。
+Steam login via WebSocket (443)|Steam 登录使用 WebSocket (443)
+Off uses the original Steam protocol (TCP 27017). On uses WebSocket over port 443; try this if Steam cannot connect on your network.|关：原版 Steam 协议（TCP 27017）；开：WebSocket 443。若你的网络连不上 Steam，试试打开。
+Play silent background audio (keep-alive)|后台静音音频保活
+Keeps the app considered as playing audio so Android is less likely to freeze or kill it in the background. Does not take audio focus.|让系统认为应用正在播放音频，减少被后台冻结或杀死的概率；不会抢占音频焦点。
+Retry|重试
+Try both Steam login protocols|双协议登录（失败自动切换）
+When the preferred protocol fails, automatically try the other one (WebSocket 443 <-> original TCP 27017). The checkbox above decides which is tried first.|首选协议失败时自动尝试另一种（WebSocket 443 <-> 原版 TCP 27017）。上面的复选框决定先试哪一个。
+Login protocol|登录协议
+You received an invite from a friend!|您收到好友的邀请！
+From friend |来自好友 
+invites you to join |邀请您加入 
+'s |的
+ room |房间 
+If declining, reply:|如果拒绝，回复
+Confirm|确定
+Decline|拒绝
+From mobile: |【来自移动端】
+View received invites|查看收到的邀请
+Show all Steam invites received this session|显示本次启动以来收到的所有 Steam 邀请
+Received invites|收到的邀请
+No invites received yet.|暂时没有收到邀请
+Go|前往
+just now|刚刚
+{0} minutes ago|{0}分钟前
+{0} hours ago|{0}小时前
+{0} days ago|{0}天前
+That room no longer exists.|该房间不存在了
+Room info unavailable|房间信息读取失败
+Type reply…|输入回复…
+Failed to join lobby.<LINE>Lobby is full|加入房间失败。<LINE>房间已满
+Failed to join lobby:<LINE>Steam network configuration could not be downloaded.|加入房间失败：<LINE>无法下载 Steam 网络配置。
+Failed to join lobby:<LINE>Steam lobby join returned DoesntExist.|加入房间失败：<LINE>房间不存在。
+Steam network configuration could not be downloaded.|无法下载 Steam 网络配置。
+Steam lobby join returned DoesntExist.|房间不存在。
+Lobby is full|房间已满
+Failed to join lobby|加入房间失败
+PE Name|名称
+PE Spectate|旁观
+Button Settings|按钮设置
+Chat Button|聊天按钮
+Name Button|名称按钮
+Spectate Button|旁观按钮
+Keys|按键
+Position X|横向位置
+Position Y|纵向位置
+Size|大小
+Opacity|透明度
+Toggle Key|显示/隐藏快捷键
+Invites this session|本次启动累计
+Invite Friend|好友
+Invite Time|时间
+Invite Room|房间
+Invite Action|操作
+Friend messages|好友消息
+Steam friend messages|Steam好友私聊
+Message notification|消息通知
+sent you a message|向你发送了一条消息
+Reply|回复
+Ignore|本次忽略
+Don't show again|不再提示
+Chat with|与…的聊天
+FriendChatSelf|我
+Send|发送
+Message is empty|消息为空
+Send failed|发送失败
+(No messages)|（暂无消息）
+No friends|没有好友
+Friends|好友
+Unread|未读
+Offline|离线
+Refreshing...|刷新中…
+Loading...|加载中…
+Back|返回
+FriendChatInvitedGame|邀请了你去玩游戏！
+FriendChatPreviewHint|预览框：输入文本并点确定或回车显示在此，点发送发送此消息
+Messages|消息
+InviteGameNotifyLabel|游戏内提示邀请
+InvitePopupLabel|是否显示邀请弹窗
+Chat with {0}|与 {0} 的聊天
+Showing latest 10|仅显示最近 10 条
+FriendChatEnabledLabel|全局接收好友消息
+FriendChatPopupLabel|主界面弹窗提示
+FriendChatGameNotifyLabel|游戏内提示消息
+FriendChatHistoryLabel|保留聊天历史记录
+FriendChatKeyLabel|游戏内打开消息面板键
+FriendChatCacheLabel|缓存好友消息
+Friend Button|好友按钮
+Enable virtual button|启用虚拟按键
+Pass through to game|穿透到游戏
+Flicker buttons on press|按压时闪现按钮(通用)
+Friend|好友
+Status|状态
+Level|等级
+Region|地区
+Member since|注册时间
+Real name|真实姓名
+Bio|简介
+SteamID64|SteamID64
+Open profile|打开主页
+Add friend|加为好友
+Add failed|添加失败
+Already friends|已是好友
+Request sent|好友申请已发送
+Cannot add self|不能添加自己
+Friend requests|好友申请
+No pending friend requests|没有待处理的好友申请
+Accept|同意
+Fetching profile...|正在读取玩家资料…
+Profile is private or unavailable|资料未公开或读取失败
+Accepted, confirm in Steam if needed|已同意，如未生效请到 Steam 确认
+Declined (ignored on Steam)|已拒绝（Steam 端已忽略）
+Decline failed|拒绝失败
+Met count|遇见次数
+Open friends|打开好友
+Avatar download is disabled in settings|设置中已关闭玩家头像下载
+RecordMetPlayersLabel|记录相遇的玩家
+DownloadPlayerAvatarsLabel|下载玩家头像
+Refresh sign-in|刷新登录状态
+Downloading avatar...|正在下载头像数据…
+Avatar download failed|头像下载失败
+Show fun tips|显示趣味小提示
+Translation|翻译
+Enable automatic translation|启用自动翻译
+Receive translation target language|接收翻译目标语言
+Translate my outgoing messages|翻译自己发出的消息
+Outgoing translation target language|发出消息翻译目标语言
+Translation display style|翻译显示样式
+Translation API URL|翻译 API 地址
+Translation API key|翻译 API 密钥
+Translation model|翻译模型
+Follow game language|跟随游戏语言
+Chinese|中文
+English|英语
+Japanese|日语
+Korean|韩语
+Russian|俄语
+Spanish|西班牙语
+French|法语
+Portuguese|葡萄牙语
+Brackets|括号
+Separator|制表符
+Double send|双发送
+Strong replace|强替换
+OpenAI-compatible API URL (base URL or full endpoint)|兼容 OpenAI 的 API 地址（可填基础地址或完整的 /chat/completions 地址）
+API key for translation service|翻译服务的 API 密钥
+Model name used for translation (e.g. deepseek-chat, gpt-4o-mini)|翻译使用的模型名（如 deepseek-chat、gpt-4o-mini）
+Failed to join lobby:|加入房间失败：
+Something went wrong...|出了点问题…
+Steam join timed out or was cancelled.|Steam 加入房间超时或已取消。
+Steam lobby creation timed out or was cancelled.|Steam 创建房间超时或已取消。
+Steam session closed. Sign in again.|Steam 会话已断开，请重新登录。
+Sign in to Steam before joining.|加入前请先登录 Steam。
+Sign in to Steam before creating a lobby.|创建房间前请先登录 Steam。
+Steam join is unavailable.|无法加入房间（Steam 不可用）。
+Steam lobby has no remote host.|房间没有远程房主。
+Cancelled|已取消
+Test translation|测试翻译
+Test result: |测试结果：
+The Steam connection closed.|Steam 连接已断开。
+Steam P2P connection to the host closed.|与房主的 Steam P2P 连接已断开。
+Steam P2P could not establish a connection to the host.|Steam P2P 无法与房主建立连接。
+Steam P2P could not reach the host directly. This build cannot use Steam relay.|Steam P2P 无法直连房主，此版本无法使用 Steam 中继。
+LAN host did not answer.|局域网房主没有响应。
+Failed to join local game...|加入本地游戏失败…
+Steam did not return your profile name. Please try again.|Steam 未返回你的用户名，请重试。
+Steam did not return the new lobby ID.|Steam 未返回新房间 ID。
+Steam did not confirm this account as the new lobby owner.|Steam 未确认该账号为新房间房主。
+Steam server lookup failed (HTTP {0}).|Steam 服务器查询失败（HTTP {0}）。
+Steam server lookup failed ({0}).|Steam 服务器查询失败（{0}）。
+Steam QR display failed ({0}).|Steam 二维码显示失败（{0}）。
+Steam authentication returned {0}. Re-enter your password to retry.|Steam 认证返回 {0}，请重新输入密码重试。
+Steam sign-in failed during this step ({0}).|Steam 登录在此步骤失败（{0}）。
+Show or hide random fun tips in waiting and profile windows.|是否在等待窗与玩家资料窗显示随机趣味小提示。
+Record players you meet in rooms; shows encounter count on their profile.|记录在房间里遇到的玩家，并在其资料卡显示遇见次数。
+Download a player's Steam avatar and keep it locally (only when you open their profile).|下载并本地保存玩家 Steam 头像（仅当你打开该玩家资料时才下载）。
+Enable automatic translation for in-game chat.|为游戏内聊天启用自动翻译。
+Language for translating received chat messages. Follow game language uses the game's language.|接收消息翻译到的语言。“跟随游戏语言”使用游戏当前语言。
+Also translate the messages you send (using the outgoing target language below).|同时翻译自己发出的消息（使用下方的发出目标语言）。
+Language that your outgoing chat messages are translated into.|自己发出的聊天消息翻译成的目标语言。
+How translated messages are displayed or sent.|翻译结果的显示/发送方式。
+Send a test message to the translation API and show the result.|向翻译 API 发送一条测试消息并显示结果。
+Reset this virtual button's position, size, opacity and hotkey to defaults.|将该虚拟按钮的位置、大小、透明度和热键恢复默认。
+Flicker (hide) the virtual button while it is pressed (applies to all buttons).|按住时让虚拟按钮暂时隐藏（对所有按钮生效）。
+Open meadow-highimpactmods.txt for editing.|打开 meadow-highimpactmods.txt 进行编辑。
+Open meadow-bannedmods.txt for editing.|打开 meadow-bannedmods.txt 进行编辑。
+Open meadow-whitelistmods.txt for editing.|打开 meadow-whitelistmods.txt 进行编辑。
+Could not open the file automatically. Copied to:|无法自动打开文件，已复制到：
+Splice|拼接
+Show translation latency|显示翻译延迟
+Show translation marker|显示翻译标志
+Aggressive mode|激进模式
+Translation marker text|翻译标志文本
+Custom format (%a = original, %b = translation)|自定义格式（%a=原文，%b=译文）
+Translation timeout (seconds)|翻译超时（秒）
+Just refreshed. Please wait a moment.|刚刷新过，请稍等片刻。
+Append the translation latency like (516ms) after translated text.|在译文末尾追加翻译延迟，例如 (516ms)。
+Put a marker before translated text.|在译文前方加上翻译标志。
+Translate short slang and abbreviations by meaning (e.g. afk).|让 AI 按含义翻译极短俚语和缩写（如 afk）。
+Text used as the translation marker (default [翻译]).|作为翻译标志的文本（默认 [翻译]）。
+Used when style is Custom. %a = original, %b = translated text (with marker/delay).|自定义样式下生效：%a=原文，%b=译文（含标志/延迟）。
+Discard a translation if it takes longer than this many seconds.|超过该秒数仍未返回的翻译将直接舍弃。
+Custom format|自定义格式
+Persist lobby filters|是否持久保存配置
+Save lobby filter settings (public lobbies only, lobby gamemode, lobby mods) across restarts. Turning this off resets them to defaults and stops saving changes.|开启后，筛选页的「仅公开房间」「房间游戏模式」「房间模组」会被保存并在重启后恢复；关闭后不再保存，并将这些筛选重置为默认。
+Enable startup silent login|启用启动静默登录
+Try silent Steam sign-in when the game menu appears. Failure is silent; the lobby will show the normal sign-in dialog if needed.|游戏菜单出现时尝试静默登录 Steam。失败时不提示，进入联机大厅时仍会按原逻辑弹出登录窗。
+Startup silent login delay (seconds)|启动静默登录延迟（秒）
+Delay in seconds after the menu appears before trying silent login (default 1.5).|游戏菜单出现后等待多少秒再尝试静默登录（默认 1.5 秒）。
+Edit|编辑
+Chat prefix|发言前缀
+Prefix every chat message you send with the text below (default [PE]).|在自己发出的每条聊天消息最前面加上下面的文本（默认 [PE]）。
+Chat prefix text|发言前缀文本
+Test result:|测试结果：
+Update files|更新文件
+Local files match the update files!|本地和更新的文件没有任何差异！
+Update anyway?|是否还要覆盖更新？
+Estimated total size: {0}|总大小预计为 {0}
+Overwrite all|全部覆盖更新
+Files in this update: {0}, total size {1}|全部更新共需下载 {0} 个文件，总大小 {1}
+Files different from local: {0}, estimated download {1}|其中与本地有区别的有 {0} 项，预计下载 {1}
+Update all|全部更新
+Update changed files only|只更新改动文件
+Cancel|取消
+Update|更新
+Total download: {0}|全部更新共计下载：{0}
+Total size: {0}|累计大小：{0}
+Files different from local: {0}|其中与本地有区别的共计 {0}
+Estimated download: {0}|预计大小：{0}
+{0} files|{0}个文件
+{0} items|{0}项
+Update ready|更新已就绪
+Install and quit|安装并退出
+Install the verified update, then reopen the game.|安装已校验的更新后，请重新打开游戏。
+Update failed|更新失败
+Full download|下载完整包
+ - New Game| - 新游戏
+ to spectate|以旁观
+Direct Connection... |直接连接……
+Steam is not currently available. Some features of Rain Meadow have been disabled.|Steam当前不可用，雨甸的一些功能已被禁用。
+ to spectate, or press PAUSE BUTTON to dismiss message|进行观战，或按暂停键关闭提示
+#|#
+(current)|（当前）
+(local)|（本地）
+(preparing...)|（准备中…）
+(update available!)|（有更新可用！）
+(will downgrade!)|（将降级！）
++More Slugcats Expansion|+更多蛞蝓猫扩展
++Rain World Remix|+雨世界重混
++The Watcher|+观者
+//CONTINUE|//继续
+5 Pebbles Stole Christmas|五块卵石偷走了圣诞节
+A failed warp has brought you here.<LINE>You must now fight for your life<LINE>With no difference between friend and foe.|一次失败的传送把你带到了这里。<LINE>你现在必须为生存而战<LINE>朋友与敌人并无区别。
+A new cosmetic color for Playtesters is available in Remix|Remix中为测试人员新增了一种外观颜色
+ABANDON|放弃
+ABOUT|关于
+Abandoned, separated from your kin, bound by your fate.<LINE>You've hidden, walked places no others have.<LINE>But now is the time to come out and fight.|你被遗弃，与族群分离，被命运束缚。<LINE>你曾藏身，也曾走过无人踏足之地。<LINE>但现在，是时候挺身而出战斗了。
+Allow Item Stealing:|允许偷取物品：
+Allow Mid-Game Join:|允许中途加入：
+Allow Piggyback:|允许背负：
+Amoeba Lethality Factor:|变形虫致命性系数：
+AndrewFM and Willburd|AndrewFM与 Willburd
+Angler|鮟鱇
+Apply these changes now?<LINE>A restart may take place to sync game objects|现在应用这些更改吗？<LINE>可能需要重启以同步游戏对象
+ArenaCompetitive|竞技场竞技模式
+Artificer Explosion Capacity|工匠爆炸容量
+Better Hitbox:|更好的碰撞箱：
+Block a player|屏蔽玩家
+Block by Steam ID|按 Steam ID屏蔽
+Blocked|已屏蔽
+Blocking a player will prevent them from joining any lobbies you host.|屏蔽玩家后，对方将无法加入你创建的任何房间。
+Boomerang|回旋镖
+CONSIDER:<LINE>A ripple in silent waters,<LINE>an echo of fear,<LINE>a cycle of violence.|沉思：<LINE>静水中的涟漪，<LINE>恐惧的回响，<LINE>暴力的轮回。
+Camo|迷彩
+Cape Color|披风颜色
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within. A non-empty whitelist replaces the other two lists.|通过编辑下方文件控制允许客户端使用的模组。<LINE>文件内有说明。白名单非空时会取代另外两个列表。
+Corpes grab|尸体抓取
+Direct Connection|直接连接
+Distant and marooned amongst the waves.<LINE>Will you weave with the tide or against it?|远去，困于波涛之中。<LINE>你会顺流而行，还是逆流而上？
+Electric Spear|电矛
+Enable chat logging toggle (enabled by SHIFT + [CHAT KEY]) to display incoming errors in the chat."|启用聊天日志开关（按 SHIFT + [聊天键]）可在聊天中显示传入错误。"
+Events:|事件：
+Expedition mod needs to be enabled on remix|需要在 Remix中启用 Expedition模组
+Expedition-Players|探险玩家数
+Explosive Spear|爆炸矛
+Eye Color|眼睛颜色
+Fight against unforgiving creatues and foes where only the strong survive.|在只有强者才能生存的世界中，对抗无情的生物与敌人。
+For Other Platforms: Visit our GitHub releases page to download the latest release.|其他平台：访问我们的 GitHub Releases页面下载最新版本。
+For Steam: Restart your game, if Rain Meadow doesn't update automatically resubscribe to force an update.|Steam：请重启游戏；如果 Rain Meadow没有自动更新，请重新订阅以强制更新。
+Full Invisibility In Ripple Space:|涟漪空间中完全隐形：
+GAME IN SESSION|游戏进行中
+Game Over! Try again?|游戏结束！再试一次？
+Garrakx|Garrakx
+Gold|金色
+Good.|好。
+Greedy|贪婪
+HARD_MODE_WIP-name|困难模式（制作中）
+Henpemaz - Lead Developer<LINE><LINE>Wolfycatt(Ana) - Lead Artist<LINE><LINE>Intikus - Lead Audio Designer<LINE><LINE>Noircatto - Programming, engine<LINE><LINE>HelloThere - Programming, sound<LINE><LINE>A1iex - UI Design<LINE><LINE>FranklyGD - Programming, engine<LINE><LINE>MC41Games - Programming, menus<LINE><LINE>Silvyger - Programming, arena<LINE><LINE>Vigaro - Programming, menus<LINE><LINE>BitiLope - Programming, story<LINE><LINE>Pudgy Turtle - Programming, story<LINE><LINE>ddemile - Programming, modsync<LINE><LINE>UO - Programming, story, arena<LINE><LINE>Saddest - Programming, UI, chat<LINE><LINE>notchoc - Programming, story<LINE><LINE>phanie_ - Illustration<LINE><LINE>Timbits - Programming, UI, menus<LINE><LINE>Zedreus - Programming, UI, story<LINE><LINE>Persondotexe - Programming, modsync<LINE><LINE>invalidunits - Programming, UI, LAN<LINE><LINE>forthfora - Programming, modsync<LINE><LINE> WillowWisp - Programming, story<LINE><LINE>@None - Programming, gameplay<LINE><LINE>DustyLemmy - Arena, story, UI<LINE><LINE>Elizabeth - Programming, story, UI<LINE><LINE>niacdoial - LAN<LINE><LINE>Capt. Redstone - Meadow, story<LINE><LINE>EdEnStonne - Arena|Henpemaz - 主开发<LINE><LINE>Wolfycatt(Ana) - 主美术<LINE><LINE>Intikus - 主音频设计<LINE><LINE>Noircatto - 程序, 引擎<LINE><LINE>HelloThere - 程序, 音效<LINE><LINE>A1iex - 界面 Design<LINE><LINE>FranklyGD - 程序, 引擎<LINE><LINE>MC41Games - 程序, 菜单<LINE><LINE>Silvyger - 程序, arena<LINE><LINE>Vigaro - 程序, 菜单<LINE><LINE>BitiLope - 程序, 剧情<LINE><LINE>Pudgy Turtle - 程序, 剧情<LINE><LINE>ddemile - 程序, 模组同步<LINE><LINE>UO - 程序, 剧情, arena<LINE><LINE>Saddest - 程序, 界面, 聊天<LINE><LINE>notchoc - 程序, 剧情<LINE><LINE>phanie_ - 插画<LINE><LINE>Timbits - 程序, 界面, 菜单<LINE><LINE>Zedreus - 程序, 界面, 剧情<LINE><LINE>Persondotexe - 程序, 模组同步<LINE><LINE>invalidunits - 程序, 界面, 局域网<LINE><LINE>forthfora - 程序, 模组同步<LINE><LINE> WillowWisp - 程序, 剧情<LINE><LINE>@None - 程序, 玩法<LINE><LINE>DustyLemmy - 竞技场, 剧情, 界面<LINE><LINE>Elizabeth - 程序, 剧情, 界面<LINE><LINE>niacdoial - 局域网<LINE><LINE>Capt. Redstone - 牧原, 剧情<LINE><LINE>EdEnStonne - 竞技场
+How far Artificer can parry compared to vanilla range. Default: 0.3|工匠的格挡距离相对原版范围的倍数。默认：0.3
+How long Wacher's abilities last for. Default: 12s|观者能力的持续时间。默认：12秒
+How to Update|如何更新
+I heard they were removing capes|我听说他们要移除披风了
+If enabled, special events & actions will occur in the lobby|启用后，房间内会出现特殊事件与行为
+Installed build:|已安装版本：
+It was.|是的。
+Joke Rifle|逗趣步枪
+LOADING :|加载中：
+Latest Rain Meadow PE build:|最新雨甸PE版本：
+Latest build:|最新版本：
+LeeMoriya|LeeMoriya
+Max creatures in level|关卡内最大生物数
+Meadow Coin|牧原币
+Meadow failed to start|Meadow启动失败
+Meadow is a gamemode inspired by the game of same name from Might & Delight. It's a buggy, barely playable game, that one can fall in love with. Sounds familiar?|Meadow是受 Might & Delight同名游戏启发的一种游戏模式。它漏洞百出、勉强能玩，却让人爱不释手。听起来很熟悉吧？
+Miaosu1097|Miaosu1097
+MothGrub|蛾蛆
+Msc + Watcher|MSC +观者
+Multiplier for amoeba lethality|变形虫致命性倍率
+Multiplier for amoeba lethality:|变形虫致命性倍率：
+My little shadow, show them your peeping eyes!|我的小影子，让他们看看你偷窥的眼睛！
+Notice #|公告 #
+Oh, before you go... a gift.<LINE>Perhaps we are not so different after all.|哦，在你离开之前……送你一份礼物。<LINE>也许我们终究没那么不同。
+Ok|好的
+Open Dens|打开兽穴
+Overseer Spectator do not spawn in-game|观者旁观模式不会在游戏中生成
+Peach Lizard|桃色蜥蜴
+Playlist: |播放列表：
+Please disable JollyCoop before playing Online|在线游玩前请先禁用 JollyCoop
+Please work|求你了，正常工作吧
+Press shift + click to toggle active slugcats|按住 Shift并点击以切换启用的蛞蝓猫
+RAIN MEADOW TEAM|RAIN MEADOW团队
+RETRY<LINE>EXPEDITION|重试<LINE>探险
+Rain Meadow|雨甸
+Rain Meadow PE build:|雨甸PE版本：
+Rain Meadow PE feedback|雨甸PE反馈
+Rain Meadow definitely failed to start|Rain Meadow毫无疑问启动失败了
+Rain Meadow servers will go offline soon for maintenance|Rain Meadow服务器即将因维护而下线
+Rain Meadow version|雨甸版本
+RainWorld_BaseGame-name|雨世界（原版）
+Rainbow Cape|彩虹披风
+Recently played with|最近一起玩过的玩家
+Reduce visual distortions|减少视觉扭曲
+Respawn|重生
+Rock|石头
+Round |回合 
+SESSION RESULTS|本局结果
+STATS|统计
+Scavenger Bomb|拾荒者炸弹
+Shattered by destiny, exiled to the unknown.<LINE>Step out of your ripple to find answers.<LINE>No matter the cost.|被命运击碎，放逐到未知之地。<LINE>走出你的涟漪去寻找答案。<LINE>无论付出什么代价。
+Silver|银色
+SlugSlots<LINE>Winner!!|SlugSlots<LINE>赢家！！
+Slugcat NPC|蛞蝓猫 NPC
+Story lobby is null! Exiting...|剧情房间为空！正在退出…
+Take ¤10 Meadow Coins|拿走 ¤10牧原币
+That crash was probably your fault|那次崩溃多半是你的错
+The Steam invite feature is currently unstable, and may not work properly. <LINE> Consider using a public lobby with a password instead.|Steam邀请功能目前不稳定，可能无法正常工作。<LINE>建议改用带密码的公开房间。
+TowerCrab|塔蟹
+UNLOCKS|解锁内容
+Update to join the newest lobbies and get the latest features & fixes.|更新以加入最新房间，并获取最新功能与修复。
+Updating won't affect your save data.|更新不会影响你的存档。
+Videocult|Videocult
+View post-Game Stats|查看赛后统计
+Voidkeeper|虚空守卫
+Wait for others to shelter or rescue you, press|等待其他玩家庇护或营救，按
+Wait for others to shelter or rescue you, press |等待其他玩家庇护或营救，按 
+Watcher will be fully invisible to everyone when in ripple space|观者在涟漪空间中对所有人完全隐形
+Watcher will leave a faint glow at their position when in ripple space. Other Watchers will also be able to see their eyes.|观者在涟漪空间中会在原地留下微弱光芒。其他观者还能看到他们的眼睛。
+Weaver|织者
+What's the secret password?|暗号是什么？
+Would you like to erase all save progress?|要清除所有存档进度吗？
+Yep|是
+You have bore witness to unforeseen catastrophes<LINE>Watched as the world crumbles around you<LINE>You have stood in the shadows long enough.|你见证了始料未及的灾难<LINE>看着世界在你周围崩塌<LINE>你已在阴影中站得够久了。
+You need more Meadow Coins to play this game|你需要更多牧原币才能游玩本游戏
+You timed out loading the next round and were returned to the lobby.|加载下一回合超时，你已返回房间。
+bingo-name|宾果
+blew up thanks to|爆炸，多亏了
+cancel|取消
+cape|披风
+chatcmd.client-name|聊天命令（客户端）
+fade gradient|渐变淡出
+fell into the abyss thanks to|掉进了深渊，多亏了
+is now available.|现在可用了。
+mod_menu_apply_mods|应用模组
+number:|编号：
+scarf|围巾
+timed out and was returned to the lobby.|超时并已返回房间。
+to spectate, or press PAUSE BUTTON to dismiss message|进行观战，或按暂停键关闭提示
+was consummed by the swarm.|被虫群吞没了。
+was poisoned by|被以下玩家毒死：
+was taken into the abyss thanks to|被带入了深渊，多亏了
+wawa|哇哇
+Expedition|探险
+Prev|上一首
+Next|下一首
+Play|播放
+Pause|暂停
+RAIN MEADOW PE|雨甸PE
+Original port & production: mistake568|原移植与制作：mistake568
+Later production, bug fixes, maintenance: Miaosu1097|后续制作、BUG修复与维护：Miaosu1097
+Announcement art & illustrations: PP4wuzz, Miaosu1097|公告美术与插画：PP4wuzz、Miaosu1097
+Brazilian Portuguese translation: huntersyrdem, PP4wuzz|巴西葡萄牙语翻译：huntersyrdem、PP4wuzz
+Chinese translation: mistake568, Miaosu1097|中文翻译：mistake568、Miaosu1097
+Listen to the Rain Meadow soundtrack|收听 Rain Meadow 原声音乐
+Listen to the official Rain Meadow album while waiting for your friends!|等待好友时收听官方 Rain Meadow 专辑！
+Moderation|玩家管理
+Open link?|打开链接？
+This will open the following page in your browser:|将在浏览器中打开以下页面：
+Playtesters|测试人员
+Contributors|贡献者
+Complete a variety of quests with your friends filled with tough challenges|与好友一起完成充满艰难挑战的各式任务
+Cosmetics|外观装饰
+Enable Meadow Cosmetics:|启用牧原装饰：
+HARD_MODE_WIP-description|困难模式（制作中）模组说明
+How long the poison cloud from Nightcat's knife lingers, in seconds. Default: 10s|夜猫匕首的毒云停留时间（秒）。默认：10秒
+If false, Gourmand rolls will not damage slugcats and have greater knockback & heavy stun instead.|关闭后，饕餮的翻滚不会伤害蛞蝓猫，而是造成更强的击退和重眩晕。
+If false, stomp and momentum impact will not damage slugcats and have greater knockback & heavy stun instead.|关闭后，重踏和动量冲击不会伤害蛞蝓猫，而是造成更强的击退和重眩晕。
+If off, play with Vanilla Nightcat|关闭时使用原版夜猫
+JOINING...|正在加入…
+Lethal Gourmand Impact|饕餮致命冲击
+Lethal Gourmand Impact:|饕餮致命冲击：
+Lethal Gourmand Roll|饕餮致命翻滚
+Lethal Gourmand Roll:|饕餮致命翻滚：
+Nightcat Abilities|夜猫能力
+Nightcat Abilities:|夜猫能力：
+Nightcat Knife Cooldown|夜猫匕首冷却
+Nightcat Knife Cooldown:|夜猫匕首冷却：
+Nightcat Poison Duration|夜猫毒素持续时间
+Nightcat Poison Duration:|夜猫毒素持续时间：
+Nightcat Poison Radius %|夜猫毒素范围 %
+Nightcat Poison Radius %:|夜猫毒素范围 %：
+Seconds after drawing a knife until the next one is ready. Default: 20s|拔出匕首后到下一把可用的秒数。默认：20秒
+Show Meadow cosmetics and flairs in this lobby|在此房间显示牧原外观装饰与徽章
+Size of the poison cloud from Nightcat's knife, in percentage. Default: 100%|夜猫匕首毒云的大小百分比。默认：100%
+bingo-description|宾果模组
+expedition|探险
+milestone|里程碑
+Amoeba Lethality Factor|变形虫致命性系数
+Den Ejection|驱逐出兽穴
+Den Entry|进入兽穴
+Disable Mauling|禁用撕咬
+Food Score|食物得分
+Full Invisibility In Ripple Space|涟漪空间中完全隐形
+Game Settings|游戏设置
+Kill Score|击杀得分
+Missing levels|缺少关卡
+Monk will also make the dangle fruit automatically face|武僧也会让悬垂果自动朝向
+Saint Ascendance Duration|圣徒飞升持续时间
+Spear Hit Score|长矛命中得分
+Survival Score|生存得分
+Unlock Dens|解锁兽穴
+Voidkeeper Amoeba Duration|虚空守卫变形虫持续时间
+Watcher Camo Duration|观者迷彩持续时间
+Watcher Ripple Level|观者涟漪等级
+and can stun other creatures.|并且可以眩晕其他生物。
+weapons over the fruit.|武器越过果实。
+which can blocks incoming spears.|可以阻挡飞来的长矛。
+Now playing:|当前播放：
+Previous track|上一首
+Next track|下一首
+Play or pause the lobby music|播放或暂停大厅音乐
+PE description: ported from the PC Rain Meadow mod to Android. Steam sign-in is required for online play; everything else matches the PC version.|PE版说明：本模组由电脑端《雨甸》模组移植到手机端；手机端需登录 Steam账号才能远程联机，其余玩法与电脑端一致。
+Feedback: mc109727981@163.com|反馈邮箱：mc109727981@163.com
+THE SURVIVOR|幸存者
+THE MONK|武僧
+THE HUNTER|猎手
+THE GOURMAND|饕餮
+THE ARTIFICER|工匠
+THE SPEARMASTER|矛术大师
+THE RIVULET|溪流
+THE SAINT|圣徒
+THE WATCHER|观者
+They won't forget about you again. Not this time.|他们不会再忘记你了。这次不会。
+Restarting level...|正在重新开始关卡…
+Pictures of the Past|往昔影像
+Proxima|比邻星
+Dustcloud|尘云
+Wormpad|蠕虫垫
+Silicon|硅
+Sparkles|闪烁
+Past Echoes|往昔回响
+Phasing|相位
+Dark Sus|暗影疑云
+Interest Pad|兴趣引擎
+Qanda|坎达
+Digital Sundown|数字日落
+Reminiscence|追忆
+Drastic FM|激变频段
+Dripping Time|滴落时光
+Glass Arcs|玻璃弧光
+Halcyon Memories|静谧回忆
+Crystalline|晶莹
+New Terra|新大地
+They Say|他们说
+Speaking Systems|会说话的系统
+Emotion Thread|情感之线
+Demonic Riser|恶魔升腾
+Energy Circuit|能量回路
+Silent Construct|寂静构造
+Stargazer|观星者
+Flutter|振翅
+Distance|距离
+Pulse|脉搏
+Deep Light|深光
+Passages|业力之旅
+Cracked Earth|龟裂大地
+Unseen Lands|未见之地
+Random Gods|随机的神
+Urban Jungle|都市丛林
+Rooftops|屋顶
+Sundown|日落
+Mud Pits|泥坑
+Noisy|喧嚣
+Action Scene|动作场面
+All Thats Left|仅存之物
+Old Growth|古老森林
+The Coast|海岸
+The Captain|船长
+Stone Heads|石像头
+Polybius|波利比乌斯
+Black Moonlight|黑色月光
+Train Tunnels|列车隧道
+Ferrous Forest|铁之森林
+Lovely Arps|可爱琶音
+Grey Cloud|灰云
+Weyuon|维永
+Slaughter|屠戮
+Garbage City Shuffle|垃圾城摇摆
+The Wet Moist|潮湿之地
+Lack of Comfort|缺乏安适
+Floes|浮冰
+Grumblebum|咕哝鬼
+Kayava|卡亚瓦
+Albino|白化
+Bio Engineering|生物工程
+Deep Energy|深层能量
+Lonesound|孤独之声
+Maze of Soil|土壤迷宫
+Wind Chimes|风铃
+Nest in Metal|金属之巢
+Mist Engine|迷雾引擎
+Swaying Fronds|摇曳蕨叶
+Garbage Worms|垃圾蠕虫
+Leviathan Cave|利维坦洞穴
+Raindeer Ride|骑雨鹿
+Sky Sprite|天空精灵
+Lantern Mice|灯笼鼠
+Lost City|失落之城
+Bloom|绽放
+Rain|雨
+Orange Lizard|橙蜥蜴
+Wandering Cut|流浪之伤
+Daze|恍惚
+Garden|花园
+Metal Canopy|金属穹顶
+Random Fate|随机命运
+Wired|连线
+Ancient|远古
+Scapeless Doubt|无尽的疑虑
+Sparking Pendulum|闪火摆锤
+Satellite|卫星
+Flicker|闪烁
+Aquaphobia|恐水症
+Onto A New Dawn|迎向新黎明
+Not Your Rain|不属于你的雨
+Fragile|脆弱
+Obverse of the Old Wind|旧风之正面
+Overcast|阴云密布
+Frosted Festival|霜之庆典
+Breathing Hyometer|呼吸湿度计
+Trusted Component|可靠组件
+Accidented Condition|意外状况
+Chilblain Grace|冻疮之雅
+Ascent|攀升
+The Cycle|轮回
+Fading Light|渐逝之光
+Flux|流动
+Vast Unlife|广袤的非生命
+Eyes of Iron|铁之眼
+Sheer Ice Torrent|纯冰洪流
+Veiled Northstar|蒙面北极星
+Weathered Steps|风化的台阶
+Reflection of the Moon|月之倒影
+Fragments|碎片
+Open Skies|开阔天空
+Frost Reaper|霜之收割者
+Another Ending|另一个结局
+Halcyon Memories (Reprise)|静谧回忆（重奏）
+Reclaiming Entropy|重拾熵
