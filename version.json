@@ -1,9 +1,9 @@
 {
   "notice": {
-    "version": "24",
+    "version": "25",
     "title": "雨甸PE 2.2大型更新",
     "title_en": "Rain Meadow PE 2.2 Major Update",
-    "updated": "2026-12-17 21:10",
+    "updated": "2026-12-18 19:10",
     "fps": 8,
     "message": "1. 登录状态持久化，切后台不掉线（别太长时间）\n2. 房间刷新提速，新增缓存机制\n3. 优化登录接口（含开关），防特殊网络登录失败\n4. 新增防后台杀进程（通知+静默音频双通道，可配）\n5. 支持房内直邀Steam好友\n6. 新增在线好友拉取，间隔可配\n7. 新增Steam房间邀请接收（局内外通用），含专属UI与高自定义\n8. 新增双登录协议配置（网络页，默认443）\n9. 支持失败直连重登；主界面新增刷新登录键\n10. 优化配置菜单布局，预留扩展空间\n11. 房间列表新增设置选项卡\n12. 新增游戏内Steam好友纯文本收发（可配）\n13. 房间列表配置持久化保存\n14. 新增观战、显示玩家名/好友按钮（高自定义）\n15. 补全遗漏的标题图\n16. 更新全量翻译\n17. 优化进/创房逻辑，防网络卡顿\n18. 悬浮窗新增趣味提示（可配）\n19. 升级版本号，预备适配雨甸1.17\n20. 优化公告寻址，修复获取/下载失败\n21. 整合并新增所有按键配置至单选项卡（高自定义）\n22. 修复资料卡：支持查看/跳转/加Steam好友，本地缓存信息\n23. 优化下载：指纹比对，仅下差异文件\n24. 新增遇人记录补丁（可配）\n25. 新增自动翻译系统（跟游戏或自选，需配API，高自定义）\n26. 修复模组信息编辑的三个失效按钮\n27. 新增启动静默登录（可配），免重复登录\n28. 修复房主加载异常导致客户端闪退\n29. 美化部分UI\n30. 新增聊天自定义前缀\n31. 优化更新系统，可选择全部或差异更新",
     "message_en": "1. Persistent login state: stays signed in when switching to background (not for too long)\n2. Faster lobby refresh with a new caching mechanism\n3. Improved sign-in endpoint (with toggle) to prevent failures on unusual networks\n4. New background process keep-alive (notification + silent audio dual channel, configurable)\n5. Direct Steam friend invites from inside a lobby\n6. New online friend fetch with configurable interval\n7. New Steam lobby invite receiving (in-game and menus) with dedicated UI and high configurability\n8. New dual login protocol settings (Network tab, default 443)\n9. Direct reconnect retry after failure; new refresh sign-in button on the main menu\n10. Improved config menu layout with space reserved for future options\n11. New Settings tab in the lobby list\n12. In-game plain-text Steam friend chat (configurable)\n13. Persist lobby list settings\n14. New spectator mode and player-name/friend buttons (highly customizable)\n15. Completed missing title art\n16. Full translation update\n17. Improved join/create lobby logic to prevent network stalls\n18. New fun tips in waiting dialogs (configurable)\n19. Version bump, preparation for Rain Meadow 1.17\n20. Improved announcement fetching and fixed fetch/download failures\n21. Consolidated and added all keybind settings into one tab (highly customizable)\n22. Fixed profile cards: view/open/add Steam friend with locally cached info\n23. Improved downloads: fingerprint comparison and download only changed files\n24. New met-player record patch (configurable)\n25. New auto-translation system (follow game language or select manually, API required, highly customizable)\n26. Fixed the three broken mod info edit buttons\n27. New startup silent sign-in (configurable) to avoid repeated sign-in\n28. Fixed client crash caused by host loading errors\n29. UI polish\n30. New custom chat prefix\n31. Improved update system with Update all / Update changed files only choices",
@@ -25,55 +25,55 @@
         "action": "update"
       }
     ],
-    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live2/RainMeadow-android-2.2.9.dll",
+    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live3/RainMeadow-android-2.2.9.dll",
     "targets": [
       {
         "path": "plugins/Rain Meadow.dll",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live2/RainMeadow-android-2.2.9.dll",
-        "sha256": "bfab80d45767efdc17fdc64af31ae0d7058184354d319b35e2fe2fb18aabff50",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live3/RainMeadow-android-2.2.9.dll",
+        "sha256": "6eb414480892ef4098661169f433c8389d59c0f0228f30dbee46544687321d9c",
         "size": 2542592
       },
       {
         "path": "text/text_chi/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live/text_chi-2.2.9.txt",
-        "sha256": "c50ef77398b32066c297fe5e69d0c9c5fdc5d172e3d69fc2c2e94a2bb4232567",
-        "size": 63216
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live3/text_chi-2.2.9.txt",
+        "sha256": "ae2e979a09517cd65aa7b8a709c5c79c98a89d051651f1aeaab6bc77c909d858",
+        "size": 63181
       },
       {
         "path": "text/text_jap/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live/text_jap-2.2.9.txt",
-        "sha256": "41f27055a82becce6cc7c8ac6129b94189c2c2e37009c74c7988a65e6423705d",
-        "size": 83536
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live3/text_jap-2.2.9.txt",
+        "sha256": "96faf16f8d702deb45b5613fbbbbb943d941defdd121d6a29a89b29fad686c8a",
+        "size": 83498
       },
       {
         "path": "text/text_kor/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live/text_kor-2.2.9.txt",
-        "sha256": "ffde7b04547290d0f83751cfba4d22737cbc9526f36ca931ba452fc32a2a4f39",
-        "size": 76332
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live3/text_kor-2.2.9.txt",
+        "sha256": "214199f5f8f563a21c8a997334d2b94945495ab2179729fbda1d3ac672d1542c",
+        "size": 76297
       },
       {
         "path": "text/text_rus/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live/text_rus-2.2.9.txt",
-        "sha256": "6a98bcf2f5f915bafe53c8726c822cf4f49786e0480b74960b546772d3723455",
-        "size": 108551
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live3/text_rus-2.2.9.txt",
+        "sha256": "ec07af9d61a4c81c67f1d3968d501ca2ae51d9513853acf1136aa0c68eccc6fa",
+        "size": 108497
       },
       {
         "path": "text/text_spa/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live/text_spa-2.2.9.txt",
-        "sha256": "dc84e1c93cfca6663a40f856cc046cd3223c2937630bc6e4e32935f05ae577e5",
-        "size": 78722
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live3/text_spa-2.2.9.txt",
+        "sha256": "4db19cb776f560a3cac90a456de37730d745721560d8708569a38798dc941f81",
+        "size": 78684
       },
       {
         "path": "text/text_fre/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live/text_fre-2.2.9.txt",
-        "sha256": "82f1fb023a9ea881154807d62a25c5a98619da4c3d37c64a640ef8f67ca27a7d",
-        "size": 79827
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live3/text_fre-2.2.9.txt",
+        "sha256": "42a3f9144d0fd4121d9312f3dc49dcca273b4e260f1a7617d0fb63a5717d7cf3",
+        "size": 79789
       },
       {
         "path": "text/text_por/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live/text_por-2.2.9.txt",
-        "sha256": "2f7dcb0b48feb6bc3ad253e0f6295dce708a05d49636f52d463b024edb5c4628",
-        "size": 70824
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live3/text_por-2.2.9.txt",
+        "sha256": "6ad8ea276804f9a8a4f7068e844a80900dc72bbe42913edfc1b04d067b766328",
+        "size": 70783
       },
       {
         "path": "illustrations/rainmeadowtitle/shadow_english.png",
@@ -122,6 +122,36 @@
         "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.0.31/pe_arena_chi_shadow-2.0.31.png",
         "sha256": "85a0a71cb977d01792c974d16956f83efedc25fa4c9684c08b1594a05d15f4ca",
         "size": 20612
+      },
+      {
+        "path": "scenes/meadow - lizard/positions.txt",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live3/meadow-lizard_positions.txt",
+        "sha256": "97db6f3925f6e4a4311a6307f0849ae1b327f7754ec4a7e994cc125ab80e02ef",
+        "size": 35
+      },
+      {
+        "path": "scenes/meadow - lizard/rmliz bg.png",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live3/meadow-lizard_rmliz_bg.png",
+        "sha256": "49c97a6f7a3193e4bf09bc33950e8100ef0b45367836fb9a78ad05bd932cf61e",
+        "size": 317368
+      },
+      {
+        "path": "scenes/meadow - lizard/rmliz fgplants.png",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live3/meadow-lizard_rmliz_fgplants.png",
+        "sha256": "5ef45e67f26291c82639c45f5c1047639f439c8bad74f6d3b3595a3d279fa7d6",
+        "size": 167144
+      },
+      {
+        "path": "scenes/meadow - lizard/rmliz liz1.png",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live3/meadow-lizard_rmliz_liz1.png",
+        "sha256": "413e0fa68fb319bddc5207f7e4c09bbbc77e5199f7e287d6013eb7e67208ae72",
+        "size": 172674
+      },
+      {
+        "path": "scenes/meadow - lizard/rmliz liz2.png",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live3/meadow-lizard_rmliz_liz2.png",
+        "sha256": "675fd012e7afb24c2900202a90e923130a63b41eafc47fc681b8c98d53018c40",
+        "size": 131635
       }
     ],
     "pe_version": "2.2.9"

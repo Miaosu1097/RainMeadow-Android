@@ -1,5 +1,5 @@
 ﻿henpemaz_rainmeadow-name|레인 메드우 PE
-MeadowPE.intro|Rain Meadow PE는 PC용 「Rain Meadow」 모드를 모바일로 이식해 멀티플레이를 제공하는 프로젝트입니다!<LINE>사용법은 PC판과 동일하며, 이식판에서는 원거리 온라인 접속을 위해 Steam 계정 로그인이 필요합니다.<LINE><LINE>Rain Meadow PE는 다음 플레이어들이 만들었습니다<LINE>Rain Meadow PE 크레딧:<LINE>-최초 이식 및 제작: mistake568<LINE>-이후 제작, 버그 수정, 업데이트: Miaosu1097<LINE>-공지 그림 및 아트: PP4wuzz, Miaosu1097<LINE>-브라질 포르투갈어 번역: huntersyrdem, PP4wuzz<LINE>-스페인어 번역: PP4wuzz<LINE>-중국어 번역: mistake568, Miaosu1097<LINE><LINE>「Rain Meadow PE」를 플레이하다 버그나 오류를 발견하면 제보해 주세요!<LINE>이메일: mc109727981@163.com<LINE><LINE>
+MeadowPE.intro|Rain Meadow PE는 PC용 「Rain Meadow」 모드를 모바일로 이식해 멀티플레이를 제공하는 프로젝트입니다!<LINE>사용법은 PC판과 동일하며, 이식판에서는 원거리 온라인 접속을 위해 Steam 계정 로그인이 필요합니다.<LINE><LINE>Rain Meadow PE는 다음 플레이어들이 만들었습니다<LINE>Rain Meadow PE 크레딧:<LINE>-최초 이식 및 제작: mistake568<LINE>-이후 제작, 버그 수정, 업데이트: Miaosu1097<LINE>-공지 그림 및 아트: PP4wuzz, Miaosu1097<LINE>-브라질 포르투갈어 번역: huntersyrdem, PP4wuzz<LINE>-중국어 번역: mistake568, Miaosu1097<LINE><LINE>「Rain Meadow PE」를 플레이하다 버그나 오류를 발견하면 제보해 주세요!<LINE>이메일: mc109727981@163.com<LINE><LINE>
 henpemaz_rainmeadow-description|모바일용으로 이식된 Rain Meadow 멀티플레이 프로젝트입니다. Steam 계정으로 로그인하면 원거리 온라인 플레이가 가능합니다.
 MEADOW|메도우
 Lobby Mode|로비 모드

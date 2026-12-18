@@ -1,6 +1,6 @@
 ﻿henpemaz_rainmeadow-name|雨甸PE
 Sorry, Steam direct invites are not available on mobile.|抱歉，移动端无法进行 Steam 直接邀请服务
-MeadowPE.intro|雨甸PE，是由电脑端“雨甸”模组移植而来，用于给移动端玩家提供联机服务！<LINE>它的使用和电脑端一致，不同的是 移植端你需要登录 Steam 账号才能进行在线远程联机。<LINE><LINE>雨甸PE 由以下玩家共同构成<LINE>雨甸 PE 致敬名单：<LINE>-主移植、制作：mistake568<LINE>-后制作、BUG修复、更新维护：Miaosu1097<LINE>-公告绘制、美术：PP4wuzz、Miaosu1097<LINE>-巴西葡萄牙语翻译：huntersyrdem, PP4wuzz<LINE>-西班牙语翻译：PP4wuzz<LINE>-中文翻译：mistake568、Miaosu1097<LINE><LINE>如果你在游玩“雨甸PE”的过程中，出现了 bug 和漏洞错误，请反馈给我们！<LINE>我们的邮箱：mc109727981@163.com<LINE><LINE>
+MeadowPE.intro|雨甸PE，是由电脑端“雨甸”模组移植而来，用于给移动端玩家提供联机服务！<LINE>它的使用和电脑端一致，不同的是 移植端你需要登录 Steam 账号才能进行在线远程联机。<LINE><LINE>雨甸PE 由以下玩家共同构成<LINE>雨甸 PE 致敬名单：<LINE>-主移植、制作：mistake568<LINE>-后制作、BUG修复、更新维护：Miaosu1097<LINE>-公告绘制、美术：PP4wuzz、Miaosu1097<LINE>-巴西葡萄牙语翻译：huntersyrdem, PP4wuzz<LINE>-中文翻译：mistake568、Miaosu1097<LINE><LINE>如果你在游玩“雨甸PE”的过程中，出现了 bug 和漏洞错误，请反馈给我们！<LINE>我们的邮箱：mc109727981@163.com<LINE><LINE>
 henpemaz_rainmeadow-description|为手机版移植的雨甸多人游戏项目，登录 Steam 账号后即可进行远程在线联机
 MEADOW|联机
 Lobby Mode|房间游戏模式

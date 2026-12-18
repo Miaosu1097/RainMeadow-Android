@@ -51,7 +51,6 @@ namespace RainMeadow
             "- Later production, bug fixes, maintenance: Miaosu1097<LINE>" +
             "- Announcement art & illustrations: PP4wuzz, Miaosu1097<LINE>" +
             "- Brazilian Portuguese translation: huntersyrdem, PP4wuzz<LINE>" +
-            "- Spanish translation: PP4wuzz<LINE>" +
             "- Chinese translation: mistake568, Miaosu1097<LINE><LINE>" +
             "If you run into bugs or errors while playing \"Rain Meadow PE\", please report them to us!<LINE>" +
             "Our email: mc109727981@163.com<LINE><LINE>";

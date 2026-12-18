@@ -1,5 +1,5 @@
 ﻿henpemaz_rainmeadow-name|レインメドウ PE
-MeadowPE.intro|Rain Meadow PE は、PC 版「Rain Meadow」モッドをモバイル向けに移植し、マルチプレイを提供するものです！<LINE>使い方は PC 版と同じです。違いは、移植版ではリモートオンライン接続に Steam アカウントでのサインインが必要なことです。<LINE><LINE>Rain Meadow PE は以下のメンバーで作られています<LINE>Rain Meadow PE クレジット：<LINE>-主移植・制作：mistake568<LINE>-今後の制作・BUG修正・更新維持：Miaosu1097<LINE>-お知らせ画像・アート：PP4wuzz、Miaosu1097<LINE>-ブラジルポルトガル語翻訳：huntersyrdem, PP4wuzz<LINE>-スペイン語翻訳：PP4wuzz<LINE>-中国語翻訳：mistake568、Miaosu1097<LINE><LINE>「Rain Meadow PE」をプレイ中にバグや不具合を発見したら、ぜひ報告してください！<LINE>メール：mc109727981@163.com<LINE><LINE>
+MeadowPE.intro|Rain Meadow PE は、PC 版「Rain Meadow」モッドをモバイル向けに移植し、マルチプレイを提供するものです！<LINE>使い方は PC 版と同じです。違いは、移植版ではリモートオンライン接続に Steam アカウントでのサインインが必要なことです。<LINE><LINE>Rain Meadow PE は以下のメンバーで作られています<LINE>Rain Meadow PE クレジット：<LINE>-主移植・制作：mistake568<LINE>-今後の制作・BUG修正・更新維持：Miaosu1097<LINE>-お知らせ画像・アート：PP4wuzz、Miaosu1097<LINE>-ブラジルポルトガル語翻訳：huntersyrdem, PP4wuzz<LINE>-中国語翻訳：mistake568、Miaosu1097<LINE><LINE>「Rain Meadow PE」をプレイ中にバグや不具合を発見したら、ぜひ報告してください！<LINE>メール：mc109727981@163.com<LINE><LINE>
 henpemaz_rainmeadow-description|モバイル向けに移植された Rain Meadow マルチプレイヤープロジェクト。Steam アカウントでサインインすればリモートオンラインプレイができます。
 MEADOW|レインメドウ
 Lobby Mode|ロビーモード

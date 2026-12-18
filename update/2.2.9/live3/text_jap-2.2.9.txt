@@ -1,0 +1,1242 @@
+﻿henpemaz_rainmeadow-name|レインメドウ PE
+MeadowPE.intro|Rain Meadow PE は、PC 版「Rain Meadow」モッドをモバイル向けに移植し、マルチプレイを提供するものです！<LINE>使い方は PC 版と同じです。違いは、移植版ではリモートオンライン接続に Steam アカウントでのサインインが必要なことです。<LINE><LINE>Rain Meadow PE は以下のメンバーで作られています<LINE>Rain Meadow PE クレジット：<LINE>-主移植・制作：mistake568<LINE>-今後の制作・BUG修正・更新維持：Miaosu1097<LINE>-お知らせ画像・アート：PP4wuzz、Miaosu1097<LINE>-ブラジルポルトガル語翻訳：huntersyrdem, PP4wuzz<LINE>-中国語翻訳：mistake568、Miaosu1097<LINE><LINE>「Rain Meadow PE」をプレイ中にバグや不具合を発見したら、ぜひ報告してください！<LINE>メール：mc109727981@163.com<LINE><LINE>
+henpemaz_rainmeadow-description|モバイル向けに移植された Rain Meadow マルチプレイヤープロジェクト。Steam アカウントでサインインすればリモートオンラインプレイができます。
+MEADOW|レインメドウ
+Lobby Mode|ロビーモード
+All|すべて
+Public Lobbies Only|公開ロビーのみ
+Max Lobby Size|ロビーの最大人数
+Lobby Mods|適用MOD
+Unfiltered|なし
+Exact order|全一致
+Any order|部分一致
+Direct Connect|直接接続
+Direct Connection is only available in the Local Matchmaker|直接接続はローカル接続でのみ利用できます
+Lobby Domain|ドメイン名
+Local|ローカル
+Router|ルーター
+Steam|Steam
+Failed to join lobby.<LINE> Lobby is full|ロービーへの参加に失敗しました<LINE>ロービーは満員です 
+Failed to join lobby.<LINE>|ロービーへの参加に失敗しました<LINE>
+Password Required|パスワードを入力してください
+Wrong password!|パスワードが間違っています!
+Joining lobby...|ロービーへ参加中...
+Online:|オンライン
+Lobbies:|ロビー
+Rain Meadow Version:|レインメドウのバージョン:
+Credits|クレジット
+Search Lobbies|ロビーを検索...
+Click to join|クリックして参加:
+<USERNAME>'s Lobby|<USERNAME>のロビー
+Private|非公開
+max|人
+player|人のプレイヤー
+players|人のプレイヤー
+Sort by Ping|通信強度
+Sort A to Z|昇順
+Sort Z to A|降順
+Sort by Fullest Lobby|最大人数
+Sort by Emptiest Lobby|最少人数
+Unknown Sorting Method|未知のソート法
+Refresh list|リストを更新
+CREATE!|ロビーを作成!
+Mode:|モード:
+Meadow|メドウ
+A peaceful mode about exploring around and discovering little secrets, together or on<LINE>your own.|周囲を探索し、小さな秘密を発見する平和なモード。一人でも一緒でも楽しめます。
+Story|ストーリー
+Adventure together with friends in the world of Rain World, fight together and die<LINE>together.|レインワールドの世界で友達と一緒に冒険し、共に戦い、共に死ぬ… 
+Arena|アリーナ
+Fight against unforgiving creatures and foes where only the strong survive.|容赦のない生物や敵と戦い,強者だけが生き残る世界だ.
+Visibility:|公開範囲:
+Public|パブリック
+Friends Only|フレンドのみ
+Invite Only|招待のみ
+Password|パスワード...
+Lobby Password|パスワード
+Player max:|最大人数:
+Maximum number of players that can be in the lobby (up to 32)|ロビーに参加できる最大プレイヤー数（最大32人まで）
+Creating lobby...|ロービーを作成中...
+Timeline:|時間軸:
+Spear|スピア
+Anniversary Gags:|記念日ギャグ:
+Locked|ロック中
+ENTER|入る
+Tint color|カラー
+Tint amount|不透明度
+SKINS|スキン
+SLUGCAT|ナメクジネコ
+Survivor|生存者
+Monk|僧侶
+Hunter|ハンター
+Fluffy|ストリーム
+Night|ナイトキャット
+LIZARD|トカゲ
+Pink|ピンク
+Blue|ブルー
+Yellow|イエロー
+Red|レッド
+Black|ブラック
+Axo|サンショウウオ
+Sala|サラマンダー
+Cyan|シアン
+Fluffers|フリル
+CICADA|イカダ
+White|ホワイト
+Dark|ダーク
+SCAVENGER|スカベンジャー
+Twigs|小枝
+Acorn|ドングリ
+Oak|オーク
+Shrub|低木
+Branches|枝
+Sage|セージ
+Cherry|チェリー
+Lavender|ラベンダー
+Peppermint|ペパーミント
+Juniper|ビャクシン
+NOODLEFLY|ヌードルフライ
+Lily|リリー
+Rose|ローズ
+Poppy|ポピー
+Lotus|ロータス
+Lilac|ライラック
+Petunia|ペチュニア
+Jasmine|ジャスミン
+Gardenia|クチナシ
+EGGBUG|エッグバグ
+Citrus|シトラス
+Blueberry|ブルーベリー
+Kiwi|キウイ
+Mango|マンゴー
+Dragonfruit|ドラゴンフルーツ
+LANTERN MOUSE|ランタンマウス
+Saphire|サファイア
+Ruby|ルビー
+Acquamarine|アクアマリン
+Citrine|シトリン
+Emerald|エメラルド
+Quartz|クオーツ
+Amethyst|アメジスト
+Opal|オパール
+Garnet|ガーネット
+New character!|新しいキャラクター!
+CLEAR|取り消し
+CONTINUE|続ける
+Close this menu|このメニューを閉じる
+TO HUB|拠点へ戻る
+Teleport to the closest hub|直近の拠点へワープ
+TO OUTSKIRTS|郊外へワープ
+Teleport to outskirts|郊外へワープ
+PASSAGE|通路
+Passage to another shelter|雨宿り場内から知っている雨宿り場へ移動します
+UNSTUCK|スタック解消
+Teleport to a nearby pipe|直近のパイプへワープしてスタックを解消します
+LOBBY|ロビーに戻る
+Go back to the charater selection screen|キャラクター選択画面に戻ります
+QUIT|終了
+Exit back to the main menu|メインメニューに戻ります
+Hub zone volume|拠点内の音量
+Display names|名前を表示
+Collision|当たり判定
+New character unlocked|新しいキャラクターがアンロックされました
+New emote unlocked|新しいエモートがアンロックされました
+New skin unlocked|新しいスキンがアンロックされました
+Eye color|目の色
+Selected Slugcat|選択中のナメクジネコ
+Press on the button to open/close the slugcat selection list|クリックしてナメクジネコの選択リストを開く
+Current Campaign:|現在のキャンペーン:
+- New Game| - 新しいゲーム
+Unknonw Region|不明な地域
+Invite Friends|フレンドを招待
+Friendly Fire|フレンドリーファイヤー
+Require Campaign Slugcat|キャンペーンに遵守
+Sync Save|マッチ保存
+Restart game|ゲームをやり直す
+PLAYERS|プレイヤー
+Press again to ban player!|BANするプレイヤーをもう一度選択してください!
+Wait for others to shelter or rescue you or press|ほかのプレイヤーがあなたを救助するか、雨宿り場へたどり着くかを待つ間「
+to spectate|」キーで他プレイヤーを観戦できます。
+READY|準備完了
+ME|自分
+Got All<LINE>ScugSlots!!|スロットは<LINE>満員です!!
+Joining<LINE>soon!|参加中!
+Ready!|準備完了!
+Selecting<LINE>Slugcat|プレイヤーを<LINE>選択中
+In Game!|プレイ中!
+Showing players in thumbnail view|サムネイル表示
+Showing players in list view|リスト表示
+Current Mode:|現在のモード:
+Do some wacky stuff around here!|ここでちょっと変なことをやってみて!
+Free For All|自由参加
+Trust no one. Last scug standing wins|誰も信じるな。最後に立っていた者が勝者
+Team Battle|チーム戦
+Choose a faction. Last team standing wins.|チームを選択しよう。最後に立っていたチームが勝者
+Challenge|チャレンジ
+Pit yourself against a series of challenges|一連のチャレンジと対戦する
+Join Team "<TEAMNAME>"|"<TEAMNAME>" に参加
+POST-GAME STATS|アリーナ履歴
+WINS|勝利
+KILLS|キル
+DEATHS|デス
+RESET|リセット
+This game mode doesnt have any info to give|このゲームモードには設定項目はありません
+Ready:|準備完了:
+Playlist Progress:|進捗状況:
+WAIT FOR OTHERS|ほかのプレイヤーを待機中
+FORCE READY|開始を強制
+LOBBY WILL LOCK|ロビーはロックされています
+JOIN?|参加申請
+QUEUED TO JOIN|キューに登録しました
+READY?|準備完了
+UNREADY|取り消す
+WAITING|待機中
+Ready up to join the host when the match begins|マッチを開始するには「準備完了」を押してホストに参加してください
+START MATCH!|マッチ開始!
+Waiting for others...|他プレイヤーを待機中...
+Waiting for host...|ホストを待機中...
+Welcome to Arena Online!<LINE>All players must ready up to begin.|アリーナ・オンラインへようこそ、<LINE>すべてのプレイヤーが準備完了するまで始まりません
+Exit to Lobby Select|ロビー選択に戻る
+Click to open <TABNAME> tab|<TABNAME>タブをクリックして選択
+Arena Playlist|プレイリスト
+Search for levels|レベルを検索
+Search levels|レベル検索
+Match Settings|マッチ設定
+Spears Hit:|槍のヒット:
+Overseers Show:|監視者可視:
+Overseer Spectators spawn in-game|マッチ中に監視者はスポーンする
+Overseer Spectators do not spawn in-game|監視者スペクテーターはゲーム内にスポーンしません
+Repeat Rooms:|リピート回数:
+Invite friends|フレンドを招待
+Item Stealing|アイテム盗む
+Players can steal items from each other|現在プレイヤーはアイテムを互いに盗むことができるようになります
+Players cannot steal items from each other|現在プレイヤーはアイテムを盗むことはできません
+Join In Progress|進行中<LINE>マッチへ参加
+Players can join each round|現在プレイヤーは各ラウンドごとに参加することができます
+Players can only join at the first round|現在プレイヤーは最初のラウンドが終了するまで参加できません
+Better Hitbox|ヒットボックス改善
+Thrown weapons are corrected to prevent no-clips|投擲武器は衝突判定を妨げるようになります
+Thrown weapons follow vanilla behaviour|投擲武器はバニラと同じ挙動をします
+Piggybacking|背負って
+Players cannot piggyback each other|背中には誰も背うことができません
+Players can piggyback each other|プレイヤーは互いに背負うことができます
+Bombs|爆弾
+Scavenger bombs follow vanilla spawn behavior|手榴弾は通常のスポーンロジックに従います
+No scavenger bombs spawn|手榴弾は生まれない
+Bees|ミツバチ
+Bee hives follow vanilla spawn behavior|蜂の巣は通常のスポーンロジックに従います
+No beehives spawn|蜂の巣は生まれない
+Corpse grab|死体つかむ
+Players can grab dead players|死んだプレイヤーを捕まえることは禁止しません
+Players cannot grab dead players|死んだプレイヤーを捕まえることは禁止します
+Countdown Timer:|タイマー(秒):
+How long the grace timer at the beginning of rounds lasts for. Default 5s.|ラウンド開始前の猶予時間を設定します。デフォルト:5（秒）
+Arena Game Mode:|ゲームモード:
+The game mode for this match|現在のマッチのゲームモード
+Slugcat Abilities|アビリティ
+Select Settings|DLCの設定
+MSC Settings|さらにナメクジネコの拡張 設定
+Watcher Settings|ウォッチャー 設定
+Go to <SETTINGSNAME> Page|<SETTINGSNAME> ページへ移動
+Return to Select Settings Page|DLCの設定に戻る
+Watcher Camo Duration:|ウォッチャーの「隠蔽」時間(秒):
+How long Watcher's abilities last for. Default: 12s|ウォッチャーの「隠蔽」の持続時間を設定します。デフォルト:12（秒）
+Watcher Ripple Level:|ウォッチャーのリップルレベル:
+Updates Watcher's ripple level. Ranges from 1 to 9. Default: 1|ウォッチャーのリップルレベルを1～9の範囲内で設定する。デフォルト:1
+Weaver Watcher:|織り手ウォッチャー:
+Your watcher has synced weaver cosmetics|自分のウォッチャーは織り手に見えます
+Your watcher has synced normal cosmetics|自分のウォッチャーは普通に見えます
+Voidkeeper:|ヴォイドキーパー:
+Summon amoebas at the cost of your camo timer|「透明化タイマー」を使ってアメーバを召喚する
+Amoeba summoning is disabled lobby-wide|アメーバの召喚は無効になって
+Voidkeeper Amoeba Duration:|ヴォイドキーパーアメーバ期間
+Amoeba duration time in seconds|アメーバ期間(秒)
+Void's Vengeance:|ヴォイドの復讐
+Amoeba's direction is influenced by pointing|アメーバは指し示す動作の影響を受ける
+Amoebas chase targets at-will|アメーバが獲物を追いかける
+How many explosions Artificer can use before cooldown|クールダウン前に発明家が使用できる爆発の数
+Disable Mauling:|襲撃を無効:
+Prevent Artificer and <PAINCATNAME> from mauling|<PAINCATNAME>と発明家の襲撃を無効にします
+Disable Artificer Stun:|発明家のスタン無効:
+Prevent Artificer from stunning other players|発明家は他プレイヤーからスタンを受けません
+Sain't:|非・聖人:
+Disable Saint ascendance ability, but allow it to throw spears|聖人の「調和」能力を無効にし、投擲スキルを与えます
+Saint Ascendance Duration:|聖人「調和」時間(秒):
+How long Saint's ascendance ability lasts for. Default: 3s|聖人の「調和」の持続時間を設定します。デフォルト:3（秒）
+<PAINCATNAME> gets egg at 0 throw skill:|<PAINCATNAME>はタマゴの投擲スキルが0になる:
+If <PAINCATNAME> spawns with 0 throw skill, also spawn with Eggzer0|<PAINCATNAME>が投擲スキルゼ0でスポーンするなら、ゼ0エッグもともにスポーンする
+<PAINCATNAME> can always throw spears:|<PAINCATNAME>は常に槍を投げる:
+Always allow <PAINCATNAME> to throw spears, even if throw skill is 0|投擲スキルが0だとしても、槍の投擲を<PAINCATNAME>へ常に許可します
+<PAINCATNAME> sometimes gets a friend:|<PAINCATNAME>はまれに友達を作る:
+Allow <PAINCATNAME> to rarely spawn with a little friend|低確率で<PAINCATNAME>は小さな友達をスポーンさせます
+Arena Settings|アリーナ設定
+Food Score:|食物スコア:
+Food points multiplier|食物ポイント乗数
+Spear Hit Score:|スピアスコア:
+Points a spear is worth (non-lethal)|非致死性槍のポイント
+Kill Score:|キルスコア:
+Points a kill is worth|キル価値のあるポイントの量
+Survival Score:|生存スコア:
+Points for surviving inside the shelter|避難所で生き残ったポイントの量は価値があります
+Empty Kill Score:|キルスコアなし：
+Points for other players if someone dies without a killer|誰かがキラーなしで死亡した場合、他のプレイヤーが得るポイント
+Unlock Dens:|雨宿オープン
+Points required to unlock dens|雨宿の入力に必要なポイント
+Den Entry:|雨宿エントリ
+Den entry behavior|雨宿エントリのロジック
+Score|スコア
+Standard|通常
+Always|常に
+Den Ejection:|雨宿駆出
+Dens eject and block players after some time|雨宿はプレイヤーを取り出し、しばらくしてエントリーをブロックする
+Playlist:|プレイリスト:
+Copy playlist to clipboard|プレイリストをコピー
+Copied|コピー!
+Import playlist from clipboard|クリップボードを読み込
+Imported|読み込む
+Team Settings|チーム設定
+TEAM|チーム
+Team Lerp Color:|チーム色の彩度:
+Friendly Fire:|フレンドリーファイヤー
+How much do you want team color to show on players? From 0 to 1|プレイヤーに表示するチーム色はどれくらいにしますか? 0~1で指定
+You cant color without Remix on!|レインワールドRemixが有効になっていないと変えることができません!
+Challenge ID|チャレンジID
+Challenge Settings|チャレンジ設定
+Waiting|待機
+Prepare for combat,|戦いに備えよう、
+Prepare for war,|戦争に備えよう、
+Winner!|勝者!
+<TEAMNAME> WIN!|<TEAMNAME>の勝利!
+Unknown user|不明なユーザー
+TO LOBBY|ロビーへ
+View Post-Game Stats|セッションの結果を表示する
+View Current Mode Info|現在のモード情報を表示する
+Customize your colors|自分の色をカスタマイズ
+Go to Slugcat Selection Page|ナメクジネコの選択ページへ移動
+This user is the lobby host|このユーザーはホストです
+Back To Lobby|戻る
+Go back to main lobby|アリーナロビーに戻る
+You have been unreadied. Switch back to re-ready yourself automatically|準備解除されました。自動的に再準備するには切り替えてください。
+The match is starting in <COUNTDOWN>! Ready up!!|マッチ開始まで<COUNTDOWN>秒!備えよう!
+THE NIGHTCAT|ナイトキャット
+THE FARTIFICER|放屁家
+THE SLUGPUP|ナメクジ幼体
+THE UNKNOWN|未知のもの
+CHOOSE YOUR CHARACTER|ナメクジネコの選択
+Unknown|不明
+THE OVERSEER|監視者
+Observe without peril|危険なく見つめる
+Your enemies close in around you, but it won't be like your first time.<LINE>Snatch your spear and rock.|敵があなたを囲むが、最初の時のようにはならない<LINE>槍と石を手に取り戦え
+Remember: they struck first, so you'll need to hit back harder.|覚えておこう:彼らが先に攻撃したので、それよりもっと強く反撃する必要がある
+Afflicted from the beginning, and a fighter to the end.<LINE>Show them the meaning of suffering.|初めから苦しめられ、最後まで戦う者<LINE>彼らに苦しみの意味を示せ
+Observe all weakness - then strike while cloaked in shadows.|すべての弱点を観察し、影に隠れて攻撃せよ
+Your tale of twist and turns is near-complete.<LINE>Crush this one last quest.|あなたの波乱万丈の物語はほぼ終わりを迎えている<LINE>最後の任務を遂行せよ
+An explosive personality and unmatched anger.<LINE>Maul and detonate your way to vengeance.|爆発的な性格と比類なき怒り。<LINE>復讐のために打ち砕き、爆破せよ
+A gnawing hunger grows inside you. Feed it with spears.|自身の内側で疼くような空腹が実る<LINE>その槍で空腹を満たせ
+In a world lacking purpose, perhaps you've finally found yours.<LINE>Move quickly so it's not lost.|目的のない世界で、ついに自分の目的を見つけたのかもしれない。<LINE>今すぐに行動して、それを失わないよう死守せよ
+The spear is a weak vessel. Shape the world<LINE>from the markings of your mind.|槍は脆い器だ<LINE>あなたの心の印から世界を形作れ
+The mind is a weak vessel. Show your prowess<LINE>by the spear in your hand.|心は弱い器<LINE>手に持つ槍で腕前を見せよ
+Desperate. Fearful. Violent.|必死。恐怖。暴力。
+Open: Voices. Choice. Burdened.<LINE>Closed: Whispers. Convergence. Drowning.<LINE>Open: Echoes. Clarity. Weightless.|開く:声。選択。重荷。<LINE>閉じる:ささやき。融合。溺れる。<LINE>開く:反響。明瞭。無重力。
+Am I Warrior from the past, or a Messiah from the future?|私は過去の戦士か、それとも未来からの救世主か?
+Am I Cat Searching for many, or a Mouse searching for one?|私は「多く」を探す猫か、それとも「ひとつ」を探す鼠か?
+<LINE>Am I a doomed Samaritan, or an Anomaly across time and space?|<LINE>私は運命づけられたサマリア人なのか、それとも時空を超えた異常者なのか?
+<LINE>Am I doomed a Samaritan, or am I forever stuck in your shadow?|<LINE>私はサマリア人として運命づけられているのか、それとも永遠にあなたの影に縛られているのか?
+<LINE>I do not know, for I am not one. I am many.|<LINE>わからない、私はそうではない。私は多くの者だ。
+Those who walk a single path may find great treasure.<LINE>Those who wander many paths will find great truth.|ひとつの道を歩む者は大いなる宝を見つけるかもしれない<LINE>多くの道をさまよう者は大いなる真実を見つけるだろう
+With no attachments left, withdrawal is the only option.<LINE>Hide and strike with care before that, too, is taken away.|アタッチメントが残っていない場合、撤退が唯一の選択肢となります。それも奪われる前に、慎重に隠れて攻撃しましょう。
+Paincat|ペインキャット
+PAINCAT|ペインキャット
+Inv|Inv
+INV|INV
+Enot|エノット
+ENOT|ENOT
+Sofanthiel|ソファンティエル
+SOFANTHIEL|ソファンティエル
+Gorbo|ゴルボ
+GORBO|ゴルボ
+???|???
+You have been through hell and back, but now, it's<LINE>time to atone for your sins in your past cycles.|あなたは地獄のような経験をしてきましたが、今こそ過去のサイクルの罪を償う時です。
+...why are you here|...なぜここに
+Thanks, Andrew.|ありがとう、Andrew。
+.kcor dna raeps ruoy hctanS<LINE>.emit tsrif ruoy ekil eb t'now ti tub ,uoy dnuora ni esolc seimene ruoY|。れ取に手を岩と槍。<LINE>う違はと時の初最、がるくてっ迫にち周が敵
+Welcome to tower of gains: where you'll be doing heavy lifting for the<LINE>duration of your stay. I hope you've brought hydration, <USERNAME>!|利益の塔へようこそ:滞在している間は常に重労働をしてもらいます。<LINE>水分を忘れずに持ってきてることを願っています、<USERNAME>!
+$5 to unlock this description.|5ドルでこの説明をアンロック
+egg|卵
+Seeking love will lead you down the<LINE>beautiful path of heartbreaking wrecks.|愛を求めることは、心を打ち砕く悲劇の美しい道へと導くだろう。
+How much wood could a wood chuck chuck<LINE>if a wood chuck could chuck wood?|もしマーモットが木を投げることができたとしたら、どれだけの木を投げることができるでしょうか？
+Feeling Lucky?<LINE>Try holding your slugcat portrait ;)|運試ししてみる?ナメクジネコの写真を持ってきてね ;)
+Did you know:<LINE>Meadow was released this Friday|ご存じですか?:<LINE>レインメドウは金曜日にリリースされました。
+Did you know:<LINE>You're bad at Arena|ご存じですか?:<LINE>アリーナではあなたはダメですね。
+Did you know:<LINE>There's more "Did you know"s.|ご存じですか?:<LINE>ここにはさらに「ご存じですか?」シリーズがあります。
+Did you know:<LINE>This is the only "Did you know".|ご存じですか?:<LINE>これが最後の「ご存じですか?」です。
+You will lose this round<LINE>Your body will not be found<LINE>6 feet underground|あなたはこのラウンドに負けるでしょう<LINE>あなたの体は見つからないでしょう<LINE>6フィート下の地下
+"<USERNAME>, youre gonna get us both killed"|「<USERNAME>、きみのせいで二人とも死ぬことになるよ」
+"no srsly wheres my egg"|「卵は一体どこ?」
+"u dont need 2 be alone, bby."|「一人でいる必要はないよ、ベイビー」
+"sometimes i wake up with a friend ive never met b4"|「時々、知らん友達と一緒に目覚めることがある」
+"i luv u <3"|「だいすきだよ<3」
+WHY DID IT HAVE TO BE A VARIABLE<LINE>num2 IS LITERALLY 0|何 故 「num2」が 変 数 で な け れ ば な ら な か っ た の か、文 字 通 り「0」な の に
+Don't Care<LINE>Nuh<LINE>Yuh|きにしなーい<LINE>うん<LINE>うん
+Suddenly, the result rectangle failed to appear, you are softlocked.<LINE>What the hell.<LINE>I thought that glitch was fixed a while ago...|突然、結果の長方形が表示されなくなり、ソフトロック状態になりました。<LINE>一体何だ。あのバグはしばらく前に直されたと思っていたのに…
+Ever thought about contributing to<LINE>https://github.com/henpemaz/Rain-Meadow?|貢献について考えたことはありますか?<LINE>https://github.com/henpemaz/Rain-Meadow?
+Be careful when selecting the Fartificer|放屁家を選択する際にはお気を付けください
+am getting "among us potion at 3 am" vibes<LINE>add that /lh|午前3時に「Among Usのポーション」を手に入れる気がする。<LINE>それを追加して（冗談）
+Playtesters<LINE>Are<LINE>Replaceable|テストプレーヤー<LINE>達は<LINE>交換可能
+There's enough inv descriptions.<LINE>DOESNT FILL MY EMPTY STOMACH|invについて十分な説明があります。<LINE>空 腹 は 満 た さ れ な い
+"hiiii!"|「やあ！！！！！」
+"i'm ded"|「死」
+bleh|はぁ
+inv? like invalidunits?|inv?「invalidunits」みたいな?
+Press and hold something on screen to spin the slots / Hope you brought green|画面のどこかを長押ししてスロットを回そう / 緑色であることを願います
+One, two three of a kind / Somewhere on this page you will find|1、2、3の揃い / このページのどこかで見つけられるでしょう
+A joke started from the Meadow Discord / Makes all players broke, and none can afford|メドウのDiscordから始まったジョーク / 全てのプレイヤーが破産し、誰も支払えない
+SCUGSLOTS|ス(ラッグ)ロット
+LET'S ROLL!|ロール!
+Oops, better luck next time!|おっと、次は運がいいといいね!
+Try your luck again!|もう一度、君の運を試そう!
+99% of gamblers quit before they win big|99パーセントのギャンブラーは大勝ちする前に辞めてしまう
+So Close! Keep trying!|あとちょっと!もう一回!
+Almost there!|もうすぐだ!
+Congratulations! You have achieved the ultimate gamble skill!!!|おめでとう!きみは究極のギャンブルスキルを達成した！！！！！！！
+Gahh?? Impossible?!|はぁ～?!ありえない?!
+You got a <SLUGCATNAME>!|<SLUGCATNAME>を獲得した!
+Press '|「
+' to chat, press '|」キーでチャット、「
+' to toggle the chat log|」キーでチャットログを切り替えます 
+joined the game.|が参加しました
+tried to join the game but was kicked.|が参加しようとしましたがキックされました
+left the game.|が退出しました
+died.|は死んだ
+was crushed by the rain.|は雨に打ちのめされた
+fell into the abyss.|は奈落に落ちた
+drowned.|は溺れた
+hit the ground too hard.|は地面に強くたたきつけられた
+was killed through unknown means.|は不明な原因により殺された
+tried to swim in burning liquid.|は燃える液体に遊泳を試みた
+spontaneously combusted.|自然発火した
+froze to death.|凍傷による死
+was swallowed by the grass.|は芝生に飲み込まれた
+was swallowed by the walls.|は壁に飲み込まれた
+was electrocuted.|は感電した
+licked the power.|は甘んじた
+was consumed by the swarm.|は群れにより消費された
+was electrocuted in the water.|は水中で感電した
+was obliterated by the sandstorm.|は砂嵐により消し去られた
+died from poison.|毒により死亡した
+was struck by lightning.|に雷が直撃した
+was consumed by locusts.|はイナゴにより消費された
+swam with the ripples.|リップルの中を泳いだ
+experienced the force of fresh fruit.|新鮮な果物の力を体験した
+was burnt to a crisp.|はこんがりと焼けた
+was taken into the abyss by|は奈落に連れ去られた。死因:
+was drowned by|は溺れさせられた。死因:
+was slain by|は殺された。死因:
+was ascended by|は昇天した。死因:
+was blown up by|は爆発された。死因:
+was zapped by a|は感電した。死因:
+was ambushed by a|は待ち伏せされていた。死因:
+was taken by a|は連れ去られた。死因:
+was slain by a|は殺された。死因:
+blew up.|爆発した。
+Pink Lizard|ピンクトカゲ
+Green Lizard|グリーントカゲ
+Blue Lizard|ブルートカゲ
+Yellow Lizard|イエロートカゲ
+White Lizard|ホワイトトカゲ
+Red Lizard|レッドトカゲ
+Black Lizard|ブラックトカゲ
+Salamander|サラマンダー
+Cyan Lizard|シアントカゲ
+Leech|ヒル
+Sea Leech|シーヒル
+Snail|カタツムリ
+Vulture|ハゲタカ
+Garbage Worm|ガベッジワーム
+Lantern Mouse|ランタンマウス
+Cicada A|イカダA
+Cicada B|イカダB
+Jet Fish|ジェットフィッシュ
+Big Eel|ビッグヒル
+Deer|レインディア
+Tube Worm|チューブワーム
+Daddy Long Legs|ダディロングレッグ
+Brother Long Legs|ブラザーロングレッグ
+Tentacle Plant|グラスワーム
+Pole Mimic|ポールミミック
+Miros Bird|ミロス鳥
+Temple Guard|守護者
+Centipede|ムカデ
+Red Centipede|赤ムカデ
+Scavenger|スカベンジャー
+Centiwing|空ムカデ
+Small Centipede|小ムカデ
+Overseer|監視者
+Vulture Grub|ハゲタカグラブ
+Big Spider|大グモ
+Spitter Spider|スピッターグモ
+Egg Bug|エッグバグ
+Small Needle|小さな針
+Big Needle|大きな針
+Drop Bug|ドロップウィング
+King Vulture|キングハゲタカ
+Hazer|ヘイザー
+Miros Vulture|ミロスハゲタカ
+Caramel Lizard|キャラメルトカゲ
+Eel|ウナギトカゲ
+Strawberry|ストロベリー
+Mother Spider|母グモ
+Terror Long Legs|テラーロングレッグ
+Aquapede|水ムカデ
+Stowaway Bug|ストロベリーバグ
+Elite Scavenger|エリートスカベンジャー
+Inspector|観察者
+Yeek|イーク
+Big Jellyfish|オオクラゲ
+Jungle Leech|ジャングルヒル
+Hell Bug|地獄バグ
+King Scavenger|キングスカベンジャー
+Slugpup|ナメクジの幼体
+Train Lizard|トレイントカゲ
+Barnacle|バーナクル
+DrillCrab|ドリルクラブ
+SandGrub|サンドグラブ
+BigSandGrub|オオサンドグラブ
+BigMoth|ビッグモス
+SmallMoth|モス
+Box Worm|ボックスワーム
+Fire Sprite|ファイヤースプライト
+Rattler|ボーンシェイカー
+SkyWhale|スカイホエール
+ScavengerTemplar|騎士スカベンジャー
+ScavengerDisciple|弟子スカベンジャー
+Loach|ローチ
+Rot Behemoth|ロットローチ
+Blizzard Lizard|ブリザードトカゲ
+Basilisk Lizard|バジリスクトカゲ
+Indigo Lizard|インディゴトカゲ
+Rat|ネズミ
+Frog|カエル
+Tardigrade|クマムシ
+Direct Connection...|直接接続…
+Password:|パスワード:
+Invalid Address, IP Address format should be xxx.xxx.xxx.xxx:port|無効なアドレス。<LINE>IPアドレスは「xxx.xxx.xxx.xxx:port」形式でなければいけません
+This address is possibly not local to your current network.|アドレスは現在のネットワーク上ではローカルIPではないかもしれません。
+If so, This is very unstable and will most likely NOT work|もしそうなら、これは非常に不安定で、ほとんど動作しない可能性が高いです。
+Are you SURE you know what you're doing?|これは意図的に行っていますか？
+LAN Lobby|LAN ロビー
+Nobody|誰でも
+Your network interface(s) are|あなたのネットワークインターフェースは
+<NAME> network interface is|<NAME>のネットワークインターフェースは
+You are the owner of the lobby.|あなたがロビーのオーナーです
+This player is the owner of the lobby.|このプレイヤーがロビーのオーナーです
+Players can “Direct Connect” to this lobby through your interface(s).|あなたのネットワークインターフェースを通して、プレイヤーは「直接接続」をすることができます
+Players can “Direct Connect” to this lobby through their interface(s).|彼らのネットワークインターフェースを通して、プレイヤーは「直接接続」をすることができます
+You cannot use this feature here.|この機能を使用できません
+Error loading mods!|Modのロードエラー
+A restart is required to finish applying the mod changes.|Modの変更を保存するにはゲームを再起動する必要があります。
+Restarting now...|再起動中...
+Mod Mismatch!|Modが一致しません!
+Mods that have to be enabled:|これらのModが必要です:
+Mods that have to be disabled:|これらのModは無効である必要があります:
+Mods that have to be installed:|導入が必要なMod:
+Apply these changes now?|今すぐ変更を適用しますか？
+A restart may take place to sync game objects|ゲームオブジェクトを同期するために再起動が行われます
+Warning: Differing Mod Load Orders!|!警告!異なるModローダーです!
+This may cause unstable play.|プレイが不安定になる可能性があります
+Reorder your mods now?|再度Modを要求しますか？
+Cannot join due to missing DLC!|必要なDLCがないため参加できません!
+Missing DLC Mods that have to be enabled:|有効にする必要があるModは以下の通りです:
+Note: These inputs are not used in Meadow mode|注意:これらの入力設定はメドウモードでは使われません
+Global Mute|チャットミュート
+Show usernames|ユーザーネームを表示
+Username Toggle|ユーザーネーム・切り替え
+Replace holding with toggling|ホールドを切り替えに変更する
+Key used for toggling spectator mode|観戦モード切り替えキー
+Stop Inputs While Spectating|観戦モード中は入力を無効
+Pointing Key|ゆびさしキー
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within.|以下のボタンをクリックし、クライアント側で許可されるModを調整してください。<LINE>手順はファイル内を参照してください。
+Edit High-Impact Mods|同期必須Modを編集
+Edit Banned Mods|拒否されたModを編集
+Chat Log Toggle|ログを切り替え
+Chat Talk Button|チャットキー
+Chat Background Opacity|チャットの不透明度
+Chat Inactivity Opacity|チャット不活性状態の混濁
+Chat Inactivity Timer|チャット不活性状態のタイマー
+Show Ping|Pingを表示
+Playtesting Gift|ﾃｽﾀｰｷﾞﾌﾄ
+Anniversary Gift|記念日ギフト
+Chat Log On/Off|ログを有効化
+Sound on Mention|メンション音
+Introroll|タイトル画面
+Vanilla|バニラ
+Downpour|さらにﾅﾒｸｼﾞﾈｺの拡張
+Watcher|ウォッチャー
+Lobby Music|ロビー音楽
+Downpour DLC is not activated, vanilla intro will be used instead|「さらにﾅﾒｸｼﾞﾈｺの拡張」が無効です。バニラのタイトル画面に置き換えます
+Watcher DLC is not activated, vanilla intro will be used instead|「ウォッチャー」が無効です。バニラのタイトル画面に置き換えます
+Player Menu Scroll Speed for Spectate, Story menu, Arena results.  Default: 5|観戦、ストーリーメニュー、アリーナ結果のプレイヤーメニューのスクロール速度。デフォルト：5
+Disable Pause Menu Animation|ポーズ中のアニメーションを無効化
+If selected, disables the sway animation in the pause menu|有効にすると、ポーズ中の波アニメーションがなくなります
+Input “cheats” to access cheats|チートにアクセスするには「cheats」と入力してください
+Just make sure not to ruin the fun for yourself...|楽しさを自分で台無しにしないように気をつけてください…
+Emote and skin unlocks will affect the currently selected character|エモートとスキンの全解除は現在選択しているキャラクターに影響します
+Unlock Emote|エモート解除
+Unlock Skin|スキン解除
+Unlock Character|キャラ解除
+Reset all progression|進捗状況をリセットする
+Match settings have been relocated to the arena lobby menu.<LINE>The remaining options just enable easter eggs.|マッチ設定はアリーナメニューに移動しました。残りの設定はイースターエッグのみです。
+The following option may contain spoilers for Saint's campaign.|この設定は聖人のキャンペーンのネタバレを含みます。
+OKIE DOKIE|おっけー
+Slugpup: Rubicon background in select menu|ナメクジの幼体:選択画面にルビコンの背景
+Ready to shelter/gate|ゲート・雨宿り場アイコン
+If selected, usernames and icons will allways appear onscreen for slugcats in a gate or shelter.|有効にすると、ゲートや雨宿り場にいるナメクジネコのユーザー名とアイコンは<LINE>常に画面に表示されるようになります
+[Experimental Features]|[試験的機能] 
+WARNING: Experimental features may cause data corruption, back up your saves|!警告!試験的機能はデータが破壊される可能性があります。バックアップを忘れずに!
+Custom Story Slugcat:|カスタムストーリー
+If selected, hosts can choose slugcat campaigns that are unstable.|有効にすると、ホストは未検証のナメクジネコのカスタムキャンペーンを選択でき<LINE>るようになります
+Steal items from other players in Story mode|ストーリーモードでプレイヤーから槍を盗む
+Gain achievements online|実績の獲得をオンラインプレイで有効にする
+Gameplay|ゲームプレイ
+Streamer Mode|配信モード
+Me|自分
+Profanity Filter|チャットフィルター
+Player Menu Scroll Speed for Spectate, Story Menu, Arena results. Default: $10|観戦、ストーリーメニュー、アリーナ結果のプレイヤーメニューのスクロール速度。デフォルト：$10
+Everyone|みんあ
+LAN|LAN
+Username|ユーザーネーム
+UDP timeout (ms)|UDP接続タイムアウト (ms)
+UDP heartbeat (ms)|UDP接続ハートビート (ms)
+Cape Colors|マントのカラー
+Default|デフォルト
+Log Level|ログレベル
+Player Menu Scroll Speed for Spectate, Story menu, Arena results.  Default: $10|観戦、ストーリーメニュー、アリーナ結果のプレイヤーメニューのスクロール速度。デフォルト：$10
+Flair|フレア
+Rain Meadow is a unique multiplayer engine for a unique game. Nothing else would fit. - Henpemaz|Rain Meadowは、ユニークなゲームのためのユニークなマルチプレイヤーエンジンです。他には何も合いません。- Henpemaz
+Meadow is a gamemode inspired by the game of same name from Might&Delight. It's a buggy, barely playable game, that one can fall in love with. Sounds familiar?|『Meadow』は、Might & Delight の同名ゲームに触発されたゲームモードです。バグが多く、ほとんどプレイできないゲームですが、<LINE>夢中になってしまう魅力があります。どこかで聞いたことがありますか？
+This mod and all its features were brought to you by really awesome people from the community.|このModとそのすべての機能は、コミュニティの本当に素晴らしい人々によって提供されました。
+Lead Developer|メイン開発者
+Lead Artist|メインアーティスト
+Lead Audio Designer|メインサウンドデザイナー
+Programming, engine|プログラム・エンジン
+Programming, sound|プログラム・サウンド
+UI Design|UIデザイン
+Programming, menus|プログラム・メニュー
+Programming, arena|プログラム・アリーナ
+Programming, story|プログラム・ストーリー
+Programming, modsync|プログラム・Mod同期
+Programming, story, arena|プログラム・ストーリー、アリーナ
+Programming, UI, chat|プログラム・UI、チャット機能
+Illustration|イラスト
+Programming, UI, menus|プログラム・UI、メニュー
+Programming, UI, story|プログラム・UI、ストーリー
+Programming, UI, LAN|プログラム・UI、LAN機能
+Programming, gameplay|プログラム、ゲームプレイ
+Arena, story, UI|アリーナ、ストーリー
+Programming, story, UI|プログラム、ストーリー、UI
+Meadow, story|メドウ、ストーリー
+Thank you playtesters from the Rain Meadow discord as well.|レインメドウのDiscordのプレイテスターの皆さんにも感謝します。
+Players|プレイヤー
+CONFIRM|適用
+Leaving Lobby|ロビーから退出
+You were removed from the previous online game|前回のオンラインプレイから除外されました
+This player does not have a profile.|このプレイヤーはプロファイルを持っていません
+You need to sign in to Steam and own the game to use the full lobby browser.|Steamにサインインし、ゲームを所有している場合のみ、完全なロビー一覧機能を利用できます。
+Rain Meadow failed to start|レインメドウの開始に失敗しました
+Rain Meadow: Please use an external mod to access Inv's campaign.|レインメドウ:Invのキャンペーンにアクセスするには、外部のMODを使用してください
+Sign in to Steam|Steamにサインイン
+Sign in with Steam QR code|Steam QRコードでサインイン
+Sign out of Steam|Steamからサインアウトする
+Steam sign-in|Steamサインイン
+Steam QR sign-in|Steam QRコードによるサインイン
+Close|閉じる
+Sign in|サインイン
+Steam account name|Steamアカウント名
+Steam password|Steamパスワード
+Steam Guard code|Steam Guardコード
+Enter account name|アカウント名を入力
+Enter password|パスワードを入力
+Enter Steam Guard code|Steam Guardコードを入力
+Enter code|コードを入力
+OKAY|OK
+Enter your account name and password to sign in.|サインインするには、アカウント名とパスワードを入力してください。
+Restoring saved Steam sign-in…|保存されたSteamサインインを復元しています…
+Restoring saved Steam sign-in...|保存されたSteamサインインを復元しています...
+Looking up Steam connection servers…|Steam接続サーバーを検索中…
+Looking up Steam connection servers...|Steam接続サーバーを検索しています...
+Connecting to Steam…|Steamに接続中…
+Connecting to Steam...|Steamに接続中…
+Waiting for Steam login…|Steamへのログインを待っています…
+Waiting for Steam login...|Steamへのログインを待っています…
+Signed in to Steam.|Steamにサインインしました。
+Requesting Steam Guard QR code…|Steam Guard QRコードをリクエストしています…
+Steam issued a sign-in QR challenge.|Steamがサインイン用のQRチャレンジを発行しました。
+Requesting Steam key and submitting encrypted credentials…|Steamキーをリクエストし、暗号化された認証情報を送信しています…
+Steam accepted the sign-in request. Checking Steam Guard…|Steamがサインインリクエストを受け付けました。Steam Guardを確認しています…
+Scan this code with Steam Guard on another device.|別のデバイスでSteam Guardを使用してこのコードをスキャンしてください。
+Steam returned no TCP servers.|SteamからTCPサーバーが返されませんでした。
+Steam sign-in cancelled or timed out. Reopen the dialog to retry.|Steamへのサインインがキャンセルされたか、タイムアウトしました。ダイアログを再度開き、やり直してください。
+Steam ended the active request. Re-enter your password to retry.|Steamがアクティブなリクエストを終了しました。パスワードを再入力して、もう一度お試しください。
+Steam rejected the saved sign-in. Sign in again to continue.|Steamが保存されたサインインを拒否しました。続行するには、もう一度サインインしてください。
+Signed in to Steam. Could not save this sign-in.|Steamにサインインしました。このサインインを保存できませんでした。
+Get the current code from Steam Guard, then tap Enter code.|Steam Guardから現在のコードを取得し、「コードを入力」をタップします。
+Code rejected. Get a fresh code from Steam Guard.|コードが拒否されました。Steam Guardから新しいコードを取得してください。
+Check your email for the Steam Guard code.|メールでSteam Guardコードをご確認ください。
+Code rejected. Check the Steam Guard email again.|コードが拒否されました。Steam Guardのメールをもう一度ご確認ください。
+Approve the sign-in in Steam Mobile, then return here.|Steamモバイルでサインインを承認してから、ここに戻ってください。
+Android keyboard unavailable. Enable Android Input Method and restart.|Androidキーボードが利用できません。Android入力方式を有効にして再起動してください。
+Sign in and confirm with Steam Guard on this phone|このスマートフォンでサインインし、Steam Guardで確認してください
+Sign in with Steam Guard on another device|別のデバイスでSteam Guardを使用してサインインする
+Disconnect from Steam and remove the saved sign-in from this device|Steamから切断し、このデバイスから保存されたサインインを削除します
+No Lobby Selected|選択ロビーはありません
+Selected Lobby|選択ロビー
+Filters|フィルター
+Lobby Gamemode|ロビーモード
+Any|すべて
+Cheats|チート
+Cheats:|チート
+JOIN|参加!
+Network|ネットワーク
+<PLAYER_COUNT>/<MAX_PLAYERS> Players|<PLAYER_COUNT>/<MAX_PLAYERS> 人
+Create a new lobby|新しいロビーを作成する
+Join selected lobby|選択したロビーに参加
+Refresh lobbies list|ロビーリストを再読み込み
+Search lobbies by name|ロビー名前で探す
+Click to view <LOBBY>|<LOBBY>をクリックして表示
+Click to join <LOBBY>|<LOBBY>をクリックして参加
+Filter for only public lobbies|パブリックロビーのみ
+Filter for a maximum lobby size|ロビーの最大プレイヤー数を指定するフィルター
+Filter for a specific lobby gamemode|特定のゲームモードをフィルター
+Filter lobbies for specific mods|特定のMODをフィルタする
+Fetching announcement...|お知らせを取得中...
+Network error: failed to fetch the announcement.|ネットワークエラー：お知らせを取得できませんでした。
+Artificer|職人
+Gourmand|グルメ
+Rivulet|小川
+Spearmaster|槍の達人
+Saint|聖人
+Nightcat|ナイトキャット
+Mods to Install|インストールするMOD
+Mods to Enable|有効にするMOD
+Mods to Disable|無効化するMOD
+Missing DLCs|DLCが見つかりません
+Loading announcement images...|お知らせ画像を読み込み中...
+If enabled, players will be allowed to use most Dev Tools cheats. Use with caution.|有効にすると,プレイヤーはほとんどの開発ツールのチートを使用できるようになります.慎重に使用してください
+General|一般
+Chat|チャット
+Dev options|開発者オプション
+Player Menu Scroll Speed for Spectate, Story menu, Arena results. Default: <SCROLLSPEED>|観戦モード、ストーリー、アリーナメニューのクロール速度。デフォルト:<SCROLLSPEED>
+Use simpler slugcat indicator icons above usernames|通常のナメクジ猫ユーザーアイコンを使用
+Nightsky Skin|ナイトスカイスキン
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within. A non-empty whitelist replaces the banned list.|以下のファイルを編集することで,クライアントで許可されるMODを制御できます.<LINE>空でないホワイトリストが、他の2つのリストに取って代わります。
+Edit Whitelist|ホワイトリスト編集
+Cosmetic|アクセサリー
+Cosmetic Skin|アクセサリーのスキン
+Cosmetic Color|アクセサリーのカラー
+Lobby Joining Extra Info|ロビー追加情報に参加
+Lobby Joining Timeout (seconds)|ロビー参加タイムアウト(秒)
+Enable Meadow Cosmetics|メドウアクセサリー
+Toggle Show Score|スコアを視覚化
+Countdown Safety Time (ticks)|安全カウントダウン(チック)
+How long the countdown will wait for everyone to join. Default : 300 ticks (7.5s)|カウントダウンが待つ時間 デフォルト:300チック (7.5秒)
+Arena Score Auto-Scroll|自動スクロールスコア
+Custom Chat Username Color|チャットユーザー名のカラー
+Sound On New Message|メッセージ音
+Death Notification|デスメッセージ
+Join Notification|参加メッセージ
+Round Notification|ラウンドメッセージ
+Session Notification|セッションメッセージ
+Enable Chat Logging Toggle|チャットログ保持
+Enable chat logging toggle (enabled by SHIFT + [CHAT KEY]) to display incoming errors in the chat.|チャットログの切り替えを有効にして（SHIFT + [チャットキー]で有効）、チャットに受信したエラーを表示します。
+Text Downscroll|テキストスクロール
+Clear On New Session|新しいセッションクリア
+None|なし
+solid|ソリッド
+Installed build:|インストールされているビルド：
+Rain Meadow PE build:|Rain Meadow PEビルド：
+Latest Rain Meadow PE build:|最新のRain Meadow PEビルド：
+Latest build:|最新ビルド：
+(current)|（現在）
+(update available!)|（アップデートが利用可能です！）
+(will downgrade!)|（ダウングレードします！）
+(local)|（ローカル）
+Cancel|キャンセル
+(preparing...)|（準備中...）
+Notice #|通知番号
+Rain Meadow|Rain Meadow
+Rain Meadow PE feedback|Rain Meadow PEフィードバック
+Steam server lookup failed (HTTP {0}).|Steamサーバーの検索に失敗しました（HTTP {0}）。
+Steam server lookup failed ({0}).|Steamサーバーの検索に失敗しました（{0}）。
+Steam QR display failed ({0}).|Steam QRコードの表示に失敗しました（{0}）。
+Steam authentication returned {0}. Re-enter your password to retry.|Steam認証が{0}を返しました。パスワードを再入力して、もう一度お試しください。
+Steam sign-in failed during this step ({0}).|このステップ（{0}）でSteamへのサインインに失敗しました。
+Sorry, Steam direct invites are not available on mobile.|Steam の直接招待はモバイルでは利用できません。
+Fight against unforgiving creatues and foes where only the strong survive.|強者だけが生き残る世界で、容赦のない生き物や敵と戦いましょう。
+//CONTINUE|続ける
+Wait for others to shelter or rescue you, press|ほかのプレイヤーがあなたを救助するか、雨宿り場へたどり着くかを待つ間「
+to spectate, or press PAUSE BUTTON to dismiss message|」キーで他プレイヤーを観戦できます。「ポーズ」キーでこのメッセージを非表示
+Press shift + click to toggle active slugcats|「シフト」キーとクリックして有効/無効にするナメクジネコを選択
+Allow Item Stealing:|アイテムを盗む:
+Allow Mid-Game Join:|途中参加を許可:
+Allow Piggyback:|背中に背負う:
+Better Hitbox:|当たり判定修正:
+Cape Color|マントのカラー
+fell into the abyss thanks to|は深淵に投げ込まれた。死因:
+LOADING|ロード
+Overseer Spectator do not spawn in-game|マッチ中に監視者はスポーンしない
+Empty Death Score:|空デススコア:
+Points lost from self-inflicted death|自殺から失われたポイント
+Normal den behavior|通常ロジック
+Failed|不合格
+Gold|ゴルド
+Silver|シルバー
+Enable chat logging toggle (enabled by SHIFT + [CHAT KEY]) to display incoming errors in the chat."|チャットログ保持. シフト+「チャットキー」 チャットでの表示エラー
+Death|デス
+System|システム
+BACK|もどる
+Rain Timer:|雨タイマー:
+Greedy|欲深い
+cape|マント
+scarf|スカーフ
+Cheats are disabled in this lobby.|チート無効
+ArenaCompetitive|アリーナランク
+Sort by fullest lobby|プレイヤー数の多い順に並べ替え
+Sort by emptiest lobby|プレイヤーの最小数で並べ替え
++Rain World Remix|+Rain World リミックス
++More Slugcats Expansion|+さらにナメクジネコの拡張
+MSC + Watcher|MSC + ウォッチャー
+Mute player|プレイヤーミュート
+Unmute player|プレイヤーミュート解除
+Eye Color|眼の色
+Copy|コピー
+Import|インポート
+Settings:|設定:
+Artificer Stun Range Multiplier|発明家のスタン範囲倍率
+Multiplier on how far Artificer can stun other players compared to vanilla range. Default: 0.5|発明家が他のプレイヤーをスタンさせることができる距離が,通常の射程に比べてどの程度になるかを示す倍率. デフォルト:0.5
+Artificer Parry Range Multiplier|発明家の受け流し範囲倍率
+How far Artificer can parry compared to vanilla range. Default: 0.3|発明家の受け流し範囲は,デフォルトの範囲と比べてどの程度まで広. デフォルト:0.3
+Artificer Parry Leniency:|発明家の受け流しに関する寛容措置:
+Gives Artificer more leniency frames in the concussive blast's parry|発明家の受け流し可能なフレーム数を増やす
+GAME IN SESSION|セッションが進行中
+Amoeba Lethality Factor:|アメーバ致死因子
+Multiplier for amoeba lethality|アメーバ致死の乗数
+Starting match in|マッチスタート! なか:
+SESSION RESULTS|セッション結果
+SESSION ENDED!|セッションエンド!
+IT'S A DRAW!|引き分けだ!
+How long Wacher's abilities last for. Default: 12s|ウォッチャーの能力の持続時間
+Full Invisibility In Ripple Space:|リップル完全な不可視:
+Watcher will leave a faint glow at their position when in ripple space. Other Watchers will also be able to see their eyes.|ウォッチャーは輝きを残し、他のウオッチャーは目を見ることができる
+Watcher will be fully invisible to everyone when in ripple space|ウォッチャーは完全に見えなくなる
+Survive,|生き残る
+Drown|ドラウン
+Drown Settings|ドラウン設定
+Store keybind|ストアキー
+Points required to buy a ... rock?|石を買うのに必要なポイント... え?
+Points required to buy a spear|スピアを買うのに必要なポイント
+Points required to buy an explosive spear|爆弾スピアを買うのに必要なポイント
+Points required to buy a scav bomb|爆弾を買うのに必要なポイント
+[MSC]: Points required to buy an electric spear|[MSC]電気スピアを買うのに必要なポイント
+[Watcher]: Points required to buy a boomerang|[ウォッチャー]ブーメランを買うのに必要なポイント
+Points required to buy a respawn|復活を買うのに必要なポイント
+Points required to open dens|雨宿オープンポイント
+How many waves before creature cleanup|クリーチャークリーンアップ前のウエーブの量
+Max creatures in level|クリーチャーの最大数
+Electric Spear|電気スピア
+Boomerang|ブーメラン
+Respawn|復活
+Open Dens|雨宿オープン
+Scavenger Bomb|爆弾
+Explosive Spear|爆弾スピア
+Rock|石
+Kill & survive to buy your escape<LINE><LINE>Turn off Spear Hits for Co-Op|殺して生き残り, 自由を手に入れる<LINE><LINE>協力プレイ時は「槍のヒット」をオフにする
+Peach Lizard|ピーチトカゲ
+Slugcat NPC|ナメクジネコ NPC
+MothGrub|モスグラブ
+Angler|アングラー
+TowerCrab|タワークラブ
+Vanilla Settings|バニラ設定
+Monk Spawns With Fruit:|僧侶はブルーフルーツを持って出現する
+Monk starts each arena round holding a dangle fruit|僧侶は,各アリーナラウンドの開始時にブルーフルーツを手に持っている
+Camo|透明化
+SlugSlots<LINE>Winner!!|スロット<LINE>WIN!
+Voidkeeper|ヴォイドキーパー
+Weaver|織り手
+Scoring|得点
+Dens|雨宿
+Import & Export|インポートとエクスポート
+Copy the match settings to your clipboard|マッチ設定をクリップボードにコピー
+Load match settings from your clipboard|クリップボードからロードマッチ設定を読み込む
+Copy the level playlist to your clipboard|レベルプレイリストをクリップボードにコピー
+Load a level playlist from your clipboard|クリップボードからロードレベルプレイリストを読み込む
+Team Totals:|チーム合計
+fade gradient|フェード
+PE settings|PE 設定
+Chinese-style titles|中国語スタイルのタイトル
+When enabled, the top titles of Rain Meadow UI screens are drawn in Chinese style.|オンにすると、Rain Meadow の一部画面の上部タイトルが中国語風になります。
+Playtime:|プレイ時間：
+Chat Button Position|チャットボタンの位置
+Show at the top of the screen|画面の上部に表示
+Checked: the chat button is drawn at the top of the screen. Unchecked: at the bottom.|オン：画面の上部に表示。オフ：下部に表示。
+Chat Button Size (0.2 - 2.5)|チャットボタンの大きさ（0.2 - 2.5）
+Size of the on-screen chat button. 100 = default size.|画面上のチャットボタンの大きさ。100 = 既定値。
+Chat Button Opacity (0 - 100)|チャットボタンの不透明度（0 - 100）
+Opacity of the on-screen chat button. 100 = fully visible, 0 = invisible.|画面上のチャットボタンの不透明度。100 = 完全表示、0 = 透明。
+Chat Button Toggle Key|チャットボタン表示切替キー
+Key that hides or shows the on-screen chat button.|画面上のチャットボタンを隠す／表示するキー。
+Horizontal position of the chat button. 0 = left edge, 50 = center, 100 = right edge.|チャットボタンの横位置。0 = 左端、50 = 中央、100 = 右端。
+Vertical position of the chat button. 0 = bottom of the screen, 100 = top.|チャットボタンの縦位置。0 = 画面最下部、100 = 最上部。
+Fetching friends...|フレンドを取得中…
+Online|オンライン
+friends|人
+Away|離席中
+Snooze|放置中
+Busy|取り込み中
+Rain World|Rain World
+No friends online|オンラインのフレンドはいません
+Invite|招待
+Invite sent|招待を送信しました
+Invite failed|招待失敗
+Steam is not signed in.|Steamにサインインしていません。
+You are not in a room.|ロビーに参加していません。
+Refresh|更新
+In Rain World|雨世界プレイ中
+Not in game|ゲームをしていません
+Invited|招待済み
+Swipe the list to scroll|リストを上下にスワイプしてスクロール
+Invite refresh timeout (seconds)|招待更新の待機秒数（秒）
+How long to wait for friend presence when refreshing the invite list (2-30 seconds, default 5).|フレンド一覧を更新するときに待つ秒数（2〜30秒、既定5）。
+Steam login via WebSocket (443)|Steam ログインに WebSocket (443) を使用
+Off uses the original Steam protocol (TCP 27017). On uses WebSocket over port 443; try this if Steam cannot connect on your network.|オフ：元の Steam プロトコル（TCP 27017）。オン：WebSocket 443。Steam に接続できない場合はオンにしてください。
+Play silent background audio (keep-alive)|バックグラウンドの無音オーディオ再生（常駐）
+Keeps the app considered as playing audio so Android is less likely to freeze or kill it in the background. Does not take audio focus.|アプリがオーディオを再生中と認識され、バックグラウンドで凍結・終了されにくくなります。オーディオフォーカスは取得しません。
+Retry|再試行
+Try both Steam login protocols|Steam ログインの両プロトコルを試す
+When the preferred protocol fails, automatically try the other one (WebSocket 443 <-> original TCP 27017). The checkbox above decides which is tried first.|優先プロトコルが失敗したら、もう一方を自動的に試します（WebSocket 443 <-> 元の TCP 27017）。どちらを先に試すかは上のチェックボックスで決まります。
+Login protocol|ログインプロトコル
+PE Name|名前
+PE Spectate|観覧
+Button Settings|ボタン設定
+Chat Button|チャットボタン
+Name Button|名前ボタン
+Spectate Button|観戦ボタン
+Keys|キー
+Position X|横位置
+Position Y|縦位置
+Size|サイズ
+Opacity|不透明度
+Toggle Key|表示/非表示ショートカット
+Reset|リセット
+Invites this session|今回の起動中
+Invite Friend|フレンド
+Invite Time|時間
+Invite Room|部屋
+Invite Action|操作
+Friend messages|フレンドメッセージ
+Steam friend messages|Steamフレンドとのチャット
+Message notification|メッセージ通知
+sent you a message|がメッセージを送信しました
+Reply|返信
+Ignore|今回は無視
+Don't show again|今後表示しない
+Chat with|…とのチャット
+FriendChatSelf|自分
+Type reply…|返信を入力…
+Send|送信
+Message is empty|メッセージが空です
+Send failed|送信失敗
+(No messages)|（メッセージなし）
+No friends|フレンドなし
+Friends|フレンド
+Unread|未読
+Offline|オフライン
+Refreshing...|更新中…
+Loading...|読み込み中…
+Back|戻る
+FriendChatInvitedGame|ゲームに招待しました！
+FriendChatPreviewHint|プレビュー：テキストを入力して決定かEnterでここに表示、送信で送信
+Messages|メッセージ
+InviteGameNotifyLabel|ゲーム内で招待を通知
+InvitePopupLabel|招待ポップアップを表示
+Chat with {0}|{0} とのチャット
+Showing latest 10|最新10件のみ表示
+FriendChatEnabledLabel|フレンドメッセージを全体で受信
+FriendChatPopupLabel|メイン画面でポップアップ通知
+FriendChatGameNotifyLabel|ゲーム内でメッセージを通知
+FriendChatHistoryLabel|チャット履歴を保存
+FriendChatKeyLabel|ゲーム内でメッセージ欄を開くキー
+FriendChatCacheLabel|フレンドメッセージをキャッシュ
+Friend Button|フレンドボタン
+Enable virtual button|仮想ボタンを有効化
+Pass through to game|ゲームに透過
+Flicker buttons on press|押すとボタンを隠す(共通)
+Friend|フレンド
+Status|ステータス
+Level|レベル
+Region|地域
+Member since|登録日
+Real name|本名
+Bio|自己紹介
+SteamID64|SteamID64
+Open profile|プロフィールを開く
+Add friend|フレンド追加
+Add failed|追加に失敗しました
+Already friends|すでにフレンドです
+Request sent|フレンド申請を送信しました
+Cannot add self|自分は追加できません
+Friend requests|フレンド申請
+No pending friend requests|未処理のフレンド申請はありません
+Accept|承認
+Decline|拒否
+Fetching profile...|プロフィールを取得中…
+Profile is private or unavailable|プロフィールは非公開か取得できません
+Accepted, confirm in Steam if needed|承認しました。未反映なら Steam で確認してください
+Declined (ignored on Steam)|拒否しました（Steam 側で無視）
+Decline failed|拒否に失敗しました
+Met count|出会った回数
+Open friends|フレンドを開く
+Avatar download is disabled in settings|設定でアバターのダウンロードが無効です
+RecordMetPlayersLabel|出会ったプレイヤーを記録
+DownloadPlayerAvatarsLabel|プレイヤーのアバターをダウンロード
+Refresh sign-in|ログイン状態を更新
+Downloading avatar...|アバターをダウンロード中…
+Avatar download failed|アバターのダウンロードに失敗しました
+Show fun tips|楽しいヒントを表示
+Translation|翻訳
+Enable automatic translation|自動翻訳を有効にする
+Receive translation target language|受信メッセージの翻訳先言語
+Translate my outgoing messages|自分の送信メッセージを翻訳する
+Outgoing translation target language|送信メッセージの翻訳先言語
+Translation display style|翻訳の表示スタイル
+Translation API URL|翻訳 API URL
+Translation API key|翻訳 API キー
+Translation model|翻訳モデル
+Follow game language|ゲームの言語に従う
+Chinese|中国語
+English|英語
+Japanese|日本語
+Korean|韓国語
+Russian|ロシア語
+Spanish|スペイン語
+French|フランス語
+Portuguese|ポルトガル語
+Brackets|括弧
+Separator|区切り記号
+Double send|二重送信
+Strong replace|強制置換
+OpenAI-compatible API URL (base URL or full endpoint)|OpenAI 互換の API URL（ベース URL または完全な /chat/completions エンドポイント）
+API key for translation service|翻訳サービスの API キー
+Model name used for translation (e.g. deepseek-chat, gpt-4o-mini)|翻訳に使うモデル名（例: deepseek-chat、gpt-4o-mini）
+Failed to join lobby:|ロビーへの参加に失敗しました：
+Something went wrong...|問題が発生しました…
+Steam join timed out or was cancelled.|Steam ロビーへの参加がタイムアウトまたはキャンセルされました。
+Steam lobby creation timed out or was cancelled.|Steam ロビーの作成がタイムアウトまたはキャンセルされました。
+Steam session closed. Sign in again.|Steam セッションが切断されました。再度サインインしてください。
+Sign in to Steam before joining.|参加する前に Steam にサインインしてください。
+Sign in to Steam before creating a lobby.|ロビーを作成する前に Steam にサインインしてください。
+Steam join is unavailable.|参加できません（Steam が利用できません）。
+Steam lobby has no remote host.|ロビーにリモートホストがいません。
+Cancelled|キャンセル
+Lobby is full|ロビーが満員です
+Test translation|翻訳テスト
+Test result: |テスト結果：
+The Steam connection closed.|Steam 接続が切断されました。
+Steam P2P connection to the host closed.|ホストとの Steam P2P 接続が切断されました。
+Steam P2P could not establish a connection to the host.|Steam P2P でホストに接続できませんでした。
+Steam P2P could not reach the host directly. This build cannot use Steam relay.|Steam P2P でホストに直接接続できません。このビルドは Steam リレーを使用できません。
+LAN host did not answer.|LAN ホストが応答しませんでした。
+Failed to join local game...|ローカルゲームへの参加に失敗しました…
+Steam did not return your profile name. Please try again.|Steam がプロフィール名を返しませんでした。もう一度お試しください。
+Steam did not return the new lobby ID.|Steam が新しいロビー ID を返しませんでした。
+Steam did not confirm this account as the new lobby owner.|Steam がこのアカウントを新しいロビーのホストとして確認しませんでした。
+Show or hide random fun tips in waiting and profile windows.|待機ウィンドウとプロフィールにランダムなヒントを表示するかどうか。
+Record players you meet in rooms; shows encounter count on their profile.|ルームで出会ったプレイヤーを記録し、プロフィールに出会った回数を表示します。
+Download a player's Steam avatar and keep it locally (only when you open their profile).|プレイヤーの Steam アバターをダウンロードして保存します（プロフィールを開いた時のみ）。
+Enable automatic translation for in-game chat.|ゲーム内チャットの自動翻訳を有効にします。
+Language for translating received chat messages. Follow game language uses the game's language.|受信したチャットの翻訳先言語。ゲームの言語に従う場合はゲームの言語を使用します。
+Also translate the messages you send (using the outgoing target language below).|自分が送信するメッセージも翻訳します（下の送信先言語を使用）。
+Language that your outgoing chat messages are translated into.|自分の送信チャットを翻訳する先の言語。
+How translated messages are displayed or sent.|翻訳されたメッセージの表示・送信方法。
+Send a test message to the translation API and show the result.|翻訳 API にテストメッセージを送信して結果を表示します。
+Reset this virtual button's position, size, opacity and hotkey to defaults.|この仮想ボタンの位置・サイズ・透明度・ホットキーを初期値に戻します。
+Flicker (hide) the virtual button while it is pressed (applies to all buttons).|押している間、仮想ボタンを一時的に非表示にします（全ボタン共通）。
+Open meadow-highimpactmods.txt for editing.|meadow-highimpactmods.txt を開いて編集します。
+Open meadow-bannedmods.txt for editing.|meadow-bannedmods.txt を開いて編集します。
+Open meadow-whitelistmods.txt for editing.|meadow-whitelistmods.txt を開いて編集します。
+Could not open the file automatically. Copied to:|ファイルを自動で開けませんでした。コピー先：
+Splice|連結
+Show translation latency|翻訳の遅延を表示
+Show translation marker|翻訳マークを表示
+Aggressive mode|アグレッシブモード
+Translation marker text|翻訳マークのテキスト
+Custom format (%a = original, %b = translation)|カスタム形式（%a=原文、%b=訳文）
+Translation timeout (seconds)|翻訳タイムアウト（秒）
+Just refreshed. Please wait a moment.|更新しました。少し待ってから再度お試しください。
+Append the translation latency like (516ms) after translated text.|訳文の末尾に翻訳遅延 (516ms) のように追加します。
+Put a marker before translated text.|訳文の先頭に翻訳マークを付けます。
+Translate short slang and abbreviations by meaning (e.g. afk).|短いスラングや略語を意味で翻訳します（例: afk）。
+Text used as the translation marker (default [翻译]).|翻訳マークに使うテキスト（既定 [翻译]）。
+Used when style is Custom. %a = original, %b = translated text (with marker/delay).|カスタム形式で使用：%a=原文、%b=訳文（マーク/遅延含む）。
+Discard a translation if it takes longer than this many seconds.|この秒数を超えた翻訳結果は破棄します。
+Custom format|カスタム形式
+Persist lobby filters|ロビー設定を保存する
+Save lobby filter settings (public lobbies only, lobby gamemode, lobby mods) across restarts. Turning this off resets them to defaults and stops saving changes.|ロビーのフィルター設定（公開ロビーのみ、ゲームモード、ロビーモッド）を再起動後も保存します。オフにすると設定を初期化し、保存を停止します。
+Enable startup silent login|起動時のサイレントログインを有効にする
+Try silent Steam sign-in when the game menu appears. Failure is silent; the lobby will show the normal sign-in dialog if needed.|ゲームメニュー表示時に Steam のサイレントサインインを試します。失敗しても通知せず、ロビーで必要に応じて通常のサインイン画面を表示します。
+Startup silent login delay (seconds)|起動時サイレントログインの遅延（秒）
+Delay in seconds after the menu appears before trying silent login (default 1.5).|メニュー表示後、サイレントログインを試すまでの待ち時間（秒、既定 1.5）。
+Edit|編集
+Chat prefix|発言プレフィックス
+Prefix every chat message you send with the text below (default [PE]).|送信する各チャットメッセージの先頭に下のテキストを付けます（既定 [PE]）。
+Chat prefix text|発言プレフィックスのテキスト
+ - New Game| - 新しいゲーム
+(Attempt <NUM>)|(<NUM> を試みます)
+<NAME> network interface is |<NAME> ネットワーク インターフェイスは 
+<TEAMNAME> WINS!|<TEAMNAME> 勝ちました!
+<USERNAME> WINS!|<USERNAME> 勝ちました!
+Aggressive AI:|アグレッシブな AI:
+Android keyboard unavailable.|Android キーボードは使用できません。
+April Fool's!|エイプリルフール！
+asphyxiated.|窒息した。
+bee hives and scavenger bombs are disabled|蜂の巣とスカベンジャー爆弾は無効になります
+Bee hives and scavenger bombs follow vanilla spawn behavior|蜂の巣とスカベンジャー爆弾はバニラのスポーン動作に従います
+CANCEL|キャンセル
+Cannot join a lobby from this screen. Return to the main menu and try again.|この画面からはロビーに参加できません。メインメニューに戻って再試行してください。
+Clear playlist|プレイリストをクリアする
+Coins remaining:|残りのコイン:
+COINS:|コイン:
+Could not send chat message.|チャットメッセージを送信できませんでした。
+Creature limit before waves pause|波が止まる前のクリーチャーの制限
+Creatures are vicious and aggressive|生き物は凶暴で攻撃的です
+CREDITS|クレジット
+Current Campaign: |現在のキャンペーン: 
+Custom colors|カスタムカラー
+Days remaining|残り日数
+Directly connect to a local IP|ローカルIPに直接接続する
+Disabled Error Logging in chat.|チャットでのエラーログを無効にしました。
+Eating contest|大食いコンテスト
+Enabled Error Logging in chat.|チャットでのエラーログを有効にしました。
+Event days remaining:|イベントの残り日数:
+Event Gags:|イベントギャグ:
+EVERYONE DROWNED!|全員が溺死した！
+EVERYONE ESCAPED!|みんな逃げた！
+Failed import|インポートに失敗しました
+Failed to restart the game automatically.|ゲームの自動再起動に失敗しました。
+For Steam: Restart your game. If Rain Meadow doesn't update automatically, resubscribe to force an update.<LINE><LINE>For Other Platforms: Visit our GitHub releases page to download the latest release.<LINE><LINE>Updating won't affect your save data.|Steam の場合: ゲームを再起動します。 Rain Meadow が自動的に更新されない場合は、再登録して強制的に更新してください。<LINE><LINE>その他のプラットフォームの場合: GitHub リリース ページにアクセスして最新リリースをダウンロードしてください。<LINE><LINE>更新してもセーブ データには影響しません。
+GAME OVER|ゲームオーバー
+hit the ground too hard thanks to|おかげで地面に強く打ちすぎた
+HOW TO UPDATE|アップデート方法
+HUE|色相
+Kick player from lobby|プレイヤーをロビーから追い出す
+LIT|点灯
+LOADING...|読み込み中...
+Missing DLC Mods that have to be enabled: |有効にする必要がある欠落している DLC Mod: 
+Mods that have to be disabled: |無効にする必要がある MOD: 
+Mods that have to be enabled: |有効にする必要がある MOD: 
+Mods that have to be installed: |インストールする必要があるMOD: 
+MSC|MSC
+NEVER MIND|気にしないでください
+No matching Steam rooms|一致するスチームルームはありません
+No rain|雨が降らない
+Normal Rain World AI|ノーマルレインワールドAI
+number|番号
+OK|OK
+ok|わかりました
+Pinned:|ピン留め:
+PLAYER|プレイヤー
+Player vs player deathmatch|プレイヤー対プレイヤーのデスマッチ
+Players will rotate through all slugcats|プレイヤーはすべての slugcat をローテーションします。
+Players: <num_p>|プレイヤー: <num_p>
+Please restart it manually to finish applying the mod changes.|MOD の変更の適用を完了するには、手動で再起動してください。
+Press any button to continue|続行するにはいずれかのボタンを押してください
+Rain Meadow Anniversary|レインメドウ記念日
+Rain Meadow version <NEW_VERSION> is now available.<LINE><LINE>Update to join the newest lobbies and get the latest features & fixes.|Rain Meadow バージョン <NEW_VERSION> が利用可能になりました。<LINE><LINE>更新して最新のロビーに参加し、最新の機能と修正を入手してください。
+Remove level from playlist|プレイリストからレベルを削除する
+Requesting Steam lobbies...|Steam ロビーをリクエストしています...
+RESTART|再起動
+Restore Default|デフォルトに戻す
+ROUND|ラウンド
+SAT|土
+SCORE|スコア
+Show each player's team total instead of their own score in the results|結果に各プレイヤーのスコアではなくチームの合計を表示します
+SOME PLAYERS ESCAPED!|一部のプレイヤーが逃げました!
+Special event|特別イベント
+Special event:|特別イベント:
+STORE|ストア
+This address is possibly not local to your current network.<LINE>If so, This is very unstable and will most likely NOT work<LINE>Are you SURE you know what you're doing?|このアドレスは、現在のネットワークに対してローカルではない可能性があります。<LINE>もしそうなら、これは非常に不安定で、動作しない可能性が高くなります<LINE>自分が何をしているのか本当にわかっていますか?
+tried to swim in burning liquid to escape|燃える液体の中を泳いで逃げようとした
+View Rain Meadow credits|レイン・メドウのクレジットを見る
+Wait for others to shelter or rescue you or press |他の人があなたを保護したり救助したり、報道したりするのを待ちます 
+was drowned by a|によって溺死した
+was swallowed by the walls thanks to|おかげで壁に飲み込まれました
+Wildlife:|野生動物:
+YES|はい
+YOU ARE POOR|あなたは貧しいです
+You aren't allowed to play as this slugcat|あなたはこのナメクジとしてプレイすることを許可されていません
+You could have saved them.|あなたなら彼らを救えたかもしれない。
+You just won 1,000 Meadow coins!!|メドウコイン 1,000 枚を獲得しました!!
+Empty Death Score|空のデススコア
+Export|エクスポート
+Monk Spawns With Fruit|モンクが果物を持ってスポーンする
+Artificer Parry Leniency|工匠パリー・リニエンシー
+Change Team|チームを変更する
+The Steam invite feature is currently unstable, and may not work properly. Consider using a public lobby with a password instead.|Steam の招待機能は現在不安定であり、正しく動作しない可能性があります。代わりに、パスワード付きのパブリック ロビーを使用することを検討してください。
+Gorbo Spawns Egg When Unable to Spear|ゴルボは槍ができないときに卵をスポーンします
+Multiplier on how far Artificer can stun other players compared to vanilla range , Default: 0,5|バニラの範囲と比較して、Artificer が他のプレイヤーをどの程度気絶させることができるかの乗数、デフォルト: 0,5
+Copy match settings to your clipboard|一致設定をクリップボードにコピーします
+Info|情報
+Refresh the lobby list|ロビーリストを更新する
+Artificer Explosion Capacity:|工匠の爆発能力:
+Artificer Parry Range Multiplier:|Artificer パリー範囲乗数:
+Artificer Stun Range Multiplier:|アーティフィサーのスタン範囲乗数:
+How far Artificer can parry from compared to vanilla range. Default: 0.3|バニラの範囲と比較して、アーティフィサーが受け流すことができる距離。デフォルト: 0.3
+How far Artificer can parry from compared to vanilla range , Default: 0,3|バニラの範囲と比較して Artificer がパリィできる距離、デフォルト: 0,3
+Warn|警告する
+Error|エラー
+Debug|デバッグ
+You received an invite from a friend!|友達から招待状が届きました！
+From friend |友人から 
+invites you to join |あなたを参加に招待します 
+'s |さんの 
+ room | 部屋 
+If declining, reply:|拒否する場合は、次のように返信します。
+Confirm|確認する
+From mobile: |携帯電話から: 
+View received invites|受信した招待状を表示する
+Show all Steam invites received this session|このセッションを受け取ったすべての Steam 招待を表示
+Received invites|受け取った招待状
+No invites received yet.|まだ招待状を受け取っていません。
+Go|行く
+just now|たった今
+{0} minutes ago|{0}分前
+{0} hours ago|{0}時間前
+{0} days ago|{0}日前
+That room no longer exists.|その部屋はもう存在しません。
+Room info unavailable|部屋情報がありません
+Failed to join lobby.<LINE>Lobby is full|ロビーに参加できませんでした。<LINE>ロビーはいっぱいです
+Failed to join lobby:<LINE>Steam network configuration could not be downloaded.|ロビーに参加できませんでした:<LINE>Steam ネットワーク設定をダウンロードできませんでした。
+Failed to join lobby:<LINE>Steam lobby join returned DoesntExist.|ロビーに参加できませんでした:<LINE>Steam ロビー参加が DoesntExist を返しました。
+Steam network configuration could not be downloaded.|Steam ネットワーク設定をダウンロードできませんでした。
+Steam lobby join returned DoesntExist.|Steam ロビー参加が DoesntExist を返しました。
+Failed to join lobby|ロビーに参加できませんでした
+Test result:|テスト結果：
+Update files|ファイルを更新する
+Local files match the update files!|ローカル ファイルはアップデート ファイルと一致します。
+Update anyway?|とにかくアップデートしますか？
+Estimated total size: {0}|推定合計サイズ: {0}
+Overwrite all|すべて上書き
+Files in this update: {0}, total size {1}|このアップデートのファイル: {0}、合計サイズ {1}
+Files different from local: {0}, estimated download {1}|ローカルとは異なるファイル: {0}、推定ダウンロード量 {1}
+Update all|すべて更新
+Update changed files only|変更されたファイルのみを更新する
+Update|アップデート
+Total download: {0}|合計ダウンロード数: {0}
+Total size: {0}|合計サイズ: {0}
+Files different from local: {0}|ローカルとは異なるファイル: {0}
+Estimated download: {0}|推定ダウンロード: {0}
+{0} files|{0} ファイル
+{0} items|{0} アイテム
+Update ready|アップデートの準備ができました
+Install and quit|インストールして終了する
+Install the verified update, then reopen the game.|検証済みのアップデートをインストールし、ゲームを再度開きます。
+Update failed|アップデートに失敗しました
+Full download|フルダウンロード
