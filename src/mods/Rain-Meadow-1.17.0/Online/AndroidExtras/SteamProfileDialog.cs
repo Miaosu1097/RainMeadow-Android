@@ -883,6 +883,21 @@ namespace RainMeadow
             }
         }
 
+        internal static List<MetPlayerEntry> Snapshot()
+        {
+            lock (Lock)
+            {
+                EnsureLoaded();
+                var copy = new List<MetPlayerEntry>(items.Count);
+                for (int i = 0; i < items.Count; i++)
+                {
+                    var e = items[i];
+                    if (e == null || e.SteamId == 0) continue;
+                    copy.Add(new MetPlayerEntry { SteamId = e.SteamId, Name = e.Name ?? "", Count = e.Count, FirstMs = e.FirstMs, LastMs = e.LastMs });
+                }
+                return copy;
+            }
+        }
         internal static void OnPersona(ulong id, string name)
         {
             if (id == 0 || string.IsNullOrEmpty(name)) return;
@@ -912,6 +927,13 @@ namespace RainMeadow
             {
                 ulong room = 0;
                 try { room = ManagedSteamGameplay.CurrentRoomId; } catch { }
+                // PE：Android 的 Steam 房间走 ManagedSteamGameplay，部分路径 CurrentRoomId 尚未赋值，
+                // 但此时 OnlineManager.lobby 已经存在，用 lobby 实例作为房间标识兜底。
+                if (room == 0 && OnlineManager.lobby != null)
+                {
+                    try { room = (ulong)(uint)OnlineManager.lobby.GetHashCode(); } catch { room = 0; }
+                    if (room == 0) room = 1;
+                }
                 if (room == 0)
                 {
                     if (lastRoom != 0)
@@ -925,6 +947,7 @@ namespace RainMeadow
                 {
                     lastRoom = room;
                     counted.Clear();
+                    lastCheckAt = -10f;
                 }
                 bool enabled = true;
                 try
@@ -955,6 +978,7 @@ namespace RainMeadow
                     string nm = "";
                     try { nm = p.id.GetPersonaName() ?? ""; } catch { }
                     MetPlayerStore.Record(pid, nm);
+                    try { Moderation.AddRecent(new RecentPlayer(string.IsNullOrEmpty(nm) ? "Unknown User" : nm, pid, null)); } catch { }
                 }
             }
             catch { }

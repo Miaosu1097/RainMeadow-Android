@@ -54,7 +54,7 @@ public class ModerationDialog : Dialog
         recentsDisplay = new(this, selectPage, new(center.x + 180, center.y - 190), false);
         blockedDisplay = new(this, selectPage, new(center.x - 430, center.y - 190), true);
 
-        addBlocked = blockedDisplay.AddSideButton("plus", description: Translate("Block by Steam ID"), signal: "MODERATION_MENU_ADDPLAYER");
+        addBlocked = blockedDisplay.AddSideButton("Meadow_Menu_Plus", description: Translate("Block by Steam ID"), signal: "MODERATION_MENU_ADDPLAYER");
         addBlocked.symbolSprite.scale = 0.7f;
         addBlocked.symbolSprite.anchorX = 0.5f;
         addBlocked.symbolSprite.anchorY = 0.5f;
@@ -93,6 +93,8 @@ public class ModerationDialog : Dialog
         if (Moderation.dirty)
         {
             RefreshAll();
+            // 每次点击都会把 dirty 置真；必须在菜单里保存并清掉，否则每帧重建卡片导致点不中/像卡住。
+            try { Moderation.Update(); } catch { }
         }
         var continueBtnScrollObj = continueButton.GetScrollObject();
         if (continueBtnScrollObj.LocalAlpha < 1)
@@ -161,7 +163,7 @@ public class ModerationDialog : Dialog
             pos,
             6,
             250,
-            (20, 20),
+            (36, 8),
             sliderPosOffset: new(0, 10),
             sliderSizeAxisOffset: -40,
             startEndWithSpacing: true
@@ -181,7 +183,8 @@ public class ModerationDialog : Dialog
 
         public void Refresh()
         {
-            RemoveAllButtons();
+            float keepScroll = ActualScrollOffset;
+            RemoveAllButtons(false);
             recentCards.Clear();
             var recents = isBlockList ? Moderation.blocked : Moderation.recents;
             foreach(var recent in recents)
@@ -189,6 +192,7 @@ public class ModerationDialog : Dialog
                 recentCards.Add(new(menu, this, recent, isBlockList));
             }
             AddButtons(recentCards.ToArray());
+            try { SetScrollImmediately(Mathf.Clamp(keepScroll, 0f, MaxDownScroll)); } catch { }
         }
 
         public class RecentCard : ButtonScroller.ScrollerButton, IOwnMenuScrollObject {
@@ -206,7 +210,7 @@ public class ModerationDialog : Dialog
                     owner,
                     "",
                     Vector2.zero,
-                    new Vector2(250, 40),
+                    new Vector2(250, 36),
                     description: menu.Translate($"Click to " + (isBlockList ? "unblock" : "block") + " <PLAYER>")
                     .Replace("<PLAYER>", recent.name))
             {

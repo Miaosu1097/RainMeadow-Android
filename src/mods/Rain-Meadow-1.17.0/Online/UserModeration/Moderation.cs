@@ -1,4 +1,4 @@
-using BepInEx;
+﻿using BepInEx;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -15,7 +15,7 @@ namespace RainMeadow
 
         public static List<RecentPlayer> blocked = new();
         public static List<RecentPlayer> recents = new();
-        public const int MAX_RECENTS = 25;
+        public const int MAX_RECENTS = 100;
 
         public static bool dirty;
 
@@ -118,6 +118,27 @@ namespace RainMeadow
         {
             Reload(BlockedUsers, ref blocked);
             Reload(RecentUsers, ref recents);
+            MergeMetPlayers();
+        }
+        /// <summary>PE：把之前“遇见玩家”存档（met_players.json）并入原版玩家管理的最近列表。</summary>
+        private static void MergeMetPlayers()
+        {
+            try
+            {
+                var met = MetPlayerStore.Snapshot();
+                if (met == null || met.Count == 0) return;
+                met.Sort((a, b) => a.LastMs.CompareTo(b.LastMs));
+                for (int i = 0; i < met.Count; i++)
+                {
+                    var m = met[i];
+                    if (m == null || m.SteamId == 0) continue;
+                    ulong id = (ulong)m.SteamId;
+                    if (recents.Any(x => x != null && x.id == id)) continue;
+                    string nm = string.IsNullOrEmpty(m.Name) ? "Unknown User" : m.Name;
+                    AddRecent(new RecentPlayer(nm, id, null));
+                }
+            }
+            catch { }
         }
 
         public static void Update()

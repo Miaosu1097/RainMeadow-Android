@@ -506,6 +506,7 @@ namespace RainMeadow
 #if MEADOW_STEAM_PROBE
                 try { StartupSilentLogin.Tick(self); } catch { }
 #endif
+                try { PeVanillaModBypass.Tick(); } catch { }
                 if (!IsMenuReady(self)) return;
                 // ── 主动"公告"：等待窗一直保持到公告真正弹出（含图片下载阶段）──
                 if (forceShow)

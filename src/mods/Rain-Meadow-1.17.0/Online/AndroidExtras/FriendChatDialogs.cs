@@ -752,6 +752,11 @@ namespace RainMeadow
         private float dragAccum;
         private static bool wheelAxisOk = true;
         private string lastPeerStatus = "";
+        private SimpleButton? sendButton;
+        private static bool DirectSendEnabled
+        {
+            get { try { return RainMeadow.rainMeadowOptions?.FriendChatDirectSend?.Value ?? false; } catch { return false; } }
+        }
 
         internal FriendChatDialog(ProcessManager manager, ulong peer, string peerName)
             : base("", new Vector2(W, H), manager)
@@ -800,7 +805,8 @@ namespace RainMeadow
             float btnW = 140f;
             float gap = (size.x - PadX * 2f - btnW * 4f) / 3f;
             AddButton(Translate("Type reply…"), "FCD_TYPE", PadX, btnY, btnW);
-            AddButton(Translate("Send"), "FCD_SEND", PadX + (btnW + gap), btnY, btnW);
+            sendButton = AddButton(Translate("Send"), "FCD_SEND", PadX + (btnW + gap), btnY, btnW);
+            if (sendButton != null) sendButton.buttonBehav.greyedOut = DirectSendEnabled;
             AddButton(Translate("Refresh"), "FCD_REFRESH", PadX + (btnW + gap) * 2f, btnY, btnW);
             AddButton(Translate("Back"), "FCD_CLOSE", PadX + (btnW + gap) * 3f, btnY, btnW);
 
@@ -995,12 +1001,32 @@ namespace RainMeadow
             return label;
         }
 
-        private void AddButton(string text, string signal, float x, float y, float width)
+        private SimpleButton AddButton(string text, string signal, float x, float y, float width)
         {
             var pos0 = new Vector2(pos.x + x, y);
             var button = new SimpleButton(this, dialogPage, text, signal, pos0, new Vector2(width, 32f));
             button.lastPos = pos0;
             dialogPage.subObjects.Add(button);
+            return button;
+        }
+        private void SendReplyText(string text)
+        {
+            if (string.IsNullOrEmpty(text)) { statusText = Translate("Message is empty"); pageDirty = true; return; }
+            bool ok = false;
+            try { ok = session != null && session.SendFriendChat(peer, text); } catch { }
+            if (ok)
+            {
+                FriendChatStore.Add(peer, true, text);
+                reply = "";
+                UpdateReplyLabel();
+                statusText = "";
+                RebuildLines();
+            }
+            else
+            {
+                statusText = Translate("Send failed");
+                pageDirty = true;
+            }
         }
 
         public override void Update()
@@ -1010,6 +1036,11 @@ namespace RainMeadow
             try
             {
                 editor?.Update();
+                if (sendButton != null)
+                {
+                    bool grey = DirectSendEnabled;
+                    if (sendButton.buttonBehav.greyedOut != grey) sendButton.buttonBehav.greyedOut = grey;
+                }
                 if (chatRefreshDeadline > 0f)
                 {
                     int remain = Mathf.Max(0, Mathf.CeilToInt(chatRefreshDeadline - Time.realtimeSinceStartup));
@@ -1073,32 +1104,23 @@ namespace RainMeadow
                             TouchScreenKeyboardType.Default, 0, text =>
                             {
                                 editor = null;
-                                reply = (text ?? "").Replace("\r", " ").Replace("\n", " ").Trim();
-                                UpdateReplyLabel();
+                                string t = (text ?? "").Replace("\r", " ").Replace("\n", " ").Trim();
+                                if (DirectSendEnabled)
+                                {
+                                    if (!string.IsNullOrEmpty(t)) SendReplyText(t);
+                                }
+                                else
+                                {
+                                    reply = t;
+                                    UpdateReplyLabel();
+                                }
                             });
                     }
                     catch { }
                     return;
                 case "FCD_SEND":
-                    {
-                        string text = reply;
-                        if (string.IsNullOrEmpty(text)) { statusText = Translate("Message is empty"); pageDirty = true; return; }
-                        bool ok = false;
-                        try { ok = session != null && session.SendFriendChat(peer, text); } catch { }
-                        if (ok)
-                        {
-                            FriendChatStore.Add(peer, true, text);
-                            reply = "";
-                            UpdateReplyLabel();
-                            statusText = "";
-                            RebuildLines();
-                        }
-                        else
-                        {
-                            statusText = Translate("Send failed");
-                            pageDirty = true;
-                        }
-                    }
+                    if (DirectSendEnabled) return;
+                    SendReplyText(reply);
                     return;
                 case "FCD_REFRESH":
                     RequestHistory();

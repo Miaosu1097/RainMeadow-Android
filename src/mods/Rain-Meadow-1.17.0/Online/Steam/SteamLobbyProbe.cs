@@ -198,6 +198,9 @@ namespace RainMeadow
 #if MEADOW_STEAM_GAMEPLAY
                 client.AddHandler(new SteamP2PSignaling());
                 client.AddHandler(new SteamLobbyChat());
+                var rpHandler = new SteamLobbySession.RichPresenceCaptureHandler();
+                client.AddHandler(rpHandler);
+                lock (SteamLobbySession.pendingRpHandlers) SteamLobbySession.pendingRpHandlers[client] = rpHandler;
 #endif
                 using var attempt = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
                 attempt.CancelAfter(TimeSpan.FromSeconds(6));
@@ -277,6 +280,10 @@ namespace RainMeadow
         // 好友状态（自己维护，避免 SteamKit2 的 Presence 门控把在线擦成离线）
         private readonly SteamFriends? friends;
         private readonly Dictionary<ulong, PersonaSnapshot> persona = new Dictionary<ulong, PersonaSnapshot>();
+        private readonly Dictionary<ulong, ulong> friendLobbyIds = new Dictionary<ulong, ulong>();
+        private readonly Dictionary<ulong, int> friendLobbySeen = new Dictionary<ulong, int>();
+        internal static readonly Dictionary<SteamClient, RichPresenceCaptureHandler> pendingRpHandlers = new Dictionary<SteamClient, RichPresenceCaptureHandler>();
+        private int lastRichPresenceRequest;
         private readonly HashSet<ulong> everOnline = new HashSet<ulong>();
         private SteamLoginTicket? loginTicket;
         private int disposed;
@@ -288,6 +295,18 @@ namespace RainMeadow
             this.client = client;
             matchmaking = client.GetHandler<SteamMatchmaking>()!;
             friends = client.GetHandler<SteamFriends>();
+            try
+            {
+                lock (pendingRpHandlers)
+                {
+                    if (pendingRpHandlers.TryGetValue(client, out var rpHandler))
+                    {
+                        pendingRpHandlers.Remove(client);
+                        rpHandler.Attach(this);
+                    }
+                }
+            }
+            catch { }
             try { friends?.SetPersonaState(EPersonaState.Online); } catch { }
             this.loginTicket = loginTicket;
             Latest = this;
@@ -332,7 +351,8 @@ namespace RainMeadow
                 var res = await SteamLobbyProbe.WaitForReply(job.ToTask(), "Steam lobby info", token).ConfigureAwait(false);
                 var lobby = res.Lobby;
                 if (lobby == null) return null;
-                return new SteamLobbySummary(lobbyId, lobby.Metadata, lobby.NumMembers, lobby.MaxMembers);
+                return new SteamLobbySummary(lobbyId, lobby.Metadata, lobby.NumMembers, lobby.MaxMembers, false,
+                    lobby.OwnerSteamID is SteamID oid ? oid.ConvertToUInt64() : 0UL);
             }
             catch { return null; }
         }
@@ -388,6 +408,242 @@ namespace RainMeadow
         {
             try { return friends != null ? friends.GetFriendRelationship(new SteamID(id)) : EFriendRelationship.None; }
             catch { return EFriendRelationship.None; }
+        }
+#if MEADOW_STEAM_GAMEPLAY
+        internal sealed class RichPresenceCaptureHandler : ClientMsgHandler
+        {
+            private SteamLobbySession? owner;
+            internal RichPresenceCaptureHandler() { }
+            internal void Attach(SteamLobbySession session) { owner = session; }
+            public override void HandleMsg(IPacketMsg packet)
+            {
+                try
+                {
+                    var o = owner;
+                    if (o == null || !packet.IsProto) return;
+                    if (packet.MsgType == EMsg.ClientRichPresenceInfo)
+                    {
+                        var body = new ClientMsgProtobuf<CMsgClientRichPresenceInfo>(packet).Body;
+                        foreach (var rp in body.rich_presence)
+                            o.OnRichPresenceInfo(rp.steamid_user, rp.rich_presence_kv);
+                    }
+                    else if (packet.MsgType == EMsg.ClientPersonaState)
+                    {
+                        var body = new ClientMsgProtobuf<CMsgClientPersonaState>(packet).Body;
+                        foreach (var f in body.friends) o.OnRawPersonaState(f);
+                    }
+                }
+                catch { }
+            }
+        }
+        private int rpLogCount;
+        private void SetFriendLobby(ulong friendId, ulong lobby, string source)
+        {
+            if (friendId == 0) return;
+            if (lobby != 0)
+            {
+                friendLobbyIds[friendId] = lobby;
+                friendLobbySeen[friendId] = Environment.TickCount;
+                if (rpLogCount++ < 30) UnityEngine.Debug.Log("[AndroidExtras] friend lobby " + source + " friend=" + friendId + " lobby=" + lobby);
+            }
+            else
+            {
+                bool had = friendLobbyIds.Remove(friendId);
+                friendLobbySeen.Remove(friendId);
+                if (had && rpLogCount++ < 60) UnityEngine.Debug.Log("[AndroidExtras] friend lobby clear friend=" + friendId + " source=" + source);
+            }
+        }
+        internal void OnRawPersonaState(CMsgClientPersonaState.Friend f)
+        {
+            try
+            {
+                ulong fid = f.friendid;
+                if (fid == 0) return;
+                if (f.game_lobby_id != 0)
+                {
+                    SetFriendLobby(fid, f.game_lobby_id, "game_lobby_id");
+                    return;
+                }
+                ulong fromKv = 0;
+                foreach (var kv in f.rich_presence)
+                {
+                    if (kv != null && string.Equals(kv.key, "connect", StringComparison.OrdinalIgnoreCase)
+                        && ulong.TryParse(kv.value, out ulong lid) && lid != 0)
+                    {
+                        fromKv = lid; break;
+                    }
+                }
+                if (fromKv != 0) { SetFriendLobby(fid, fromKv, "rich_presence"); return; }
+                if (f.game_data_blob != null && f.game_data_blob.Length > 0)
+                {
+                    ulong fromBlob = ParseConnectLobbyId(f.game_data_blob);
+                    if (fromBlob != 0) { SetFriendLobby(fid, fromBlob, "game_data_blob"); return; }
+                }
+                // 不玩雨世界时立即清除；只有明确带有大厅字段(gie0)/富状态标记时才判定为已离开，避免部分状态包误清。
+                if (f.game_played_app_id != 0 && f.game_played_app_id != RainWorldAppId)
+                {
+                    SetFriendLobby(fid, 0, "leave");
+                    return;
+                }
+                bool explicitLobbyField = false;
+                try { explicitLobbyField = f.ShouldSerializegame_lobby_id(); } catch { }
+                bool richFlag = (f.persona_state_flags & 0x1000u) != 0; // EClientPersonaStateFlag.RichPresence
+                if (explicitLobbyField)
+                    SetFriendLobby(fid, 0, "leave");
+            }
+            catch { }
+        }
+        private void OnRichPresenceInfo(ulong friendId, byte[]? kvBytes)
+        {
+            try
+            {
+                if (friendId == 0) return;
+                ulong lobby = ParseConnectLobbyId(kvBytes);
+                SetFriendLobby(friendId, lobby, "richpresence_info");
+            }
+            catch { }
+        }
+        internal static ulong ParseConnectLobbyId(byte[]? blob)
+        {
+            if (blob == null || blob.Length == 0) return 0;
+            try
+            {
+                var kv = new KeyValue();
+                using (var ms = new MemoryStream(blob))
+                {
+                    if (!kv.TryReadAsBinary(ms)) return 0;
+                }
+                return FindConnectLobby(kv);
+            }
+            catch { return 0; }
+        }
+        private static ulong FindConnectLobby(KeyValue kv)
+        {
+            if (kv == null) return 0;
+            try
+            {
+                if (!string.IsNullOrEmpty(kv.Name) && kv.Name.Equals("connect", StringComparison.OrdinalIgnoreCase)
+                    && ulong.TryParse(kv.Value, out ulong id) && id != 0) return id;
+                foreach (var child in kv.Children)
+                {
+                    ulong childLobby = FindConnectLobby(child);
+                    if (childLobby != 0) return childLobby;
+                }
+            }
+            catch { }
+            return 0;
+        }
+        internal void RequestFriendRichPresenceIfDue()
+        {
+            try
+            {
+                if (!IsConnected || friends == null) return;
+                int now = Environment.TickCount;
+                if (unchecked(now - lastRichPresenceRequest) < 8000) return;
+                lastRichPresenceRequest = now;
+                var msg = new ClientMsgProtobuf<CMsgClientRichPresenceRequest>(EMsg.ClientRichPresenceRequest);
+                try { msg.ProtoHeader.routing_appid = RainWorldAppId; } catch { }
+                int count = friends.GetFriendCount();
+                const EClientPersonaStateFlag flags =
+                    EClientPersonaStateFlag.PlayerName | EClientPersonaStateFlag.Presence |
+                    EClientPersonaStateFlag.GameExtraInfo | EClientPersonaStateFlag.GameDataBlob |
+                    EClientPersonaStateFlag.RichPresence | EClientPersonaStateFlag.Status;
+                for (int i = 0; i < count; i++)
+                {
+                    try
+                    {
+                        var id = friends.GetFriendByIndex(i);
+                        if (id == null) continue;
+                        ulong raw = id.ConvertToUInt64();
+                        if (raw == 0) continue;
+                        msg.Body.steamid_request.Add(raw);
+                        friends.RequestFriendInfo(id, flags);
+                    }
+                    catch { }
+                }
+                if (msg.Body.steamid_request.Count > 0)
+                {
+                    client.Send(msg);
+                    if (rpLogCount < 30) UnityEngine.Debug.Log("[AndroidExtras] richpresence request n=" + msg.Body.steamid_request.Count);
+                }
+            }
+            catch { }
+        }
+        internal void CollectFriendLobbyIds(Dictionary<ulong, ulong> dest)
+        {
+            try
+            {
+                int now = Environment.TickCount;
+                var stale = new List<ulong>();
+                foreach (var kv in friendLobbyIds)
+                {
+                    int seen = 0; friendLobbySeen.TryGetValue(kv.Key, out seen);
+                    if (seen == 0 || unchecked(now - seen) > 60000)
+                    {
+                        stale.Add(kv.Key);
+                        if (rpLogCount++ < 60) UnityEngine.Debug.Log("[AndroidExtras] friend lobby expire friend=" + kv.Key);
+                        continue;
+                    }
+                    dest[kv.Key] = kv.Value;
+                }
+                for (int i = 0; i < stale.Count; i++)
+                {
+                    friendLobbyIds.Remove(stale[i]);
+                    friendLobbySeen.Remove(stale[i]);
+                }
+            }
+            catch { }
+        }
+        internal void SetRichPresenceConnect(ulong lobbyId)
+        {
+            try
+            {
+                if (!IsConnected || friends == null) return;
+                var root = new KeyValue("");
+                if (lobbyId != 0) root["connect"] = new KeyValue(null, lobbyId.ToString());
+                byte[] blob;
+                using (var ms = new MemoryStream())
+                {
+                    root.SaveToStream(ms, true);
+                    blob = ms.ToArray();
+                }
+                var msg = new ClientMsgProtobuf<CMsgClientRichPresenceUpload>(EMsg.ClientRichPresenceUpload);
+                msg.Body.rich_presence_kv = blob;
+                int count = friends.GetFriendCount();
+                for (int i = 0; i < count; i++)
+                {
+                    try
+                    {
+                        var fid = friends.GetFriendByIndex(i);
+                        ulong raw = fid != null ? fid.ConvertToUInt64() : 0;
+                        if (raw != 0 && raw != SteamAccountId) msg.Body.steamid_broadcast.Add(raw);
+                    }
+                    catch { }
+                }
+                client.Send(msg);
+                UnityEngine.Debug.Log("[AndroidExtras] richpresence upload lobby=" + lobbyId);
+            }
+            catch (Exception e)
+            {
+                UnityEngine.Debug.LogWarning("[AndroidExtras] richpresence upload fail: " + e.GetType().Name + ": " + e.Message);
+            }
+        }
+#endif
+        internal void CollectFriendNames(System.Collections.Generic.ICollection<string> names)
+        {
+            try
+            {
+                if (!IsConnected || friends == null) return;
+                int count = friends.GetFriendCount();
+                for (int i = 0; i < count; i++)
+                {
+                    var id = friends.GetFriendByIndex(i);
+                    if (friends.GetFriendRelationship(id) != EFriendRelationship.Friend) continue;
+                    string n = friends.GetFriendPersonaName(id);
+                    if (!string.IsNullOrEmpty(n)) names.Add(n);
+                }
+            }
+            catch { }
         }
         internal void RequestFriendInfo(ulong id)
         {
@@ -494,6 +750,15 @@ namespace RainMeadow
                     snap.AppId = callback.GameAppID;
                     snap.HasStatus = true;
                 }
+                try
+                {
+                    if (callback.GameDataBlob != null && callback.GameDataBlob.Length > 0)
+                    {
+                        ulong rpLobby = ParseConnectLobbyId(callback.GameDataBlob);
+                        if (rpLobby != 0) friendLobbyIds[id] = rpLobby;
+                    }
+                }
+                catch { }
             }
             catch { }
         }
@@ -554,6 +819,8 @@ namespace RainMeadow
                     EClientPersonaStateFlag.PlayerName |
                     EClientPersonaStateFlag.Presence |
                     EClientPersonaStateFlag.GameExtraInfo |
+                    EClientPersonaStateFlag.GameDataBlob |
+                    EClientPersonaStateFlag.RichPresence |
                     EClientPersonaStateFlag.LastSeen;
                 int count = friends.GetFriendCount();
                 for (int i = 0; i < count && !token.IsCancellationRequested; i++)
@@ -738,7 +1005,8 @@ namespace RainMeadow
             SemaphoreSlim pinLookupSlots, CancellationToken token)
         {
             ulong lobbyId = room.SteamID.ConvertToUInt64();
-            var summary = new SteamLobbySummary(lobbyId, room.Metadata, room.NumMembers, room.MaxMembers);
+            var summary = new SteamLobbySummary(lobbyId, room.Metadata, room.NumMembers, room.MaxMembers, false,
+                room.OwnerSteamID is SteamID roomOwner ? roomOwner.ConvertToUInt64() : 0UL);
             if (isTrustedOwner == null || !room.Metadata.TryGetValue(SteamLobbySummary.PinnedKey, out var pinValue)
                 || !bool.TryParse(pinValue, out bool pinRequested) || !pinRequested) return summary;
 
@@ -755,7 +1023,8 @@ namespace RainMeadow
                     if (details == null || details.SteamID.ConvertToUInt64() != lobbyId) return summary;
                     bool trustedOwner = details.OwnerSteamID is SteamID owner
                         && isTrustedOwner(owner.ConvertToUInt64());
-                    return new SteamLobbySummary(lobbyId, details.Metadata, details.NumMembers, details.MaxMembers, trustedOwner);
+                    ulong detailOwnerId = details.OwnerSteamID is SteamID detailOwner ? detailOwner.ConvertToUInt64() : 0UL;
+                    return new SteamLobbySummary(lobbyId, details.Metadata, details.NumMembers, details.MaxMembers, trustedOwner, detailOwnerId);
                 }
                 finally
                 {
@@ -1059,8 +1328,9 @@ namespace RainMeadow
         internal readonly string Campaign;
         internal readonly string WhitelistMods;
         internal readonly bool Pinned;
+        internal readonly ulong OwnerSteamId;
 
-        internal SteamLobbySummary(ulong id, IReadOnlyDictionary<string, string> metadata, int players, int capacity, bool trustedOwner = false)
+        internal SteamLobbySummary(ulong id, IReadOnlyDictionary<string, string> metadata, int players, int capacity, bool trustedOwner = false, ulong ownerSteamId = 0)
         {
             Id = id;
             Name = ReadLabel(metadata, "name", "Unnamed lobby");
@@ -1073,6 +1343,7 @@ namespace RainMeadow
             Campaign = ReadLabel(metadata, "campaign", "");
             WhitelistMods = Read(metadata, "whitelistmods");
             Pinned = trustedOwner && ReadBoolean(metadata, PinnedKey);
+            OwnerSteamId = ownerSteamId;
         }
 
         private static string Read(IReadOnlyDictionary<string, string> metadata, string key)

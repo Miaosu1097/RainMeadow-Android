@@ -31,6 +31,8 @@ namespace RainMeadow
         public Dictionary<string, int> configurableInts;
 
         public string? enteredPassword;
+        /// <summary>PE：Steam 托管房间输错密码后等待重新输入密码（尚未成功加入）。</summary>
+        public bool pePasswordRetryPending;
         public string? password;
         public string? meadowTimeline;
         public bool hasPassword => !string.IsNullOrWhiteSpace(password);
@@ -197,6 +199,7 @@ namespace RainMeadow
             joiningEvent = null;
             if (requestResult is GenericResult.Ok)
             {
+                pePasswordRetryPending = false;
                 MatchmakingManager.currentInstance.JoinLobby(true);
                 if (string.IsNullOrEmpty(password)) password = enteredPassword; // Keep the password we've entered on hand in case lobby gets transfered to us.
                 if (!isAvailable) // this was transfered to me because the previous owner left
@@ -212,6 +215,14 @@ namespace RainMeadow
             {
                 RainMeadow.Error("locked request for " + this);
                 MatchmakingManager.lastJoinFailWasWrongPassword = true;
+                // PE：Steam 托管房间输错密码时不拆掉 Steam 房间，保留同一连接重新输入密码，避免快速重连后事件号冲突导致卡在加入中。
+                if (ReferenceEquals(OnlineManager.lobby, this)
+                    && MatchmakingManager.currentInstance.keepLobbyOpenOnWrongPassword)
+                {
+                    pePasswordRetryPending = true;
+                    MatchmakingManager.NotifyWrongPasswordEvent();
+                    return;
+                }
                 MatchmakingManager.currentInstance.JoinLobby(false, ERROR_WrongPassword);
             }
             else if (requestResult is GenericResult.Error) // I should retry

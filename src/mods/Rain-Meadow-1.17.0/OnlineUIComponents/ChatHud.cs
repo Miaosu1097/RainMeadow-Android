@@ -13,6 +13,7 @@ namespace RainMeadow
         private ChatInputOverlay? chatInputOverlay;
         private readonly AndroidChatButton? androidChatButton;
         private readonly AndroidNameButton? androidNameButton;
+        private readonly AndroidTranslateButton? androidTranslateButton;
         private readonly AndroidSpectateButton? androidSpectateButton;
         private readonly AndroidFriendButton? androidFriendButton;
         public bool chatInputActive => chatInputOverlay is not null;
@@ -40,6 +41,9 @@ namespace RainMeadow
                 androidNameButton = Futile.instance.gameObject.AddComponent<AndroidNameButton>();
                 androidNameButton.Initialize(game, hud.rainWorld.inGameTranslator.Translate("PE Name"));
                 androidNameButton.Bind(() => CanOpenAndroidChat);
+                androidTranslateButton = Futile.instance.gameObject.AddComponent<AndroidTranslateButton>();
+                androidTranslateButton.Initialize(game, hud.rainWorld.inGameTranslator.Translate("PE Translate"));
+                androidTranslateButton.Bind(() => CanOpenAndroidChat);
                 androidSpectateButton = Futile.instance.gameObject.AddComponent<AndroidSpectateButton>();
                 androidSpectateButton.Initialize(game, hud.rainWorld.inGameTranslator.Translate("PE Spectate"));
                 androidSpectateButton.Bind(() => CanOpenAndroidChat);
@@ -252,6 +256,11 @@ namespace RainMeadow
             {
                 androidFriendButton.enabled = false;
                 UnityEngine.Object.Destroy(androidFriendButton);
+            }
+            if (androidTranslateButton != null)
+            {
+                androidTranslateButton.enabled = false;
+                UnityEngine.Object.Destroy(androidTranslateButton);
             }
             if (chatInputOverlay != null) ShutDownChatInput();
             if (chatLogOverlay != null) ShutDownChatLog();

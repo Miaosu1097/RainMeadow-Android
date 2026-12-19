@@ -23,6 +23,8 @@ public abstract class LobbyInfo(
         maxPlayerCount = maxPlayerCount ?? 0;
     public bool hasPassword = hasPassword,
         pinned;
+    // PE：Steam 好友状态（每次刷新房间列表时计算）
+    public bool peFriendCreated, peFriendJoined;
 
     public string[] WhitelistModArray => whitelistMods.Split(new[] { '\n' }, System.StringSplitOptions.RemoveEmptyEntries);
 

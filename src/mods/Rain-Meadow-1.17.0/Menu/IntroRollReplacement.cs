@@ -75,7 +75,7 @@ namespace RainMeadow
             }
             else if (Platform.initialized)
             {
-                self.anyButtonLabel = new MenuLabel(self, self.pages[0], self.manager.dialog.Translate("Press any button to continue"), new Vector2(self.manager.rainWorld.screenSize.x / 2f - 50f, 40f), new Vector2(100f, 30f), false, null);
+                self.anyButtonLabel = new MenuLabel(self, self.pages[0], self.Translate("Press any button to continue"), new Vector2(self.manager.rainWorld.screenSize.x / 2f - 50f, 40f), new Vector2(100f, 30f), false, null);
                 self.pages[0].subObjects.Add(self.anyButtonLabel);
                 MenuLabel menuLabel = self.anyButtonLabel;
                 menuLabel.pos.x += Menu.Menu.HorizontalMoveToGetCentered(self.manager);

@@ -57,6 +57,8 @@ namespace RainMeadow
             // 字体缺失回退（原 FontFix.dll，已并入本体）
             try { AndroidFontFix.Install(); }
             catch (Exception e) { UnityEngine.Debug.LogError("[AndroidExtras] fontfix install failed: " + e); }
+            try { PeCjkFontFallback.Install(); }
+            catch (Exception e) { UnityEngine.Debug.LogError("[AndroidExtras] cjkfont install failed: " + e); }
 
             // 安卓输入法接管（原 AndIme.dll，已并入本体）
             // 地图 HUD 绘制兜底
@@ -66,12 +68,18 @@ namespace RainMeadow
             try { AndroidImeFix.Install(); }
             catch (Exception e) { UnityEngine.Debug.LogError("[AndroidExtras] imefix install failed: " + e); }
 
+            // PE：手机端滑条触摸命中范围扩大（滚动条/音量/能力列表等）
+            try { PeTouchSliderFix.Install(); }
+            catch (Exception e) { UnityEngine.Debug.LogError("[AndroidExtras] touch slider install failed: " + e); }
             // Steam 登录界面的补充汉化（中文环境下才生效）
             try { AndroidTranslations.Install(); }
             catch (Exception e) { UnityEngine.Debug.LogError("[AndroidExtras] translations install failed: " + e); }
             // PE 体验优化钩子：结算界面按钮直接可点 / 探险中文标题 / 唱片暂停
             try { PeQolHooks.Install(); }
             catch (Exception e) { UnityEngine.Debug.LogError("[AndroidExtras] qol hooks install failed: " + e); }
+            // PE：联机探险暂停界面左上角显示当前任务目标
+            try { PeExpeditionPauseObjective.Install(); }
+            catch (Exception e) { UnityEngine.Debug.LogError("[AndroidExtras] expedition objective hook install failed: " + e); }
 
             orig(self);
         }

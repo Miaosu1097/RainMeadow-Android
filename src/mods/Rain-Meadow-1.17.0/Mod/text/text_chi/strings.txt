@@ -751,8 +751,7 @@ Enable chat logging toggle (enabled by SHIFT + [CHAT KEY]) to display incoming e
 Text Downscroll|文字向下滚动
 Clear On New Session|新会话时清空
 None|无
-solid|纯色
- - New Game| - 新游戏
+solid|纯色\n- New Game| - 新游戏
 (Attempt <NUM>)|（第 <NUM> 次尝试）
 <NAME> network interface is |<NAME> 网络接口为 
 <TEAMNAME> WINS!|<TEAMNAME> 获胜！
@@ -955,8 +954,7 @@ Login protocol|登录协议
 You received an invite from a friend!|您收到好友的邀请！
 From friend |来自好友 
 invites you to join |邀请您加入 
-'s |的
- room |房间 
+'s |的\nroom |房间
 If declining, reply:|如果拒绝，回复
 Confirm|确定
 Decline|拒绝
@@ -1018,7 +1016,7 @@ Refreshing...|刷新中…
 Loading...|加载中…
 Back|返回
 FriendChatInvitedGame|邀请了你去玩游戏！
-FriendChatPreviewHint|预览框：输入文本并点确定或回车显示在此，点发送发送此消息
+FriendChatPreviewHint|预览框：输入文本并点确定或回车显示在此，点发送发送此消息，如果你想直接发送，请在模组配置中调整
 Messages|消息
 InviteGameNotifyLabel|游戏内提示邀请
 InvitePopupLabel|是否显示邀请弹窗
@@ -1179,11 +1177,9 @@ Install and quit|安装并退出
 Install the verified update, then reopen the game.|安装已校验的更新后，请重新打开游戏。
 Update failed|更新失败
 Full download|下载完整包
- - New Game| - 新游戏
- to spectate|以旁观
+ - New Game| - 新游戏\nto spectate|以旁观
 Direct Connection... |直接连接……
-Steam is not currently available. Some features of Rain Meadow have been disabled.|Steam当前不可用，雨甸的一些功能已被禁用。
- to spectate, or press PAUSE BUTTON to dismiss message|进行观战，或按暂停键关闭提示
+Steam is not currently available. Some features of Rain Meadow have been disabled.|Steam当前不可用，雨甸的一些功能已被禁用。\nto spectate, or press PAUSE BUTTON to dismiss message|进行观战，或按暂停键关闭提示
 #|#
 (current)|（当前）
 (local)|（本地）
@@ -1193,7 +1189,6 @@ Steam is not currently available. Some features of Rain Meadow have been disable
 +More Slugcats Expansion|+更多蛞蝓猫扩展
 +Rain World Remix|+雨世界重混
 +The Watcher|+观者
-//CONTINUE|//继续
 5 Pebbles Stole Christmas|五块卵石偷走了圣诞节
 A failed warp has brought you here.<LINE>You must now fight for your life<LINE>With no difference between friend and foe.|一次失败的传送把你带到了这里。<LINE>你现在必须为生存而战<LINE>朋友与敌人并无区别。
 A new cosmetic color for Playtesters is available in Remix|Remix中为测试人员新增了一种外观颜色
@@ -1531,3 +1526,65 @@ Frost Reaper|霜之收割者
 Another Ending|另一个结局
 Halcyon Memories (Reprise)|静谧回忆（重奏）
 Reclaiming Entropy|重拾熵
+Bypass vanilla mod disable check|绕开禁用原版模组检测
+Join lobbies without the official mods (Remix, More Slugcats, Watcher, Expedition, Jolly Co-op) without disabling or restarting; they are masked only inside those lobbies.|加入未启用原版模组（重制、更多蛞蝓猫、观望者、探险、惬意合作）的房间时不关闭、不重启，仅在该房间内临时屏蔽。
+Export log files|导出日志文件
+Export all logs (mod log, crash log, device and network info) to Download/RainMeadowPE/log.zip and open the file manager|将全部日志（模组日志、崩溃日志、设备与网络信息）导出到 Download/RainMeadowPE/log.zip并打开文件管理器
+Logs exported to:|日志已导出到：
+Could not open the file manager. Open it manually.|无法打开文件管理器，请手动打开。
+Log export failed:|日志导出失败：
+PE Translate|翻译
+Translate Button|翻译按钮
+Translation enabled|翻译已开启
+Translation disabled|翻译已关闭
+No translation API configured. Please configure it in the Mod menu's Translation tab!|你没有配置翻译 API信息，请前往模组菜单的翻译选项卡中配置！
+Button configuration|按键配置
+Virtual buttons|虚拟按键
+Configure every on-screen virtual button (position, size, opacity, hotkey, on/off) in a separate touch-friendly panel.|在独立的大面板中配置所有屏幕虚拟按键（位置、大小、透明度、热键、开关）。
+Open button configuration|打开按键配置
+Open the big virtual-button configuration panel.|打开虚拟按键大配置面板。
+Previous|上一页
+On|开
+Off|关
+Press a key...|请按键...
+Configure every on-screen virtual button in a separate touch-friendly panel.|在独立的大面板中配置所有屏幕虚拟按键。
+(position, size, opacity, hotkey, on/off)|（位置、大小、透明度、热键、开关）
+BTN_DESC_CHAT|打开聊天输入框来发送消息。\n也可用「热键」直接切换，适合触屏快速聊天。
+BTN_DESC_NAME|切换是否显示其他玩家的名称与状态图标。\n开启后可在游戏中看到队友头像和名称。
+BTN_DESC_TRANSLATE|切换聊天自动翻译的开启/关闭。\n状态会同步到大厅与模组菜单；未配置 API 时会提示。
+BTN_DESC_SPECTATE|切换旁观者界面，可自由观察其他玩家。\n仅在支持旁观的联机对局中生效。
+BTN_DESC_FRIEND|打开或关闭好友列表与好友私聊面板。\n可以查看好友状态、接收消息并发送私信。
+2.0这个大版本 我改了100多次|2.0这个大版本我改了100多次
+我的创意工坊模组被人说是AI产物，只因用了翻译器|我的创意工坊模组被人说是AI产物，只因用了翻译器
+原本雨甸PE 有两位作者，现在只剩我了|原本雨甸PE有两位作者，现在只剩我了
+蛞蝓猫好可爱!|蛞蝓猫好可爱!
+有任何 bug 请反馈！|有任何 bug请反馈！
+我是溪流圣徒派！|我是溪流圣徒派！
+感谢你游玩此MOD！|感谢你游玩此MOD！
+雨甸官方并不知此MOD|雨甸官方并不知此MOD
+蛞蝓的内脏变成了外脏|蛞蝓的内脏变成了外脏
+67|67
+6767 7891 9969|676778919969
+Sex Seven！！！|Sex Seven！！！
+移动端天堂～|移动端天堂～
+嘿！那是我的蛞蝓猫！|嘿！那是我的蛞蝓猫！
+溪流好可爱！|溪流好可爱！
+圣徒毛茸茸！|圣徒毛茸茸！
+你需要获取蓝果|你需要获取蓝果
+Wawa~|Wawa~
+蛞蝓蛞蝓！|蛞蝓蛞蝓！
+我喜欢他们！|我喜欢他们！
+在git仓库上支持我们！|在git仓库上支持我们！
+Last input|上次输入
+Friends' lobbies on top|好友房间置顶
+Pin lobbies hosted by Steam friends to the top (other filters still apply)|将 Steam 好友创建的房间置顶显示（仍受其他筛选条件影响）
+FriendChatDirectSendLabel|好友聊天框直接发送
+In friend private chat, pressing newline, Enter or confirm sends directly without preview|在好友私聊的聊天框中，按下换行或回车、确认键直接发送，不进行预览
+(Friend created)|(好友创建)
+(Friend joined)|(好友加入)
+Private Lobbies Only|仅私密房间
+Filter for only private lobbies|只筛选私密房间
+Persist lobby create settings|创建配置持久化
+Save the lobby creation settings (mode, max players, visibility, password, cheats) and reuse them next time|保存创建房间的配置（模式、人数上限、是否公开、密码、作弊）并在下次创建时自动复用
+Show friend markers|是否显示好友标记
+Show the (Friend created) / (Friend joined) markers on lobby cards|在房间卡片上显示“(好友创建)”/“(好友加入)”标记

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
@@ -23,9 +24,68 @@ internal static class PePrefs
         set => SetString("persist_lobby_filters", value ? "1" : "0");
     }
 
+    /// <summary>大厅筛选：好友创建的房间置顶（默认关）。</summary>
+    internal static bool FriendsLobbiesOnTop
+    {
+        get => GetString("friends_lobbies_on_top", "0") == "1";
+        set => SetString("friends_lobbies_on_top", value ? "1" : "0");
+    }
+    /// <summary>筛选页：是否显示好友标记（默认开）。</summary>
+    internal static bool ShowFriendMarkers
+    {
+        get => GetString("show_friend_markers", "1") == "1";
+        set => SetString("show_friend_markers", value ? "1" : "0");
+    }
+    /// <summary>创建房间配置持久化（默认关）。</summary>
+    internal static bool PersistLobbyCreateConfig
+    {
+        get => GetString("persist_lobby_create_config", "0") == "1";
+        set => SetString("persist_lobby_create_config", value ? "1" : "0");
+    }
+    internal static string CreateLobbyMode
+    {
+        get => GetString("create_lobby_mode", "Meadow");
+        set => SetString("create_lobby_mode", string.IsNullOrEmpty(value) ? "Meadow" : value);
+    }
+    internal static string CreateLobbyVisibility
+    {
+        get => GetString("create_lobby_visibility", "Public");
+        set => SetString("create_lobby_visibility", string.IsNullOrEmpty(value) ? "Public" : value);
+    }
+    internal static string CreateLobbyPassword
+    {
+        get => GetString("create_lobby_password", "");
+        set => SetString("create_lobby_password", value ?? "");
+    }
+    internal static int CreateLobbyMaxPlayers
+    {
+        get { int.TryParse(GetString("create_lobby_max_players", "4"), out int v); return Math.Max(2, Math.Min(32, v)); }
+        set => SetString("create_lobby_max_players", Math.Max(2, Math.Min(32, value)).ToString());
+    }
+    internal static bool CreateLobbyCheats
+    {
+        get => GetString("create_lobby_cheats", "0") == "1";
+        set => SetString("create_lobby_cheats", value ? "1" : "0");
+    }
+    /// <summary>大厅筛选：仅私密房间（默认关）。</summary>
+    internal static bool PrivateLobbiesOnly
+    {
+        get => GetString("private_lobbies_only", "0") == "1";
+        set => SetString("private_lobbies_only", value ? "1" : "0");
+    }
+    /// <summary>大厅筛选：最大房间容量（0~99，默认99）。</summary>
+    internal static int LobbyFilterMaxPlayers
+    {
+        get { int.TryParse(GetString("lobby_filter_max_players", "99"), out int v); return Math.Max(0, Math.Min(99, v)); }
+        set => SetString("lobby_filter_max_players", Math.Max(0, Math.Min(99, value)).ToString());
+    }
     internal static void ResetLobbyFilters()
     {
         SetString("public_lobbies_only", "0");
+        SetString("private_lobbies_only", "0");
+        SetString("show_friend_markers", "1");
+        SetString("lobby_filter_max_players", "99");
+        SetString("friends_lobbies_on_top", "0");
         SetString("lobby_filter_gamemode", "__any");
         SetString("lobby_filter_mods", "Any");
     }

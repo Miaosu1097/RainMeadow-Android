@@ -261,6 +261,24 @@ namespace RainMeadow
                 //clear phony entries to the mod list
                 enable.RemoveAll(mod => mod == null || mod == "" /* || mod == "henpemaz_rainmeadow" */);
                 disable.RemoveAll(mod => mod == null || mod == "" /* || mod == "henpemaz_rainmeadow" */);
+                // PE：绕开禁用原版模组检测。只有不需要额外启用原版模组时才生效（缺失的原版模组无法在运行时变出来，走正常流程）。
+                bool peBypassOfficial = false;
+                if (PeVanillaModBypass.Enabled)
+                {
+                    bool mustEnableOfficial = enable.Any(PeVanillaModBypass.IsOfficialMod);
+                    if (mustEnableOfficial)
+                    {
+                        RainMeadow.Debug("[PE] vanilla mod bypass skipped: lobby requires an official mod that is not enabled here");
+                    }
+                    else
+                    {
+                        peBypassOfficial = true;
+                        int removedEnable = enable.RemoveAll(PeVanillaModBypass.IsOfficialMod);
+                        int removedDisable = disable.RemoveAll(PeVanillaModBypass.IsOfficialMod);
+                        if (removedEnable > 0 || removedDisable > 0)
+                            RainMeadow.Debug($"[PE] vanilla mod bypass: skipped enable={removedEnable}, kept enabled={removedDisable}");
+                    }
+                }
 
                 //determine whether a reorder is necessary
                 if (!disable.Any() && !enable.Any())
@@ -275,6 +293,8 @@ namespace RainMeadow
                             {
                                 if (requiredMods[i] == "henpemaz_rainmeadow")
                                     continue; //ignore Rain Meadow when determining whether mods need to be reordered
+                                if (peBypassOfficial && PeVanillaModBypass.IsOfficialMod(requiredMods[i]))
+                                    continue; // PE：绕开检测时，原版模组的顺序差异也不触发重启
                                 int modIdx = ModManager.ActiveMods.FindIndex(mod => requiredMods[i] == mod.id);
                                 if (modIdx < 0)
                                 {

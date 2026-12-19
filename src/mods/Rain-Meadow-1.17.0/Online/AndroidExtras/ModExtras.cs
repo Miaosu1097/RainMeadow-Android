@@ -56,7 +56,21 @@ namespace RainMeadow
         internal static string Pick()
         {
             if (!Enabled) return "";
-            try { return Tips[UnityEngine.Random.Range(0, Tips.Length)]; }
+            try
+            {
+                string tip = Tips[UnityEngine.Random.Range(0, Tips.Length)];
+                try
+                {
+                    var rw = RWCustom.Custom.rainWorld;
+                    if (rw != null && rw.inGameTranslator != null)
+                    {
+                        string t = rw.inGameTranslator.Translate(tip);
+                        if (!string.IsNullOrEmpty(t)) return t;
+                    }
+                }
+                catch { }
+                return tip;
+            }
             catch { return ""; }
         }
     }
@@ -78,6 +92,8 @@ namespace RainMeadow
         {
             get { try { return RainMeadow.rainMeadowOptions?.AutoTranslateEnabled?.Value == true; } catch { return false; } }
         }
+        /// <summary>翻译 API（URL + model）是否已配置，供翻译按钮判断。</summary>
+        internal static bool ApiConfigured { get { try { return ApiReady(out _, out _, out _); } catch { return false; } } }
         private static bool ReflectOutgoing
         {
             get { try { return RainMeadow.rainMeadowOptions?.AutoTranslateReflect?.Value == true; } catch { return false; } }
@@ -633,7 +649,7 @@ namespace RainMeadow
     /// <summary>安卓：优先尝试用第三方文件管理器/文本查看器直接打开游戏数据目录里的真实文件；失败再复制到公共下载目录并重试。</summary>
     internal static class AndroidFileOpen
     {
-        private static bool TryLaunchAndroid(string target)
+        private static bool TryLaunchAndroid(string target, string mime = "text/plain")
         {
             try
             {
@@ -649,7 +665,7 @@ namespace RainMeadow
                 using var uriClass = new AndroidJavaClass("android.net.Uri");
                 using var uri = uriClass.CallStatic<AndroidJavaObject>("fromFile", fileObj);
                 using var intent = new AndroidJavaObject("android.content.Intent", new object[] { "android.intent.action.VIEW", uri });
-                intent.Call<AndroidJavaObject>("setDataAndType", uri, "text/plain");
+                intent.Call<AndroidJavaObject>("setDataAndType", uri, mime);
                 intent.Call<AndroidJavaObject>("addFlags", 1 | 2 | 268435456);
                 activity.Call("startActivity", intent);
                 return true;
@@ -661,6 +677,35 @@ namespace RainMeadow
             }
         }
 
+        /// <summary>PE：用文件管理器/压缩查看器打开导出的 zip；失败时尝试打开所在目录。返回是否已发起 Intent。</summary>
+        internal static bool TryOpenArchive(Menu.Menu menu, string path)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(path) || !File.Exists(path)) return false;
+                if (Application.platform != RuntimePlatform.Android)
+                {
+                    try { System.Diagnostics.Process.Start(path); return true; } catch { return false; }
+                }
+                if (TryLaunchAndroid(path, "application/zip"))
+                {
+                    UnityEngine.Debug.Log("[AndroidExtras] archive open intent sent: " + path);
+                    return true;
+                }
+                string dir = Path.GetDirectoryName(path);
+                if (!string.IsNullOrEmpty(dir) && Directory.Exists(dir) && TryLaunchAndroid(dir, "resource/folder"))
+                {
+                    UnityEngine.Debug.Log("[AndroidExtras] folder open intent sent: " + dir);
+                    return true;
+                }
+                return false;
+            }
+            catch (Exception e)
+            {
+                UnityEngine.Debug.LogWarning("[AndroidExtras] archive open error: " + e.Message);
+                return false;
+            }
+        }
         internal static void TryOpen(Menu.Menu menu, string path)
         {
             try

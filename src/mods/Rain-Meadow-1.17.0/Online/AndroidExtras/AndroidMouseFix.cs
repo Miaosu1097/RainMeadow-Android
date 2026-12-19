@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Reflection;
 using MonoMod.RuntimeDetour;
 using UnityEngine;
@@ -89,6 +89,51 @@ namespace RainMeadow
             {
                 if (logs++ < 5) Debug.LogError("[MouseFix] update failed " + e.GetType().Name);
             }
+        }
+    }
+}
+
+namespace RainMeadow
+{
+    /// <summary>PE：扩大所有 Menu.Slider 的触摸命中范围（特别是滚动条的小旋钮）。</summary>
+    internal static class PeTouchSliderFix
+    {
+        private static bool installed;
+        private static Hook hook;
+        internal static void Install()
+        {
+            if (installed) return;
+            installed = true;
+            try
+            {
+                if (Application.platform != RuntimePlatform.Android) return;
+                var prop = typeof(Menu.Slider).GetProperty("MouseOver", BindingFlags.Instance | BindingFlags.Public);
+                var getter = prop?.GetGetMethod();
+                if (getter == null) { Debug.LogWarning("[TouchUI] Slider.MouseOver not found"); return; }
+                hook = new Hook(getter, new Func<Func<Menu.Slider, bool>, Menu.Slider, bool>(SliderMouseOver));
+                Debug.Log("[TouchUI] slider touch hitbox installed");
+            }
+            catch (Exception e) { Debug.LogWarning("[TouchUI] slider hook fail " + e.GetType().Name + ": " + e.Message); }
+        }
+        private static bool SliderMouseOver(Func<Menu.Slider, bool> orig, Menu.Slider self)
+        {
+            try
+            {
+                if (orig(self)) return true;
+                if (self == null || self.menu == null) return false;
+                Vector2 mp = self.menu.mousePosition;
+                float x = self.DrawX(1f), y = self.DrawY(1f);
+                Vector2 sz = self.DrawSize(1f);
+                bool vertical = self.Vertical;
+                float padSide = vertical ? 18f : 18f; // 垂直滑条加宽，水平滑条加高
+                float padEnd = 8f;
+                float x0 = x - (vertical ? padSide : padEnd);
+                float x1 = x + sz.x + (vertical ? padSide : padEnd);
+                float y0 = y - (vertical ? padEnd : padSide);
+                float y1 = y + sz.y + (vertical ? padEnd : padSide);
+                return mp.x >= x0 && mp.x <= x1 && mp.y >= y0 && mp.y <= y1;
+            }
+            catch { return false; }
         }
     }
 }

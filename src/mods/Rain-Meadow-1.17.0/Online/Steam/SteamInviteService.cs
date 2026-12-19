@@ -248,7 +248,7 @@ namespace RainMeadow
         {
             try
             {
-                var info = await session.GetLobbyInfoAsync(inv.LobbyId, CancellationToken.None).ConfigureAwait(false);
+                var info = await session.GetLobbyInfoAsync(inv.LobbyId, CancellationToken.None);
                 if (!info.HasValue) { menu.Notify("That room no longer exists."); return; }
                 inv.DetailsLoaded = true;
                 var s = info.Value;

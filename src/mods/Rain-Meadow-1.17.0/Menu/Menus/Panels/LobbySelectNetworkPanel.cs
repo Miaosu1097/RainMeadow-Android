@@ -160,6 +160,15 @@ class LobbySelectNetworkPanel : PositionedMenuObject
         new PatchedUIelementWrapper(tabWrapper, translateBox);
         ProperlyAlignedMenuLabel translateLabel = new(menu, this, menu.Translate("Enable automatic translation"),
             new Vector2(50f, 130f), new Vector2(260f, 20f), false);
+        OpCheckBox bypassVanillaModBox = new OpCheckBox(RainMeadow.rainMeadowOptions.PeBypassVanillaModCheck, new Vector2(16f, 86f))
+        {
+            description = menu.Translate("Join lobbies without the official mods (Remix, More Slugcats, Watcher, Expedition, Jolly Co-op) without disabling or restarting; they are masked only inside those lobbies.")
+        };
+        BindConfigCheckBox(bypassVanillaModBox, RainMeadow.rainMeadowOptions.PeBypassVanillaModCheck);
+        new PatchedUIelementWrapper(tabWrapper, bypassVanillaModBox);
+        ProperlyAlignedMenuLabel bypassVanillaModLabel = new(menu, this, menu.Translate("Bypass vanilla mod disable check"),
+            new Vector2(50f, 92f), new Vector2(250f, 20f), false);
+        subObjects.Add(bypassVanillaModLabel);
         subObjects.AddRange([webSocketLabel, bothProtocolsLabel, translateLabel]);
 #if !MEADOW_STEAM_GAMEPLAY
         steamIdentityButton = new SimplerButton(menu, this, "Check Steam Network ID", new Vector2(20, 215),

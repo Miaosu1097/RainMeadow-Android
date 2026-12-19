@@ -480,6 +480,13 @@ namespace RainMeadow
             //RainMeadow.Debug(this);
             if (this is Lobby lobby && owner == player) // lobby owner has left
             {
+                if (lobby.pePasswordRetryPending)
+                {
+                    lobby.pePasswordRetryPending = false;
+                    RainMeadow.Debug("PE: lobby owner left during password retry, abort join");
+                    MatchmakingManager.currentInstance.JoinLobby(false, "That room no longer exists.");
+                    return;
+                }
                 RainMeadow.Debug($"Lobby owner {player} left!!!");
                 NewOwner(MatchmakingManager.currentInstance.GetLobbyOwner());
             }

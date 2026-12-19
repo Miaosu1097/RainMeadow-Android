@@ -211,3 +211,54 @@ internal sealed class AndroidFriendButton : AndroidHudButtonBase
         catch (Exception e) { RainMeadow.Debug("[AndroidExtras] friend button: " + e.GetType().Name); }
     }
 }
+
+internal sealed class AndroidTranslateButton : AndroidHudButtonBase
+{
+    private RainWorldGame? gameRef;
+    private static RainMeadowOptions? Opt => RainMeadow.rainMeadowOptions;
+    protected override int XPct => Opt?.TranslateButtonXPct.Value ?? 58;
+    protected override int YPct => Opt?.TranslateButtonYPct.Value ?? 100;
+    protected override int ScalePct => Opt?.TranslateButtonScalePct.Value ?? 100;
+    protected override int AlphaPct => Opt?.TranslateButtonAlphaPct.Value ?? 100;
+    protected override KeyCode ToggleKey => Opt?.TranslateButtonToggleKey.Value ?? KeyCode.F4;
+    protected override bool Enabled => Opt?.TranslateButtonEnabled.Value ?? true;
+    protected override bool PassThrough => Opt?.TranslateButtonPassThrough.Value ?? true;
+    internal new void Initialize(RainWorldGame g, string text)
+    {
+        gameRef = g;
+        base.Initialize(g, text);
+    }
+    private static string Tr(string key)
+    {
+        try
+        {
+            var rw = RWCustom.Custom.rainWorld;
+            if (rw != null && rw.inGameTranslator != null)
+            {
+                string t = rw.inGameTranslator.Translate(key);
+                if (!string.IsNullOrEmpty(t)) return t;
+            }
+        }
+        catch { }
+        return AndroidTranslations.T(key);
+    }
+    protected override void OnPressed()
+    {
+        try
+        {
+            var opt = Opt;
+            if (opt == null) return;
+            if (!ChatTranslationService.ApiConfigured)
+            {
+                ChatLogManager.LogSystemMessage(Tr("No translation API configured. Please configure it in the Mod menu's Translation tab!"));
+                return;
+            }
+            bool newVal = !opt.AutoTranslateEnabled.Value;
+            opt.AutoTranslateEnabled.Value = newVal;
+            try { opt._SaveConfigFile(); } catch { }
+            ChatLogManager.LogSystemMessage(Tr(newVal ? "Translation enabled" : "Translation disabled"));
+            RainMeadow.Debug("[AndroidExtras] translate button toggled: " + newVal);
+        }
+        catch (Exception e) { RainMeadow.Debug("[AndroidExtras] translate button: " + e.GetType().Name); }
+    }
+}

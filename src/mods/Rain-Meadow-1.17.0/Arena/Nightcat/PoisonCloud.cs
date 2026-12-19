@@ -95,6 +95,70 @@ namespace RainMeadow.Arena.Nightcat
         }
     }
 
+    public class PoisonSimpleGlow : CosmeticSprite
+    {
+        public PoisonCloud cloud;
+        private int lastPuffsSpawned;
+
+        public PoisonSimpleGlow(PoisonCloud cloud)
+        {
+            this.cloud = cloud;
+            pos = cloud.pos;
+            lastPos = pos;
+            lastPuffsSpawned = cloud.PuffsSpawned;
+        }
+
+        public override void Update(bool eu)
+        {
+            base.Update(eu);
+            pos = cloud.pos;
+            if (cloud.slatedForDeletetion)
+            {
+                Destroy();
+            }
+        }
+
+        public override void InitiateSprites(RoomCamera.SpriteLeaser sLeaser, RoomCamera rCam)
+        {
+            sLeaser.sprites = new FSprite[1];
+            sLeaser.sprites[0] = new FSprite("Futile_White") { shader = rCam.game.rainWorld.Shaders["FlatLight"] };
+            AddToContainer(sLeaser, rCam, null);
+        }
+
+        public override void DrawSprites(RoomCamera.SpriteLeaser sLeaser, RoomCamera rCam, float timeStacker, Vector2 camPos)
+        {
+            base.DrawSprites(sLeaser, rCam, timeStacker, camPos);
+            if (sLeaser.sprites == null)
+            {
+                return;
+            }
+            FSprite sprite = sLeaser.sprites[0];
+            if (cloud.PuffsSpawned != lastPuffsSpawned)
+            {
+                lastPuffsSpawned = cloud.PuffsSpawned;
+                sprite.container?.AddChild(sprite);
+            }
+            Vector2 at = pos - camPos;
+            sprite.x = at.x;
+            sprite.y = at.y;
+            float scale = cloud.Radius * 2.4f / 16f;
+            sprite.scaleX = scale;
+            sprite.scaleY = scale;
+            sprite.color = cloud.Tint;
+            sprite.alpha = cloud.Strength * 0.6f;
+        }
+
+        public override void AddToContainer(RoomCamera.SpriteLeaser sLeaser, RoomCamera rCam, FContainer? newContatiner)
+        {
+            newContatiner ??= rCam.ReturnFContainer(PoisonCloudVisuals.PuffLayer);
+            foreach (FSprite sprite in sLeaser.sprites)
+            {
+                sprite.RemoveFromContainer();
+                newContatiner.AddChild(sprite);
+            }
+        }
+    }
+
     public class PoisonCloud : UpdatableAndDeletable
     {
         public const int Emitters = 7;
@@ -105,6 +169,13 @@ namespace RainMeadow.Arena.Nightcat
         public const int PuffFillTicks = 150;
         public const int PuffFadeBoost = 25;
         public const int FadeTicks = 60;
+        public const int GrowTicks = 160;
+        public const int FadeTailTicks = 25;
+        public const float ReachCurve = 0.4f;
+
+
+        // the poison should be less than the smoke for fairness
+        public const float ReachFit = 0.70f;
         public const int CleanupTicks = 120;
 
         public Vector2 pos;
@@ -119,11 +190,14 @@ namespace RainMeadow.Arena.Nightcat
         public int rippleLayer;
         public PoisonVisionObscurer? obscurer;
         public PoisonRadiusRing? ring;
+        public PoisonSimpleGlow? simpleGlow;
+        public readonly bool simpleVfx;
         public BlackHaze[]? hazes;
         public Vector2[]? spots;
         public List<BlackHaze.BigBlackHaze> puffs = new();
         public HashSet<AbstractCreature> reportedRejections = new();
         private int puffsSpawned;
+        public int PuffsSpawned => puffsSpawned;
 
         public PoisonCloud(Vector2 pos, int durationTicks, Color color, AbstractCreature? creator, int rippleLayer, int radiusPct, AbstractCreature? knifeOwner = null)
         {
@@ -137,6 +211,7 @@ namespace RainMeadow.Arena.Nightcat
             this.rippleLayer = rippleLayer;
             maxRadius = NightcatKnife.RadiusFor(radiusPct);
             Tint = TintFor(color);
+            simpleVfx = NightcatKnife.SimpleVfx;
         }
 
         private static bool IsHostileThrow(AbstractCreature? creator, AbstractCreature? knifeOwner)
@@ -166,7 +241,16 @@ namespace RainMeadow.Arena.Nightcat
             }
         }
 
-        public float Radius => maxRadius * Mathf.Lerp(0.4f, 1f, Strength);
+        // problem: the poison needs to be consistent with the smoke
+        public float Radius
+        {
+            get
+            {
+                float grow = Mathf.Clamp01(age / (float)GrowTicks);
+                float fade = Mathf.Clamp01((durationTicks - FadeTailTicks - age) / (float)(FadeTicks - FadeTailTicks));
+                return maxRadius * ReachFit * Mathf.Pow(Mathf.Min(grow, fade), ReachCurve);
+            }
+        }
 
         public bool Active => age < durationTicks;
 
@@ -225,6 +309,11 @@ namespace RainMeadow.Arena.Nightcat
             for (int i = 0; i < Emitters; i++)
             {
                 SpawnPuff();
+            }
+            if (simpleVfx)
+            {
+                simpleGlow = new PoisonSimpleGlow(this);
+                room.AddObject(simpleGlow);
             }
             obscurer = new PoisonVisionObscurer(this);
             room.AddObject(obscurer);
@@ -287,7 +376,7 @@ namespace RainMeadow.Arena.Nightcat
                 }
                 return;
             }
-            if (age < durationTicks - WispLifeTicks)
+            if (!simpleVfx && age < durationTicks - WispLifeTicks)
             {
                 for (int i = 0; i < WispsPerTick; i++)
                 {
@@ -327,6 +416,7 @@ namespace RainMeadow.Arena.Nightcat
         {
             obscurer?.Destroy();
             ring?.Destroy();
+            simpleGlow?.Destroy();
             if (hazes != null)
             {
                 for (int i = 0; i < hazes.Length; i++)

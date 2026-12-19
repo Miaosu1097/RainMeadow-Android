@@ -23,6 +23,9 @@ namespace RainMeadow
         public static event PlayerListReceived_t OnPlayerListReceived = delegate {};
         public static event LobbyJoined_t OnLobbyJoined = delegate {};
         public static event LobbyLeaving_t OnLobbyLeaving = delegate {};
+        public static event Action? OnWrongPassword;
+        public static void NotifyWrongPasswordEvent() => OnWrongPassword?.Invoke();
+        public virtual bool keepLobbyOpenOnWrongPassword => false;
 
         protected static void OnLobbyLeavingEvent() => OnLobbyLeaving?.Invoke();
         protected static void OnLobbyJoinedEvent(bool ok, string error = "") => OnLobbyJoined?.Invoke(ok, error);

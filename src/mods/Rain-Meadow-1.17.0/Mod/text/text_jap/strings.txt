@@ -1,7 +1,7 @@
 ﻿henpemaz_rainmeadow-name|レインメドウ PE
 MeadowPE.intro|Rain Meadow PE は、PC 版「Rain Meadow」モッドをモバイル向けに移植し、マルチプレイを提供するものです！<LINE>使い方は PC 版と同じです。違いは、移植版ではリモートオンライン接続に Steam アカウントでのサインインが必要なことです。<LINE><LINE>Rain Meadow PE は以下のメンバーで作られています<LINE>Rain Meadow PE クレジット：<LINE>-主移植・制作：mistake568<LINE>-今後の制作・BUG修正・更新維持：Miaosu1097<LINE>-お知らせ画像・アート：PP4wuzz、Miaosu1097<LINE>-ブラジルポルトガル語翻訳：huntersyrdem, PP4wuzz<LINE>-中国語翻訳：mistake568、Miaosu1097<LINE><LINE>「Rain Meadow PE」をプレイ中にバグや不具合を発見したら、ぜひ報告してください！<LINE>メール：mc109727981@163.com<LINE><LINE>
 henpemaz_rainmeadow-description|モバイル向けに移植された Rain Meadow マルチプレイヤープロジェクト。Steam アカウントでサインインすればリモートオンラインプレイができます。
-MEADOW|レインメドウ
+MEADOW|Meadow
 Lobby Mode|ロビーモード
 All|すべて
 Public Lobbies Only|公開ロビーのみ
@@ -770,7 +770,6 @@ Steam authentication returned {0}. Re-enter your password to retry.|Steam認証�
 Steam sign-in failed during this step ({0}).|このステップ（{0}）でSteamへのサインインに失敗しました。
 Sorry, Steam direct invites are not available on mobile.|Steam の直接招待はモバイルでは利用できません。
 Fight against unforgiving creatues and foes where only the strong survive.|強者だけが生き残る世界で、容赦のない生き物や敵と戦いましょう。
-//CONTINUE|続ける
 Wait for others to shelter or rescue you, press|ほかのプレイヤーがあなたを救助するか、雨宿り場へたどり着くかを待つ間「
 to spectate, or press PAUSE BUTTON to dismiss message|」キーで他プレイヤーを観戦できます。「ポーズ」キーでこのメッセージを非表示
 Press shift + click to toggle active slugcats|「シフト」キーとクリックして有効/無効にするナメクジネコを選択
@@ -952,7 +951,7 @@ Refreshing...|更新中…
 Loading...|読み込み中…
 Back|戻る
 FriendChatInvitedGame|ゲームに招待しました！
-FriendChatPreviewHint|プレビュー：テキストを入力して決定かEnterでここに表示、送信で送信
+FriendChatPreviewHint|プレビュー：テキストを入力して決定かEnterでここに表示、送信で送信。直接送信したい場合は、MODの設定で変更してください。
 Messages|メッセージ
 InviteGameNotifyLabel|ゲーム内で招待を通知
 InvitePopupLabel|招待ポップアップを表示
@@ -1086,8 +1085,7 @@ Delay in seconds after the menu appears before trying silent login (default 1.5)
 Edit|編集
 Chat prefix|発言プレフィックス
 Prefix every chat message you send with the text below (default [PE]).|送信する各チャットメッセージの先頭に下のテキストを付けます（既定 [PE]）。
-Chat prefix text|発言プレフィックスのテキスト
- - New Game| - 新しいゲーム
+Chat prefix text|発言プレフィックスのテキスト\n- New Game| - 新しいゲーム
 (Attempt <NUM>)|(<NUM> を試みます)
 <NAME> network interface is |<NAME> ネットワーク インターフェイスは 
 <TEAMNAME> WINS!|<TEAMNAME> 勝ちました!
@@ -1195,8 +1193,7 @@ Debug|デバッグ
 You received an invite from a friend!|友達から招待状が届きました！
 From friend |友人から 
 invites you to join |あなたを参加に招待します 
-'s |さんの 
- room | 部屋 
+'s |さんの \nroom | 部屋
 If declining, reply:|拒否する場合は、次のように返信します。
 Confirm|確認する
 From mobile: |携帯電話から: 
@@ -1244,9 +1241,7 @@ RETRY<LINE>EXPEDITION|遠征<LINE>やり直す
 ABANDON|諦める
 Expedition mod needs to be enabled on remix|リミックスで「遠征」MODを有効にする
 Story lobby is null! Exiting...|ロビーがNULL. 終了...
-Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within. A non-empty whitelist replaces the banned list.|以下のファイルを編集することで,クライアントで許可されるMODを制御できます.<LINE>空でないホワイトリストが、他の2つのリストに取って代わります。
- to spectate|を観戦
- to spectate, or press PAUSE BUTTON to dismiss message|を観戦、またはポーズボタンでメッセージを閉じる
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within. A non-empty whitelist replaces the banned list.|以下のファイルを編集することで,クライアントで許可されるMODを制御できます.<LINE>空でないホワイトリストが、他の2つのリストに取って代わります。\nto spectate|を観戦\nto spectate, or press PAUSE BUTTON to dismiss message|を観戦、またはポーズボタンでメッセージを閉じる
 #|#
 +The Watcher|+ザ・ウォッチャー
 5 Pebbles Stole Christmas|ペブルズがクリスマスを盗んだ
@@ -1414,3 +1409,182 @@ THE SAINT|セイント
 THE WATCHER|ウォッチャー
 They won't forget about you again. Not this time.|彼らはもう二度とあなたを忘れない。今度は違う。
 Restarting level...|レベルをリスタート中...
+Bypass vanilla mod disable check|公式MODの無効化チェックを回避
+Join lobbies without the official mods (Remix, More Slugcats, Watcher, Expedition, Jolly Co-op) without disabling or restarting; they are masked only inside those lobbies.|公式MOD（Remix、More Slugcats、Watcher、Expedition、Jolly Co-op）を無効にしているロビーにも、無効化・再起動なしで入れます。そのロビー内でのみ一時的に無効化されます。
+Export log files|ログファイルを書き出す
+Export all logs (mod log, crash log, device and network info) to Download/RainMeadowPE/log.zip and open the file manager|すべてのログ（MOD、クラッシュ、端末・ネットワーク情報）を Download/RainMeadowPE/log.zip に書き出し、ファイルマネージャーを開きます
+Logs exported to:|ログの書き出し先：
+Could not open the file manager. Open it manually.|ファイルマネージャーを開けませんでした。手動で開いてください。
+Log export failed:|ログの書き出しに失敗しました：
+PE Translate|翻訳
+Translate Button|翻訳ボタン
+Translation enabled|翻訳をオンにしました
+Translation disabled|翻訳をオフにしました
+No translation API configured. Please configure it in the Mod menu's Translation tab!|翻訳APIが設定されていません。MODメニューの「翻訳」タブで設定してください！
+Button configuration|ボタン設定
+Virtual buttons|仮想ボタン
+Configure every on-screen virtual button (position, size, opacity, hotkey, on/off) in a separate touch-friendly panel.|すべての画面上の仮想ボタン（位置・サイズ・透明度・ホットキー・オン/オフ）を大きなタッチ向けパネルで設定します。
+Open button configuration|ボタン設定を開く
+Open the big virtual-button configuration panel.|仮想ボタンの大きな設定パネルを開きます。
+Previous|前へ
+On|オン
+Off|オフ
+Press a key...|キーを押してください...
+Configure every on-screen virtual button in a separate touch-friendly panel.|すべての画面上の仮想ボタンを大きなタッチ向けパネルで設定します。
+(position, size, opacity, hotkey, on/off)|（位置・サイズ・透明度・ホットキー・オン/オフ）
+BTN_DESC_CHAT|チャット入力欄を開いてメッセージを送信します。\nホットキーでも切替できます。
+BTN_DESC_NAME|他プレイヤーの名前と状態アイコンの表示を切り替えます。\nオンにするとゲーム中で仲間の名前やアイコンが見えます。
+BTN_DESC_TRANSLATE|チャット自動翻訳のオン/オフを切り替えます。\nロビーとMODメニューに同期。API未設定時は警告が出ます。
+BTN_DESC_SPECTATE|観戦者UIを切り替え、他のプレイヤーを観察できます。\n観戦可能なオンライン対局でのみ有効です。
+BTN_DESC_FRIEND|フレンドリストと個人チャットパネルを開閉します。\nフレンドの状態確認やメッセージ送受信ができます。
+2.0这个大版本 我改了100多次|2.0のこの大型バージョン、100回以上も直した
+我的创意工坊模组被人说是AI产物，只因用了翻译器|私のワークショップMODがAI産物だと言われた。翻訳機を使っただけなのに
+原本雨甸PE 有两位作者，现在只剩我了|元々雨甸PEは作者が2人いたが、今は私だけ
+蛞蝓猫好可爱!|ナマコネコ、かわいい！
+有任何 bug 请反馈！|バグがあったら教えてね！
+我是溪流圣徒派！|私はリヴュレー聖徒派！
+感谢你游玩此MOD！|このMODを遊んでくれてありがとう！
+雨甸官方并不知此MOD|雨甸公式はこのMODを知らない
+蛞蝓的内脏变成了外脏|ナマコの内臓が外臓になった
+67|67
+6767 7891 9969|676778919969
+Sex Seven！！！|Sex Seven！！！
+移动端天堂～|モバイルの楽園～
+嘿！那是我的蛞蝓猫！|おい！それは私のナマコネコだ！
+溪流好可爱！|リヴュレーかわいい！
+圣徒毛茸茸！|聖徒はふわふわ！
+你需要获取蓝果|青い実を手に入れよう
+Wawa~|Wawa~
+蛞蝓蛞蝓！|ナマコナマコ！
+我喜欢他们！|みんな大好き！
+在git仓库上支持我们！|gitリポジトリで応援してね！
+Last input|前回の入力
+Friends' lobbies on top|フレンドのロビーを最上部に表示
+Pin lobbies hosted by Steam friends to the top (other filters still apply)|Steamフレンドが作成したロビーを上位に固定します（他のフィルターは有効のまま）。
+FriendChatDirectSendLabel|フレンドチャットで直接送信
+In friend private chat, pressing newline, Enter or confirm sends directly without preview|友達との個人チャットで改行・Enter・確定キーを押すとプレビューせず直接送信します
+(Friend created)|(フレンドが作成)
+(Friend joined)|(フレンドが参加)
+Private Lobbies Only|プライベートロビーのみ
+Filter for only private lobbies|プライベートロビーのみを表示
+Persist lobby create settings|ロビー作成設定を保存
+Save the lobby creation settings (mode, max players, visibility, password, cheats) and reuse them next time|ロビー作成設定（モード・最大人数・公開設定・パスワード・チート）を保存し、次回作成時に自動で使用します
+Show friend markers|フレンドマーカーを表示
+Show the (Friend created) / (Friend joined) markers on lobby cards|ロビーカードに「(フレンドが作成)」/「(フレンドが参加)」マーカーを表示します
+Playtesters|Playtesters
+Contributors|Contributors
+Pictures of the Past|Pictures of the Past
+Proxima|Proxima
+Dustcloud|Dustcloud
+Wormpad|Wormpad
+Silicon|Silicon
+Sparkles|Sparkles
+Past Echoes|Past Echoes
+Phasing|Phasing
+Dark Sus|Dark Sus
+Interest Pad|Interest Pad
+Qanda|Qanda
+Digital Sundown|Digital Sundown
+Reminiscence|Reminiscence
+Drastic FM|Drastic FM
+Dripping Time|Dripping Time
+Glass Arcs|Glass Arcs
+Halcyon Memories|Halcyon Memories
+Crystalline|Crystalline
+New Terra|New Terra
+They Say|They Say
+Speaking Systems|Speaking Systems
+Emotion Thread|Emotion Thread
+Demonic Riser|Demonic Riser
+Energy Circuit|Energy Circuit
+Silent Construct|Silent Construct
+Stargazer|Stargazer
+Flutter|Flutter
+Distance|Distance
+Pulse|Pulse
+Deep Light|Deep Light
+Passages|Passages
+Cracked Earth|Cracked Earth
+Unseen Lands|Unseen Lands
+Random Gods|Random Gods
+Urban Jungle|Urban Jungle
+Rooftops|Rooftops
+Sundown|Sundown
+Mud Pits|Mud Pits
+Noisy|Noisy
+Action Scene|Action Scene
+All Thats Left|All Thats Left
+Old Growth|Old Growth
+The Coast|The Coast
+The Captain|The Captain
+Stone Heads|Stone Heads
+Polybius|Polybius
+Black Moonlight|Black Moonlight
+Train Tunnels|Train Tunnels
+Ferrous Forest|Ferrous Forest
+Lovely Arps|Lovely Arps
+Grey Cloud|Grey Cloud
+Weyuon|Weyuon
+Slaughter|Slaughter
+Garbage City Shuffle|Garbage City Shuffle
+The Wet Moist|The Wet Moist
+Lack of Comfort|Lack of Comfort
+Floes|Floes
+Grumblebum|Grumblebum
+Kayava|Kayava
+Albino|Albino
+Bio Engineering|Bio Engineering
+Deep Energy|Deep Energy
+Lonesound|Lonesound
+Maze of Soil|Maze of Soil
+Wind Chimes|Wind Chimes
+Nest in Metal|Nest in Metal
+Mist Engine|Mist Engine
+Swaying Fronds|Swaying Fronds
+Garbage Worms|Garbage Worms
+Leviathan Cave|Leviathan Cave
+Raindeer Ride|Raindeer Ride
+Sky Sprite|Sky Sprite
+Lantern Mice|Lantern Mice
+Lost City|Lost City
+Bloom|Bloom
+Rain|Rain
+Orange Lizard|Orange Lizard
+Wandering Cut|Wandering Cut
+Daze|Daze
+Garden|Garden
+Metal Canopy|Metal Canopy
+Random Fate|Random Fate
+Wired|Wired
+Ancient|Ancient
+Scapeless Doubt|Scapeless Doubt
+Sparking Pendulum|Sparking Pendulum
+Satellite|Satellite
+Flicker|Flicker
+Aquaphobia|Aquaphobia
+Onto A New Dawn|Onto A New Dawn
+Not Your Rain|Not Your Rain
+Fragile|Fragile
+Obverse of the Old Wind|Obverse of the Old Wind
+Overcast|Overcast
+Frosted Festival|Frosted Festival
+Breathing Hyometer|Breathing Hyometer
+Trusted Component|Trusted Component
+Accidented Condition|Accidented Condition
+Chilblain Grace|Chilblain Grace
+Ascent|Ascent
+The Cycle|The Cycle
+Fading Light|Fading Light
+Flux|Flux
+Vast Unlife|Vast Unlife
+Eyes of Iron|Eyes of Iron
+Sheer Ice Torrent|Sheer Ice Torrent
+Veiled Northstar|Veiled Northstar
+Weathered Steps|Weathered Steps
+Reflection of the Moon|Reflection of the Moon
+Fragments|Fragments
+Open Skies|Open Skies
+Frost Reaper|Frost Reaper
+Another Ending|Another Ending
+Halcyon Memories (Reprise)|Halcyon Memories (Reprise)
+Reclaiming Entropy|Reclaiming Entropy

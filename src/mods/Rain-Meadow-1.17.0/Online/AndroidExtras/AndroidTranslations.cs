@@ -435,6 +435,18 @@ namespace RainMeadow
                 { "Credits", "制作人员" },
                 { "Playtesters", "测试人员" },
                 { "Contributors", "贡献者" },
+                { "Bypass vanilla mod disable check", "绕开禁用原版模组检测" },
+                { "Join lobbies without the official mods (Remix, More Slugcats, Watcher, Expedition, Jolly Co-op) without disabling or restarting; they are masked only inside those lobbies.", "加入未启用原版模组（重制、更多蛞蝓猫、观望者、探险、惬意合作）的房间时不关闭、不重启，仅在该房间内临时屏蔽。" },
+                { "Export log files", "导出日志文件" },
+                { "Export all logs (mod log, crash log, device and network info) to Download/RainMeadowPE/log.zip and open the file manager", "将全部日志（模组日志、崩溃日志、设备与网络信息）导出到 Download/RainMeadowPE/log.zip并打开文件管理器" },
+                { "Logs exported to:", "日志已导出到：" },
+                { "Could not open the file manager. Open it manually.", "无法打开文件管理器，请手动打开。" },
+                { "Log export failed:", "日志导出失败：" },
+                { "PE Translate", "翻译" },
+                { "Translation enabled", "翻译已开启" },
+                { "Translation disabled", "翻译已关闭" },
+                { "No translation API configured. Please configure it in the Mod menu's Translation tab!", "你没有配置翻译 API信息，请前往模组菜单的翻译选项卡中配置！" },
+                { "Translate Button", "翻译按钮" },
 
             };
 

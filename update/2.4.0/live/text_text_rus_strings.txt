@@ -1,0 +1,1590 @@
+﻿henpemaz_rainmeadow-name|Rain Meadow PE
+MeadowPE.intro|Rain Meadow PE — это порт мода «Rain Meadow» с ПК, созданный, чтобы дать мобильным игрокам мультиплеер!<LINE>Работает так же, как на ПК, но для сетевой игры нужно войти в аккаунт Steam.<LINE><LINE>Rain Meadow PE создан этими людьми<LINE>Rain Meadow PE — титры:<LINE>-Основной порт и производство: mistake568<LINE>-Доработка, исправление ошибок, поддержка: Miaosu1097<LINE>-Иллюстрации объявлений и арт: PP4wuzz, Miaosu1097<LINE>-Перевод на бразильский португальский: huntersyrdem, PP4wuzz<LINE>-Перевод на китайский: mistake568, Miaosu1097<LINE><LINE>Если во время игры в «Rain Meadow PE» вы нашли ошибку — сообщите нам!<LINE>Наша почта: mc109727981@163.com<LINE><LINE>
+henpemaz_rainmeadow-description|Мультиплеерный проект Rain Meadow, портированный для мобильных устройств. Войдите в Steam, чтобы играть по сети.
+MEADOW|Meadow
+Lobby Mode|Режим лобби
+All|Все
+Public Lobbies Only|Только публичные лобби
+Max Lobby Size|Макс. размер лобби
+Lobby Mods|Моды в лобби
+Unfiltered|Без фильтра
+Exact order|Точный порядок
+Any order|Любой порядок
+Direct Connect|Прямое подключение
+Direct Connection is only available in the Local Matchmaker|Прямое подключение доступно только в Локальной игре.
+Lobby Domain|Тип подключения
+Local|Локальное
+Router|Роутер
+Steam|Steam
+Failed to join lobby.<LINE> Lobby is full|Не удалось присоединиться к лобби.<LINE>Лобби заполнено.
+Failed to join lobby.<LINE>|Не удалось присоединиться к лобби.<LINE>
+Password Required|Пароль:
+Wrong password!|Неверный пароль!
+Joining lobby...|Присоединение к лобби...
+Online:|Онлайн:
+Lobbies:|Лобби:
+Rain Meadow Version:|Версия Rain Meadow:
+Credits|Создатели
+Search Lobbies|Поиск лобби
+Click to join|Нажмите, чтобы присоединиться
+<USERNAME>'s Lobby|Лобби <USERNAME>
+Private|Прив.
+max|макс.
+player|игрок
+players|игрока(-ов)
+Sort by Ping|Сортировка по Пингу
+Sort A to Z|Сортировка A-Z
+Sort Z to A|Сортировка Z-A
+Sort by Fullest Lobby|Сортировка по наиболее полным Лобби
+Sort by Emptiest Lobby|Сортировка по наименее полным Лобби
+Unknown Sorting Method|Неизвестный способ сортировки
+Refresh list|Обновить список
+CREATE!|СОЗДАТЬ!
+Mode:|Режим:
+Meadow|Поляна
+A peaceful mode about exploring around and discovering little secrets, together or on<LINE>your own.|Мирный режим, позволяющий исследовать окрестности и<LINE>открывать маленькие секреты, вместе или в одиночку.
+Story|История
+Adventure together with friends in the world of Rain World, fight together and die<LINE>together.|Путешествуй вместе с друзьями по миру Rain World,<LINE>сражайтесь вместе и умирайте вместе.
+Arena|Арена
+Fight against unforgiving creatures and foes where only the strong survive.|Сражайся с неумолимыми созданиями и врагами,<LINE>где выживут только сильнейшие.
+Visibility:|Видимость:
+Public|Публичная
+Friends Only|Для друзей
+Invite Only|По приглашению
+Password|Пароль
+Lobby Password|Пароль лобби.
+Player max:|Игроки:
+Maximum number of players that can be in the lobby (up to 32)|Максимальное количество игроков, которые могут находиться в лобби (до 32).
+Creating lobby...|Создание лобби...
+Timeline:|Хронология:
+Spear|Копьё
+Anniversary Gags:|Приколы на годовщину:
+Locked|Недоступно
+ENTER|ВОЙТИ
+Tint color|Цвет оттенка
+Tint amount|Сила оттенка
+SKINS|СКИНЫ
+SLUGCAT|СЛИЗНЕКОТ
+Survivor|Выживший
+Monk|Монах
+Hunter|Охотник
+Fluffy|Пушистый
+Night|Ночной
+LIZARD|ЯЩЕР
+Pink|Розовый
+Blue|Синий
+Yellow|Желтый
+Red|Красный
+Black|Черный
+Axo|Аксолотль
+Sala|Саламандра
+Cyan|Циановый
+Fluffers|Пушистый
+CICADA|КАЛЬМАРОКАДА
+White|Темный
+Dark|Светлый
+SCAVENGER|МУСОРЩИК
+Twigs|Прутик
+Acorn|Желудь
+Oak|Дуб
+Shrub|Кустик
+Branches|Ветка
+Sage|Шалфей
+Cherry|Вишня
+Lavender|Лаванда
+Peppermint|Мята
+Juniper|Можжевельник
+NOODLEFLY|ЛАПШЕМУХА
+Lily|Лилия
+Rose|Роза
+Poppy|Мак
+Lotus|Лотус
+Lilac|Сирень
+Petunia|Петуния
+Jasmine|Жасмин
+Gardenia|Гардения
+EGGBUG|ЯЙЦЕЖУК
+Citrus|Цитрус
+Blueberry|Голубика
+Kiwi|Киви
+Mango|Манго
+Dragonfruit|Драгон фрукт
+LANTERN MOUSE|ФОНАРНАЯ МЫШЬ
+Saphire|Сапфир
+Ruby|Рубин
+Acquamarine|Аквамарин
+Citrine|Цитрин
+Emerald|Изумруд
+Quartz|Кварц
+Amethyst|Аметист
+Opal|Опал
+Garnet|Гранат
+New character!|Новое существо!
+CLEAR|ОЧИСТИТЬ
+CONTINUE|ПРОДОЛЖИТЬ
+Close this menu|Закрыть меню
+TO HUB|В ХАБ
+Teleport to the closest hub|Телепортироваться в хаб
+TO OUTSKIRTS|В ОКРАИНУ
+Teleport to outskirts|Телепортироваться в Окраину
+PASSAGE|ПЕРЕХОД
+Passage to another shelter|Телепортироваться в другое убежище
+UNSTUCK|ВЫЛЕЗТИ
+Teleport to a nearby pipe|Телепортироваться в ближайший выход
+LOBBY|В ЛОББИ
+Go back to the charater selection screen|Вернуться к экрану выбора существа
+QUIT|ВЫЙТИ
+Exit back to the main menu|Вернуться в главное меню
+Hub zone volume|Громкость музыки хаба
+Display names|Показывать имена
+Collision|Коллизия
+New character unlocked|Разблокировано новое существо
+New emote unlocked|Разблокирована новая эмоция
+New skin unlocked|Разблокирован новый скин
+Eye color|Цвет глаз
+Selected Slugcat|Выбор Слизнекота
+Press on the button to open/close the slugcat selection list|Нажми на кнопку, чтобы открыть/закрыть список выбора слизнекота.
+Current Campaign:|Текущая кампания: 
+- New Game| — Новая игра
+Unknonw Region|Неизвестный регион
+Invite Friends|Пригласить
+Friendly Fire|Огонь по своим
+Require Campaign Slugcat|Отключить<LINE>выбор слизнекота
+Sync Save|Синхр. сохр.
+Restart game|Перезапустить кампанию
+PLAYERS|ИГРОКИ
+Press again to ban player!|Нажми ещё раз, чтобы забанить игрока!
+Wait for others to shelter or rescue you or press|Подождите пока остальные заснут, либо спасут вас, или же нажмите 
+to spectate| чтобы наблюдать
+READY|ГОТОВ
+ME|Я
+Got All<LINE>ScugSlots!!|Получил все<LINE>СлизнеСлоты!!
+Joining<LINE>soon!|Скоро<LINE>присоединится!
+Ready!|Готов!
+Selecting<LINE>Slugcat|Выбирает<LINE>Слизнекота
+In Game!|В игре!
+Showing players in thumbnail view|Отображение игроков в виде миниатюр
+Showing players in list view|Отображение игроков в виде списка
+Current Mode:|Текущий режим:
+Do some wacky stuff around here!|Сделай что-нибудь сумасшедшее здесь!
+Free For All|Каждый сам за себя
+Trust no one. Last scug standing wins|Не доверяй никому. Оставшийся игрок побеждает
+Team Battle|Командная битва
+Choose a faction. Last team standing wins.|Выбери фракцию. Оставшаяся команда побеждает
+Challenge|Испытание
+Pit yourself against a series of challenges|Испытайте себя, пройдя ряд испытаний.
+Join Team "<TEAMNAME>"|Присоединиться к команде «<TEAMNAME>»
+POST-GAME STATS|СТАТИСТИКА ПРОШЛОГО МАТЧА
+WINS|ПОБЕД
+KILLS|УБИЙСТВ
+DEATHS|СМЕРТЕЙ
+RESET|СБРОСИТЬ
+This game mode doesnt have any info to give|У этого игрового режима нет информации о себе
+Ready:|Готовы:
+Playlist Progress:|Закончено раундов:
+WAIT FOR OTHERS|ЖДИ ДРУГИХ
+FORCE READY|ГРУППА ГОТОВА
+LOBBY WILL LOCK|ЗАКРЫТЬ ЛОББИ
+JOIN?|ПРИСОЕДИНИТЬСЯ?
+QUEUED TO JOIN|В ОЧЕРЕДИ
+READY?|ГОТОВ?
+UNREADY|НЕ ГОТОВ
+WAITING|ЖДЁМ
+Ready up to join the host when the match begins|Приготовься, чтобы присоединиться к игре, когда начнется матч
+START MATCH!|НАЧАТЬ МАТЧ!
+Waiting for others...|Ждём других...
+Waiting for host...|Ждём хоста...
+Welcome to Arena Online!<LINE>All players must ready up to begin.|Добро пожаловать в сетевую Арену!<LINE>Все игроки должны быть готовы, чтобы начать.
+Exit to Lobby Select|Вернуться к выбору лобби
+Click to open <TABNAME> tab|Нажми, чтобы открыть вкладку «<TABNAME>»
+Arena Playlist|Список арен
+Search for levels|Искать арены
+Search levels|Поиск арен
+Match Settings|Настройки матча
+Spears Hit:|Удары копьями:
+Overseers Show:|Наблюдатели:
+Overseer Spectators spawn in-game|Появление зрителей как Наблюдателей в игре 
+Overseer Spectators do not spawn in-game|Зрители не появляются как Наблюдатели
+Repeat Rooms:|Повторение:
+Invite friends|Пригласить друзей
+Item Stealing|Воровство предметов:
+Players can steal items from each other|Игроки могут воровать у друг друга
+Players cannot steal items from each other|Игроки не могут воровать у друг друга
+Join In Progress|Вход посреди игры:
+Players can join each round|Игроки могут присоединяться каждый раунд
+Players can only join at the first round|Игроки могут присоединиться только на первом раунде
+Better Hitbox|Лучше хитбокс:
+Thrown weapons are corrected to prevent no-clips|Брошенные оружия исправлены чтобы предотвратить клипы
+Thrown weapons follow vanilla behaviour|Брошенные оружия соблюдают ванильное поведение
+Piggybacking|Переноска игроков:
+Players cannot piggyback each other|Игроки не могут залезать друг другу на спину
+Players can piggyback each other|Игроки могут залезать друг другу на спину
+Bombs|Спавн бомб:
+Scavenger bombs follow vanilla spawn behavior|Бомбы мусорщиков используют стандартные условия для спавна
+No scavenger bombs spawn|Бомбы мусорщиков не будут спавниться
+Bees|Спавн ульев:
+Bee hives follow vanilla spawn behavior|Ульи используют стандартные условия для спавна
+No beehives spawn|Ульи не не будут спавниться
+Corpse grab|Переноска трупов:
+Players can grab dead players|Игроки могут таскать мёртвых игроков
+Players cannot grab dead players|Игроки не могут таскать мёртвых игроков
+Countdown Timer:|Таймер отсчёта:
+How long the grace timer at the beginning of rounds lasts for. Default 5s.|Длительность обратного отсчёта в начале раунда. По умолчанию: 5 сек.
+Arena Game Mode:|Игровой режим арены:
+The game mode for this match|Игровой режим для этого матча
+Slugcat Abilities|Балансирование
+Select Settings|Разделы настроек
+MSC Settings|Настройки MSC
+Watcher Settings|Настройки Созерцателя
+Go to <SETTINGSNAME> Page|Перейти на страницу «<SETTINGSNAME>»
+Return to Select Settings Page|Вернуться на страницу «Разделы настроек»
+Watcher Camo Duration:|Длительность камуфляжа Созерцателя:
+How long Watcher's abilities last for. Default: 12s|Длительность способности Созерцателя. По умолчанию: 12 сек.
+Watcher Ripple Level:|Уровень ряби Созерцателя:
+Updates Watcher's ripple level. Ranges from 1 to 9. Default: 1|Обновляет уровень ряби Созерцателя. Диапазон от 1 до 9. По умолчанию: 1
+Weaver Watcher:|Созерцатель-ткач
+Your watcher has synced weaver cosmetics|Твой Созерцатель будет выглядеть как после встречи Ткача
+Your watcher has synced normal cosmetics|Твой Соцерцатель будет выглядеть как обычно
+Voidkeeper:|Хранитель Пустоты
+Summon amoebas at the cost of your camo timer|Призывать амёбы за счёт таймера камуфляжа
+Amoeba summoning is disabled lobby-wide|Призывание амёб выключено в лобби
+Voidkeeper Amoeba Duration:|Длительность амёбы Хранителя Пустоты:
+Amoeba duration time in seconds|Длительность амёбы в секундах:
+Void's Vengeance:|Месть пустоты:
+Amoeba's direction is influenced by pointing|Направление амёбы зависит от указания лапой
+Amoebas chase targets at-will|Амёбы сами преследуют цели
+How many explosions Artificer can use before cooldown|Сколько взрывов может использовать Техник до перезарядки?
+Disable Mauling:|Отключить укус:
+Prevent Artificer and <PAINCATNAME> from mauling|Предотвратить укусы Техника и <PAINCATNAME>
+Disable Artificer Stun:|Отключить оглушение Техника:
+Prevent Artificer from stunning other players|Запретить Технику оглушать других игроков
+Sain't:|Несвятой:
+Disable Saint ascendance ability, but allow it to throw spears|Отключить способность вознесения Святого, но разрешить ему кидать копья 
+Saint Ascendance Duration:|Длительность вознесения Святого:
+How long Saint's ascendance ability lasts for. Default: 3s|Длительность способности вознесения Святого. По умолчанию: 3 сек.
+<PAINCATNAME> gets egg at 0 throw skill:|<PAINCATNAME> получает яйцо на 0 навыке броска:
+If <PAINCATNAME> spawns with 0 throw skill, also spawn with Eggzer0|Если <PAINCATNAME> появляется с 0 навыком броска, он также появляется с Яйцен0лём
+<PAINCATNAME> can always throw spears:|<PAINCATNAME> всегда может бросать копья:
+Always allow <PAINCATNAME> to throw spears, even if throw skill is 0|Всегда разрешать <PAINCATNAME> кидать копья, даже если навык броска равен 0
+<PAINCATNAME> sometimes gets a friend:|<PAINCATNAME> иногда получает друга:
+Allow <PAINCATNAME> to rarely spawn with a little friend|Разрешить <PAINCATNAME> редко появляться с маленьким дружком
+Arena Settings|Настройки арены
+Food Score:|Счёт еды:
+Food points multiplier|Множитель очков за еду.
+Spear Hit Score:|Счёт попаданий:
+Points a spear is worth (non-lethal)|Количество очков за попадание копьём (нелетальным).
+Kill Score:|Счёт убийств:
+Points a kill is worth|Количество очков за убийство.
+Survival Score:|Счёт выживаний:
+Points for surviving inside the shelter|Количество очков за выживание.
+Empty Kill Score:|Очки за убийство без убийцы:
+Points for other players if someone dies without a killer|Очки для других игроков, если кто-то умирает без убийцы
+Unlock Dens:|Счёт для спячки:
+Points required to unlock dens|Количество очков, требуемых для открытия убежища.
+Den Entry:|Вход в убежище:
+Den entry behavior|Поведение входа в убежище.
+Score|По очкам
+Standard|Стандартное
+Always|Всегда
+Den Ejection:|Выталкивание:
+Dens eject and block players after some time|Убежища выталкивают и блокируют игроков спустя время.
+Playlist:|Плейлист: 
+Copy playlist to clipboard|Скопировать плейлист
+Copied|Скопировано
+Import playlist from clipboard|Импортировать плейлист
+Imported|Импортировано
+Team Settings|Настройки команд
+TEAM|КОМАНДА
+Team Lerp Color:|Сила цвета команды:
+Friendly Fire:|Огонь по своим:
+How much do you want team color to show on players? From 0 to 1|Как сильно влияет цвет команды на цвет игроков? От 0 до 1
+You cant color without Remix on!|Нельзя менять цвет без включенного Remix!
+Challenge ID|ID Испытания
+Challenge Settings|Настройки испытаний
+Waiting|Ожидание
+Prepare for combat,|Приготовься к бою,
+Prepare for war,|Приготовься к войне,
+Winner!|Победитель!
+<TEAMNAME> WIN!|«<TEAMNAME>» ПОБЕДИЛИ!
+Unknown user|Неизвестный пользователь
+TO LOBBY|В ЛОББИ
+View Post-Game Stats|Посмотреть послематчевую статистику.
+View Current Mode Info|Посмотреть информацию о текущем режиме.
+Customize your colors|Настроить свои цвета.
+Go to Slugcat Selection Page|Перейти к выбору Слизнекота
+This user is the lobby host|Этот пользователь является владельцем лобби.
+Back To Lobby|Назад в лобби
+Go back to main lobby|Вернуться назад в лобби.
+You have been unreadied. Switch back to re-ready yourself automatically|Ты перестал быть готовым. Переключись обратно, чтобы снова стать готовым.
+The match is starting in <COUNTDOWN>! Ready up!!|Матч начнётся через <COUNTDOWN>! Приготовься!!
+THE NIGHTCAT|НОЧНОЙ КОТ
+THE FARTIFICER|ПЕРДЁЖНИК
+THE SLUGPUP|СЛИЗНЕКОТЁНОК
+THE UNKNOWN|НЕИЗВЕСТНЫЙ
+CHOOSE YOUR CHARACTER|ВЫБЕРИ СВОЕГО ПЕРСОНАЖА
+Unknown|Неизвестный
+THE OVERSEER|НАБЛЮДАТЕЛЬ
+Observe without peril|Наблюдайте без риска
+Your enemies close in around you, but it won't be like your first time.<LINE>Snatch your spear and rock.|Твои враги окружают тебя, но это не будет как в первый раз.<LINE>Хватай свои копьё и камень.
+Remember: they struck first, so you'll need to hit back harder.|Помни: они напали первыми. Ответь им ещё сильнее.
+Afflicted from the beginning, and a fighter to the end.<LINE>Show them the meaning of suffering.|Страдающий с самого начала и боец до конца.<LINE>Покажи им, что такое страдание.
+Observe all weakness - then strike while cloaked in shadows.|Наблюдай за всеми слабостями, а затем наноси удар, скрываясь в тени.
+Your tale of twist and turns is near-complete.<LINE>Crush this one last quest.|Твоя история с неожиданными поворотами почти завершена.<LINE>Выполни это последнее задание.
+An explosive personality and unmatched anger.<LINE>Maul and detonate your way to vengeance.|Взрывной характер и непревзойденная ярость.<LINE>Исполни месть зубами и бомбами.
+A gnawing hunger grows inside you. Feed it with spears.|Внутри тебя растет грызущий голод. Насыти его копьями.
+In a world lacking purpose, perhaps you've finally found yours.<LINE>Move quickly so it's not lost.|В мире, лишённом смысла, возможно, ты наконец-то нашел свой.<LINE>Действуй быстро, чтобы не упустить его.
+The spear is a weak vessel. Shape the world<LINE>from the markings of your mind.|Копьё — слабый сосуд. Формируй мир<LINE>по отпечаткам своего разума.
+The mind is a weak vessel. Show your prowess<LINE>by the spear in your hand.|Разум — слабый сосуд. Продемонстрируй свое мастерство<LINE>с помощью копья в твоей руке. 
+Desperate. Fearful. Violent.|Отчаянный. Боязливый. Жестокий.
+Open: Voices. Choice. Burdened.<LINE>Closed: Whispers. Convergence. Drowning.<LINE>Open: Echoes. Clarity. Weightless.|Открыто: Голоса. Выбор. Бремя.<LINE>Закрыто: Шепот. Конвергенция. Утопление.<LINE>Открыто: Эхо. Ясность. Невесомость.
+Am I Warrior from the past, or a Messiah from the future?|Я воин из прошлого или мессия из будущего?
+Am I Cat Searching for many, or a Mouse searching for one?|Я кошка, ищущая многих, или мышь, ищущая одного?
+<LINE>Am I a doomed Samaritan, or an Anomaly across time and space?|<LINE>Я обреченный самаритянин или аномалия, пересекающая время и пространство?
+<LINE>Am I doomed a Samaritan, or am I forever stuck in your shadow?|<LINE>Я обреченный самаритянин или я навсегда застрял в твоей тени?
+<LINE>I do not know, for I am not one. I am many.|<LINE>Я не знаю, потому что я не один. Я многочисленный.
+Those who walk a single path may find great treasure.<LINE>Those who wander many paths will find great truth.|Те, кто идут по одному пути, могут найти великое сокровище.<LINE>Те, кто блуждают по многим путям, найдут великую истину.
+With no attachments left, withdrawal is the only option.<LINE>Hide and strike with care before that, too, is taken away.|Поскольку привязанности больше нет, единственным вариантом остаётся уход.<LINE>Прячься и бей осторожно, пока и это не забрали.
+Paincat|Paincat
+PAINCAT|PAINCAT
+Inv|Inv
+INV|INV
+Enot|Enot
+ENOT|ENOT
+Sofanthiel|Софантиэль
+SOFANTHIEL|СОФАНТИЭЛЬ
+Gorbo|Горбо
+GORBO|ГОРБО
+???|???
+You have been through hell and back, but now, it's<LINE>time to atone for your sins in your past cycles.|Ты прошёл через ад и назад, но сейчас, настало<LINE>время искупить свои грехи, совершённые в прошлых циклах.
+...why are you here|... почему ты здесь
+Thanks, Andrew.|Спасибо, Andrew.
+.kcor dna raeps ruoy hctanS<LINE>.emit tsrif ruoy ekil eb t'now ti tub ,uoy dnuora ni esolc seimene ruoY|.ьнемак и еьпок иовс йатавХ<LINE>.зар йывреп в как тедуб ен отэ он ,ябет тюажурко игарв иовТ
+Welcome to tower of gains: where you'll be doing heavy lifting for the<LINE>duration of your stay. I hope you've brought hydration, <USERNAME>!|Добро пожаловать в tower of gains: где ты будешь делать тяжелый подъём до<LINE> конца своих дней. Надеюсь ты взял попить чего-нибудь, <USERNAME>!
+$5 to unlock this description.|Разблокировка этого описания стоит 5$.
+egg|яйцо
+Seeking love will lead you down the<LINE>beautiful path of heartbreaking wrecks.|Поиск любви тебя приведёт к прекрасной<LINE>тропе душераздирающих разочарований.
+How much wood could a wood chuck chuck<LINE>if a wood chuck could chuck wood?|Карл у Клары украл кораллы,<LINE>а Клара у Карла украла кларнет
+Feeling Lucky?<LINE>Try holding your slugcat portrait ;)|Чувствуешь себя удачливым?<LINE>Попробуй зажать портрет своего Слизнекота ;)
+Did you know:<LINE>Meadow was released this Friday|Знали ли вы:<LINE>Meadow вышла в эту пятницу?
+Did you know:<LINE>You're bad at Arena|Знали ли вы:<LINE>Вы плохи в Арене
+Did you know:<LINE>There's more "Did you know"s.|Знали ли вы:<LINE>Здесь есть больше «Знали ли вы»
+Did you know:<LINE>This is the only "Did you know".|Знали ли вы:<LINE>Это единственный «Знали ли вы»
+You will lose this round<LINE>Your body will not be found<LINE>6 feet underground|Ты в этом раунде побеждён<LINE>Навек под землёю погребён<LINE>Крышка гроба - твой последний заслон
+"<USERNAME>, youre gonna get us both killed"|«<USERNAME>, ты нас обоих угробишь»
+"no srsly wheres my egg"|«не серьезно где мое яйцо»
+"u dont need 2 be alone, bby."|«тебе не нужно быть одной, детка.»
+"sometimes i wake up with a friend ive never met b4"|«иногда я просыпаюсь с другом с которым я никогда не виделся»
+"i luv u <3"|«я лю тя <3»
+WHY DID IT HAVE TO BE A VARIABLE<LINE>num2 IS LITERALLY 0|ПОЧЕМУ ЭТО ДОЛЖНО БЫТЬ ПЕРЕМЕННОЙ<LINE>num2 ЭТО БУКВАЛЬНО 0
+Don't Care<LINE>Nuh<LINE>Yuh|Мне всё равно<LINE>Неа<LINE>Ага
+Suddenly, the result rectangle failed to appear, you are softlocked.<LINE>What the hell.<LINE>I thought that glitch was fixed a while ago...|Неожиданно, прямоугольник результатов не появился, вы засофтлочились.<LINE>Какого чёрта.<LINE>Я думал, этот глитч был давно исправлен...
+Ever thought about contributing to<LINE>https://github.com/henpemaz/Rain-Meadow?|Когда-нибудь думал помочь с разработкой<LINE>https://github.com/henpemaz/Rain-Meadow?
+Be careful when selecting the Fartificer|Будь аккуратен, если выбираешь Пердёжника
+am getting "among us potion at 3 am" vibes<LINE>add that /lh|отдаёт вайбами «зелье амогус в 3 часа ночи» <LINE>добавь это /мс
+Playtesters<LINE>Are<LINE>Replaceable|Тестировщики<LINE>Заменяемы
+There's enough inv descriptions.<LINE>DOESNT FILL MY EMPTY STOMACH|Уже достаточно описаний для Inv.<LINE>НЕ НАПОЛНЯЕТ МОЙ ПУСТОЙ ЖЕЛУДОК
+"hiiii!"|«куууу!»
+"i'm ded"|«я умир»
+bleh|блех
+inv? like invalidunits?|inv? типа как invalidunits?
+Press and hold something on screen to spin the slots / Hope you brought green|Зажми кое-что, чтобы крутить слоты / Надеюсь, бумажки у тебя с собой.
+One, two three of a kind / Somewhere on this page you will find|Один, два, их всего три / На этой странице ты сможешь найти.
+A joke started from the Meadow Discord / Makes all players broke, and none can afford|Началась шутка в Meadow Discord / По банкротству побит был рекорд.
+SCUGSLOTS|СЛИЗНЕСЛОТЫ
+LET'S ROLL!|КРУТАНЁМ!
+Oops, better luck next time!|Упс, в следующий раз точно повезёт!
+Try your luck again!|Попытай удачу снова!
+99% of gamblers quit before they win big|99% игроков сдаются до того, как срывают куш!
+So Close! Keep trying!|Так близко! Продолжай крутить!
+Almost there!|Уже почти!
+Congratulations! You have achieved the ultimate gamble skill!!!|Поздравляем! Ты достиг максимального уровня азарта!!!
+Gahh?? Impossible?!|Гахх?? Как это?!
+You got a <SLUGCATNAME>!|Тебе выпал <SLUGCATNAME>!
+Press '|Нажми «
+' to chat, press '|», чтобы написать в чате, нажми «
+' to toggle the chat log|», чтобы открыть окно чата.
+joined the game.|присоединился к игре.
+tried to join the game but was kicked.|попытался присоединиться к игре, но был выгнан.
+left the game.|покинул игру.
+died.|умер.
+was crushed by the rain.|был раздавлен дождём.
+fell into the abyss.|упал в бездну.
+drowned.|утонул.
+hit the ground too hard.|слишком сильно врезался в землю.
+was killed through unknown means.|был убит неведомым методом.
+tried to swim in burning liquid.|попытался поплавать в обжигающей жидкости.
+spontaneously combusted.|внезапно взорвался.
+froze to death.|замёрз до смерти.
+was swallowed by the grass.|был поглощён травой.
+was swallowed by the walls.|был поглощён стеной.
+was electrocuted.|был поражён электрическим током.
+licked the power.|лизнул источник питания.
+was consumed by the swarm.|был поглащён роем.
+was electrocuted in the water.|был поражён электричеством в воде.
+was obliterated by the sandstorm.|был уничтожен песчаной бурей.
+died from poison.|умер от яда.
+was struck by lightning.|был поражён молнией.
+was consumed by locusts.|был съеден саранчой.
+swam with the ripples.|плыл вместе с рябью.
+experienced the force of fresh fruit.|прочувствовал силу свежих фруктов.
+was burnt to a crisp.|сгорел дотла.
+was taken into the abyss by|был унесен в бездну
+was drowned by|был утоплен
+was slain by|был повержен
+was ascended by|был вознесён
+was blown up by|был взорван
+was zapped by a|был поражён существом
+was ambushed by a|попал в засаду которую устроил
+was taken by a|был захвачен существом
+was slain by a|был убит существом
+blew up.|взорвался.
+Pink Lizard|Розовый Ящер
+Green Lizard|Зелёный Ящер
+Blue Lizard|Синий Ящер
+Yellow Lizard|Жёлтый Ящер
+White Lizard|Белый Ящер
+Red Lizard|Красный Ящер
+Black Lizard|Чёрный Ящер
+Salamander|Саламандра
+Cyan Lizard|Циановый Ящер
+Leech|Пиявка
+Sea Leech|Морская Пиявка
+Snail|Улитка
+Vulture|Стервятник
+Garbage Worm|Мусорный Червь
+Lantern Mouse|Фонарная Мышь
+Cicada A|Светлая Кальмарокада
+Cicada B|Тёмная Кальмарокада
+Jet Fish|Крабокатица
+Big Eel|Левиафан
+Deer|Олень
+Tube Worm|Крюк-Червь
+Daddy Long Legs|Отец-Долгоног
+Brother Long Legs|Брат-Долгоног
+Tentacle Plant|Хищная Водоросль
+Pole Mimic|Шестовик
+Miros Bird|Стриж
+Temple Guard|Страж
+Centipede|Сколопендра
+Red Centipede|Красная Сколопендра
+Scavenger|Мусорщик
+Centiwing|Сколокрылка
+Small Centipede|Маленькая Сколопендра
+Overseer|Наблюдатель
+Vulture Grub|Личинка Стервятника
+Big Spider|Большой Паук
+Spitter Spider|Паук-Ядоплюй
+Egg Bug|Яйцежук
+Small Needle|Детёныш Лапшемухи
+Big Needle|Лапшемуха
+Drop Bug|Спусковёртка
+King Vulture|Королевский Стервятник
+Hazer|Осьминог
+Miros Vulture|Стриж-Стервятник
+Caramel Lizard|Карамельный Ящер
+Eel|Ящер-Угорь
+Strawberry|Клубничный Ящер
+Mother Spider|Паучья Мать
+Terror Long Legs|Мать-Долгоног
+Aquapede|Водоножка
+Stowaway Bug|Спрятник
+Elite Scavenger|Элитный Мусорщик
+Inspector|Инспектор
+Yeek|Ика
+Big Jellyfish|Гигантская Медуза
+Jungle Leech|Тропическая Пиявка
+Hell Bug|Огнежук
+King Scavenger|Вождь Мусорщиков
+Slugpup|Слизнекотёнок
+Train Lizard|Ящер-Поезд
+Barnacle|Усоног
+DrillCrab|Бурокраб
+SandGrub|Песчаная Личинка
+BigSandGrub|Песчаный Червь
+BigMoth|Большая Моль
+SmallMoth|Маленькая Моль
+Box Worm|Коробчатый Червь
+Fire Sprite|Огнедух
+Rattler|Костотряс
+SkyWhale|Небесный Кит
+ScavengerTemplar|Паладин Мусорщиков
+ScavengerDisciple|Адепт Мусорщиков
+Loach|Вьюн
+Rot Behemoth|Гнилой Гигант
+Blizzard Lizard|Метелица
+Basilisk Lizard|Василиск
+Indigo Lizard|Индиго Ящер
+Rat|Крыса
+Frog|Лягушка
+Tardigrade|Тихоходка
+Direct Connection...|IP-адрес:                   
+Password:|Пароль:
+Invalid Address, IP Address format should be xxx.xxx.xxx.xxx:port|Неверный адрес. Формат IP-адреса должен быть «xxx.xxx.xxx.xxx:порт».
+This address is possibly not local to your current network.|Скорее всего, этот адрес из глобальной сети.
+If so, This is very unstable and will most likely NOT work|В таком случае, соединение будет нестабильным или вообще НЕ будет работать.
+Are you SURE you know what you're doing?|Ты ТОЧНО уверен в своих действиях?
+LAN Lobby|Лобби локальной сети
+Nobody|Никого
+Your network interface(s) are|Список твоих сетевых адресов:
+<NAME> network interface is|Сетевой адрес у <NAME>:
+You are the owner of the lobby.|Ты - владелец лобби.
+This player is the owner of the lobby.|Этот игрок - владелец лобби.
+Players can “Direct Connect” to this lobby through your interface(s).|Другие игроки должны ввести твой адрес из вашей сети через «Прямое подключение».
+Players can “Direct Connect” to this lobby through their interface(s).|Другие игроки должны ввести его адрес из вашей сети через «Прямое подключение».
+You cannot use this feature here.|Ты не можешь использовать эту функцию здесь.
+Error loading mods!|Ошибка загрузки модов!
+A restart is required to finish applying the mod changes.|Для применения модов необходимо перезапустить игру.
+Restarting now...|Перезапускаем...
+Mod Mismatch!|Несоответствие модов!
+Mods that have to be enabled:|Моды, которые надо включить: 
+Mods that have to be disabled:|Моды, которые надо отключить: 
+Mods that have to be installed:|Моды, которые надо загрузить: 
+Apply these changes now?|Принять изменения прямо сейчас?
+A restart may take place to sync game objects|Может потребоваться перезапуск для синхронизации объектов в игре.
+Warning: Differing Mod Load Orders!|Внимание: отличающийся порядок загрузки модов!
+This may cause unstable play.|Это может привести к нестабильной игре.
+Reorder your mods now?|Изменить порядок модов прямо сейчас?
+Cannot join due to missing DLC!|Не удаётся присоединиться из-за отсутствующего(-их) DLC!
+Missing DLC Mods that have to be enabled:|Отсутствующие DLC-моды, которые надо включить: 
+Note: These inputs are not used in Meadow mode|ВАЖНО: настройки ниже не влияют на режим Meadow.
+Global Mute|Глобальное отключение звука
+Show usernames|Показать имена игроков
+Username Toggle|Режим переключения имён
+Replace holding with toggling|Заменить удержание на переключение.
+Key used for toggling spectator mode|Включить/выключить режим наблюдения
+Stop Inputs While Spectating|Отключить управление во время наблюдения
+Pointing Key|Клавиша указания лапой
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within.|Можно изменить список разрешённых/запрещённых модов в твоем лобби.<LINE>Он находится в файлах ниже; прилагается инструкция на английском.
+Edit High-Impact Mods|Разрешённые моды
+Edit Banned Mods|Запрещённые моды
+Chat Log Toggle|Открыть/закрыть окно чата
+Chat Talk Button|Написать в чате
+Chat Background Opacity|Прозрачность фона чата
+Chat Inactivity Opacity|Прозрачность неактивного чата
+Chat Inactivity Timer|Таймер неактивности чата
+Show Ping|Показать пинг
+Playtesting Gift|Подарок за тест
+Anniversary Gift|Подарок на годовщину
+Chat Log On/Off|Окно чата вкл/выкл
+Sound on Mention|Звук при упоминании
+Introroll|Вступительный ролик
+Vanilla|Стандартный
+Downpour|Ливень
+Watcher|Созерцатель
+Lobby Music|Музыка в лобби
+Downpour DLC is not activated, vanilla intro will be used instead|DLC Downpour не включён, будет использовано стандартное вступление.
+Watcher DLC is not activated, vanilla intro will be used instead|DLC Watcher не включён, будет использовано стандартное вступление.
+Player Menu Scroll Speed for Spectate, Story menu, Arena results.  Default: 5|Скорость прокрутки меню игрока для режима наблюдения, меню «История», результатов арены.  По умолчанию: 5
+Disable Pause Menu Animation|Отключить анимацию в меню паузы.
+If selected, disables the sway animation in the pause menu|Если этот параметр включен, отключает анимацию раскачивания в меню паузы.
+Input “cheats” to access cheats|Введи «cheats», чтобы получить доступ к читам.
+Just make sure not to ruin the fun for yourself...|Просто следи за тем, чтобы не испортить себе удовольствие...
+Emote and skin unlocks will affect the currently selected character|Скины и эмоции будут разблокированы только для текущего существа.
+Unlock Emote|Открыть эмоции
+Unlock Skin|Открыть скины
+Unlock Character|Открыть существ
+Reset all progression|Сбросить весь прогресс
+Match settings have been relocated to the arena lobby menu.<LINE>The remaining options just enable easter eggs.|Настройки матча были перенесены в меню лобби арены.<LINE>Оставшиеся опции просто включают пасхальные яйца.
+The following option may contain spoilers for Saint's campaign.|Следующие опции могут содержать спойлеры для кампании Святого.
+OKIE DOKIE|ОКИ ДОКИ
+Slugpup: Rubicon background in select menu|Слизнекотёнок: фон Рубикона в меню выбора
+Ready to shelter/gate|Готов для спячки/перехода
+If selected, usernames and icons will allways appear onscreen for slugcats in a gate or shelter.|Если выбрано, имена и значки всегда будут появляться на экране для<LINE>Слизнекотов в переходе или убежище.
+[Experimental Features]|[Экспериментальные функции]
+WARNING: Experimental features may cause data corruption, back up your saves|ВАЖНО: Возможно повреждение данных, рекомендуется сделать резервную копию сохранений 
+Custom Story Slugcat:|Кастомные кампании:
+If selected, hosts can choose slugcat campaigns that are unstable.|Даёт доступ к кампаниям, которые не поддерживаются модом, в режиме истории.
+Steal items from other players in Story mode|Разрешить красть предметы у других игроков в режиме Истории
+Gain achievements online|Получать достижения в сетевой игре
+Gameplay|Игровой процесс
+Streamer Mode|Режим стримера
+Me|Я
+Profanity Filter|Фильтр нецензурной лексики
+Player Menu Scroll Speed for Spectate, Story Menu, Arena results. Default: $10|Скорость прокрутки меню игрока для режима наблюдения, меню сюжета, результатов арены. По умолчанию: $10
+Everyone|Все
+LAN|Локальная сеть
+Username|Имя
+UDP timeout (ms)|Максимальное время ожидания (мс)
+UDP heartbeat (ms)|Частота отправки Heartbeat-сигнала (мс)
+Cape Colors|Цвета плащей
+Default|По умолчанию
+Log Level|Уровень записи логов
+Player Menu Scroll Speed for Spectate, Story menu, Arena results.  Default: $10|Скорость прокрутки меню игрока для режима наблюдения, меню «История», результатов арены.  По умолчанию: $10
+Flair|Стиль
+Rain Meadow is a unique multiplayer engine for a unique game. Nothing else would fit. - Henpemaz|Rain Meadow — это уникальный многопользовательский движок для уникальной игры. Ничто другое не подошло бы. — Henpemaz
+Meadow is a gamemode inspired by the game of same name from Might&Delight. It's a buggy, barely playable game, that one can fall in love with. Sounds familiar?|Meadow — игровой режим, вдохновленный одноименной игрой от Might & Delight. Это глючная, едва рабочая игра, в которую можно влюбиться. Звучит знакомо?
+This mod and all its features were brought to you by really awesome people from the community.|Этот мод и весь его функционал был создан очень классными ребятами из комьюнити.
+Lead Developer|Главный разработчик
+Lead Artist|Главный художник
+Lead Audio Designer|Главный аудио дизайнер
+Programming, engine|Программирование, движок
+Programming, sound|Программирование, звук
+UI Design|Дизайн пользовательского интерфейса
+Programming, menus|Программирование, меню
+Programming, arena|Программирование, арена
+Programming, story|Программирование, история
+Programming, modsync|Программирование, синхронизация модов
+Programming, story, arena|Программирование, история и арена
+Programming, UI, chat|Программирование, пользовательский интерфейс, чат
+Illustration|Иллюстрации
+Programming, UI, menus|Программирование, пользовательский интерфейс, меню
+Programming, UI, story|Программирование, пользовательский интерфейс, история
+Programming, UI, LAN|Программирование, пользовательский интерфейс, LAN
+Programming, gameplay|Программирование, игровой процесс
+Arena, story, UI|Арена, история, пользовательский интерфейс
+Programming, story, UI|Программирование, история, пользовательский интерфейс
+Meadow, story|Meadow, история
+Thank you playtesters from the Rain Meadow discord as well.|Также спасибо тестировщикам с Discord сервера Rain Meadow.
+Players|Игроки
+CONFIRM|ПРИНЯТЬ
+Leaving Lobby|Выходим из лобби...
+You were removed from the previous online game|Тебя исключили из предыдущей онлайн игры.
+This player does not have a profile.|У этого игрока нет профиля.
+You need to sign in to Steam and own the game to use the full lobby browser.|Войдите в Steam и купите игру, чтобы использовать полный список лобби.
+Rain Meadow failed to start|Rain Meadow не смог запуститься
+Rain Meadow: Please use an external mod to access Inv's campaign.|Rain Meadow: просьба использовать отдельный мод для доступа к кампании Inv.
+Sign in to Steam|Войти в Steam
+Sign in with Steam QR code|Войти с помощью QR-кода Steam
+Sign out of Steam|Выйти из Steam
+Steam sign-in|Вход через Steam
+Steam QR sign-in|Вход в Steam с помощью QR-кода
+Close|Закрыть
+Sign in|Войти
+Steam account name|Имя учетной записи Steam
+Steam password|Пароль Steam
+Steam Guard code|Код Steam Guard
+Enter account name|Введите имя учетной записи
+Enter password|Введите пароль
+Enter Steam Guard code|Введите код Steam Guard
+Enter code|Введите код
+OKAY|ОК
+Enter your account name and password to sign in.|Введите имя учетной записи и пароль, чтобы войти.
+Restoring saved Steam sign-in…|Восстановление сохраненных данных для входа в Steam…
+Restoring saved Steam sign-in...|Восстановление сохраненных данных для входа в Steam...
+Looking up Steam connection servers…|Поиск серверов подключения к Steam…
+Looking up Steam connection servers...|Поиск серверов подключения к Steam...
+Connecting to Steam…|Подключение к Steam…
+Connecting to Steam...|Подключение к Steam...
+Waiting for Steam login…|Ожидание входа в Steam…
+Waiting for Steam login...|Ожидание входа в Steam...
+Signed in to Steam.|Выполнен вход в Steam.
+Requesting Steam Guard QR code…|Запрос QR-кода Steam Guard…
+Steam issued a sign-in QR challenge.|Steam запросил QR-код для входа.
+Requesting Steam key and submitting encrypted credentials…|Запрос ключа Steam и отправка зашифрованных учетных данных…
+Steam accepted the sign-in request. Checking Steam Guard…|Steam принял запрос на вход. Проверка Steam Guard…
+Scan this code with Steam Guard on another device.|Отсканируйте этот код с помощью Steam Guard на другом устройстве.
+Steam returned no TCP servers.|Steam не предоставил TCP-серверов.
+Steam sign-in cancelled or timed out. Reopen the dialog to retry.|Вход в Steam отменен или время ожидания истекло. Откройте диалоговое окно снова, чтобы повторить попытку.
+Steam ended the active request. Re-enter your password to retry.|Steam завершил активный запрос. Введите пароль еще раз, чтобы повторить попытку.
+Steam rejected the saved sign-in. Sign in again to continue.|Steam отклонил сохраненные данные для входа. Войдите снова, чтобы продолжить.
+Signed in to Steam. Could not save this sign-in.|Выполнен вход в Steam. Не удалось сохранить эти данные для входа.
+Get the current code from Steam Guard, then tap Enter code.|Получите текущий код от Steam Guard, затем нажмите «Ввести код».
+Code rejected. Get a fresh code from Steam Guard.|Код отклонен. Получите новый код от Steam Guard.
+Check your email for the Steam Guard code.|Проверьте свою электронную почту, чтобы найти код Steam Guard.
+Code rejected. Check the Steam Guard email again.|Код отклонен. Еще раз проверьте электронное письмо от Steam Guard.
+Approve the sign-in in Steam Mobile, then return here.|Подтвердите вход в Steam Mobile, а затем вернитесь сюда.
+Android keyboard unavailable. Enable Android Input Method and restart.|Клавиатура Android недоступна. Включите метод ввода Android и перезапустите приложение.
+Sign in and confirm with Steam Guard on this phone|Войдите в систему и подтвердите с помощью Steam Guard на этом телефоне
+Sign in with Steam Guard on another device|Войдите с помощью Steam Guard на другом устройстве
+Disconnect from Steam and remove the saved sign-in from this device|Отключитесь от Steam и удалите сохраненные данные для входа с этого устройства
+No Lobby Selected|Лобби не выбрано
+Selected Lobby|Выбранное лобби
+Filters|Фильтры
+Lobby Gamemode|Игр. режим лобби
+Any|Любой
+Cheats|Читы
+Cheats:|Читы:
+JOIN|ПРИСОЕДИНИТЬСЯ
+Network|Сеть
+<PLAYER_COUNT>/<MAX_PLAYERS> Players|<PLAYER_COUNT>/<MAX_PLAYERS> Игроков
+Create a new lobby|Создать новое лобби
+Join selected lobby|Присоединиться к выбранному лобби
+Refresh lobbies list|Обновить лист лобби
+Search lobbies by name|Искать лобби по имени
+Click to view <LOBBY>|Нажми, чтобы посмотреть подробности <LOBBY>
+Click to join <LOBBY>|Нажми, чтобы присоединиться к <LOBBY>
+Filter for only public lobbies|Отфильтровать только публичные лобби
+Filter for a maximum lobby size|Отфильтровать по максимальному размеру лобби
+Filter for a specific lobby gamemode|Отфильтровать лобби по конкретному игровому режиму
+Filter lobbies for specific mods|Отфильтровать лобби по конкретным модам
+Fetching announcement...|Получение объявления...
+Network error: failed to fetch the announcement.|Ошибка сети: не удалось получить объявление.
+Artificer|Мастер
+Gourmand|Гурман
+Rivulet|Ручеек
+Spearmaster|Мастер копья
+Saint|Святой
+Nightcat|Ночной кот
+Mods to Install|Моды которые нужно установить
+Mods to Enable|Моды которые нужно включить
+Mods to Disable|Моды которые нужно выключить
+Missing DLCs|Отсутствующие DLC
+Loading announcement images...|Загрузка изображений для объявлений...
+If enabled, players will be allowed to use most Dev Tools cheats. Use with caution.|Если включено, игроки смогут использовать большинство читов Dev Tools. Используй с осторожностью.
+General|Основное
+Chat|Чат
+Dev options|Настройки разработчика
+Player Menu Scroll Speed for Spectate, Story menu, Arena results. Default: <SCROLLSPEED>|Скорость прокрутки меню наблюдателя, меню истории, результатов арены. По умолчанию: <SCROLLSPEED>
+Use simpler slugcat indicator icons above usernames|Более простые иконки слизнекотов над именами
+Nightsky Skin|Скин ночного неба
+Edit Whitelist|Изменить белый лист
+Cosmetic|Косметика
+Cosmetic Skin|Скин косметики
+Cosmetic Color|Цвет косметики
+Lobby Joining Extra Info|Время ожидания входа в Лобби
+Lobby Joining Timeout (seconds)|Тайм-аут входа в Лобби (сек)
+Enable Meadow Cosmetics|Включить косметику Meadow
+Toggle Show Score|Переключение показа счёта
+Countdown Safety Time (ticks)|Время безопасности отсчёта
+How long the countdown will wait for everyone to join. Default : 300 ticks (7.5s)|На протяжении какого времени отсчёт будет ждать остальных. По умолчанию: 300 тиков (7,5сек)
+Arena Score Auto-Scroll|Автопрокрутка счёта в Арене
+Custom Chat Username Color|Пользовательский цвет имени игрока в чате
+Sound On New Message|Звук при новом сообщении
+Death Notification|- Уведомление о смерти
+Join Notification|- Уведомление о входе
+Round Notification|- Уведомление о раунде
+Session Notification|- Уведомление сессии
+Enable Chat Logging Toggle|Переключ. логирования в чате
+Enable chat logging toggle (enabled by SHIFT + [CHAT KEY]) to display incoming errors in the chat.|Переключение логирования в чате (включается с помощью SHIFT + [CHAT KEY]) чтобы показывать входящие ошибки в чат."
+Text Downscroll|Спуск текста
+Clear On New Session|Чистка каждую сессию
+None|Нет
+solid|солидный
+Installed build:|Установленная сборка:
+Rain Meadow PE build:|Сборка Rain Meadow PE:
+Latest Rain Meadow PE build:|Последняя сборка Rain Meadow PE:
+Latest build:|Последняя сборка:
+(current)|(текущая)
+(update available!)|(доступно обновление!)
+(will downgrade!)|(будет выполнено понижение версии!)
+(local)|(локальная)
+Cancel|Отменить
+(preparing...)|(подготовка...)
+Notice #|Уведомление №
+Rain Meadow|Rain Meadow
+Rain Meadow PE feedback|Отзыв о Rain Meadow PE
+Steam server lookup failed (HTTP {0}).|Не удалось выполнить поиск сервера Steam (HTTP {0}).
+Steam server lookup failed ({0}).|Не удалось выполнить поиск сервера Steam ({0}).
+Steam QR display failed ({0}).|Не удалось отобразить QR-код Steam ({0}).
+Steam authentication returned {0}. Re-enter your password to retry.|Аутентификация Steam вернула {0}. Введите пароль еще раз, чтобы повторить попытку.
+Steam sign-in failed during this step ({0}).|Сбой входа в Steam на этом этапе ({0}).
+Henpemaz - Lead Developer<LINE><LINE>Wolfycatt(Ana) - Lead Artist<LINE><LINE>Intikus - Lead Audio Designer<LINE><LINE>Noircatto - Programming, engine<LINE><LINE>HelloThere - Programming, sound<LINE><LINE>A1iex - UI Design<LINE><LINE>FranklyGD - Programming, engine<LINE><LINE>MC41Games - Programming, menus<LINE><LINE>Silvyger - Programming, arena<LINE><LINE>Vigaro - Programming, menus<LINE><LINE>BitiLope - Programming, story<LINE><LINE>Pudgy Turtle - Programming, story<LINE><LINE>ddemile - Programming, modsync<LINE><LINE>UO - Programming, story, arena<LINE><LINE>Saddest - Programming, UI, chat<LINE><LINE>notchoc - Programming, story<LINE><LINE>phanie_ - Illustration<LINE><LINE>Timbits - Programming, UI, menus<LINE><LINE>Zedreus - Programming, UI, story<LINE><LINE>Persondotexe - Programming, modsync<LINE><LINE>invalidunits - Programming, UI, LAN<LINE><LINE>forthfora - Programming, modsync<LINE><LINE> WillowWisp - Programming, story<LINE><LINE>@None - Programming, gameplay<LINE><LINE>DustyLemmy - Arena, story, UI<LINE><LINE>Elizabeth - Programming, story, UI<LINE><LINE>niacdoial - LAN<LINE><LINE>Capt. Redstone - Meadow, story<LINE><LINE>EdEnStonne - Arena|Henpemaz - Главный разработчик<LINE><LINE>Wolfycatt(Ana) - Главный художник<LINE><LINE>Intikus - Главный аудио дизайнер<LINE><LINE>Noircatto - Программирование, движок<LINE><LINE>HelloThere - Программирование, движок<LINE><LINE>A1iex - Дизайн пользовательского интерфейса<LINE><LINE>FranklyGD - Программирование, движок<LINE><LINE>MC41Games - Программирование, меню<LINE><LINE>Silvyger - Программирование, арена<LINE><LINE>Vigaro - Программирование, меню<LINE><LINE>BitiLope - Программирование, история<LINE><LINE>Pudgy Turtle - Программирование, история<LINE><LINE>ddemile - Программирование, синхронизация модов<LINE><LINE>UO - Программирование, история и арена<LINE><LINE>Saddest - Программирование, пользовательский интерфейс, чат<LINE><LINE>notchoc - Программирование, история<LINE><LINE>phanie_ - Иллюстрации<LINE><LINE>Timbits - Программирование, пользовательский интерфейс, меню<LINE><LINE>Zedreus - Программирование, пользовательский интерфейс, история<LINE><LINE>Persondotexe - Программирование, синхронизация модов<LINE><LINE>invalidunits - Программирование, пользовательский интерфейс, LAN<LINE><LINE>forthfora - Программирование, синхронизация модов<LINE><LINE> WillowWisp - Программирование, история<LINE><LINE>@None - Программирование, игровой процесс<LINE><LINE>DustyLemmy - Арена, история, пользовательский интерфейс<LINE><LINE>Элизабет - Программирование, история, пользовательский интерфейс<LINE><LINE>niacdoial - Локальная сеть<LINE><LINE>Capt. Redstone - Meadow, история<LINE><LINE>EdEnStonne - Арена
+Sorry, Steam direct invites are not available on mobile.|Прямые приглашения Steam недоступны на мобильных устройствах.
+Please disable JollyCoop before playing Online|Просьба выключить Jolly Co-op перед началом онлайн-игры.
+(Attempt <NUM>)|(Попытка: <NUM>)
+Pinned:|Закреплено:
+PLAYER|ИГРОК
+MSC + Watcher|MSC + Созерцатель
+Msc + Watcher|MSC + Созерцатель
+MSC|MSC
++Rain World Remix|+Rain World Ремикс
++More Slugcats Expansion|+More Slugcats Expansion
++The Watcher|+Созерцатель
+Direct Connection|Прямое подключение
+View Rain Meadow credits|Посмотреть титры Rain Meadow
+Directly connect to a local IP|Подключиться напрямую к локальному IP
+Sort by fullest lobby|Отсортировать по наиболее заполненным лобби
+Sort by emptiest lobby|Отсортировать по наименее заполненным лобби
+Rain Meadow version|Версия 
+is now available.| Rain Meadow теперь доступна!
+Update to join the newest lobbies and get the latest features & fixes.|Советуем обновить мод для доступа в новые лобби, актуального функционала и фиксов.
+How to Update|Как обновить?
+For Steam: Restart your game, if Rain Meadow doesn't update automatically resubscribe to force an update.|Для Steam версии: перезапусти Rain World. Если мод автоматически не обновился, переподпишись на него в Мастерской Steam для принудительной загрузки последней версии. 
+For Other Platforms: Visit our GitHub releases page to download the latest release.|Для других платформ: последние версии мода доступны на странице релизов на Github.  
+Updating won't affect your save data.|Обновление не затронет сохранения игры.
+ArenaCompetitive|Арена
+Fight against unforgiving creatues and foes where only the strong survive.|Сражайся с неумолимыми созданиями и врагами,<LINE>где выживут только сильнейшие.
+The Steam invite feature is currently unstable, and may not work properly. <LINE> Consider using a public lobby with a password instead.|Функция приглашений Steam на данный момент недоступна, и может работать неправильно. <LINE> Вместо этого советуем создать публичное лобби с паролем.
+BACK|НАЗАД
+Rain Timer:|Таймер дождя:
+Aggressive AI:|Агрессивный ИИ:
+Normal Rain World AI|Обычный ИИ Rain World
+Creatures are vicious and aggressive|Существа чрезвычайно агрессивны
+Wildlife:|Живность:
+Custom colors|Пользовательские цвета
+Death|Смерть
+System|Система
+Cape Color|Цвет плаща
+Gold|Золотой
+Silver|Серебряный
+Greedy|Жадный
+Debug|Отладка
+Warn|Предупреждение
+Error|Ошибка
+Mute player|Выключить звук игрока
+Unmute player|Включить звук игрока
+Kick player from lobby|Выгнать игрока из лобби
+Disabled Error Logging in chat.|Логирование ошибок в чате выключено.
+Enabled Error Logging in chat.|Логирование ошибок в чате включено.
+UNLOCKS|РАЗБЛОКИРОВКИ
+Wait for others to shelter or rescue you, press|Жди, пока другие не переживут цикл или спасут тебя, нажми «
+to spectate, or press PAUSE BUTTON to dismiss message|» для наблюдения, «Паузу», чтобы скрыть сообщение.
+GAME IN SESSION|ИГРА В ПРОЦЕССЕ
+Player vs player deathmatch|Бой насмерть, игрок против игрока
+Players: <num_p>|Игроки: <num_p>
+Clear playlist|Очистить плейлист
+Kill & survive to buy your escape<LINE><LINE>Turn off Spear Hits for Co-Op|Выживай и убивай, чтобы заработать свой побег<LINE><LINE>Выключи "Удары Копьями" для кооперативной игры
+No rain|Без дождя
+Allow Item Stealing:|Разрешить воровство предметов:
+Allow Mid-Game Join:|Разрешить вход всегда:
+Better Hitbox:|Лучше хитбокс:
+bee hives and scavenger bombs are disabled|ульи и бомбы мусорщиков выключены
+Bee hives and scavenger bombs follow vanilla spawn behavior|Ульи и бомбы мусорщиков используют стандартные условия для спавна
+Corpes grab|Носка трупов:
+View post-Game Stats|Посмотреть статистику прошлого матча
+SCORE|СЧЁТ
+STATS|СТАТИСТИКА
+Vanilla Settings|Стандартные настройки
+Monk Spawns With Fruit:|Монах спавниться с фруктом:
+Monk starts each arena round holding a dangle fruit|Монах начинает каждый раунд арены с синим фруктом в руках
+Camo|Камуфляж
+Weaver|Ткач
+Voidkeeper|Хранитель пустоты
+How long Wacher's abilities last for. Default: 12s|Длительность способности Созерцателя. По умолчанию: 12 сек.
+Watcher will be fully invisible to everyone when in ripple space|Созерцатель будет полностью невидим для всех пока он в Пространстве Ряби 
+Watcher will leave a faint glow at their position when in ripple space. Other Watchers will also be able to see their eyes.|Созерцатель будет оставлять за собой слабое свечение когда он в Пространстве Ряби. Другие Созерцатели также смогут видеть их глаза.
+Full Invisibility In Ripple Space:|Полная невидимость в Пространстве Ряби:
+Amoeba Lethality Factor:|Фактор летальности амёб:
+Multiplier for amoeba lethality|Множитель летальности амёб
+Artificer Stun Range Multiplier|Множитель расстояния оглушения Техником:
+Multiplier on how far Artificer can stun other players compared to vanilla range. Default: 0.5|Как далеко Техник может оглушать других игроков по сравнению со стандартным радиусом? По умолчанию: 0.5
+Artificer Parry Range Multiplier|Множитель расстояния отражений Техником:
+How far Artificer can parry from compared to vanilla range. Default: 0.3|Как далеко Техник может отражать копья по сравнению со стандартным радиусом? По умолчанию: 0.3
+Artificer Parry Leniency:|Более надёжное парирование Техника:
+Gives Artificer more leniency frames in the concussive blast's parry|Даёт больше времени Технику для парирования копья с помощью Оглушающего Взрыва
+Survive,|Выживи,
+Starting match in|Матч начнётся через
+<TEAMNAME> WINS!|«<TEAMNAME>» ПОБЕЖДАЕТ!
+<USERNAME> WINS!|<USERNAME> ПОБЕЖДАЕТ!
+SESSION RESULTS|РЕЗУЛЬТАТЫ СЕССИИ
+SESSION ENDED!|СЕССИЯ ОКОНЧЕНА!
+IT'S A DRAW!|НИЧЬЯ!
+Overseer Spectator do not spawn in-game|Зрители не появляются как Наблюдатели в игре
+Scoring|Подсчёт Очков
+Dens|Убежища
+Import & Export|Импорт и Экспорт
+Copy the match settings to your clipboard|Скопировать настройки матча в буфер обмена
+Load match settings from your clipboard|Загрузить настройки матча из буфера обмена
+Copy the level playlist to your clipboard|Скопировать плейлист арен в буфер обмена
+Load a level playlist from your clipboard|Загрузить плейлист арен из буфера обмена
+Empty Death Score:|Счёт без убийц:
+Points lost from self-inflicted death|Количество очков которые отнимаются за смерть по собственной вине
+Normal den behavior|Стандартное поведение убежищ.
+RESTART|ПЕРЕЗАПУСТИТЬ
+Remove level from playlist|Удалить уровень из плейлиста
+Settings:|Настройки:
+Copy|Скопировать
+Failed|Не удалось
+Import|Импортировать
+Failed import|Импортирование не удалось
+Drown Settings|Настройки Drown
+Store keybind|Кнопка для магазина
+Points required to buy a ... rock?|Количество очков для покупки... камня?
+Points required to buy a spear|Количество очков для покупки копья
+Points required to buy an explosive spear|Количество очков для покупки взрывного копья
+Points required to buy a scav bomb|Количество очков для покупки бомбы мусорщиков
+[MSC]: Points required to buy an electric spear|[MSC]: Количество очков для покупки электрического копья
+[Watcher]: Points required to buy a boomerang|[Созерцатель]: Количество очков для покупки бумеранга
+Points required to buy a respawn|Очков для покупки возрождения
+Points required to open dens|Очков для открытия убежищ
+How many waves before creature cleanup|Количество волн до очистки существ
+Max creatures in level|Максимальное количество существ в уровне
+STORE|МАГАЗИН
+Rock|Камень
+Electric Spear|Электр. копьё
+Boomerang|Бумеранг
+Respawn|Возрождение
+Open Dens|Открыть убеж.
+LOADING|ЗАГРУЗКА
+LOADING...|ЗАГРУЗКА...
+LOADING :|ЗАГРУЗКА :
+Cheats are disabled in this lobby.|Читы отключены в этом лобби.
+Players will rotate through all slugcats|Игроки будут поочерёдно играть за всех слизнекотов
+You aren't allowed to play as this slugcat|Вам нельзя играть за этого слизнекота
+You could have saved them.|Ты могла спасти их.
+My little shadow, show them your peeping eyes!|Моя маленькая тень, покажи им свои любопытные глазки!
+Abandoned, separated from your kin, bound by your fate.<LINE>You've hidden, walked places no others have.<LINE>But now is the time to come out and fight.|Покинутый, оторванный от своих сородичей, связанный своей судьбой.<LINE>Ты прятался, ходил там, где не бывал никто другой.<LINE>Но теперь пришло время выйти и сразиться.
+A failed warp has brought you here.<LINE>You must now fight for your life<LINE>With no difference between friend and foe.|Неудачный варп-прыжок привёл тебя сюда.<LINE>Теперь тебе предстоит сражаться за свою жизнь, не различая друзей и врагов.
+Distant and marooned amongst the waves.<LINE>Will you weave with the tide or against it?|Далеко-далеко, затерянный среди волн. Будешь плыть по течению или против него?
+Shattered by destiny, exiled to the unknown.<LINE>Step out of your ripple to find answers.<LINE>No matter the cost.|Разбитый судьбой, изгнанный в неизвестность.<LINE>Выйди из своей ряби, чтобы найти ответы.<LINE>Чего бы это ни стоило.
+You have bore witness to unforeseen catastrophes<LINE>Watched as the world crumbles around you<LINE>You have stood in the shadows long enough.|Ты был свидетелем непредвиденных катастроф<LINE>Наблюдал, как мир рушится вокруг тебя<LINE>Ты достаточно долго стоял в тенях.
+CONSIDER:<LINE>A ripple in silent waters,<LINE>an echo of fear,<LINE>a cycle of violence.|ПОДУМАЙ:<LINE>Рябь на спокойной воде,<LINE>отголосок страха,<LINE>порочный круг насилия.
+Oh, before you go... a gift.<LINE>Perhaps we are not so different after all.|О, прежде чем ты уйдёшь... подарок.<LINE>Возможно, мы не так уж сильно отличаемся.
+SlugSlots<LINE>Winner!!|Победитель<LINE>Слизнеслотов!!
+fell into the abyss thanks to|упал в бездну благодаря
+was drowned by a|был утоплен существом
+asphyxiated.|задохнулся.
+hit the ground too hard thanks to|слишком сильно врезался в землю благодаря
+tried to swim in burning liquid to escape|попытался поплавать в обжигающей жидкости избегая
+was swallowed by the walls thanks to|был поглощён стеной благодаря
+was consummed by the swarm.|был поглощён роем.
+was taken into the abyss thanks to|был унесен в бездну благодаря
+blew up thanks to|взорвался благодаря
+MothGrub|Личинка Моли
+Slugcat NPC|Слизнекот NPC
+Peach Lizard|Персиковый Ящер
+Angler|Удильщик
+TowerCrab|Бурокраб
+Apply these changes now?<LINE>A restart may take place to sync game objects|Принять изменения прямо сейчас?<LINE>Может потребоваться перезапуск для синхронизации объектов в игре.
+Meadow failed to start|Meadow не смог запуститься.
+mod_menu_apply_mods|Применяю изменения в модах, пожалуйста подождите...
+cancel|отмена
+CANCEL|ОТМЕНА
+ok|окей
+OK|ОКЕЙ
+Restore Default|Восстановить
+SAT|НАСЫЩ.
+LIT|ЯРК.
+HUE|ЦВЕТ
+Press any button to continue|Нажмите любую кнопку чтобы продолжить
+Eating contest|Соревнование по поеданию
+number|номер
+Rain Meadow Anniversary|Годовщина Rain Meadow
+April Fool's!|Первое апреля!
+COINS:|МОНЕТ:
+YOU ARE POOR|ТЫ НИЩИЙ
+You need more Meadow Coins to play this game|Вам нужно больше Meadow Монет, чтобы сыграть в эту игру
+Game Over! Try again?|Игра окончена! Попробовать ещё раз?
+What's the secret password?|Какой секретный пароль?
+I heard they were removing capes|Есть слухи, что они уберут плащи
+That crash was probably your fault|Тот вылет, скорее всего, случился из-за тебя
+Rain Meadow definitely failed to start|Rain Meadow определённо не смог запуститься
+Rain Meadow servers will go offline soon for maintenance|Сервера Rain Meadow скоро отключатся для технического обслуживания
+Would you like to erase all save progress?|Хотите ли вы удалить весь прогресс сохранений?
+Take ¤10 Meadow Coins|Получите ¤10 Meadow монет
+Coins remaining:|Монет осталось:
+wawa|wawa
+Good.|Хорошо.
+It was.|Это точно.
+Please work|Пожалуйста, работай
+Ok|Ок
+Yep|Угу
+Special event:|Особое событие: 
+number:|номер:
+Event days remaining:|Дней осталось до конца:
+Explosive Spear|Взрывное Копьё
+Scavenger Bomb|Бомба Мусорщиков
+Joke Rifle|Винтовка Шуток
+Meadow Coin|Meadow Монета
+Rainbow Cape|Радужный плащ
+Days remaining|Осталось дней
+Special event|Специальное событие
+You just won 1,000 Meadow coins!!|Ты только что сорвал куш в размере 1,000 Meadow монет!!
+PE settings|Настройки PE
+Chinese-style titles|Заголовки в китайском стиле
+When enabled, the top titles of Rain Meadow UI screens are drawn in Chinese style.|Если включено, заголовки некоторых экранов Rain Meadow отображаются в китайском стиле.
+Playtime:|Время в игре:
+Chat Button Position|Положение кнопки чата
+Show at the top of the screen|Показывать вверху экрана
+Checked: the chat button is drawn at the top of the screen. Unchecked: at the bottom.|Включено — кнопка вверху экрана, выключено — внизу.
+Chat Button Size (0.2 - 2.5)|Размер кнопки чата (0.2 - 2.5)
+Size of the on-screen chat button. 100 = default size.|Размер экранной кнопки чата. 100 — размер по умолчанию.
+Chat Button Opacity (0 - 100)|Непрозрачность кнопки чата (0 - 100)
+Opacity of the on-screen chat button. 100 = fully visible, 0 = invisible.|Непрозрачность экранной кнопки чата. 100 — видна полностью, 0 — невидима.
+Chat Button Toggle Key|Клавиша скрытия кнопки чата
+Key that hides or shows the on-screen chat button.|Клавиша, скрывающая или показывающая кнопку чата.
+Horizontal position of the chat button. 0 = left edge, 50 = center, 100 = right edge.|Горизонтальное положение кнопки чата. 0 — левый край, 50 — центр, 100 — правый край.
+Vertical position of the chat button. 0 = bottom of the screen, 100 = top.|Вертикальное положение кнопки чата. 0 — низ экрана, 100 — верх.
+Fetching friends...|Загрузка друзей…
+Online|В сети
+friends|друзей
+Away|Отошёл
+Snooze|Бездействие
+Busy|Занят
+Rain World|Rain World
+No friends online|Нет друзей в сети
+Invite|Пригласить
+Invite sent|Приглашение отправлено
+Invite failed|Не удалось пригласить
+Steam is not signed in.|Вход в Steam не выполнен.
+You are not in a room.|Вы не находитесь в лобби.
+Refresh|Обновить
+In Rain World|Играет в Rain World
+Not in game|Не в игре
+Invited|Приглашён
+Swipe the list to scroll|Проведите по списку для прокрутки
+Invite refresh timeout (seconds)|Таймаут обновления приглашений (сек)
+How long to wait for friend presence when refreshing the invite list (2-30 seconds, default 5).|Сколько секунд ждать статусы друзей при обновлении списка (2–30, по умолчанию 5).
+Steam login via WebSocket (443)|Вход в Steam через WebSocket (443)
+Off uses the original Steam protocol (TCP 27017). On uses WebSocket over port 443; try this if Steam cannot connect on your network.|Выкл: исходный протокол Steam (TCP 27017). Вкл: WebSocket 443. Включите, если Steam не подключается в вашей сети.
+Play silent background audio (keep-alive)|Фоновое воспроизведение тишины (поддержание активности)
+Keeps the app considered as playing audio so Android is less likely to freeze or kill it in the background. Does not take audio focus.|Система считает приложение проигрывающим аудио, поэтому реже замораживает или закрывает его в фоне. Аудиофокус не захватывается.
+Retry|Повторить
+Try both Steam login protocols|Пробовать оба протокола входа в Steam
+When the preferred protocol fails, automatically try the other one (WebSocket 443 <-> original TCP 27017). The checkbox above decides which is tried first.|Если предпочтительный протокол не сработал, автоматически пробуется другой (WebSocket 443 <-> исходный TCP 27017). Какой из них первый — задаёт флажок выше.
+Login protocol|Протокол входа
+PE Name|Имя
+PE Spectate|Наблюдение
+Button Settings|Настройки кнопок
+Chat Button|Кнопка чата
+Name Button|Кнопка имени
+Spectate Button|Кнопка наблюдения
+Keys|Клавиши
+Position X|Позиция X
+Position Y|Позиция Y
+Size|Размер
+Opacity|Прозрачность
+Toggle Key|Клавиша показа/скрытия
+Reset|Сброс
+Invites this session|За этот запуск
+Invite Friend|Друг
+Invite Time|Время
+Invite Room|Комната
+Invite Action|Действие
+Friend messages|Сообщения друзей
+Steam friend messages|Чат с друзьями Steam
+Message notification|Уведомление
+sent you a message|отправил(а) сообщение
+Reply|Ответить
+Ignore|Игнорировать
+Don't show again|Больше не показывать
+Chat with|Чат с
+FriendChatSelf|Я
+Type reply…|Введите ответ…
+Send|Отправить
+Message is empty|Пустое сообщение
+Send failed|Не удалось отправить
+(No messages)|(Нет сообщений)
+No friends|Нет друзей
+Friends|Друзья
+Unread|Непрочитано
+Offline|Не в сети
+Refreshing...|Обновление…
+Loading...|Загрузка…
+Back|Назад
+FriendChatInvitedGame|приглашает вас поиграть!
+FriendChatPreviewHint|Предпросмотр: введите текст и нажмите ОК/Enter, затем «Отправить». Если хотите отправлять сразу, измените это в настройках мода.
+Messages|Сообщения
+InviteGameNotifyLabel|Уведомлять о приглашениях в игре
+InvitePopupLabel|Показывать окно приглашения
+Chat with {0}|Чат с {0}
+Showing latest 10|Показаны последние 10
+FriendChatEnabledLabel|Глобально принимать сообщения друзей
+FriendChatPopupLabel|Показывать всплывающее окно
+FriendChatGameNotifyLabel|Уведомлять о сообщениях в игре
+FriendChatHistoryLabel|Сохранять историю чата
+FriendChatKeyLabel|Клавиша открытия панели в игре
+FriendChatCacheLabel|Кэшировать сообщения друзей
+Friend Button|Кнопка друзей
+Enable virtual button|Включить кнопку
+Pass through to game|Пропускать в игру
+Flicker buttons on press|Скрывать кнопки при нажатии (общее)
+Friend|Друзья
+Status|Статус
+Level|Уровень
+Region|Регион
+Member since|Дата регистрации
+Real name|Настоящее имя
+Bio|О себе
+SteamID64|SteamID64
+Open profile|Открыть профиль
+Add friend|Добавить в друзья
+Add failed|Не удалось добавить
+Already friends|Уже в друзьях
+Request sent|Заявка отправлена
+Cannot add self|Нельзя добавить себя
+Friend requests|Заявки в друзья
+No pending friend requests|Нет ожидающих заявок
+Accept|Принять
+Decline|Отклонить
+Fetching profile...|Профиль загружается…
+Profile is private or unavailable|Профиль закрыт или недоступен
+Accepted, confirm in Steam if needed|Принято; если не сработало — проверьте в Steam
+Declined (ignored on Steam)|Отклонено (игнор в Steam)
+Decline failed|Не удалось отклонить
+Met count|Встречи
+Open friends|Открыть друзей
+Avatar download is disabled in settings|Загрузка аватаров игроков отключена в настройках
+RecordMetPlayersLabel|Запоминать встреченных игроков
+DownloadPlayerAvatarsLabel|Загружать аватары игроков
+Refresh sign-in|Обновить вход
+Downloading avatar...|Загрузка аватара…
+Avatar download failed|Не удалось загрузить аватар
+Show fun tips|Показывать забавные советы
+Translation|Перевод
+Enable automatic translation|Включить автоперевод
+Receive translation target language|Язык перевода входящих сообщений
+Translate my outgoing messages|Переводить мои исходящие сообщения
+Outgoing translation target language|Язык перевода исходящих сообщений
+Translation display style|Стиль отображения перевода
+Translation API URL|URL API перевода
+Translation API key|Ключ API перевода
+Translation model|Модель перевода
+Follow game language|Как в игре
+Chinese|Китайский
+English|Английский
+Japanese|Японский
+Korean|Корейский
+Russian|Русский
+Spanish|Испанский
+French|Французский
+Portuguese|Португальский
+Brackets|Скобки
+Separator|Разделитель
+Double send|Двойная отправка
+Strong replace|Полная замена
+OpenAI-compatible API URL (base URL or full endpoint)|URL API, совместимого с OpenAI (базовый URL или полный адрес /chat/completions)
+API key for translation service|API-ключ сервиса перевода
+Model name used for translation (e.g. deepseek-chat, gpt-4o-mini)|Название модели перевода (напр. deepseek-chat, gpt-4o-mini)
+Failed to join lobby:|Не удалось войти в лобби:
+Something went wrong...|Что-то пошло не так…
+Steam join timed out or was cancelled.|Вход через Steam превысил время ожидания или был отменён.
+Steam lobby creation timed out or was cancelled.|Создание лобби Steam превысило время ожидания или было отменено.
+Steam session closed. Sign in again.|Сессия Steam закрыта. Войдите снова.
+Sign in to Steam before joining.|Войдите в Steam перед входом в лобби.
+Sign in to Steam before creating a lobby.|Войдите в Steam перед созданием лобби.
+Steam join is unavailable.|Вход недоступен (Steam недоступен).
+Steam lobby has no remote host.|В лобби нет удалённого хоста.
+Cancelled|Отменено
+Lobby is full|Лобби заполнено
+Test translation|Проверить перевод
+Test result: |Результат: 
+The Steam connection closed.|Соединение со Steam закрыто.
+Steam P2P connection to the host closed.|P2P-соединение Steam с хостом закрыто.
+Steam P2P could not establish a connection to the host.|Не удалось установить P2P-соединение Steam с хостом.
+Steam P2P could not reach the host directly. This build cannot use Steam relay.|Не удалось напрямую связаться с хостом по Steam P2P. Эта сборка не поддерживает ретранслятор Steam.
+LAN host did not answer.|Хост LAN не ответил.
+Failed to join local game...|Не удалось присоединиться к локальной игре…
+Steam did not return your profile name. Please try again.|Steam не вернул имя профиля. Попробуйте снова.
+Steam did not return the new lobby ID.|Steam не вернул ID нового лобби.
+Steam did not confirm this account as the new lobby owner.|Steam не подтвердил этот аккаунт как владельца нового лобби.
+Show or hide random fun tips in waiting and profile windows.|Показывать ли случайные советы в окнах ожидания и профиле.
+Record players you meet in rooms; shows encounter count on their profile.|Запоминать игроков, встреченных в комнатах, и показывать число встреч в их профиле.
+Download a player's Steam avatar and keep it locally (only when you open their profile).|Загружать и сохранять аватар Steam игрока (только при открытии его профиля).
+Enable automatic translation for in-game chat.|Включить автоперевод для игрового чата.
+Language for translating received chat messages. Follow game language uses the game's language.|Язык перевода входящих сообщений. «Как в игре» использует язык игры.
+Also translate the messages you send (using the outgoing target language below).|Также переводить ваши исходящие сообщения (используя язык ниже).
+Language that your outgoing chat messages are translated into.|Язык, на который переводятся ваши исходящие сообщения.
+How translated messages are displayed or sent.|Способ отображения или отправки перевода.
+Send a test message to the translation API and show the result.|Отправить тестовое сообщение в API перевода и показать результат.
+Reset this virtual button's position, size, opacity and hotkey to defaults.|Сбросить положение, размер, прозрачность и горячую клавишу этой кнопки.
+Flicker (hide) the virtual button while it is pressed (applies to all buttons).|Скрывать виртуальную кнопку при нажатии (для всех кнопок).
+Open meadow-highimpactmods.txt for editing.|Открыть meadow-highimpactmods.txt для редактирования.
+Open meadow-bannedmods.txt for editing.|Открыть meadow-bannedmods.txt для редактирования.
+Open meadow-whitelistmods.txt for editing.|Открыть meadow-whitelistmods.txt для редактирования.
+Could not open the file automatically. Copied to:|Не удалось открыть файл автоматически. Скопировано в:
+Splice|Склейка
+Show translation latency|Показывать задержку перевода
+Show translation marker|Показывать метку перевода
+Aggressive mode|Агрессивный режим
+Translation marker text|Текст метки перевода
+Custom format (%a = original, %b = translation)|Свой формат (%a — оригинал, %b — перевод)
+Translation timeout (seconds)|Таймаут перевода (сек)
+Just refreshed. Please wait a moment.|Только что обновлено. Подождите немного.
+Append the translation latency like (516ms) after translated text.|Добавлять задержку перевода вроде (516ms) в конец перевода.
+Put a marker before translated text.|Ставить метку перед переводом.
+Translate short slang and abbreviations by meaning (e.g. afk).|Переводить короткий сленг и аббревиатуры по смыслу (напр. afk).
+Text used as the translation marker (default [翻译]).|Текст метки перевода (по умолчанию [翻译]).
+Used when style is Custom. %a = original, %b = translated text (with marker/delay).|Для стиля «Свой»: %a — оригинал, %b — перевод (с меткой/задержкой).
+Discard a translation if it takes longer than this many seconds.|Отбрасывать перевод, если он занимает больше указанных секунд.
+Custom format|Свой формат
+Persist lobby filters|Сохранять настройки лобби
+Save lobby filter settings (public lobbies only, lobby gamemode, lobby mods) across restarts. Turning this off resets them to defaults and stops saving changes.|Сохранять фильтры лобби (только публичные, режим, моды лобби) между запусками. При отключении фильтры сбрасываются и перестают сохраняться.
+Enable startup silent login|Тихий вход при запуске
+Try silent Steam sign-in when the game menu appears. Failure is silent; the lobby will show the normal sign-in dialog if needed.|Попытаться тихо войти в Steam при появлении меню. При неудаче сообщение не показывается; в лобби появится обычное окно входа.
+Startup silent login delay (seconds)|Задержка тихого входа (сек)
+Delay in seconds after the menu appears before trying silent login (default 1.5).|Задержка в секундах после появления меню перед тихим входом (по умолчанию 1.5).
+Edit|Изменить
+Chat prefix|Префикс сообщений
+Prefix every chat message you send with the text below (default [PE]).|Добавлять ниже указанный текст в начало каждого отправляемого сообщения (по умолчанию [PE]).
+Chat prefix text|Текст префикса сообщений\n- New Game| - Новая игра
+<NAME> network interface is |Сетевой интерфейс <NAME> 
+Android keyboard unavailable.|Клавиатура Android недоступна.
+Cannot join a lobby from this screen. Return to the main menu and try again.|Невозможно присоединиться к лобби с этого экрана. Вернитесь в главное меню и повторите попытку.
+Could not send chat message.|Не удалось отправить сообщение в чат.
+Creature limit before waves pause|Предел существ до остановки волн
+CREDITS|КРЕДИТЫ
+Current Campaign: |Текущая кампания: 
+EVERYONE DROWNED!|ВСЕ УТОНЕЛИ!
+EVERYONE ESCAPED!|ВСЕ УБЕЖАЛИ!
+Failed to restart the game automatically.|Не удалось автоматически перезапустить игру.
+For Steam: Restart your game. If Rain Meadow doesn't update automatically, resubscribe to force an update.<LINE><LINE>For Other Platforms: Visit our GitHub releases page to download the latest release.<LINE><LINE>Updating won't affect your save data.|Для Steam: перезапустите игру. Если Rain Meadow не обновляется автоматически, подпишитесь повторно, чтобы принудительно установить обновление.<LINE><LINE>Для других платформ: посетите нашу страницу выпусков GitHub, чтобы загрузить последнюю версию.<LINE><LINE>Обновление не повлияет на ваши данные сохранения.
+GAME OVER|ИГРА ЗАКОНЧЕНА
+HOW TO UPDATE|КАК ОБНОВИТЬ
+Missing DLC Mods that have to be enabled: |Отсутствующие моды DLC, которые необходимо включить: 
+Mods that have to be disabled: |Моды, которые нужно отключить: 
+Mods that have to be enabled: |Моды, которые необходимо включить: 
+Mods that have to be installed: |Моды, которые необходимо установить: 
+NEVER MIND|НЕ ВАЖНО
+No matching Steam rooms|Нет подходящих паровых комнат.
+Please restart it manually to finish applying the mod changes.|Пожалуйста, перезапустите его вручную, чтобы завершить применение изменений мода.
+Rain Meadow version <NEW_VERSION> is now available.<LINE><LINE>Update to join the newest lobbies and get the latest features & fixes.|Теперь доступна версия Rain Meadow <NEW_VERSION>.<LINE><LINE>Обновите, чтобы присоединиться к новейшим лобби и получить новейшие функции и исправления.
+Requesting Steam lobbies...|Запрос лобби Steam...
+ROUND|КРУГЛЫЙ
+Show each player's team total instead of their own score in the results|Показывать общий результат команды каждого игрока вместо его собственного счета в результатах.
+SOME PLAYERS ESCAPED!|НЕКОТОРЫЕ ИГРОКИ СБЕЖАЛИ!
+Team Totals:|Итоги команды:
+This address is possibly not local to your current network.<LINE>If so, This is very unstable and will most likely NOT work<LINE>Are you SURE you know what you're doing?|Возможно, этот адрес не является локальным для вашей текущей сети.<LINE>Если да, то это очень нестабильно и, скорее всего, НЕ будет работать<LINE>Вы УВЕРЕНЫ, что знаете, что делаете?
+Wait for others to shelter or rescue you or press |Подождите, пока другие приютят или спасут вас, или нажмите 
+YES|ДА
+Empty Death Score|Пустой счет смерти
+Export|Экспорт
+Monk Spawns With Fruit|Монах появляется с фруктами
+Artificer Parry Leniency|Ремесленник Парри Снисходительность
+Change Team|Сменить команду
+The Steam invite feature is currently unstable, and may not work properly. Consider using a public lobby with a password instead.|Функция приглашения Steam в настоящее время нестабильна и может работать некорректно. Вместо этого рассмотрите возможность использования публичного лобби с паролем.
+Gorbo Spawns Egg When Unable to Spear|Горбо порождает яйцо, когда не может нанести удар копьем
+Drown|Утопить
+Multiplier on how far Artificer can stun other players compared to vanilla range , Default: 0,5|Множитель того, насколько далеко Artificer может оглушить других игроков по сравнению с обычным диапазоном. По умолчанию: 0,5.
+Copy match settings to your clipboard|Скопируйте настройки соответствия в буфер обмена.
+Info|Информация
+Refresh the lobby list|Обновить список лобби
+Artificer Explosion Capacity:|Взрывная мощность Ремесленника:
+Artificer Parry Range Multiplier:|Множитель дальности парирования Artificer:
+Artificer Stun Range Multiplier:|Множитель дальности оглушения Ремесленника:
+How far Artificer can parry from compared to vanilla range , Default: 0,3|Насколько далеко Artificer может парировать по сравнению с ванильным диапазоном. По умолчанию: 0,3.
+You received an invite from a friend!|Вы получили приглашение от друга!
+From friend |От друга 
+invites you to join |приглашает вас присоединиться 
+'s |'s \nroom | комната
+If declining, reply:|В случае отказа ответьте:
+Confirm|Подтвердить
+From mobile: |С мобильного: 
+View received invites|Посмотреть полученные приглашения
+Show all Steam invites received this session|Показать все приглашения Steam, полученные в этом сеансе
+Received invites|Полученные приглашения
+No invites received yet.|Приглашения пока не получены.
+Go|Иди
+just now|только что
+{0} minutes ago|{0} минут назад
+{0} hours ago|{0} часов назад
+{0} days ago|{0} дней назад
+That room no longer exists.|Этой комнаты больше не существует.
+Room info unavailable|Информация о номере недоступна.
+Failed to join lobby.<LINE>Lobby is full|Не удалось присоединиться к лобби.<LINE>Лобби заполнено
+Failed to join lobby:<LINE>Steam network configuration could not be downloaded.|Не удалось присоединиться к лобби:<LINE>Не удалось загрузить конфигурацию сети Steam.
+Failed to join lobby:<LINE>Steam lobby join returned DoesntExist.|Не удалось присоединиться к лобби: <LINE>Присоединение к лобби Steam вернуло сообщение «Не существует».
+Steam network configuration could not be downloaded.|Не удалось загрузить конфигурацию сети Steam.
+Steam lobby join returned DoesntExist.|Присоединение к лобби Steam вернуло DoesntExist.
+Failed to join lobby|Не удалось присоединиться к лобби
+Test result:|Результат: 
+Update files|Обновить файлы
+Local files match the update files!|Локальные файлы соответствуют файлам обновления!
+Update anyway?|Все равно обновить?
+Estimated total size: {0}|Предполагаемый общий размер: {0}.
+Overwrite all|Перезаписать все
+Files in this update: {0}, total size {1}|Файлы в этом обновлении: {0}, общий размер {1}.
+Files different from local: {0}, estimated download {1}|Файлы, отличные от локальных: {0}, предполагаемая загрузка {1}.
+Update all|Обновить все
+Update changed files only|Обновлять только измененные файлы
+Update|Обновить
+Total download: {0}|Всего загрузок: {0}
+Total size: {0}|Общий размер: {0}
+Files different from local: {0}|Файлы, отличные от локальных: {0}
+Estimated download: {0}|Предполагаемая загрузка: {0}
+{0} files|{0} файлы
+{0} items|{0} элементов
+Update ready|Обновление готово
+Install and quit|Установить и выйти
+Install the verified update, then reopen the game.|Установите проверенное обновление, затем снова откройте игру.
+Update failed|Обновление не выполнено
+Full download|Полная загрузка
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within. A non-empty whitelist replaces the other two lists.|Управляйте модами, которые будут разрешены у клиентов, редактируя файлы снизу.<LINE>Инструкция прилагается. Когда файл белого листа не пуст, он заменяет два других листа.
+RETRY<LINE>EXPEDITION|ПОВТОРИТЬ<LINE>ЭКСПЕДИЦИЮ
+ABANDON|ЗАБРОСИТЬ
+Expedition mod needs to be enabled on remix|Экспедиция должна быть включена в Ремиксе
+Story lobby is null! Exiting...|Режим Истории пуст! Выхожу...
+Events:|События:
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within. A non-empty whitelist replaces the banned list.|Управляйте модами, которые будут разрешены у клиентов, редактируя файлы снизу.<LINE>Инструкция прилагается. Когда файл белого листа не пуст, он заменяет два других листа.
+Event Gags:|Приколы по событию:\nto spectate| наблюдать\nto spectate, or press PAUSE BUTTON to dismiss message| наблюдать или нажмите кнопку паузы, чтобы закрыть сообщение
+#|#
+5 Pebbles Stole Christmas|Пебблз украл Рождество
+A new cosmetic color for Playtesters is available in Remix|В Remix доступен новый косметический цвет для тестировщиков
+ABOUT|О ПРОГРАММЕ
+Allow Piggyback:|Разрешить переноску:
+AndrewFM and Willburd|AndrewFM и Willburd
+Artificer Explosion Capacity|Ёмкость взрыва Ремесленника
+Block a player|Заблокировать игрока
+Block by Steam ID|Заблокировать по Steam ID
+Blocked|Заблокированные
+Blocking a player will prevent them from joining any lobbies you host.|Заблокированный игрок не сможет присоединяться к вашим лобби.
+Direct Connection... |Прямое подключение... 
+Enable chat logging toggle (enabled by SHIFT + [CHAT KEY]) to display incoming errors in the chat."|Включите переключатель журнала чата (SHIFT + [КНОПКА ЧАТА]), чтобы показывать ошибки в чате."
+Expedition-Players|Игроки-экспедиторы
+Eye Color|Цвет глаз
+Garrakx|Garrakx
+HARD_MODE_WIP-name|Хардкорный режим (в разработке)
+How far Artificer can parry compared to vanilla range. Default: 0.3|Насколько далеко Ремесленник может парировать по сравнению с оригиналом. По умолчанию: 0.3
+If enabled, special events & actions will occur in the lobby|Если включено, в лобби будут происходить особые события и действия
+LeeMoriya|LeeMoriya
+Listen to the Rain Meadow soundtrack|Слушать саундтрек Rain Meadow
+Listen to the official Rain Meadow album while waiting for your friends!|Слушайте официальный альбом Rain Meadow, пока ждёте друзей!
+Meadow is a gamemode inspired by the game of same name from Might & Delight. It's a buggy, barely playable game, that one can fall in love with. Sounds familiar?|Meadow — режим, вдохновлённый одноимённой игрой от Might & Delight. Багованный, едва играбельный, но в него можно влюбиться. Знакомо?
+Miaosu1097|Miaosu1097
+Moderation|Модерация
+Multiplier for amoeba lethality:|Множитель летальности амёбы:
+Open link?|Открыть ссылку?
+Playlist: |Плейлист: 
+Press shift + click to toggle active slugcats|Shift + клик — переключить активных слизнекотов
+RAIN MEADOW TEAM|КОМАНДА RAIN MEADOW
+RainWorld_BaseGame-name|Rain World (базовая игра)
+Recently played with|Недавно играли с
+Reduce visual distortions|Уменьшить визуальные искажения
+Round |Раунд 
+Steam is not currently available. Some features of Rain Meadow have been disabled.|Steam сейчас недоступен. Некоторые функции Rain Meadow отключены.
+This will open the following page in your browser:|В браузере откроется следующая страница:
+Videocult|Videocult
+Wait for others to shelter or rescue you, press |Ждите, пока другие укроют или спасут вас, нажмите 
+You timed out loading the next round and were returned to the lobby.|Время загрузки следующего раунда истекло, вы возвращены в лобби.
+bingo-name|Бинго
+cape|плащ
+chatcmd.client-name|ChatCmd (клиент)
+fade gradient|градиент затухания
+scarf|шарф
+timed out and was returned to the lobby.|время вышло, вы возвращены в лобби.
+was poisoned by|был отравлен
+ - New Game| - Новая игра
+Expedition|Экспедиция
+Prev|Пред.
+Next|След.
+Play|Играть
+Pause|Пауза
+RAIN MEADOW PE|RAIN MEADOW PE
+Original port & production: mistake568|Оригинальный порт и производство: mistake568
+Later production, bug fixes, maintenance: Miaosu1097|Доработка, исправления, поддержка: Miaosu1097
+Announcement art & illustrations: PP4wuzz, Miaosu1097|Графика для анонсов и иллюстрации: PP4wuzz, Miaosu1097
+Brazilian Portuguese translation: huntersyrdem, PP4wuzz|Перевод на бразильский португальский: huntersyrdem, PP4wuzz
+Chinese translation: mistake568, Miaosu1097|Перевод на китайский: mistake568, Miaosu1097
+Complete a variety of quests with your friends filled with tough challenges|Выполняйте вместе с друзьями разнообразные задания, полные непростых испытаний
+Cosmetics|Косметика
+Enable Meadow Cosmetics:|Включить косметику Meadow:
+HARD_MODE_WIP-description|Описание хардкорного режима (в разработке)
+How long the poison cloud from Nightcat's knife lingers, in seconds. Default: 10s|Сколько секунд держится ядовитое облако от ножа Ночной кошки. По умолчанию: 10 с
+If false, Gourmand rolls will not damage slugcats and have greater knockback & heavy stun instead.|Если выключено, кувырок Обжоры не наносит урон слизнекотам, а вместо этого сильнее отбрасывает и оглушает.
+If false, stomp and momentum impact will not damage slugcats and have greater knockback & heavy stun instead.|Если выключено, топот и удар на скорости не наносит урон слизнекотам, а сильнее отбрасывает и оглушает.
+If off, play with Vanilla Nightcat|Если выключено, игра с оригинальной Ночной кошкой
+JOINING...|Подключение...
+Lethal Gourmand Impact|Смертельный удар Обжоры
+Lethal Gourmand Impact:|Смертельный удар Обжоры:
+Lethal Gourmand Roll|Смертельный кувырок Обжоры
+Lethal Gourmand Roll:|Смертельный кувырок Обжоры:
+Nightcat Abilities|Способности Ночной кошки
+Nightcat Abilities:|Способности Ночной кошки:
+Nightcat Knife Cooldown|Перезарядка ножа Ночной кошки
+Nightcat Knife Cooldown:|Перезарядка ножа Ночной кошки:
+Nightcat Poison Duration|Длительность яда Ночной кошки
+Nightcat Poison Duration:|Длительность яда Ночной кошки:
+Nightcat Poison Radius %|Радиус яда Ночной кошки %
+Nightcat Poison Radius %:|Радиус яда Ночной кошки %:
+Seconds after drawing a knife until the next one is ready. Default: 20s|Секунд после извлечения ножа до готовности следующего. По умолчанию: 20 с
+Show Meadow cosmetics and flairs in this lobby|Показывать косметику и значки Meadow в этом лобби
+Size of the poison cloud from Nightcat's knife, in percentage. Default: 100%|Размер ядовитого облака от ножа Ночной кошки в процентах. По умолчанию: 100%
+bingo-description|Мод «Бинго»
+expedition|Экспедиция
+milestone|Веха
+Amoeba Lethality Factor|Коэффициент летальности амёбы
+Den Ejection|Изгнание из логова
+Den Entry|Вход в логово
+Disable Mauling|Отключить загрызание
+Food Score|Очки за еду
+Full Invisibility In Ripple Space|Полная невидимость в пространстве ряби
+Game Settings|Настройки игры
+Kill Score|Очки за убийства
+Missing levels|Отсутствующие уровни
+Monk will also make the dangle fruit automatically face|Монах также заставляет висячие плоды автоматически поворачиваться
+Saint Ascendance Duration|Длительность вознесения Святого
+Spear Hit Score|Очки за попадание копьём
+Survival Score|Очки за выживание
+Unlock Dens|Открыть логова
+Voidkeeper Amoeba Duration|Длительность амёбы Хранителя пустоты
+Watcher Camo Duration|Длительность маскировки Наблюдателя
+Watcher Ripple Level|Уровень ряби Наблюдателя
+and can stun other creatures.|и может оглушать других существ.
+weapons over the fruit.|оружие над плодом.
+which can blocks incoming spears.|который может блокировать летящие копья.
+Now playing:|Сейчас играет:
+Previous track|Предыдущий трек
+Next track|Следующий трек
+Play or pause the lobby music|Включить или приостановить музыку лобби
+PE description: ported from the PC Rain Meadow mod to Android. Steam sign-in is required for online play; everything else matches the PC version.|Описание PE: версия, портированная на Android из ПК-мода Rain Meadow. Для онлайн-игры нужен вход в Steam; в остальном геймплей совпадает с ПК-версией.
+Feedback: mc109727981@163.com|Обратная связь: mc109727981@163.com
+THE SURVIVOR|Выживший
+THE MONK|Монах
+THE HUNTER|Охотник
+THE GOURMAND|Обжора
+THE ARTIFICER|Ремесленник
+THE SPEARMASTER|Копьемастер
+THE RIVULET|Ручьёк
+THE SAINT|Святой
+THE WATCHER|Наблюдатель
+They won't forget about you again. Not this time.|Они больше не забудут тебя. На этот раз — нет.
+Restarting level...|Перезапуск уровня...
+Bypass vanilla mod disable check|Обход проверки отключения официальных модов
+Join lobbies without the official mods (Remix, More Slugcats, Watcher, Expedition, Jolly Co-op) without disabling or restarting; they are masked only inside those lobbies.|Входите в лобби без официальных модов (Remix, More Slugcats, Watcher, Expedition, Jolly Co-op) без отключения и перезапуска; они скрываются только в этом лобби.
+Export log files|Экспортировать журналы
+Export all logs (mod log, crash log, device and network info) to Download/RainMeadowPE/log.zip and open the file manager|Экспортировать все журналы (мод, сбои, устройство и сеть) в Download/RainMeadowPE/log.zip и открыть файловый менеджер
+Logs exported to:|Журналы экспортированы в:
+Could not open the file manager. Open it manually.|Не удалось открыть файловый менеджер. Откройте его вручную.
+Log export failed:|Ошибка экспорта журналов:
+PE Translate|Перевод
+Translate Button|Кнопка перевода
+Translation enabled|Перевод включён
+Translation disabled|Перевод выключен
+No translation API configured. Please configure it in the Mod menu's Translation tab!|API перевода не настроен. Настройте его во вкладке «Перевод» меню мода!
+Button configuration|Настройка кнопок
+Virtual buttons|Виртуальные кнопки
+Configure every on-screen virtual button (position, size, opacity, hotkey, on/off) in a separate touch-friendly panel.|Настройте каждую экранную виртуальную кнопку (позиция, размер, прозрачность, клавиша, вкл/выкл) в большой панели.
+Open button configuration|Открыть настройку кнопок
+Open the big virtual-button configuration panel.|Открывает большую панель настройки виртуальных кнопок.
+Previous|Назад
+On|Вкл
+Off|Выкл
+Press a key...|Нажмите клавишу...
+Configure every on-screen virtual button in a separate touch-friendly panel.|Настройте каждую экранную виртуальную кнопку в большой панели.
+(position, size, opacity, hotkey, on/off)|(позиция, размер, прозрачность, клавиша, вкл/выкл)
+BTN_DESC_CHAT|Открывает поле ввода чата для отправки сообщений.\nТакже можно переключать клавишей.
+BTN_DESC_NAME|Показывает или скрывает имена и значки состояния игроков.\nВо включённом виде видны имена и аватары союзников.
+BTN_DESC_TRANSLATE|Включает/выключает автоперевод чата.\nСинхронизируется с лобби и меню мода; предупредит, если нет API.
+BTN_DESC_SPECTATE|Переключает интерфейс наблюдателя для просмотра игроков.\nРаботает только в онлайн-матчах, где доступно наблюдение.
+BTN_DESC_FRIEND|Открывает или закрывает список друзей и личный чат.\nПозволяет видеть статусы, получать и отправлять сообщения.
+2.0这个大版本 我改了100多次|Эту крупную версию 2.0 я правил больше 100 раз
+我的创意工坊模组被人说是AI产物，只因用了翻译器|Мой мод в мастерской назвали продуктом ИИ просто из-за переводчика
+原本雨甸PE 有两位作者，现在只剩我了|Изначально у Rain Meadow PE было два автора, теперь остался только я
+蛞蝓猫好可爱!|Слизнекотики такие милые!
+有任何 bug 请反馈！|Нашли баг — напишите нам!
+我是溪流圣徒派！|Я за фракцию Ручей-Святой!
+感谢你游玩此MOD！|Спасибо, что играете в этот мод!
+雨甸官方并不知此MOD|Официальная команда Rain Meadow не знает об этом моде
+蛞蝓的内脏变成了外脏|Внутренности слизняка стали внешностями
+67|67
+6767 7891 9969|676778919969
+Sex Seven！！！|Sex Seven！！！
+移动端天堂～|Мобильный рай ~
+嘿！那是我的蛞蝓猫！|Эй! Это мой слизнекотик!
+溪流好可爱！|Ручей такой милый!
+圣徒毛茸茸！|Святой пушистый!
+你需要获取蓝果|Тебе нужна синяя ягода
+Wawa~|Wawa~
+蛞蝓蛞蝓！|Слизень слизень!
+我喜欢他们！|Они мне нравятся!
+在git仓库上支持我们！|Поддержите нас в git-репозитории!
+Last input|Последний ввод
+Friends' lobbies on top|Лобби друзей сверху
+Pin lobbies hosted by Steam friends to the top (other filters still apply)|Закрепляет лобби, созданные друзьями Steam, вверху (остальные фильтры сохраняются).
+FriendChatDirectSendLabel|Отправлять сразу в чате с друзьями
+In friend private chat, pressing newline, Enter or confirm sends directly without preview|В личном чате с другом Enter или подтверждение отправляет сразу без предпросмотра
+(Friend created)|(Создано другом)
+(Friend joined)|(Друг в комнате)
+Private Lobbies Only|Только приватные лобби
+Filter for only private lobbies|Показывать только приватные лобби
+Persist lobby create settings|Сохранять настройки создания лобби
+Save the lobby creation settings (mode, max players, visibility, password, cheats) and reuse them next time|Сохраняет настройки создания (режим, макс. игроков, видимость, пароль, читы) и использует их в следующий раз
+Show friend markers|Показывать метки друзей
+Show the (Friend created) / (Friend joined) markers on lobby cards|Показывает метки «(Создано другом)» / «(Друг в комнате)» на карточках лобби
+Playtesters|Playtesters
+Contributors|Contributors
+Pictures of the Past|Pictures of the Past
+Proxima|Proxima
+Dustcloud|Dustcloud
+Wormpad|Wormpad
+Silicon|Silicon
+Sparkles|Sparkles
+Past Echoes|Past Echoes
+Phasing|Phasing
+Dark Sus|Dark Sus
+Interest Pad|Interest Pad
+Qanda|Qanda
+Digital Sundown|Digital Sundown
+Reminiscence|Reminiscence
+Drastic FM|Drastic FM
+Dripping Time|Dripping Time
+Glass Arcs|Glass Arcs
+Halcyon Memories|Halcyon Memories
+Crystalline|Crystalline
+New Terra|New Terra
+They Say|They Say
+Speaking Systems|Speaking Systems
+Emotion Thread|Emotion Thread
+Demonic Riser|Demonic Riser
+Energy Circuit|Energy Circuit
+Silent Construct|Silent Construct
+Stargazer|Stargazer
+Flutter|Flutter
+Distance|Distance
+Pulse|Pulse
+Deep Light|Deep Light
+Passages|Passages
+Cracked Earth|Cracked Earth
+Unseen Lands|Unseen Lands
+Random Gods|Random Gods
+Urban Jungle|Urban Jungle
+Rooftops|Rooftops
+Sundown|Sundown
+Mud Pits|Mud Pits
+Noisy|Noisy
+Action Scene|Action Scene
+All Thats Left|All Thats Left
+Old Growth|Old Growth
+The Coast|The Coast
+The Captain|The Captain
+Stone Heads|Stone Heads
+Polybius|Polybius
+Black Moonlight|Black Moonlight
+Train Tunnels|Train Tunnels
+Ferrous Forest|Ferrous Forest
+Lovely Arps|Lovely Arps
+Grey Cloud|Grey Cloud
+Weyuon|Weyuon
+Slaughter|Slaughter
+Garbage City Shuffle|Garbage City Shuffle
+The Wet Moist|The Wet Moist
+Lack of Comfort|Lack of Comfort
+Floes|Floes
+Grumblebum|Grumblebum
+Kayava|Kayava
+Albino|Albino
+Bio Engineering|Bio Engineering
+Deep Energy|Deep Energy
+Lonesound|Lonesound
+Maze of Soil|Maze of Soil
+Wind Chimes|Wind Chimes
+Nest in Metal|Nest in Metal
+Mist Engine|Mist Engine
+Swaying Fronds|Swaying Fronds
+Garbage Worms|Garbage Worms
+Leviathan Cave|Leviathan Cave
+Raindeer Ride|Raindeer Ride
+Sky Sprite|Sky Sprite
+Lantern Mice|Lantern Mice
+Lost City|Lost City
+Bloom|Bloom
+Rain|Rain
+Orange Lizard|Orange Lizard
+Wandering Cut|Wandering Cut
+Daze|Daze
+Garden|Garden
+Metal Canopy|Metal Canopy
+Random Fate|Random Fate
+Wired|Wired
+Ancient|Ancient
+Scapeless Doubt|Scapeless Doubt
+Sparking Pendulum|Sparking Pendulum
+Satellite|Satellite
+Flicker|Flicker
+Aquaphobia|Aquaphobia
+Onto A New Dawn|Onto A New Dawn
+Not Your Rain|Not Your Rain
+Fragile|Fragile
+Obverse of the Old Wind|Obverse of the Old Wind
+Overcast|Overcast
+Frosted Festival|Frosted Festival
+Breathing Hyometer|Breathing Hyometer
+Trusted Component|Trusted Component
+Accidented Condition|Accidented Condition
+Chilblain Grace|Chilblain Grace
+Ascent|Ascent
+The Cycle|The Cycle
+Fading Light|Fading Light
+Flux|Flux
+Vast Unlife|Vast Unlife
+Eyes of Iron|Eyes of Iron
+Sheer Ice Torrent|Sheer Ice Torrent
+Veiled Northstar|Veiled Northstar
+Weathered Steps|Weathered Steps
+Reflection of the Moon|Reflection of the Moon
+Fragments|Fragments
+Open Skies|Open Skies
+Frost Reaper|Frost Reaper
+Another Ending|Another Ending
+Halcyon Memories (Reprise)|Halcyon Memories (Reprise)
+Reclaiming Entropy|Reclaiming Entropy

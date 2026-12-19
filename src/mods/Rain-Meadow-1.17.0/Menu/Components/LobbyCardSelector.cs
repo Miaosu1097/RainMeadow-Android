@@ -147,8 +147,12 @@ public class LobbyCardSelector : ButtonScroller, SelectOneButton.SelectOneButton
         Trace("UpdateLobbyCards start filtered=" + filter.filteredInfos.Count);
         ClearLobbyCards();
 
-        List<LobbyInfo> pinnedCards = [.. filter.filteredInfos.Where(info => info.pinned)];
-        List<LobbyInfo> regularCards = [.. filter.filteredInfos.Where(info => !info.pinned)];
+        PeFriendLobbies.RefreshStatuses(filter.filteredInfos.ToArray());
+        bool IsTopGroup(LobbyInfo info) => info.pinned || (filter.friendsOnTop && info.peFriendCreated);
+        bool IsFriendJoinedGroup(LobbyInfo info) => filter.friendsOnTop && !info.pinned && !info.peFriendCreated && info.peFriendJoined;
+        List<LobbyInfo> topCards = [.. filter.filteredInfos.Where(IsTopGroup)];
+        List<LobbyInfo> joinedCards = [.. filter.filteredInfos.Where(IsFriendJoinedGroup)];
+        List<LobbyInfo> regularCards = [.. filter.filteredInfos.Where(info => !IsTopGroup(info) && !IsFriendJoinedGroup(info))];
 
 #pragma warning disable CS8524
         List<LobbyInfo> SortCards(List<LobbyInfo> cards)
@@ -168,12 +172,13 @@ public class LobbyCardSelector : ButtonScroller, SelectOneButton.SelectOneButton
 
         lobbyCards =
         [
-            .. SortCards(pinnedCards)
+            .. SortCards(topCards)
+                .Concat(SortCards(joinedCards))
                 .Concat(SortCards(regularCards))
                 .Select(
                     (lobbyInfo, index) =>
                     {
-                        LobbyCard card = new(menu, this, lobbyInfo, lobbyCards, index);
+                        LobbyCard card = new(menu, this, lobbyInfo, lobbyCards, index, filter.showFriendMarkers);
                         card.OnLobbyCardClicked += OnLobbyCardClicked;
                         return card;
                     }
@@ -197,15 +202,21 @@ public class LobbyCardSelector : ButtonScroller, SelectOneButton.SelectOneButton
 
     public void UpdateFilters(
         bool publicOnly,
+        bool privateOnly,
         int maxPlayerCount,
         string gamemode,
-        string requiredMods
+        string requiredMods,
+        bool friendsOnTop,
+        bool showFriendMarkers
     )
     {
         filter.publicOnly = publicOnly;
+        filter.privateOnly = privateOnly;
         filter.maxPlayerCount = maxPlayerCount;
         filter.gamemode = gamemode;
         filter.requiredMods = requiredMods;
+        filter.friendsOnTop = friendsOnTop;
+        filter.showFriendMarkers = showFriendMarkers;
         filter.FilterInfos(lobbyInfos);
         UpdateLobbyCards();
     }
@@ -255,7 +266,8 @@ public class LobbyCardSelector : ButtonScroller, SelectOneButton.SelectOneButton
             MenuObject owner,
             LobbyInfo lobbyInfo,
             EventfulSelectOneButton[] lobbyCards,
-            int lobbyCardIndex
+            int lobbyCardIndex,
+            bool showFriendMarkers = true
         )
             : base(
                 menu,
@@ -320,6 +332,33 @@ public class LobbyCardSelector : ButtonScroller, SelectOneButton.SelectOneButton
                 )
                 : null;
             privateLabel?.label.alignment = FLabelAlignment.Right;
+            ProperlyAlignedMenuLabel? friendStatusLabel = null;
+            if (showFriendMarkers && lobbyInfo.peFriendCreated)
+            {
+                friendStatusLabel = new ProperlyAlignedMenuLabel(
+                    menu,
+                    this,
+                    menu.Translate("(Friend created)"),
+                    new Vector2(540, 38),
+                    Vector2.zero,
+                    true
+                );
+                friendStatusLabel.label.alignment = FLabelAlignment.Right;
+                friendStatusLabel.label.color = new Color(1f, 0.88f, 0.28f);
+            }
+            else if (showFriendMarkers && lobbyInfo.peFriendJoined)
+            {
+                friendStatusLabel = new ProperlyAlignedMenuLabel(
+                    menu,
+                    this,
+                    menu.Translate("(Friend joined)"),
+                    new Vector2(540, 38),
+                    Vector2.zero,
+                    true
+                );
+                friendStatusLabel.label.alignment = FLabelAlignment.Right;
+                friendStatusLabel.label.color = new Color(0.42f, 0.9f, 1f);
+            }
 
             ProperlyAlignedMenuLabel playerCountLabel = new(
                 menu,
@@ -390,6 +429,7 @@ public class LobbyCardSelector : ButtonScroller, SelectOneButton.SelectOneButton
                 menuLabel,
                 gamemodeLabel,
                 pinnedIcon,
+                friendStatusLabel,
                 privateLabel,
                 playerCountLabel
             );
@@ -403,6 +443,9 @@ public class LobbyCardSelector : ButtonScroller, SelectOneButton.SelectOneButton
 
         public int maxPlayerCount = 99;
         public bool publicOnly = false;
+        public bool privateOnly = false;
+        public bool friendsOnTop = false;
+        public bool showFriendMarkers = true;
         public string gamemode = "__any",
             lobbyName = "",
             requiredMods = "";
@@ -416,6 +459,8 @@ public class LobbyCardSelector : ButtonScroller, SelectOneButton.SelectOneButton
             foreach (LobbyInfo lobbyInfo in lobbyInfos)
             {
                 if (publicOnly && lobbyInfo.hasPassword)
+                    continue;
+                if (privateOnly && !lobbyInfo.hasPassword)
                     continue;
                 if (maxPlayerCount < lobbyInfo.maxPlayerCount)
                     continue;

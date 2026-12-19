@@ -51,6 +51,9 @@ public class LobbySelectMenu : SmartMenu
     private int joiningTimeoutCount = 0;
     private bool joinResolved = false;
     private LobbyInfo? lastJoinAttempt;
+    private bool passwordRetryActive;
+    private InputDialog? passwordRetryDialog;
+    private NotifyDialog? wrongPasswordDialog;
     private const int FastTimeoutCount = 200;
     private int TimeoutTicks = RainMeadow.rainMeadowOptions.JoiningTimeout.Value * 40;
     private const string ERROR_Unexpected = "Something went wrong...";
@@ -278,11 +281,17 @@ public class LobbySelectMenu : SmartMenu
             if (networkPanel.IsManagedSteamSelected)
             {
 #if MEADOW_STEAM_GAMEPLAY
-                if (steamSession is not SteamLobbySession { IsConnected: true } session)
-                    return;
-                ManagedSteamGameplay.Activate(session);
-                // The managed matchmaker keeps the login while the creation menu opens.
-                steamSession = null;
+                if (steamSession is SteamLobbySession { IsConnected: true } session)
+                {
+                    ManagedSteamGameplay.Activate(session);
+                    // The managed matchmaker keeps the login while the creation menu opens.
+                    steamSession = null;
+                }
+                else
+                {
+                    // 未登录或 Steam 掉线：不卡住，直接回退到局域网创建（原版行为）
+                    try { networkPanel.DisableManagedSteam(); } catch { }
+                }
 #else
                 return;
 #endif
@@ -297,8 +306,8 @@ public class LobbySelectMenu : SmartMenu
             mainPage,
             "Meadow_Menu_Moderation",
             "",
-            new Vector2(320, 660),
-            Translate("View Rain Meadow credits")
+            new Vector2(320, 663),
+            Translate("View Moderation tools")
         );
         moderationButton.buttonBehav.greyedOut = false; // PE：强制可点击，无视当前匹配域
         moderationButton.OnClick += (btn) =>
@@ -367,6 +376,10 @@ public class LobbySelectMenu : SmartMenu
             new Vector2(16f, 380f), new Vector2(260f, 34f), Translate("Steam friend messages"));
         friendMsgButton.OnClick += (_) => manager.ShowDialog(new FriendListDialog(manager));
         inviteTab.AddObjects(friendMsgButton);
+        SimplerButton exportLogButton = new(this, inviteTab, Translate("Export log files"),
+            new Vector2(16f, 340f), new Vector2(260f, 34f), Translate("Export all logs (mod log, crash log, device and network info) to Download/RainMeadowPE/log.zip and open the file manager"));
+        exportLogButton.OnClick += (_) => PeLogExport.Export(this);
+        inviteTab.AddObjects(exportLogButton);
         tabContainer.AddTab(inviteTab, "雨甸PE");
 #endif
 
@@ -425,6 +438,7 @@ public class LobbySelectMenu : SmartMenu
         // Lobby machine go!
         MatchmakingManager.OnLobbyListReceived += OnLobbyListReceived;
         MatchmakingManager.OnLobbyJoined += OnLobbyJoined;
+        MatchmakingManager.OnWrongPassword += OnWrongPassword;
 
         if (
             MatchmakingManager.supported_matchmakers.Contains(
@@ -820,9 +834,109 @@ public class LobbySelectMenu : SmartMenu
         UpdateStats();
     }
 
+    private void OnWrongPassword()
+    {
+        try
+        {
+            joinResolved = true;
+            passwordRetryActive = true;
+            if (joiningDialog != null)
+            {
+                try { manager.StopSideProcess(joiningDialog); } catch { }
+                joiningDialog = null;
+            }
+            try { OnlineManager.currentlyJoiningLobby = default!; } catch { }
+            var retryLobby = lastJoinAttempt;
+            ClosePasswordRetryDialogs();
+            wrongPasswordDialog = new NotifyDialog(manager, "Wrong password!", UIUtils.DIALOG_SIZE, false, () => ShowPasswordRetryInput(retryLobby));
+            manager.ShowDialog(wrongPasswordDialog);
+        }
+        catch (Exception e) { RainMeadow.Warn("wrong password dialog failed: " + e.GetType().Name); }
+    }
+    private void ShowPasswordRetryInput(LobbyInfo? lobbyInfo)
+    {
+        wrongPasswordDialog = null;
+        if (lobbyInfo == null || !passwordRetryActive) return;
+        try
+        {
+            passwordRetryDialog = new InputDialog(manager, "Password Required", UIUtils.DIALOG_SIZE);
+            passwordRetryDialog.SetCanceled(CancelPasswordRetry);
+            passwordRetryDialog.OnConfirm += (password) => RetryJoinWithNewPassword(lobbyInfo, password);
+            manager.ShowDialog(passwordRetryDialog);
+        }
+        catch { }
+    }
+    private void ClosePasswordRetryDialogs()
+    {
+        try
+        {
+            if (passwordRetryDialog != null && ReferenceEquals(manager.dialog, passwordRetryDialog))
+                manager.StopSideProcess(passwordRetryDialog);
+        }
+        catch { }
+        passwordRetryDialog = null;
+        try
+        {
+            if (wrongPasswordDialog != null && ReferenceEquals(manager.dialog, wrongPasswordDialog))
+                manager.StopSideProcess(wrongPasswordDialog);
+        }
+        catch { }
+        wrongPasswordDialog = null;
+    }
+    private void CancelPasswordRetry()
+    {
+        passwordRetryDialog = null;
+        wrongPasswordDialog = null;
+        if (!passwordRetryActive) return;
+        passwordRetryActive = false;
+        try { MatchmakingManager.currentInstance.JoinLobby(false, ERROR_Cancelled); } catch { }
+    }
+    private void RetryJoinWithNewPassword(LobbyInfo lobbyInfo, string? password)
+    {
+        passwordRetryDialog = null;
+        if (!passwordRetryActive
+            || OnlineManager.lobby is not Lobby oldLobby
+            || !oldLobby.pePasswordRetryPending
+            || !MatchmakingManager.currentInstance.keepLobbyOpenOnWrongPassword)
+        {
+            // 原房间已经不存在/被销毁：不要再用旧密码重试，直接关闭状态并提示房间不存在。
+            passwordRetryActive = false;
+            ClosePasswordRetryDialogs();
+            try { if (OnlineManager.lobby != null) MatchmakingManager.currentInstance.JoinLobby(false, ERROR_Cancelled); } catch { }
+            try { manager.ShowDialog(new NotifyDialog(manager, "That room no longer exists.", UIUtils.DIALOG_SIZE)); } catch { }
+            return;
+        }
+        try
+        {
+            if (true)
+            {
+                manager.ShowDialog(
+                    joiningDialog = new DialogAsyncWaitCancellable(
+                        this,
+                        Translate("Joining lobby..."),
+                        UIUtils.DIALOG_SIZE,
+                        (_) => MatchmakingManager.currentInstance.JoinLobby(false, ERROR_Cancelled)
+                    )
+                );
+                joiningTimeoutCount = 0;
+                joinResolved = false;
+                lastJoinAttempt = lobbyInfo;
+                MatchmakingManager.lastJoinFailWasWrongPassword = false;
+                oldLobby.enteredPassword = password;
+                oldLobby.RequestLobby(password);
+                return;
+            }
+        }
+        catch (Exception e) { RainMeadow.Warn("password retry on existing lobby failed: " + e.GetType().Name); }
+        try { MatchmakingManager.currentInstance.LeaveLobby(); } catch { }
+        RequestJoinLobby(lobbyInfo, password);
+    }
     public void OnLobbyJoined(bool ok, string error)
     {
         joinResolved = true;
+        bool wasPasswordRetry = passwordRetryActive;
+        passwordRetryActive = false;
+        if (wasPasswordRetry) ClosePasswordRetryDialogs();
 
         if (joiningDialog != null)
             manager.StopSideProcess(joiningDialog);
@@ -840,7 +954,11 @@ public class LobbySelectMenu : SmartMenu
         {
             MatchmakingManager.lastJoinFailWasWrongPassword = false;
             InputDialog passwordDialog = new(manager, "Password Required", UIUtils.DIALOG_SIZE);
-            passwordDialog.OnConfirm += (password) => RequestJoinLobby(retryLobby, password);
+            passwordDialog.OnConfirm += (password) =>
+            {
+                try { MatchmakingManager.currentInstance.LeaveLobby(); } catch { }
+                RequestJoinLobby(retryLobby, password);
+            };
             manager.ShowDialog(passwordDialog);
         }
         else if (error != ERROR_Cancelled)
@@ -880,6 +998,7 @@ public class LobbySelectMenu : SmartMenu
             PeMusicPause.Clear();
             lobbyMusicPaused = false;
             pendingLobbySong = list[idx];
+            RainMeadow.rainMeadowOptions.SetLobbyMusic(pendingLobbySong);
             // 唱片封面立即换到“另一张”（保证第 1 次点击一定变化）
             string nextAlbum = albumFile == PeAlbumFiles[1] ? PeAlbumFiles[0] : PeAlbumFiles[1];
             Trace("step song idx=" + idx + " song=" + pendingLobbySong + " album=" + albumFile + " -> " + nextAlbum
@@ -1030,7 +1149,8 @@ public class LobbySelectMenu : SmartMenu
         }
         bool managedSteam = networkPanel.IsManagedSteamSelected;
 #if MEADOW_STEAM_GAMEPLAY
-        createButton.buttonBehav.greyedOut = managedSteam && steamSession is not { IsConnected: true };
+        // 允许在未登录/Steam 掉线时点击创建：点击时会自动回退到局域网房间
+        createButton.buttonBehav.greyedOut = false;
 #else
         createButton.buttonBehav.greyedOut = managedSteam;
 #endif
@@ -1112,6 +1232,11 @@ public class LobbySelectMenu : SmartMenu
     public override void ShutDownProcess()
     {
         RainMeadow.DebugMe();
+        if (passwordRetryActive)
+        {
+            passwordRetryActive = false;
+            try { MatchmakingManager.currentInstance.JoinLobby(false, ERROR_Cancelled); } catch { }
+        }
         if (androidLobbySong != null && manager.musicPlayer is Music.MusicPlayer player
             && (player.song == androidLobbySong || player.nextSong == androidLobbySong))
         {
@@ -1120,6 +1245,7 @@ public class LobbySelectMenu : SmartMenu
 
         MatchmakingManager.OnLobbyListReceived -= OnLobbyListReceived;
         MatchmakingManager.OnLobbyJoined -= OnLobbyJoined;
+        MatchmakingManager.OnWrongPassword -= OnWrongPassword;
 #if MEADOW_STEAM_PROBE
         networkPanel.OnSteamSignedIn -= UseSteamSession;
         networkPanel.OnSteamSignedOut -= SignOutSteam;

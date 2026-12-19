@@ -1,7 +1,7 @@
 ﻿henpemaz_rainmeadow-name|Rain Meadow
 MeadowPE.intro|Rain Meadow PE é um port do mod "Rain Meadow" de PC, criado para trazer multijogador online aos jogadores de celular!<LINE>Funciona igual à versão de PC, exceto que no port é preciso entrar em uma conta Steam para jogar online.<LINE><LINE>Rain Meadow PE é feito por:<LINE>Créditos do Rain Meadow PE:<LINE>- Port e produção principal: mistake568<LINE>- Produção posterior, correções de bugs e manutenção: Miaosu1097<LINE>- Arte e ilustrações dos anúncios: PP4wuzz, Miaosu1097<LINE>- Tradução para português do Brasil: huntersyrdem, PP4wuzz<LINE>- Tradução para chinês: mistake568, Miaosu1097<LINE><LINE>Se encontrar bugs ou erros jogando "Rain Meadow PE", avise a gente!<LINE>Nosso e-mail: mc109727981@163.com<LINE><LINE>
 henpemaz_rainmeadow-description|"Um motor multijogador, modo de jogo personalizado inspirado em 'Meadow' da Might & Delight e experiências online de arena/história. Para os créditos completos, consulte a oficina ou a página de créditos no menu Meadow."
-MEADOW|PRADARIA
+MEADOW|Meadow
 Lobby Mode|Modo da lobby
 All|Todos
 Public Lobbies Only|Apenas Lobbies Públicos
@@ -848,7 +848,7 @@ Refreshing...|Atualizando…
 Loading...|Carregando…
 Back|Voltar
 FriendChatInvitedGame|convidou você para jogar!
-FriendChatPreviewHint|Prévia: digite e pressione OK/Enter; Enviar para enviar
+FriendChatPreviewHint|Prévia: digite e pressione OK/Enter; Enviar para enviar. Se quiser enviar diretamente, ajuste isso nas configurações do mod.
 Messages|Mensagens
 InviteGameNotifyLabel|Avisar convites no jogo
 InvitePopupLabel|Mostrar janela de convite
@@ -983,8 +983,7 @@ Edit|Editar
 Chat prefix|Prefixo de mensagem
 Prefix every chat message you send with the text below (default [PE]).|Adicionar o texto abaixo ao início de cada mensagem enviada (padrão [PE]).
 Chat prefix text|Texto do prefixo de mensagem
-Sorry, Steam direct invites are not available on mobile.|Desculpe, os convites diretos do Steam não estão disponíveis no celular.
- - New Game| - Novo jogo
+Sorry, Steam direct invites are not available on mobile.|Desculpe, os convites diretos do Steam não estão disponíveis no celular.\n- New Game| - Novo jogo
 (Attempt <NUM>)|(Tentativa <NUM>)
 <NAME> network interface is |<NAME> interface de rede é 
 <TEAMNAME> WINS!|<TEAMNAME> GANHA!
@@ -1147,8 +1146,7 @@ Playtime:|Hora de brincar:
 You received an invite from a friend!|Você recebeu um convite de um amigo!
 From friend |De amigo 
 invites you to join |convida você para participar 
-'s |de 
- room | quarto 
+'s |de \nroom | quarto
 If declining, reply:|Se recusar, responda:
 Confirm|Confirmar
 From mobile: |Do celular: 
@@ -1190,14 +1188,11 @@ Update ready|Atualização pronta
 Install and quit|Instalar e sair
 Install the verified update, then reopen the game.|Instale a atualização verificada e reabra o jogo.
 Update failed|Falha na atualização
-Full download|Download completo
- to spectate| para assistir
- to spectate, or press PAUSE BUTTON to dismiss message| para assistir, ou pressione PAUSA para fechar a mensagem
+Full download|Download completo\nto spectate| para assistir\nto spectate, or press PAUSE BUTTON to dismiss message| para assistir, ou pressione PAUSA para fechar a mensagem
 #|#
 +More Slugcats Expansion|+Mais expansão de Slugcats
 +Rain World Remix|+Rain World Remix
 +The Watcher|+The Watcher
-//CONTINUE|//CONTINUAR
 5 Pebbles Stole Christmas|5 Pebbles roubou o Natal
 A failed warp has brought you here.<LINE>You must now fight for your life<LINE>With no difference between friend and foe.|Um salto falho trouxe você até aqui.<LINE>Agora você deve lutar pela vida<LINE>Sem diferença entre amigo e inimigo.
 A new cosmetic color for Playtesters is available in Remix|Uma nova cor cosmética para testadores está disponível no Remix
@@ -1414,3 +1409,182 @@ THE SAINT|O Santo
 THE WATCHER|O Observador
 They won't forget about you again. Not this time.|Eles não vão esquecer você de novo. Desta vez não.
 Restarting level...|Reiniciando nível...
+Bypass vanilla mod disable check|Ignorar verificação de mods oficiais
+Join lobbies without the official mods (Remix, More Slugcats, Watcher, Expedition, Jolly Co-op) without disabling or restarting; they are masked only inside those lobbies.|Entre em salas sem os mods oficiais (Remix, More Slugcats, Watcher, Expedition, Jolly Co-op) sem desativá-los ou reiniciar; eles ficam ocultos apenas nessa sala.
+Export log files|Exportar arquivos de log
+Export all logs (mod log, crash log, device and network info) to Download/RainMeadowPE/log.zip and open the file manager|Exporta todos os logs (mod, falhas, dispositivo e rede) para Download/RainMeadowPE/log.zip e abre o gerenciador de arquivos
+Logs exported to:|Logs exportados para:
+Could not open the file manager. Open it manually.|Não foi possível abrir o gerenciador de arquivos. Abra-o manualmente.
+Log export failed:|Falha ao exportar logs:
+PE Translate|Traduzir
+Translate Button|Botão Traduzir
+Translation enabled|Tradução ativada
+Translation disabled|Tradução desativada
+No translation API configured. Please configure it in the Mod menu's Translation tab!|Você não configurou a API de tradução. Configure-a na aba Tradução do menu do mod!
+Button configuration|Configuração dos botões
+Virtual buttons|Botões virtuais
+Configure every on-screen virtual button (position, size, opacity, hotkey, on/off) in a separate touch-friendly panel.|Configure cada botão virtual na tela (posição, tamanho, opacidade, tecla de atalho, ligar/desligar) em um painel grande para toque.
+Open button configuration|Abrir configuração dos botões
+Open the big virtual-button configuration panel.|Abre o painel grande de configuração dos botões virtuais.
+Previous|Anterior
+On|Ligado
+Off|Desligado
+Press a key...|Pressione uma tecla...
+Configure every on-screen virtual button in a separate touch-friendly panel.|Configure cada botão virtual na tela em um painel grande para toque.
+(position, size, opacity, hotkey, on/off)|(posição, tamanho, opacidade, atalho, ligar/desligar)
+BTN_DESC_CHAT|Abre a caixa de chat para enviar mensagens.\nTambém há uma tecla de atalho.
+BTN_DESC_NAME|Mostra ou oculta nomes e ícones de status dos jogadores.\nAtivado, você vê nomes e ícones do time no jogo.
+BTN_DESC_TRANSLATE|Liga/desliga a tradução automática do chat.\nSincroniza com o lobby e o menu do mod; avisa se a API faltar.
+BTN_DESC_SPECTATE|Abre/fecha a interface de espectador para observar jogadores.\nFunciona apenas em partidas online que permitem assistir.
+BTN_DESC_FRIEND|Abre ou fecha a lista de amigos e o chat privado.\nPermite ver status, receber mensagens e enviar mensagens.
+2.0这个大版本 我改了100多次|Mudei essa grande versão 2.0 mais de 100 vezes
+我的创意工坊模组被人说是AI产物，只因用了翻译器|Disseram que meu mod da Oficina é produto de IA, só porque usei um tradutor
+原本雨甸PE 有两位作者，现在只剩我了|No começo o Rain Meadow PE tinha dois autores, agora só restou eu
+蛞蝓猫好可爱!|Os caracóis-gatos são tão fofos!
+有任何 bug 请反馈！|Algum bug? Avise-nos!
+我是溪流圣徒派！|Sou do time Rio-Santo!
+感谢你游玩此MOD！|Obrigado por jogar este MOD!
+雨甸官方并不知此MOD|A equipe oficial do Rain Meadow não conhece este MOD
+蛞蝓的内脏变成了外脏|As vísceras do caracol viraram vísceras externas
+67|67
+6767 7891 9969|676778919969
+Sex Seven！！！|Sex Seven！！！
+移动端天堂～|Paraíso mobile ~
+嘿！那是我的蛞蝓猫！|Ei! Esse é o meu caracol-gato!
+溪流好可爱！|Rio é muito fofo!
+圣徒毛茸茸！|Santo é fofinho!
+你需要获取蓝果|Você precisa de uma fruta azul
+Wawa~|Wawa~
+蛞蝓蛞蝓！|Caracol caracol!
+我喜欢他们！|Eu gosto deles!
+在git仓库上支持我们！|Apoie-nos no repositório git!
+Last input|Última entrada
+Friends' lobbies on top|Lobbies de amigos no topo
+Pin lobbies hosted by Steam friends to the top (other filters still apply)|Fixa no topo os lobbies hospedados por amigos da Steam (outros filtros continuam valendo).
+FriendChatDirectSendLabel|Enviar diretamente no chat de amigos
+In friend private chat, pressing newline, Enter or confirm sends directly without preview|No chat privado com amigos, pressionar Enter/confirmar envia diretamente sem prévia
+(Friend created)|(Criado por amigo)
+(Friend joined)|(Amigo entrou)
+Private Lobbies Only|Apenas lobbies privados
+Filter for only private lobbies|Filtrar apenas lobbies privados
+Persist lobby create settings|Salvar configurações de criação de lobby
+Save the lobby creation settings (mode, max players, visibility, password, cheats) and reuse them next time|Salva as configurações de criação (modo, máximo de jogadores, visibilidade, senha, trapaças) e reutiliza da próxima vez
+Show friend markers|Mostrar marcadores de amigos
+Show the (Friend created) / (Friend joined) markers on lobby cards|Mostra os marcadores "(Criado por amigo)" / "(Amigo entrou)" nos cartões de lobby
+Playtesters|Playtesters
+Contributors|Contributors
+Pictures of the Past|Pictures of the Past
+Proxima|Proxima
+Dustcloud|Dustcloud
+Wormpad|Wormpad
+Silicon|Silicon
+Sparkles|Sparkles
+Past Echoes|Past Echoes
+Phasing|Phasing
+Dark Sus|Dark Sus
+Interest Pad|Interest Pad
+Qanda|Qanda
+Digital Sundown|Digital Sundown
+Reminiscence|Reminiscence
+Drastic FM|Drastic FM
+Dripping Time|Dripping Time
+Glass Arcs|Glass Arcs
+Halcyon Memories|Halcyon Memories
+Crystalline|Crystalline
+New Terra|New Terra
+They Say|They Say
+Speaking Systems|Speaking Systems
+Emotion Thread|Emotion Thread
+Demonic Riser|Demonic Riser
+Energy Circuit|Energy Circuit
+Silent Construct|Silent Construct
+Stargazer|Stargazer
+Flutter|Flutter
+Distance|Distance
+Pulse|Pulse
+Deep Light|Deep Light
+Passages|Passages
+Cracked Earth|Cracked Earth
+Unseen Lands|Unseen Lands
+Random Gods|Random Gods
+Urban Jungle|Urban Jungle
+Rooftops|Rooftops
+Sundown|Sundown
+Mud Pits|Mud Pits
+Noisy|Noisy
+Action Scene|Action Scene
+All Thats Left|All Thats Left
+Old Growth|Old Growth
+The Coast|The Coast
+The Captain|The Captain
+Stone Heads|Stone Heads
+Polybius|Polybius
+Black Moonlight|Black Moonlight
+Train Tunnels|Train Tunnels
+Ferrous Forest|Ferrous Forest
+Lovely Arps|Lovely Arps
+Grey Cloud|Grey Cloud
+Weyuon|Weyuon
+Slaughter|Slaughter
+Garbage City Shuffle|Garbage City Shuffle
+The Wet Moist|The Wet Moist
+Lack of Comfort|Lack of Comfort
+Floes|Floes
+Grumblebum|Grumblebum
+Kayava|Kayava
+Albino|Albino
+Bio Engineering|Bio Engineering
+Deep Energy|Deep Energy
+Lonesound|Lonesound
+Maze of Soil|Maze of Soil
+Wind Chimes|Wind Chimes
+Nest in Metal|Nest in Metal
+Mist Engine|Mist Engine
+Swaying Fronds|Swaying Fronds
+Garbage Worms|Garbage Worms
+Leviathan Cave|Leviathan Cave
+Raindeer Ride|Raindeer Ride
+Sky Sprite|Sky Sprite
+Lantern Mice|Lantern Mice
+Lost City|Lost City
+Bloom|Bloom
+Rain|Rain
+Orange Lizard|Orange Lizard
+Wandering Cut|Wandering Cut
+Daze|Daze
+Garden|Garden
+Metal Canopy|Metal Canopy
+Random Fate|Random Fate
+Wired|Wired
+Ancient|Ancient
+Scapeless Doubt|Scapeless Doubt
+Sparking Pendulum|Sparking Pendulum
+Satellite|Satellite
+Flicker|Flicker
+Aquaphobia|Aquaphobia
+Onto A New Dawn|Onto A New Dawn
+Not Your Rain|Not Your Rain
+Fragile|Fragile
+Obverse of the Old Wind|Obverse of the Old Wind
+Overcast|Overcast
+Frosted Festival|Frosted Festival
+Breathing Hyometer|Breathing Hyometer
+Trusted Component|Trusted Component
+Accidented Condition|Accidented Condition
+Chilblain Grace|Chilblain Grace
+Ascent|Ascent
+The Cycle|The Cycle
+Fading Light|Fading Light
+Flux|Flux
+Vast Unlife|Vast Unlife
+Eyes of Iron|Eyes of Iron
+Sheer Ice Torrent|Sheer Ice Torrent
+Veiled Northstar|Veiled Northstar
+Weathered Steps|Weathered Steps
+Reflection of the Moon|Reflection of the Moon
+Fragments|Fragments
+Open Skies|Open Skies
+Frost Reaper|Frost Reaper
+Another Ending|Another Ending
+Halcyon Memories (Reprise)|Halcyon Memories (Reprise)
+Reclaiming Entropy|Reclaiming Entropy

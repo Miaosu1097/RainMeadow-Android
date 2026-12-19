@@ -1,4 +1,4 @@
-#if MEADOW_STEAM_PROBE
+﻿#if MEADOW_STEAM_PROBE
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -217,7 +217,13 @@ namespace RainMeadow
         private volatile bool wantClose;
         private int disconnectedRaised;
         private static Type netMsgArgsType, discArgsType;
-
+        // PE：异常日志只用类型+消息，避免 IL2CPP2MONO 下 Exception.ToString() 再次抛 BadImageFormatException。
+        private static string ErrText(Exception e)
+        {
+            try { return e.GetType().Name + ": " + e.Message; } catch { return "Exception"; }
+        }
+        private void Warn(string msg) { try { Log.LogWarning(msg); } catch { } }
+        private void Info(string msg) { try { Log.LogInfo(msg); } catch { } }
         internal static void TickAll()
         {
             AndroidJavaWebSocketConnection[] list;
@@ -225,7 +231,7 @@ namespace RainMeadow
             foreach (var c in list)
             {
                 try { c.Tick(); }
-                catch (Exception e) { c.Log.LogWarning("java-ws: tick fail " + e.ToString()); }
+                catch (Exception e) { c.Warn("java-ws: tick fail " + ErrText(e)); }
             }
         }
 
@@ -254,7 +260,6 @@ namespace RainMeadow
 
         private void CloseFinally(bool userInitiated, string why)
         {
-            if (why != null) Log.LogWarning("java-ws: " + why);
             lock (stateLock)
             {
                 if (state == State.Closed) return;
@@ -264,7 +269,8 @@ namespace RainMeadow
             // 非主线程调用 AndroidJavaObject.Call 会直接让进程崩掉（ReflectionHelper.getMethodID）。
             wantClose = true;
             lock (all) { if (!all.Contains(this)) all.Add(this); }
-            DisconnectRaise(userInitiated);
+            if (why != null) Warn("java-ws: " + why);
+            try { DisconnectRaise(userInitiated); } catch { }
         }
 
         private static string Chain(Exception e)
@@ -279,7 +285,7 @@ namespace RainMeadow
         {
             if (d == null) return;
             try { d.DynamicInvoke(Sender, args); }
-            catch (Exception e) { Log.LogWarning("java-ws: raise fail " + e.ToString()); }
+            catch (Exception e) { Warn("java-ws: raise fail " + ErrText(e)); }
         }
 
         private void DisconnectRaise(bool userInitiated)
@@ -294,20 +300,20 @@ namespace RainMeadow
                     new object[] { userInitiated }, null);
                 Raise(disconnectedDel, args);
             }
-            catch (Exception e) { Log.LogWarning("java-ws: disconnect raise fail " + e.GetType().Name + ": " + e.Message); }
+            catch (Exception e) { Warn("java-ws: disconnect raise fail " + e.GetType().Name + ": " + e.Message); }
         }
 
         internal void Disconnect(bool userInitiated)
         {
-            Log.LogInfo("java-ws: Disconnect(userInitiated=" + userInitiated + ") state=" + state);
+            Info("java-ws: Disconnect(userInitiated=" + userInitiated + ") state=" + state);
             CloseFinally(userInitiated, null);
         }
 
         internal void Send(byte[] data)
         {
-            if (state != State.Connected) { Log.LogWarning("java-ws: send DROPPED (state=" + state + ") len=" + data.Length); return; }
+            if (state != State.Connected) { Warn("java-ws: send DROPPED (state=" + state + ") len=" + data.Length); return; }
             int emsgS = data.Length >= 4 ? BitConverter.ToInt32(data, 0) : -1;
-            Log.LogInfo("java-ws: " + DateTime.Now.ToString("HH:mm:ss.fff") + " send " + data.Length + " bytes emsg=" + emsgS);
+            Info("java-ws: " + DateTime.Now.ToString("HH:mm:ss.fff") + " send " + data.Length + " bytes emsg=" + emsgS);
             lock (sendLock) outQueue.Enqueue(data);
         }
 
@@ -319,6 +325,10 @@ namespace RainMeadow
                 {
                     wantClose = false;
                     try { if (sslSocket != null) sslSocket.Call("close"); } catch { }
+                    try { input?.Dispose(); } catch { }
+                    try { output?.Dispose(); } catch { }
+                    try { sslSocket?.Dispose(); } catch { }
+                    input = null; output = null; sslSocket = null; readMid = IntPtr.Zero; writeMid = IntPtr.Zero;
                     lock (all) { all.Remove(this); }
                 }
                 return;
@@ -370,12 +380,12 @@ namespace RainMeadow
                 sslSocket.Call("setSoTimeout", 1);
                 try { SteamServerDirectory.LastGoodHost = host; } catch { }
                 state = State.Connected;
-                Log.LogInfo("java-ws: connected wss://" + host + ":" + port + "/cmsocket/");
+                Info("java-ws: connected wss://" + host + ":" + port + "/cmsocket/");
                 Raise(connectedDel, EventArgs.Empty);
             }
             catch (Exception e)
             {
-                CloseFinally(false, "connect fail " + e.ToString());
+                CloseFinally(false, "connect fail " + ErrText(e));
             }
         }
 
@@ -398,7 +408,7 @@ namespace RainMeadow
             }
             catch (Exception e)
             {
-                CloseFinally(false, "tick fail " + e.ToString());
+                CloseFinally(false, "tick fail " + ErrText(e));
             }
         }
 
@@ -440,7 +450,7 @@ namespace RainMeadow
                 if (msg == null) return;
                 if (msg.Length == 0) continue;
                 int emsgR = msg.Length >= 4 ? BitConverter.ToInt32(msg, 0) : -1;
-                Log.LogInfo("java-ws: " + DateTime.Now.ToString("HH:mm:ss.fff") + " recv " + msg.Length + " bytes emsg=" + emsgR);
+                Info("java-ws: " + DateTime.Now.ToString("HH:mm:ss.fff") + " recv " + msg.Length + " bytes emsg=" + emsgR);
                 try
                 {
                     if (netMsgArgsType == null)
@@ -450,7 +460,7 @@ namespace RainMeadow
                         new object[] { msg, CurrentEndPoint }, null);
                     Raise(netMsgDel, args);
                 }
-                catch (Exception e) { Log.LogWarning("java-ws: dispatch fail " + e.ToString()); }
+                catch (Exception e) { Warn("java-ws: dispatch fail " + ErrText(e)); }
             }
         }
 
@@ -611,7 +621,7 @@ namespace RainMeadow
                     for (int i = 0; i < len; i++) f[p + i] = (byte)(data[i] ^ mask[i & 3]);
                     WriteJni(f);
                 }
-                catch (Exception e) { Log.LogWarning("java-ws: send fail " + e.GetType().Name + ": " + e.Message); }
+                catch (Exception e) { Warn("java-ws: send fail " + e.GetType().Name + ": " + e.Message); }
             }
         }
     }

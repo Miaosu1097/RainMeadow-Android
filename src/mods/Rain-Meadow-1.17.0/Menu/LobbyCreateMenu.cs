@@ -41,6 +41,29 @@ public class LobbyCreateMenu : SmartMenu
 #if MEADOW_STEAM_GAMEPLAY
         managedSteam = MatchmakingManager.currentInstance as ManagedSteamGameplay;
 #endif
+        bool persistCreate = PePrefs.PersistLobbyCreateConfig;
+        var startMode = OnlineGameMode.OnlineGameModeType.Meadow;
+        if (persistCreate)
+        {
+            try
+            {
+                var m = new OnlineGameMode.OnlineGameModeType(PePrefs.CreateLobbyMode, false);
+                if (OnlineGameMode.gamemodes.ContainsKey(m)) startMode = m;
+            }
+            catch { }
+        }
+        var startVisibility = MatchmakingManager.LobbyVisibility.Public;
+        if (persistCreate)
+        {
+            try
+            {
+                if (Enum.TryParse<MatchmakingManager.LobbyVisibility>(PePrefs.CreateLobbyVisibility, out var v)) startVisibility = v;
+            }
+            catch { }
+        }
+        string startPassword = persistCreate ? PePrefs.CreateLobbyPassword : "";
+        int startMaxPlayers = persistCreate ? PePrefs.CreateLobbyMaxPlayers : 4;
+        bool startCheats = persistCreate && PePrefs.CreateLobbyCheats;
         // title at the top
         this.scene.AddIllustration(new MenuIllustration(this, this.scene, "illustrations/rainmeadowtitle", Utils.GetMeadowTitleFileName(true), new Vector2(-2.99f, 265.01f), true, false));
         this.scene.AddIllustration(new MenuIllustration(this, this.scene, "illustrations/rainmeadowtitle", Utils.GetMeadowTitleFileName(false), new Vector2(-2.99f, 265.01f), true, false));
@@ -56,7 +79,7 @@ public class LobbyCreateMenu : SmartMenu
         var modeLabel = new ProperlyAlignedMenuLabel(this, mainPage, Translate("Mode:"), where, new Vector2(200, 20f), false);
         mainPage.subObjects.Add(modeLabel);
         where.x += 80;
-        modeDropDown = new OpComboBox2(new Configurable<OnlineGameMode.OnlineGameModeType>(OnlineGameMode.OnlineGameModeType.Meadow), where, 160, OpResourceSelector.GetEnumNames(null, typeof(OnlineGameMode.OnlineGameModeType)).Select(li => { li.displayName = Translate(li.displayName); return li; }).ToList()) { colorEdge = MenuColorEffect.rgbWhite };
+        modeDropDown = new OpComboBox2(new Configurable<OnlineGameMode.OnlineGameModeType>(startMode), where, 160, OpResourceSelector.GetEnumNames(null, typeof(OnlineGameMode.OnlineGameModeType)).Select(li => { li.displayName = Translate(li.displayName); return li; }).ToList()) { colorEdge = MenuColorEffect.rgbWhite };
         modeDropDown.OnChanged += UpdateModeDescription;
         new UIelementWrapper(this.tabWrapper, modeDropDown);
         where.x -= 80;
@@ -69,7 +92,7 @@ public class LobbyCreateMenu : SmartMenu
         var visibilityLabel = new ProperlyAlignedMenuLabel(this, mainPage, Translate("Visibility:"), where, new Vector2(200, 20f), false);
         mainPage.subObjects.Add(visibilityLabel);
         where.x += 80;
-        visibilityDropDown = new OpComboBox2(new Configurable<MatchmakingManager.LobbyVisibility>(MatchmakingManager.LobbyVisibility.Public), where, 160, OpResourceSelector.GetEnumNames(null, typeof(MatchmakingManager.LobbyVisibility)).Select(li => { li.displayName = Translate(li.displayName); return li; }).ToList()) { colorEdge = MenuColorEffect.rgbWhite };
+        visibilityDropDown = new OpComboBox2(new Configurable<MatchmakingManager.LobbyVisibility>(startVisibility), where, 160, OpResourceSelector.GetEnumNames(null, typeof(MatchmakingManager.LobbyVisibility)).Select(li => { li.displayName = Translate(li.displayName); return li; }).ToList()) { colorEdge = MenuColorEffect.rgbWhite };
         new UIelementWrapper(this.tabWrapper, visibilityDropDown);
 
 
@@ -79,7 +102,7 @@ public class LobbyCreateMenu : SmartMenu
             new ProperlyAlignedMenuLabel(this, mainPage, Translate("Password:"), where, new Vector2(200, 20f), false)
         );
         where.x += 160;
-        passwordInputBox = new OpTypeBox(new Configurable<string>(""), where, 160f)
+        passwordInputBox = new OpTypeBox(new Configurable<string>(startPassword), where, 160f)
         {
             accept = OpTextBox.Accept.StringASCII,
             allowSpace = true,
@@ -90,6 +113,7 @@ public class LobbyCreateMenu : SmartMenu
         passwordInputBox.PosX = modeDropDown.pos.x;
         passwordInputBox.label.text = Utils.Translate("Password");
         new UIelementWrapper(this.tabWrapper, passwordInputBox);
+        if (!string.IsNullOrEmpty(startPassword)) passwordInputBox.value = startPassword;
 
         // lobby limit setting in bottom center
         where.x -= 160;
@@ -98,7 +122,7 @@ public class LobbyCreateMenu : SmartMenu
         mainPage.subObjects.Add(limitNumberLabel);
         where.x += 80;
         where.y -= 5;
-        lobbyLimitNumberTextBox = new OpTextBox(new Configurable<int>(maxPlayerCount = 4), where, 160f)
+        lobbyLimitNumberTextBox = new OpTextBox(new Configurable<int>(maxPlayerCount = startMaxPlayers), where, 160f)
         {
             accept = OpTextBox.Accept.Int,
             maxLength = 2,
@@ -146,7 +170,7 @@ public class LobbyCreateMenu : SmartMenu
         mainPage.subObjects.Add(new ProperlyAlignedMenuLabel(this, mainPage, Translate("Cheats:"), where, new Vector2(400, 20f), false));
         where.x += 80;
         where.y -= 5;
-        lobbyCheats = new OpCheckBox(new Configurable<bool>(false), where)
+        lobbyCheats = new OpCheckBox(new Configurable<bool>(startCheats), where)
         {
             description = Utils.Translate("If enabled, players will be allowed to use most Dev Tools cheats. Use with caution."),
         };
@@ -283,17 +307,43 @@ public class LobbyCreateMenu : SmartMenu
         Extensions.TryMutualBind(this, backObject, createButton, leftRight: true);
     }
 
+    private bool ManagedSteamUsable()
+    {
+#if MEADOW_STEAM_GAMEPLAY
+        try
+        {
+            if (managedSteam == null) return false;
+            if (!MatchmakingManager.instances.TryGetValue(MatchmakingManager.currentDomain, out var inst)) return false;
+            return ReferenceEquals(inst, managedSteam) && managedSteam.Session.IsConnected;
+        }
+        catch { return false; }
+#else
+        return false;
+#endif
+    }
     private void CreateLobby(SimplerButton obj)
     {
         if (popupDialog != null)
             return;
 #if MEADOW_STEAM_GAMEPLAY
-        if (managedSteam?.HasPendingRoomOperation == true)
+        if (ManagedSteamUsable() && managedSteam!.HasPendingRoomOperation == true)
             return;
 #endif
 
         ShowLoadingDialog("Creating lobby...");
         ApplyLobbyLimit();
+        try
+        {
+            if (PePrefs.PersistLobbyCreateConfig)
+            {
+                PePrefs.CreateLobbyMode = modeDropDown.value;
+                PePrefs.CreateLobbyVisibility = visibilityDropDown.value;
+                PePrefs.CreateLobbyPassword = passwordInputBox.value ?? "";
+                PePrefs.CreateLobbyMaxPlayers = maxPlayerCount;
+                PePrefs.CreateLobbyCheats = lobbyCheats?.GetValueBool() ?? false;
+            }
+        }
+        catch { }
         RainMeadow.Debug($"Creating a lobby with a max player limit of {maxPlayerCount}");
         RequestLobbyCreate();
     }
@@ -311,9 +361,21 @@ public class LobbyCreateMenu : SmartMenu
         string? password = passwordInputBox.value.IsNullOrWhiteSpace() ? null : passwordInputBox.value;
         bool pinned = lobbyPinnedCheckBox?.GetValueBool() ?? false;
 #if MEADOW_STEAM_GAMEPLAY
-        if (managedSteam != null)
+        if (ManagedSteamUsable())
         {
-            managedSteam.CreateHostedLobby(value, modeDropDown.value, password, maxPlayerCount, pinned, meadowTimeline);
+            managedSteam!.CreateHostedLobby(value, modeDropDown.value, password, maxPlayerCount, pinned, meadowTimeline);
+            return;
+        }
+        // Steam 未登录或中途掉线：回退到局域网创建
+        try
+        {
+            if (MatchmakingManager.currentDomain == MatchmakingManager.MatchMakingDomain.Steam)
+                MatchmakingManager.currentDomain = MatchmakingManager.MatchMakingDomain.LAN;
+        }
+        catch { }
+        if (MatchmakingManager.instances.TryGetValue(MatchmakingManager.MatchMakingDomain.LAN, out var lanManager) && lanManager != null)
+        {
+            lanManager.CreateLobby(value, modeDropDown.value, password, maxPlayerCount, pinned);
             return;
         }
 #endif

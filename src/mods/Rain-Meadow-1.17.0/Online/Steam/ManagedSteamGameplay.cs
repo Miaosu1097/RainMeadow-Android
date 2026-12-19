@@ -79,6 +79,7 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
     }
 
     public override MatchMakingDomain domain => MatchMakingDomain.Steam;
+    public override bool keepLobbyOpenOnWrongPassword => true;
     public override void initializeMePlayer() =>
         OnlineManager.mePlayer = new OnlinePlayer(new ManagedPlayerId(Session.SteamAccountId, Session.PersonaName ?? "")) { isMe = true };
 
@@ -219,6 +220,7 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
             OnlineManager.lobby.meadowTimeline = campaign;
             ApplyRoster(hosted);
             if (roomId != createdRoomId) return;
+            try { Session.SetRichPresenceConnect(createdRoomId); } catch { }
         }
         catch (Exception error)
         {
@@ -259,7 +261,11 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
     public override async void RequestJoinLobby(LobbyInfo lobby, string? password)
     {
         if (roomOperation != null || roomId != 0)
+        {
+            UnityEngine.Debug.LogWarning("[AndroidExtras] join ignored: busy roomOperation=" + (roomOperation != null) + " roomId=" + roomId);
+            OnLobbyJoinedEvent(false, "Steam join is already in progress.");
             return;
+        }
         if (lobby is not ManagedSteamLobbyInfo steamLobby)
         {
             OnLobbyJoinedEvent(false, "Steam join is unavailable.");
@@ -311,6 +317,7 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
             signalsReceived = 0;
             connectionDeadline = Stopwatch.StartNew();
             OnlineManager.lobby = new Lobby(new OnlineGameMode.OnlineGameModeType(mode), owner, password);
+            try { Session.SetRichPresenceConnect(roomId); } catch { }
         }
         catch (Exception error)
         {
@@ -326,8 +333,11 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
         finally
         {
             opened?.Dispose();
-            roomOperation = null;
-            roomOperationCancelled = false;
+            if (ReferenceEquals(roomOperation, attempt))
+            {
+                roomOperation = null;
+                roomOperationCancelled = false;
+            }
         }
     }
 
@@ -346,8 +356,10 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
     {
         if (roomOperation != null)
         {
+            var oldOp = roomOperation;
+            roomOperation = null;
             roomOperationCancelled = true;
-            roomOperation.Cancel();
+            try { oldOp.Cancel(); } catch { }
         }
         connectionDeadline = null;
         joined = false;
@@ -358,6 +370,7 @@ internal sealed class ManagedSteamGameplay : MatchmakingManager
             roomId = 0;
             Session.Chat.SetLobby(0);
             Session.LeaveRoom(previous);
+            try { Session.SetRichPresenceConnect(0); } catch { }
             OnLobbyLeavingEvent();
         }
         ownerId = 0;
