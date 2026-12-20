@@ -96,14 +96,15 @@ namespace RainMeadow
             try
             {
                 var c = new ILCursor(il);
-                ILLabel skip = il.DefineLabel();
+                int targetLocal = -1;
                 c.GotoNext(
-                     i => i.MatchLdloc(18),
-                     i => i.MatchIsinst<Creature>(),
-                     i => i.MatchCallvirt<Creature>("Die")
-                     );
+                    i => i.MatchLdloc(out targetLocal)
+                        && il.Body.Variables[targetLocal].VariableType.FullName == nameof(PhysicalObject),
+                    i => i.MatchIsinst<Creature>(),
+                    i => i.MatchCallvirt<Creature>(nameof(Creature.Die)));
+                // Leave the branch for already-dead targets attached to the vanilla kill path.
                 c.Emit(OpCodes.Ldarg_0);
-                c.Emit(OpCodes.Ldloc, 18);
+                c.Emit(OpCodes.Ldloc, il.Body.Variables[targetLocal]);
                 c.EmitDelegate((Player self, PhysicalObject po) =>
                 {
                     if (self.IsLocal() && isArenaMode(out ArenaOnlineGameMode arena) && DrownMode.IsDrownMode(out _))
