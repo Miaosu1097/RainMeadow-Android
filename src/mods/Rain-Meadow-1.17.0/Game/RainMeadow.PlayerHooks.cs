@@ -1294,10 +1294,12 @@ public partial class RainMeadow
             // don't try teleporting remote players when using dev tools
             c.Index = 0;
             ILLabel skipDevTools = il.DefineLabel();
+            int devToolsLocal = -1;
             c.GotoNext(MoveType.After,
                 i => i.MatchLdstr("v"),
                 i => i.MatchCallOrCallvirt<UnityEngine.Input>(nameof(UnityEngine.Input.GetKey)),
-                i => i.MatchLdloc(33),
+                i => i.MatchLdloc(out devToolsLocal)
+                    && il.Body.Variables[devToolsLocal].VariableType.MetadataType == Mono.Cecil.MetadataType.Boolean,
                 i => i.MatchAnd(),
                 i => i.MatchBrfalse(out skipDevTools));
             c.Emit(OpCodes.Ldarg_0);
@@ -1310,7 +1312,7 @@ public partial class RainMeadow
             c.GotoNext(MoveType.After,
                 i => i.MatchLdstr("w"),
                 i => i.MatchCallOrCallvirt<UnityEngine.Input>(nameof(UnityEngine.Input.GetKey)),
-                i => i.MatchLdloc(33),
+                i => i.MatchLdloc(devToolsLocal),
                 i => i.MatchAnd(),
                 i => i.MatchBrfalse(out skipDevTools2));
             c.Emit(OpCodes.Ldarg_0);
@@ -1640,7 +1642,7 @@ public partial class RainMeadow
             var c = new ILCursor(il);
             var skip = il.DefineLabel();
             c.GotoNext(
-                i => i.MatchLdloc(16),
+                i => i.MatchLdloc(out _),
                 i => i.MatchLdfld<PlayerGraphics.TailSpeckles>("spearProg"),
                 i => i.MatchLdcR4(1),
                 i => i.MatchBneUn(out skip)
@@ -1758,7 +1760,7 @@ public partial class RainMeadow
                 i => i.MatchLdarg(0),
                 i => i.MatchLdfld<UpdatableAndDeletable>("room"),
                 i => i.MatchCallvirt<Room>("get_abstractRoom"),
-                i => i.MatchLdloc(19),
+                i => i.MatchLdloc(loc),
                 i => i.MatchCallvirt<AbstractRoom>("AddEntity")
                 );
             // unset again because RealizeInRoom will assume dead
@@ -1788,7 +1790,7 @@ public partial class RainMeadow
             c.GotoNext(MoveType.After,
                 x => x.MatchCall<Player>(nameof(Player.FreeHand)));
             c.Emit(OpCodes.Ldarg_0);
-            c.Emit(OpCodes.Ldloc, 19);
+            c.Emit(OpCodes.Ldloc, loc);
             c.EmitDelegate((int freehand, Player p, AbstractSpear spear) =>
             {
                 if (OnlineManager.lobby != null)
