@@ -227,10 +227,29 @@ namespace RainMeadow
                 {
                     cursor.MoveAfterLabels();
                     cursor.EmitDelegate(() => OnlineManager.lobby is not null && RPCEvent.currentRPCEvent is not null);
-                    cursor.Emit(OpCodes.Brtrue, label); 
-                    // If we are in an RPC, move it directly to parrying, even if the weapons are going in the same directions
-
+                    cursor.Emit(OpCodes.Brtrue, label);
                     cursor.GotoLabel(label, MoveType.Before);
+                }
+                else if (cursor.TryGotoNext(MoveType.Before,
+                    x => x.MatchLdcR4(0f),
+                    x => x.MatchClt(),
+                    x => x.MatchBeq(out label)) && label.Target.OpCode == OpCodes.Ret)
+                {
+                    // Android emits a same-direction early return. Preserve that result unless handling an RPC.
+                    cursor.Index += 2;
+                    cursor.Remove();
+                    cursor.Emit(OpCodes.Ceq);
+                    cursor.EmitDelegate((bool sameDirection) =>
+                        sameDirection && !(OnlineManager.lobby is not null && RPCEvent.currentRPCEvent is not null));
+                    cursor.Emit(OpCodes.Brtrue, label);
+                }
+                else
+                {
+                    RainMeadow.Error("Could not identify the weapon parry direction branch");
+                    return;
+                }
+
+                {
                     cursor.MoveAfterLabels();
                     cursor.Emit(OpCodes.Ldarg_0);
                     cursor.Emit(OpCodes.Ldarg_1);
@@ -248,10 +267,7 @@ namespace RainMeadow
                     cursor.Emit(OpCodes.Ret);
                     // If BroacastParry returns false (you are a bystander of the parry), the parry needs to be cancelled.
                 }
-                else
-                {
-                    RainMeadow.Error("Could not find IL hook :<");
-                }
+
 
             }
             catch (Exception ex)
