@@ -20,8 +20,8 @@ internal sealed class AndroidChatButton : MonoBehaviour
         }
     }
 
-    // null = 跟随默认（检测到外接键盘则默认隐藏）；true/false = 用户明确选择
-    private static bool? userOverride;
+    // PE：隐藏状态写入 PePrefs，跨对局/重启保持；只有再次按热键才会显示。
+    private const string HiddenPrefKey = "hud_hidden_AndroidChatButton";
     private static bool hasPhysicalKeyboard;
     private static bool detectedKeyboard;
 
@@ -39,7 +39,11 @@ internal sealed class AndroidChatButton : MonoBehaviour
     // TouchDownOnly：只用真实触摸恢复显示（鼠标点击不再恢复，避免键盘+鼠标用户按 F8 后被一键抵消）
     private const bool TouchDownOnly = true;
 
-    private static bool IsHidden => userOverride ?? false;
+    private static bool IsHidden
+    {
+        get { try { return PePrefs.GetString(HiddenPrefKey, "0") == "1"; } catch { return false; } }
+        set { try { PePrefs.SetString(HiddenPrefKey, value ? "1" : "0"); } catch { } }
+    }
 
     private static bool TouchDown
     {
@@ -156,7 +160,7 @@ internal sealed class AndroidChatButton : MonoBehaviour
         // 开关键：始终响应（隐藏状态下也能按出来）
         if (Input.GetKeyDown(ToggleKey))
         {
-            userOverride = !IsHidden;
+            IsHidden = !IsHidden;
             finger = null;
             RainMeadow.Debug("[AndroidExtras] chat button " + (IsHidden ? "hidden" : "shown"));
             return;
@@ -168,11 +172,9 @@ internal sealed class AndroidChatButton : MonoBehaviour
             return;
         }
 
-        // 被隐藏时：手指/鼠标随便点一下屏幕就恢复显示
+        // 被隐藏时：只有再次按热键才会显示，触摸屏幕不再自动恢复。
         if (IsHidden)
         {
-            if (TouchDownOnly ? TouchDown : (TouchDown || Input.GetMouseButtonDown(0)))
-                userOverride = false;
             finger = null;
             return;
         }
