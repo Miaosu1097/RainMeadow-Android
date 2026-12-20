@@ -71,7 +71,11 @@ namespace RainMeadow
             x => x.MatchLdfld<MoreSlugcats.StowawayBug>(nameof(MoreSlugcats.StowawayBug.AI)),            
                 x => x.MatchLdfld<MoreSlugcats.StowawayBugAI>(nameof(MoreSlugcats.StowawayBugAI.behavior)),            
                 x => x.MatchLdsfld<MoreSlugcats.StowawayBugAI.Behavior>(nameof(MoreSlugcats.StowawayBugAI.Behavior.Attacking)),            
-                x => x.MatchCall(typeof(ExtEnum<MoreSlugcats.StowawayBugAI.Behavior>).GetMethod("op_Equality")),            
+                x => x.OpCode == OpCodes.Call
+                    && x.Operand is Mono.Cecil.MethodReference { Name: "op_Equality", DeclaringType: Mono.Cecil.GenericInstanceType owner }
+                    && owner.ElementType.FullName == "ExtEnum`1"
+                    && owner.GenericArguments.Count == 1
+                    && owner.GenericArguments[0].FullName == "MoreSlugcats.StowawayBugAI/Behavior",            
                 x => x.MatchBrtrue(out _)
                 );
 
@@ -207,8 +211,7 @@ namespace RainMeadow
                 x => x.MatchLdarg(0),
                 x => x.MatchCall(typeof(PhysicalObject).GetMethod("get_graphicsModule")),
                 x => x.MatchIsinst<MoreSlugcats.StowawayBugGraphics>(),
-                x => x.MatchCallvirt(typeof(MoreSlugcats.StowawayBugGraphics).GetMethod(nameof(MoreSlugcats.StowawayBugGraphics.Bite))),
-                x => x.MatchStloc(15)
+                x => x.MatchCallvirt<MoreSlugcats.StowawayBugGraphics>(nameof(MoreSlugcats.StowawayBugGraphics.Bite))
                 );
 
             c.Emit(OpCodes.Ldarg_0);
@@ -225,7 +228,7 @@ namespace RainMeadow
             c.GotoNext(MoveType.After,
                 x => x.MatchLdarg(0),
                 x => x.MatchCall<Creature>("get_grasps"),
-                x => x.MatchLdloc(17),
+                x => x.MatchLdloc(out _),
                 x => x.MatchLdelemRef(),
                 x => x.MatchLdfld<Creature.Grasp>(nameof(Creature.Grasp.grabbed)),
                 x => x.MatchIsinst<Creature>(),
