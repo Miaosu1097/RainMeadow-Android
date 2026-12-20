@@ -30,14 +30,24 @@ namespace RainMeadow
             try
             {
                 ILCursor cursor = new(il);
+                int itemIndex = -1;
+                int updateListIndex = -1;
                 cursor.GotoNext(MoveType.After,
-                    x => x.MatchStloc(7),
-                    x => x.MatchBr(out _)
+                    x => x.MatchLdloc(out updateListIndex)
+                        && il.Body.Variables[updateListIndex].VariableType.FullName
+                            == "System.Collections.Generic.List`1<UpdatableAndDeletable>",
+                    x => x.MatchLdloc(out itemIndex)
+                        && il.Body.Variables[itemIndex].VariableType.MetadataType == Mono.Cecil.MetadataType.Int32,
+                    x => x.OpCode == OpCodes.Callvirt
+                        && x.Operand is Mono.Cecil.MethodReference { Name: "get_Item", DeclaringType: Mono.Cecil.GenericInstanceType owner }
+                        && owner.FullName == "System.Collections.Generic.List`1<UpdatableAndDeletable>",
+                    x => x.MatchLdloc(out _),
+                    x => x.MatchCall<WindRect>(nameof(WindRect.WindAffectsObject)),
+                    x => x.MatchBrfalse(out _)
                 );
-                cursor.MoveAfterLabels();
                 cursor.Emit(OpCodes.Ldarg_0);
-                cursor.Emit(OpCodes.Ldloc_2);
-                cursor.Emit(OpCodes.Ldloc_S, (byte)7);
+                cursor.Emit(OpCodes.Ldloc, il.Body.Variables[updateListIndex]);
+                cursor.Emit(OpCodes.Ldloc, il.Body.Variables[itemIndex]);
                 cursor.Emit(OpCodes.Ldloc_0);
 
                 cursor.EmitDelegate((WindRect windRect, List<UpdatableAndDeletable> updateList, int i, float windForce) =>
