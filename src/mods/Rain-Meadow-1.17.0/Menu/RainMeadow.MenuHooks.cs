@@ -859,6 +859,17 @@ namespace RainMeadow
                 return;
             }
 
+            if (isExpeditionMode(out _) && (ID == Ext_ProcessID.ExpeditionGameOver || ID == Expedition.ExpeditionEnums.ProcessID.ExpeditionWinScreen))
+            {
+                var challengeList = Expedition.ExpeditionData.challengeList;
+                if (challengeList is not null)
+                {
+                    foreach (var challenge in challengeList)
+                    {
+                        if (challenge is not null) EnsureChallengeDescription(challenge);
+                    }
+                }
+            }
             if (ID == Ext_ProcessID.LobbySelectMenu) self.currentMainLoop = new LobbySelectMenu(self);
             if (ID == Ext_ProcessID.LobbyCreateMenu) self.currentMainLoop = new LobbyCreateMenu(self);
             if (ID == Ext_ProcessID.ArenaLobbyMenu) self.currentMainLoop = new ArenaOnlineLobbyMenu(self);
