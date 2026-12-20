@@ -411,8 +411,12 @@ namespace RainMeadow
                 var c = new ILCursor(il);
                 var skip = il.DefineLabel();
                 var skip2 = il.DefineLabel();
+                int pauseButton = -1;
+                c.GotoNext(MoveType.After,
+                    i => i.MatchCall(typeof(RWInput), nameof(RWInput.CheckPauseButton)),
+                    i => i.MatchStloc(out pauseButton));
                 c.GotoNext(
-                    i => i.MatchLdloc(0),
+                    i => i.MatchLdloc(pauseButton),
                     i => i.MatchBrfalse(out var _),
                     i => i.MatchLdarg(0),
                     i => i.MatchLdfld<RainWorldGame>("lastPauseButton"),
@@ -931,8 +935,10 @@ namespace RainMeadow
                     i => i.MatchLdarg(0),
                     i => i.MatchLdfld<Room>(nameof(Room.roomSettings)),
                     i => i.MatchLdfld<RoomSettings>(nameof(RoomSettings.placedObjects)),
-                    i => i.MatchLdloc(29),
-                    i => i.MatchCallvirt(typeof(List<PlacedObject>).GetMethod("get_Item")),
+                    i => i.MatchLdloc(out _),
+                    i => i.OpCode == OpCodes.Callvirt
+                        && i.Operand is Mono.Cecil.MethodReference { Name: "get_Item", DeclaringType: Mono.Cecil.GenericInstanceType list }
+                        && list.FullName == "System.Collections.Generic.List`1<PlacedObject>",
                     i => i.MatchCall<Room>(nameof(Room.SpawnPrinceBulb))
                     );
                 c.MarkLabel(bulbskip);
