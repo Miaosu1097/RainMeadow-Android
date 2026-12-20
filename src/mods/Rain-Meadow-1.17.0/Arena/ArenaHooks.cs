@@ -475,9 +475,22 @@ namespace RainMeadow
                 ILLabel label = cursor.DefineLabel();
 
                 // --- 1. Proximity & slow down logic ---
-                cursor.GotoNext(MoveType.After, x => x.MatchBneUn(out label));
+                int spawnIndex = -1;
+                cursor.GotoNext(MoveType.After,
+                    x => x.MatchLdfld<Room>(nameof(Room.voidSpawns)),
+                    x => x.MatchLdloc(out spawnIndex)
+                        && il.Body.Variables[spawnIndex].VariableType.MetadataType == Mono.Cecil.MetadataType.Int32,
+                    x => x.OpCode == OpCodes.Callvirt
+                        && x.Operand is Mono.Cecil.MethodReference { Name: "get_Item", DeclaringType: Mono.Cecil.GenericInstanceType list }
+                        && list.FullName == "System.Collections.Generic.List`1<VoidSpawn>",
+                    x => x.MatchLdfld<PhysicalObject>(nameof(PhysicalObject.abstractPhysicalObject)),
+                    x => x.MatchLdfld<AbstractPhysicalObject>(nameof(AbstractPhysicalObject.rippleLayer)),
+                    x => x.MatchLdarg(0),
+                    x => x.MatchCallOrCallvirt<Creature>("get_abstractCreature"),
+                    x => x.MatchLdfld<AbstractPhysicalObject>(nameof(AbstractPhysicalObject.rippleLayer)),
+                    x => x.MatchBneUn(out label));
                 cursor.Emit(OpCodes.Ldarg_0);
-                cursor.Emit(OpCodes.Ldloc, 4);
+                cursor.Emit(OpCodes.Ldloc, il.Body.Variables[spawnIndex]);
                 cursor.EmitDelegate(delegate (Player self, int i)
                 {
                     if (!isArenaMode(out var arena)) return true;
@@ -847,8 +860,11 @@ namespace RainMeadow
                     RainMeadow.Error("Couldn't find the key 5 of IL hook");
                 }
 
-                // Change the throw detection value
+                // Locate the weapon local before checking the throw detection range.
+                int weaponLocal = -1;
                 if (!cursor.TryGotoNext(moveType: MoveType.After,
+                    x => x.MatchLdloc(out weaponLocal)
+                        && il.Body.Variables[weaponLocal].VariableType.FullName == nameof(Weapon),
                     x => x.MatchCallvirt(typeof(Weapon).GetProperty(nameof(Weapon.mode)).GetGetMethod()),
                     x => x.MatchLdsfld<Weapon.Mode>(nameof(Weapon.Mode.Thrown))
                 )) { throw new KeyNotFoundException("Couldn't find the key 6 of IL hook"); }
@@ -869,14 +885,15 @@ namespace RainMeadow
                 )) { throw new KeyNotFoundException("Couldn't find the key 8 of IL hook"); }
 
                 cursor.Emit(OpCodes.Ldarg_0);
-                cursor.Emit(OpCodes.Ldloc, 20);
+                cursor.Emit(OpCodes.Ldloc, il.Body.Variables[weaponLocal]);
                 cursor.EmitDelegate((Player player, Weapon weapon) => weapon.thrownBy == player || !player.IsLocal());
                 cursor.Emit(OpCodes.Brtrue, toAfterWeaponAddedToList);
 
                 // Change the stun range value
                 if (!cursor.TryGotoNext(moveType: MoveType.After,
-                    x => x.MatchStloc(21))
-                ) { throw new KeyNotFoundException("Couldn't find the key 9 of IL hook"); }
+                    x => x.MatchIsinst<Creature>(),
+                    x => x.MatchStloc(out _))
+                ) { throw new KeyNotFoundException("Couldn't find the Artificer stun target local"); }
 
                 if (!cursor.TryGotoNext(moveType: MoveType.After,
                     x => x.MatchLdcR4(VANILLA_ARTI_STUN_RANGE)
@@ -2009,10 +2026,10 @@ namespace RainMeadow
                     )
                 )
                 {
-                    // Make a skip label
-                    var skip = il.DefineLabel();
+                    // Keep incoming branches attached to the replacement sequence.
+                    c.MoveAfterLabels();
 
-                    // Get caller typ
+                    // Get caller type
                     c.Emit(OpCodes.Ldtoken, original.DeclaringType);
                     c.Emit(OpCodes.Call, typeof(Type).GetMethod(nameof(Type.GetTypeFromHandle)));
 
@@ -2072,12 +2089,8 @@ namespace RainMeadow
                             );
                         }
                     );
-                    c.Emit(OpCodes.Br, skip);
-                    c.GotoNext(
-                        moveType: MoveType.After,
-                        i => i.MatchCallOrCallvirt<Creature>(nameof(Creature.Violence))
-                    );
-                    c.MarkLabel(skip);
+                    // The delegate already calls Violence.
+                    c.Remove();
 
                     RainMeadow.Debug("Gourm Stomp RPC set with " + original.DeclaringType);
                 }
@@ -3017,7 +3030,9 @@ namespace RainMeadow
                 //New: if (ModManager.ChallengeModule && room.world.game.IsArenaSession && (room.world.game.GetArenaGameSession.arenaSitting.gameTypeSetup.gameType == DLCSharedEnums.GameTypeID.Challenge || isArenaMode) && !room.world.game.GetArenaGameSession.exitManager.ExitsOpen())
                 cursor.GotoNext(MoveType.After,
                     x => x.MatchLdsfld(typeof(DLCSharedEnums.GameTypeID), nameof(DLCSharedEnums.GameTypeID.Challenge)),
-                    x => x.MatchCall(typeof(ExtEnum<ArenaSetup.GameTypeID>).GetMethod("op_Equality")));
+                    x => x.OpCode == OpCodes.Call
+                        && x.Operand is Mono.Cecil.MethodReference { Name: "op_Equality", DeclaringType: Mono.Cecil.GenericInstanceType owner }
+                        && owner.FullName == "ExtEnum`1<ArenaSetup/GameTypeID>");
                 cursor.EmitDelegate(delegate (bool origIsChallenge) { return origIsChallenge || isArenaMode(out var arena) && arena.challengeDenEjection; });
             }
             catch (Exception ex) { RainMeadow.Error(ex); }
