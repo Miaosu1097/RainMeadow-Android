@@ -12,6 +12,8 @@ internal abstract class AndroidHudButtonBase : MonoBehaviour
     private int? finger;
     private float ignoreMouseUntil;
     private bool hidden;
+    private bool hiddenLoaded;
+    private string HiddenPrefKey => "hud_hidden_" + GetType().Name;
     private Func<bool>? activeCheck;
     protected abstract int XPct { get; }
     protected abstract int YPct { get; }
@@ -23,6 +25,17 @@ internal abstract class AndroidHudButtonBase : MonoBehaviour
     protected static bool FlickerOnPress { get { try { return RainMeadow.rainMeadowOptions?.ButtonFlickerOnPress?.Value ?? true; } catch { return true; } } }
     protected abstract void OnPressed();
     internal void Bind(Func<bool> active) { activeCheck = active; }
+    private void LoadHiddenState()
+    {
+        if (hiddenLoaded) return;
+        hiddenLoaded = true;
+        try { hidden = PePrefs.GetString(HiddenPrefKey, "0") == "1"; } catch { hidden = false; }
+    }
+    private void SaveHiddenState()
+    {
+        hiddenLoaded = true;
+        try { PePrefs.SetString(HiddenPrefKey, hidden ? "1" : "0"); } catch { }
+    }
     private bool SafeActive()
     {
         try { return activeCheck == null || activeCheck(); }
@@ -57,6 +70,7 @@ internal abstract class AndroidHudButtonBase : MonoBehaviour
     }
     private void OnGUI()
     {
+        LoadHiddenState();
         if (hidden || !Enabled || !InGame || !SafeActive()) return;
         if (FlickerOnPress && finger != null) return;
         if (!PassThrough) { if (Event.current.type == EventType.Repaint) Draw(); return; }
@@ -85,6 +99,7 @@ internal abstract class AndroidHudButtonBase : MonoBehaviour
     private void Update()
     {
         if (game == null) return;
+        LoadHiddenState();
         if (!InGame)
         {
             if (Input.touchCount == 0 && !Input.GetMouseButton(0)) UnityEngine.Object.Destroy(this);
@@ -94,6 +109,7 @@ internal abstract class AndroidHudButtonBase : MonoBehaviour
         if (Input.GetKeyDown(ToggleKey))
         {
             hidden = !hidden;
+            SaveHiddenState();
             finger = null;
             RainMeadow.Debug("[AndroidExtras] hud button " + label + (hidden ? " hidden" : " shown"));
             return;
