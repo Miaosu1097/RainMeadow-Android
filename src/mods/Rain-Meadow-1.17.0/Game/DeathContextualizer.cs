@@ -119,8 +119,8 @@ namespace RainMeadow.Game
                 while (c.TryGotoNext(MoveType.Before,
                     i => i.MatchCallOrCallvirt<Creature>(nameof(Creature.Violence))))
                 {
-                    // Make a skip label
-                    var skip = il.DefineLabel();
+                    // Keep any incoming branches attached to the replacement sequence.
+                    c.MoveAfterLabels();
 
                     // Get caller type
                     c.Emit(OpCodes.Ldtoken, original.DeclaringType);
@@ -146,11 +146,8 @@ namespace RainMeadow.Game
                             if (violence != null) violence.sameTick = false;
                         }
                     });
-                    c.Emit(OpCodes.Br, skip);
-                    c.GotoNext(moveType: MoveType.After,
-                        i => i.MatchCallOrCallvirt<Creature>(nameof(Creature.Violence))
-                    );
-                    c.MarkLabel(skip);
+                    // The delegate already calls Violence. Remove the displaced call.
+                    c.Remove();
 
                     Custom.Log("DeathContextualizer binded with " + original.DeclaringType);
                 }
