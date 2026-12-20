@@ -621,6 +621,12 @@ namespace RainMeadow
 
         static public IPAddress[] getInterfaceAddresses() {
             if (interface_addresses == null) {
+                if (Application.platform == RuntimePlatform.Android)
+                {
+                    interface_addresses = AndroidLanAddresses.Read(message => RainMeadow.Debug(message));
+                    return interface_addresses;
+                }
+
                 var adapters = NetworkInterface.GetAllNetworkInterfaces();
                 var adapter_interface_addresses = adapters.Where(x =>
                     x.Supports(NetworkInterfaceComponent.IPv4) &&
