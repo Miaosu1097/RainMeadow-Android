@@ -78,6 +78,8 @@ namespace RainMeadow
             On.GhostHunch.Update += GhostHunch_Update;
 
             On.RainWorldGame.Win += RainWorldGame_Win;
+            On.PlayerSessionRecord.AddKill += PlayerSessionRecord_AddKill_SendToHost;
+            On.WinState.CycleCompleted += WinState_CycleCompleted_MergeRecords;
             On.RainWorldGame.GoToStarveScreen += RainWorldGame_GoToStarveScreen;
             On.RainWorldGame.GhostShutDown += RainWorldGame_GhostShutDown;
             On.RainWorldGame.GoToDeathScreen += RainWorldGame_GoToDeathScreen;
@@ -1022,9 +1024,9 @@ namespace RainMeadow
         {
             try
             {
-                // remote don't spawn SLOracleSwarmer during GoToOracle phase
+                // Only the owner spawns the replacement swarmer during GoToOracle.
                 var c = new ILCursor(il);
-                var skip = il.DefineLabel();
+                int swarmerLocal = -1;
                 c.GotoNext(MoveType.After,
                     i => i.MatchLdarg(0),
                     i => i.MatchLdfld<SLOracleWakeUpProcedure>("phase"),
@@ -1054,19 +1056,23 @@ namespace RainMeadow
                     i => i.MatchLdfld<UpdatableAndDeletable>("room"),
                     i => i.MatchLdfld<Room>("world"),
                     i => i.MatchNewobj<SLOracleSwarmer>(),
-                    i => i.MatchStloc(4)
+                    i => i.MatchStloc(out swarmerLocal)
+                        && il.Body.Variables[swarmerLocal].VariableType.FullName == nameof(SLOracleSwarmer)
                 );
-                c.Emit(OpCodes.Ldarg_0);
-                c.EmitDelegate((SLOracleWakeUpProcedure wakeUpProcedure) => wakeUpProcedure.SLOracle?.IsLocal() ?? true);
-                c.Emit(OpCodes.Brfalse, skip);
-                c.GotoNext(MoveType.After,
+                // Find the end of the creation block before editing any instructions.
+                var end = new ILCursor(il) { Index = c.Index };
+                end.GotoNext(MoveType.After,
                     i => i.MatchLdarg(0),
                     i => i.MatchLdfld<SLOracleWakeUpProcedure>("SLOracle"),
                     i => i.MatchLdfld<Oracle>("mySwarmers"),
-                    i => i.MatchLdloc(4),
+                    i => i.MatchLdloc(swarmerLocal),
                     i => i.MatchCallvirt("System.Collections.Generic.List`1<OracleSwarmer>", "Add")
                 );
-                c.MarkLabel(skip);
+                var skip = il.DefineLabel();
+                end.MarkLabel(skip);
+                c.Emit(OpCodes.Ldarg_0);
+                c.EmitDelegate((SLOracleWakeUpProcedure wakeUpProcedure) => wakeUpProcedure.SLOracle?.IsLocal() ?? true);
+                c.Emit(OpCodes.Brfalse, skip);
             }
             catch (Exception e)
             {
@@ -1599,12 +1605,48 @@ namespace RainMeadow
                 self.GetStorySession.importantWarpPointTransferedEntities.Clear();
                 self.GetStorySession.saveState.importantTransferEntitiesAfterWarpPointSave.Clear();
                 string? lastWarpPoint = storyGameMode.myLastWarp?.ToString();
+                string? lastDenPos = storyGameMode.myLastDenPos;
                 if (OnlineManager.lobby.isOwner)
                 {
-                    foreach (var player in OnlineManager.players)
-                    {
-                        if (!player.isMe) player.InvokeOnceRPC(StoryRPCs.GoToWinScreen, malnourished, fromWarpPoint, storyGameMode.myLastDenPos, lastWarpPoint);
+                    if (fromWarpPoint)
+                    { // reset gate status
+                        storyGameMode.changedRegions = false;
+                        storyGameMode.readyForTransition = StoryGameMode.ReadyForTransition.Closed;
                     }
+                    try
+                    {
+                        orig(self, malnourished, fromWarpPoint);
+                    }
+                    finally
+                    {
+                        bool[] completed = new bool[0];
+                        if (isExpeditionMode(out _))
+                        {
+                            try
+                            {
+                                completed = Expedition.ExpeditionData.challengeList.Select(x => x.completed).ToArray();
+                            }
+                            catch (Exception ex)
+                            {
+                                Logger.LogError(ex);
+                                completed = new bool[0];
+                            }
+                        }
+                        string? winState = null;
+                        try
+                        {
+                            winState = self.GetStorySession.saveState.deathPersistentSaveData.winState.SaveToString(false);
+                        }
+                        catch (Exception ex)
+                        {
+                            Logger.LogError(ex);
+                        }
+                        foreach (var player in OnlineManager.players)
+                        {
+                            if (!player.isMe) player.InvokeOnceRPC(StoryRPCs.CycleEnded, malnourished, fromWarpPoint, lastDenPos!, lastWarpPoint!, completed, winState!);
+                        }
+                    }
+                    return;
                 }
                 else if (RPCEvent.currentRPCEvent is null)
                 {
@@ -1619,6 +1661,86 @@ namespace RainMeadow
                 }
             }
             orig(self, malnourished, fromWarpPoint);
+        }
+
+        private void PlayerSessionRecord_AddKill_SendToHost(On.PlayerSessionRecord.orig_AddKill orig, PlayerSessionRecord self, Creature victim)
+        {
+            int before = self.kills.Count;
+            orig(self, victim);
+
+            if (self.kills.Count <= before || OnlineManager.lobby is null || !isStoryMode(out var story)) return;
+
+            try
+            {
+                if (victim?.abstractCreature?.GetOnlineCreature() is OnlineCreature oc)
+                {
+                    if (OnlineManager.lobby.isOwner) story.sessionRecords.hostKills.Add(oc.id);
+                    else story.SendSessionKill(self.kills[self.kills.Count - 1], oc.id);
+                }
+            }
+            catch (Exception e)
+            {
+                Error($"Error sending session kill : {e}");
+            }
+        }
+
+        private void WinState_CycleCompleted_MergeRecords(On.WinState.orig_CycleCompleted orig, WinState self, RainWorldGame game)
+        {
+            StoryGameSession? session = null;
+            PlayerSessionRecord[]? original = null;
+
+            try
+            {
+                if (OnlineManager.lobby is not null && OnlineManager.lobby.isOwner && isStoryMode(out var feastStory)
+                    && StorySessionRecords.GetFeast(game) is int[] feast)
+                {
+                    feastStory.sessionRecords.FillFeastFromEntries(feast);
+                }
+            }
+            catch (Exception e)
+            {
+                Error($"Error merging gourmand feast : {e}");
+            }
+
+            try
+            {
+                if (OnlineManager.lobby is not null && OnlineManager.lobby.isOwner && isStoryMode(out var story)
+                    && game.session is StoryGameSession storySession && storySession.playerSessionRecords != null)
+                {
+                    var merged = story.sessionRecords.BuildMerged(storySession.playerSessionRecords);
+                    if (merged != null)
+                    {
+                        original = storySession.playerSessionRecords;
+                        session = storySession;
+                        storySession.playerSessionRecords = merged;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Error($"Error merging session records : {e}");
+            }
+
+            try
+            {
+                orig(self, game);
+            }
+            finally
+            {
+                if (session != null && original != null) session.playerSessionRecords = original;
+            }
+
+            try
+            {
+                if (OnlineManager.lobby is not null && !OnlineManager.lobby.isOwner && isStoryMode(out var clientStory) && clientStory.hostWinState is not null)
+                {
+                    StorySessionRecords.ApplyHostWinState(self, clientStory.hostWinState);
+                }
+            }
+            catch (Exception e)
+            {
+                Error($"Error applying host win state : {e}");
+            }
         }
 
         private void RainWorldGame_GoToStarveScreen(On.RainWorldGame.orig_GoToStarveScreen orig, RainWorldGame self)
