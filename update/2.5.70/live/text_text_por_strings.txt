@@ -1,0 +1,1729 @@
+﻿henpemaz_rainmeadow-name|Rain Meadow PE
+MeadowPE.intro|Rain Meadow PE é um port do mod "Rain Meadow" de PC, criado para trazer multijogador online aos jogadores de celular!<LINE>Funciona igual à versão de PC, exceto que no port é preciso entrar em uma conta Steam para jogar online.<LINE><LINE>Rain Meadow PE é feito por:<LINE>Créditos do Rain Meadow PE:<LINE>- Port e produção principal: mistake568<LINE>- Produção posterior, correções de bugs e manutenção: Miaosu1097<LINE>- Arte e ilustrações dos anúncios: PP4wuzz, Miaosu1097<LINE>- Tradução para português do Brasil: huntersyrdem, PP4wuzz<LINE>- Tradução para chinês: mistake568, Miaosu1097<LINE><LINE>Se encontrar bugs ou erros jogando "Rain Meadow PE", avise a gente!<LINE>Nosso e-mail: mc109727981@163.com<LINE><LINE>
+henpemaz_rainmeadow-description|"Um motor multijogador, modo de jogo personalizado inspirado em 'Meadow' da Might & Delight e experiências online de arena/história. Para os créditos completos, consulte a oficina ou a página de créditos no menu Meadow."
+MEADOW|Meadow
+Lobby Mode|Modo da lobby
+All|Todos
+Public Lobbies Only|Apenas Lobbies Públicos
+Max Lobby Size|Tamanho Máximo do lobby
+Lobby Mods|Mods do Lobby
+Unfiltered|Sem filtro
+Exact order|Onder exata
+Any order|Qualquer ordem
+Direct Connect|Conexão direta
+Direct Connection is only available in the Local Matchmaker|A Conexão Direta está disponível apenas no Matchmaker Local
+Lobby Domain|Domínio do Lobby
+Local|Local
+Router|Roteador
+Steam|Steam
+Failed to join lobby.<LINE> Lobby is full|Falha ao entrar no Lobby.<LINE> o Lobby está cheio
+Failed to join lobby.<LINE>|Falha ao entrar no Lobby.<LINE>
+Password Required|Senha Necessária
+Wrong password!|Senha errada!
+Joining lobby...|Entrando no Lobby...
+Online:|Online:
+Lobbies:|Salas:
+Rain Meadow Version:|Versão do Rain Meadow
+Credits|Créditos
+Search Lobbies|Procurar Lobbies
+Click to join|Clique para entrar
+<USERNAME>'s Lobby|Lobby de <USERNAME>
+Private|Privado
+max|Máximo
+player|Jogador
+players|Jogadores
+Sort by Ping|Ordenar por Ping
+Sort A to Z|Ordenar de A a Z
+Sort Z to A|Ordenar de Z a A
+Sort by Fullest Lobby|Ordenar Pelo Lobby Mais Cheio
+Sort by Emptiest Lobby|Ordenar Pelo Lobby Menos Cheio
+Unknown Sorting Method|Ordenar por Método Desconhecido
+Refresh list|Recarregar lista
+CREATE!|CRIAR!
+Mode:|Modo:
+Meadow|Pradaria
+A peaceful mode about exploring around and discovering little secrets, together or on<LINE>your own.|Um modo tranquilo para explorar e descobrir pequenos segredos, juntos ou<LINE>por conta própria.
+Story|História
+Adventure together with friends in the world of Rain World, fight together and die<LINE>together.|Aventure-se junto com seus amigos no mundo de Rain World, lutem juntos e<LINE>morram juntos.
+Arena|Arena
+Fight against unforgiving creatures and foes where only the strong survive.|Lute contra criaturas e inimigos implacáveis, onde apenas os fortes sobrevivem.
+Visibility:|Visibilidade
+Public|Público
+Friends Only|Apenas Amigos
+Invite Only|Apenas Convidados
+Password|Senha
+Lobby Password|Senha do Lobby
+Player max:|Máximo de jogadores
+Maximum number of players that can be in the lobby (up to 32)|Número máximo de jogadores que podem estar no Lobby (até 32)
+Creating lobby...|Criando lobby...
+Timeline:|Linha do tempo:
+Spear|Lança
+Anniversary Gags:|Piadas de aniversário:
+Locked|Trancado
+ENTER|ENTRAR
+Tint color|Cor de matiz
+Tint amount|Quantidade de matiz
+SKINS|VISUAIS
+SLUGCAT|LESGATOS
+Survivor|Sobrevivente
+Monk|Monge
+Hunter|Caçador
+Fluffy|Fofo
+Night|Noturnos
+LIZARD|LAGARTO
+Pink|Rosa (cor)
+Blue|Azul
+Yellow|Amarelo
+Red|Vermelho
+Black|Preto
+Axo|Axolote
+Sala|Salamandra
+Cyan|Ciano
+Fluffers|Fofinho
+CICADA|CIGARRA
+White|Branco
+Dark|Escuro
+SCAVENGER|CATADOR
+Twigs|Gravetos
+Acorn|Bolota
+Oak|Carvalho
+Shrub|Arbusto
+Branches|Galhos
+Sage|Sábio
+Cherry|Cereja
+Lavender|Lavanda
+Peppermint|Menta
+Juniper|Zimbro
+NOODLEFLY|Moscarrão
+Lily|Lírio
+Rose|Rosa (flor)
+Poppy|Papoula
+Lotus|Lótus
+Lilac|Lilás
+Petunia|Petúnia
+Jasmine|Jasmim
+Gardenia|Gardênia
+EGGBUG|OVINSETO
+Citrus|Cítricos
+Blueberry|Mirtilo
+Kiwi|Kiwi
+Mango|Manga
+Dragonfruit|Pitaia
+LANTERN MOUSE|RATO RELUZENTE
+Saphire|Safira
+Ruby|Rubi
+Acquamarine|Água-marinha
+Citrine|Citrino
+Emerald|Esmeralda
+Quartz|Quartzo
+Amethyst|Ametista
+Opal|Opala
+Garnet|Granada (pedra)
+New character!|Novo personagem!
+CLEAR|LIMPAR
+CONTINUE|CONTINUAR
+Close this menu|Fechar esse menu
+TO HUB|PARA O HUB
+Teleport to the closest hub|Teletransportar para o hub mais próximo
+TO OUTSKIRTS|PARA A PERIFERIA
+Teleport to outskirts|Teletransportar para a Periferia
+PASSAGE|PASSAGEM
+Passage to another shelter|Passagem para outro abrigo
+UNSTUCK|DESPRENDER
+Teleport to a nearby pipe|Teletransportar para o cano mais próximo
+LOBBY|SALA
+Go back to the charater selection screen|Voltar para a tela de seleção de personagem
+QUIT|SAIR
+Exit back to the main menu|Sair para o menu principal
+Hub zone volume|Volume da zona do hub
+Display names|Mostrar nomes
+Collision|Colisão
+New character unlocked|Novo personagem desbloqueado
+New emote unlocked|Novo emote desbloqueado
+New skin unlocked|Nova skin desbloqueada
+Eye color|Cor do olho
+Selected Slugcat|Lesgato Selecionado
+Press on the button to open/close the slugcat selection list|Pressione o botão para abrir/fechar a lista de seleção de Lesgato
+Current Campaign:|Campanha Atual:
+- New Game|- Novo Jogo
+Unknonw Region|Região Desconhecida
+Invite Friends|Convidar Amigos
+Friendly Fire|Fogo Amigo
+Require Campaign Slugcat|Requer Usar o Lesgato da Campanha
+Sync Save|Sincronizar o Save
+Restart game|Resetar o jogo
+PLAYERS|JOGADORES
+Press again to ban player!|Pressione novamente para banir o jogador!
+Wait for others to shelter or rescue you or press|Aguarde que outros chegam no abrigo ou resgatem você ou pressione
+to spectate|Para espectar
+READY|PRONTO
+ME|EU
+Got All<LINE>ScugSlots!!|Pegue Todos os<LINE>Les-premios!!
+Joining<LINE>soon!|Entrando<LINE>aguarde!
+Ready!|Pronto
+Selecting<LINE>Slugcat|Selecionando<LINE>Lesgato
+In Game!|No Jogo!
+Showing players in thumbnail view|Exibindo jogadores em miniatura
+Showing players in list view|Exibindo jogadores em lista
+Current Mode:|Modo Atual:
+Do some wacky stuff around here!|Faça algumas loucuras aqui!
+Free For All|Livre Para Todos
+Trust no one. Last scug standing wins|Não confie em ninguém.<LINE>O último lesguinho em pé ganha
+Team Battle|Batalha em Times
+Choose a faction. Last team standing wins.|Escolha uma facção. Último time em pé ganha.
+Challenge|Desafio
+Pit yourself against a series of challenges|Coloque-se em uma série de desafios
+Join Team "<TEAMNAME>"|Entrando no Time "<TEAMNAME>"
+POST-GAME STATS|Status Pós-Jogo
+WINS|VITÓRIAS
+KILLS|ELIMINAÇÕES
+DEATHS|MORTES
+RESET|RESETES
+This game mode doesnt have any info to give|Esse modo de jogo não possui nenhuma informação pra dar
+Ready:|Pronto:
+Playlist Progress:|Lista de Progresso de Jogadores
+WAIT FOR OTHERS|ESPERANDO PELOS OUTROS
+FORCE READY|FORÇAR PRONTO
+LOBBY WILL LOCK|O LOBBY IRÁ SER TRANCADO
+JOIN?|ENTRAR?
+QUEUED TO JOIN|NA FILA PARA ENTRAR
+READY?|PRONTO?
+UNREADY|NÃO PRONTO
+WAITING|ESPERANDO
+Ready up to join the host when the match begins|Prepare-se para se juntar ao anfitrião quando a partida começar
+START MATCH!|COMEÇAR PARTIDA!
+Waiting for others...|Esperando pelos outros...
+Waiting for host...|Esperando pelo anfitrião...
+Welcome to Arena Online!<LINE>All players must ready up to begin.|Bem Vindo a Arena Online!<LINE>Todos os jogadores devem estar prontos para começar.
+Exit to Lobby Select|Sair do Lobby selecionado
+Click to open <TABNAME> tab|Clique para abrir a aba <TABNAME>
+Arena Playlist|Lista da Arena
+Search for levels|Procurar pelos leveis
+Search levels|Procurar leveis
+Match Settings|Configurações da partida
+Spears Hit:|Ataque de Lanças:
+Overseers Show:|Mostrar Supervisores:
+Overseer Spectators spawn in-game|Supervisores Espectadores aparecem no jogo
+Overseer Spectators do not spawn in-game|Supervisores Espectadores não aparecem no jogo
+Repeat Rooms:|Repetir Salas:
+Invite friends|Convidar amigos
+Item Stealing|Roubo de Itens
+Players can steal items from each other|Jogadores podem roubar itens uns dos outros
+Players cannot steal items from each other|Jogadores não podem roubar itens uns dos outros
+Join In Progress|Entramento em Progresso
+Players can join each round|Jogadores podem entrar a cada rodada
+Players can only join at the first round|Jogadores só podem entrar na primeira rodada
+Better Hitbox|Caixas de Colisão Melhores
+Thrown weapons are corrected to prevent no-clips|Armas de arremeço são corrigidas para prevenir no-clips
+Thrown weapons follow vanilla behaviour|Armas de arremesso seguem o comportamento padrão do jogo
+Piggybacking|Carregar nas costas
+Players cannot piggyback each other|Jogadores não podem carregar outros nas costas
+Players can piggyback each other|Jogadores podem carregar outros nas costas
+Bombs|Bombas
+Scavenger bombs follow vanilla spawn behavior|Bombas de catadores seguem surgimento do jogo base
+No scavenger bombs spawn|Sem surgimento de bombas de catadores
+Bees|Abelhas
+Bee hives follow vanilla spawn behavior|Colméias seguem surgimento do jogo base
+No beehives spawn|Sem surgimento de colméias
+Corpse grab|Carregar corpos
+Players can grab dead players|Jogadores podem pegar corpos de jogadores mortos
+Players cannot grab dead players|Jogadores não podem pegar corpos de jogadores mortos
+Countdown Timer:|Tempo do Tempo de Recarga
+How long the grace timer at the beginning of rounds lasts for. Default 5s.|Duração do período de tolerância no início das rodadas. Padrão: 5s
+Arena Game Mode:|Modo de Jogo da Arena
+The game mode for this match|O modo de jogo para está partida
+Slugcat Abilities|Habilidades de Lesgatos
+Select Settings|Configurações Selecionadas
+MSC Settings|Configurações de MSC
+Watcher Settings|Configurações de Vigia
+Go to <SETTINGSNAME> Page|Vá para a página <SETTINGSNAME>
+Return to Select Settings Page|Voltar à página de configurações selecionada
+Watcher Camo Duration:|Duração da Camuflagem do Vigia:
+How long Watcher's abilities last for. Default: 12s|Quanto tempo a habilidade do Vigia dura. Padrão: 12s
+Watcher Ripple Level:|Nível de Ondulação do Vigia:
+Updates Watcher's ripple level. Ranges from 1 to 9. Default: 1|Atualiza o nível de ondulação do Vigia. Varia de 1 a 9. Padrão: 1
+Weaver Watcher:|Tecelão do Vigia:
+Your watcher has synced weaver cosmetics|Seu vigia sincronizou os cosméticos do tecelão
+Your watcher has synced normal cosmetics|Seu vigia sincronizou os cosméticos normais
+Voidkeeper:|Guardião do Vazio:
+Summon amoebas at the cost of your camo timer|Invoque amebas ao custo do seu tempo de camuflagem
+Amoeba summoning is disabled lobby-wide|A invocação de amebas está desativada em todo o lobby
+Voidkeeper Amoeba Duration:|Duração da Ameba Guardiã do Vazio:
+Amoeba duration time in seconds|Duração do tempo de ambas em segundos
+Void's Vengeance:|Vinhaça do Vazio
+Amoeba's direction is influenced by pointing|A direção da ameba é influenciada por apontar
+Amoebas chase targets at-will|As amebas perseguem seus alvos à vontade
+How many explosions Artificer can use before cooldown|Quantas explosões Artífice pode usar antes do tempo de recarga
+Disable Mauling:|Desativar Agressão:
+Prevent Artificer and <PAINCATNAME> from mauling|Previne Artificer e <PAINCATNAME> de agressão
+Disable Artificer Stun:|Desabilitar Atordoamento de Artífice
+Prevent Artificer from stunning other players|Previne Artífice de atordoar outros jogadores
+Sain't:|Santo'ão
+Disable Saint ascendance ability, but allow it to throw spears|Desabilita a habilidade de ascensão de Santo, mas permite que ele lance lanças
+Saint Ascendance Duration:|Duração de Ascensão de Santo
+How long Saint's ascendance ability lasts for. Default: 3s|Duração da habilidade de ascensão de Santo. Padrão: 3s
+<PAINCATNAME> gets egg at 0 throw skill:|<PAINCATNAME> recebe um ovo com habilidade de arremesso 0:
+If <PAINCATNAME> spawns with 0 throw skill, also spawn with Eggzer0|Se <PAINCATNAME> surgir com habilidade de arremesso 0, também surgirá com Ovozer0
+<PAINCATNAME> can always throw spears:|<PAINCATNAME> sempre pode lançar lanças:
+Always allow <PAINCATNAME> to throw spears, even if throw skill is 0|Sempre permitir que <PAINCATNAME> lance lanças, mesmo que sua habilidade de arremesso seja 0
+<PAINCATNAME> sometimes gets a friend:|<PAINCATNAME> às vezes ganha um amigo:
+Allow <PAINCATNAME> to rarely spawn with a little friend|Permitir que <PAINCATNAME> apareça raramente com um amiguinho
+Arena Settings|Configurações de Arena
+Food Score:|Pontuação de Comida
+Food points multiplier|Multiplicador de pontos de comida
+Spear Hit Score:|Pontuação de Acertos de Lanças
+Points a spear is worth (non-lethal)|Pontos que uma lança vale (não letal)
+Kill Score:|Pontuação de Eliminações
+Points a kill is worth|Pontos que uma eliminação vale
+Survival Score:|Pontuação de Sobrevivência
+Points for surviving inside the shelter|Pontos por sobreviver dentro de um abrigo
+Empty Kill Score:|Pontuação Vazia de Eliminações
+Points for other players if someone dies without a killer|Pontos para outros jogadores se alguém morrer sem um assassino
+Unlock Dens:|Desbloquear Tocas
+Points required to unlock dens|Pontos necessários para desbloquear tocas
+Den Entry:|Entrada da Toca:
+Den entry behavior|Comportamento da entrada de tocas
+Score|Pontuação
+Standard|Padrão
+Always|Sempre
+Den Ejection:|Ejeção de Tocas
+Dens eject and block players after some time|Tocas Ejetam e bloqueiam jogadores depois de um tempo
+Playlist:|Lista de Reprodução
+Copy playlist to clipboard|Copiar lista para a área de transferência
+Copied|Copiado
+Import playlist from clipboard|Importar lista da área de transferência
+Imported|Importado
+Team Settings|Configurações do Time
+TEAM|TIME
+Team Lerp Color:|Interpolação de Cores do Time:
+Friendly Fire:|Fogo Amigo:
+How much do you want team color to show on players? From 0 to 1|Quanta visibilidade você deseja para a cor do time nos jogadores? De 0 a 1
+You cant color without Remix on!|Você não pode colorir sem Remix ativo!
+Challenge ID|ID de Desafio
+Challenge Settings|Configurações de Desafio
+Waiting|Esperando
+Prepare for combat,|Prepare pro combate,
+Prepare for war,|Prepare pra guerra,
+Winner!|Vencedor!
+<TEAMNAME> WIN!|<TEAMNAME> GANHOU!
+Unknown user|Usuário desconhecido
+TO LOBBY|PARA LOBBY
+View Post-Game Stats|Ver Status Pós-Jogo
+View Current Mode Info|Ver Informações Sobre o Modo Atual
+Customize your colors|Customizar suas cores
+Go to Slugcat Selection Page|Para a Página de Seleção de Lesgato
+This user is the lobby host|Esse usuário é o anfitrião do lobby
+Back To Lobby|Voltar Para o Lobby
+Go back to main lobby|Voltar pro lobby principal
+You have been unreadied. Switch back to re-ready yourself automatically|Você não estava pronto. Volte para se repreparar
+The match is starting in <COUNTDOWN>! Ready up!!|A partida está começando em <COUNTDOWN>! Prepare-se!!
+THE NIGHTCAT|O NOTURGATO
+THE FARTIFICER|A PEIADÁFICE
+THE SLUGPUP|O LESGATINHO
+THE UNKNOWN|O DESCONHECIDO
+CHOOSE YOUR CHARACTER|ESCOLHA SEU PERSONAGEM
+Unknown|Desconhecido
+THE OVERSEER|O SUPERVISOR
+Observe without peril|Observe sem perfil
+Your enemies close in around you, but it won't be like your first time.<LINE>Snatch your spear and rock.|Seus inimigos se aproximam, mas não será como da primeira vez.<LINE>Pegue sua lança e sua pedra.
+Remember: they struck first, so you'll need to hit back harder.|Lembre-se: eles atacaram primeiro, então você precisará revidar com mais força.
+Afflicted from the beginning, and a fighter to the end.<LINE>Show them the meaning of suffering.|Afligido desde o início, e um lutador até o fim.<LINE>Mostre-lhes o significado do sofrimento.
+Observe all weakness - then strike while cloaked in shadows.|Observe todas as fraquezas - e então ataque enquanto estiver envolto nas sombras.
+Your tale of twist and turns is near-complete.<LINE>Crush this one last quest.|Sua história cheia de reviravoltas está quase completa.<LINE>Conclua está última missão.
+An explosive personality and unmatched anger.<LINE>Maul and detonate your way to vengeance.|Uma personalidade explosiva e uma raiva inigualável.<LINE>Abra caminho para a vingança com golpes e detonações.
+A gnawing hunger grows inside you. Feed it with spears.|Uma fome insaciável cresce dentro de você. Alimente-a com lanças.
+In a world lacking purpose, perhaps you've finally found yours.<LINE>Move quickly so it's not lost.|Num mundo sem propósito, talvez você finalmente tenha encontrado o seu.<LINE>Aja rápido para que ele não se perca.
+The spear is a weak vessel. Shape the world<LINE>from the markings of your mind.|A lança é um receptáculo frágil. Molde o mundo<LINE>a partir das marcas da sua mente.
+The mind is a weak vessel. Show your prowess<LINE>by the spear in your hand.|A mente é um frágil receptáculo. Mostre sua proeza<LINE>com a lança em sua mão.
+Desperate. Fearful. Violent.|Desesperado. Amedrontado. Violento.
+Open: Voices. Choice. Burdened.<LINE>Closed: Whispers. Convergence. Drowning.<LINE>Open: Echoes. Clarity. Weightless.|Aberto: Vozes. Escolha. Queimaduras.<LINE>Fechado: Sussurros. Convergência. Afogamento.<LINE>Aberto: Ecos. Clareza. Leveza.
+Am I Warrior from the past, or a Messiah from the future?|Sou um guerreiro do passado ou um Messias do futuro?
+Am I Cat Searching for many, or a Mouse searching for one?|Sou um gato à procura de muitos, ou um rato à procura de um?
+<LINE>Am I a doomed Samaritan, or an Anomaly across time and space?|<LINE>Sou um samaritano fadado ao fracasso ou uma anomalia através do tempo e espaço?
+<LINE>Am I doomed a Samaritan, or am I forever stuck in your shadow?|<LINE>Estou fadado a ser um samaritano, ou ficarei para sempre preso à sua sombra?
+<LINE>I do not know, for I am not one. I am many.|<LINE>Não sei, pois não sou um. Sou muitos.
+Those who walk a single path may find great treasure.<LINE>Those who wander many paths will find great truth.|Aqueles que trilham um único caminho podem encontrar grandes tesouros.<LINE>Aqueles que percorrem muitos caminhos encontrarão grandes verdades.
+With no attachments left, withdrawal is the only option.<LINE>Hide and strike with care before that, too, is taken away.|Sem mais nada a perder, a retirada é a única opção.<LINE>Esconda-se e ataque com cuidado antes que isso também lhe seja tirado.
+Paincat|Gatodor
+PAINCAT|GATODOR
+Inv|Inv
+INV|INV
+Enot|Enot
+ENOT|ENOT
+Sofanthiel|Sofanthiel
+SOFANTHIEL|SOFANTHIEL
+Gorbo|Gorbo
+GORBO|GORBO
+???|???
+You have been through hell and back, but now, it's<LINE>time to atone for your sins in your past cycles.|Você passou pelo inferno e voltou, mas agora<LINE>é hora de expiar seus pecados em seus ciclos passados.
+...why are you here|...por que você está aqui?
+Thanks, Andrew.|Obrigado, Andrew.
+.kcor dna raeps ruoy hctanS<LINE>.emit tsrif ruoy ekil eb t'now ti tub ,uoy dnuora ni esolc seimene ruoY|.ahcor aus e açnal aus eugeP<LINE>.zev ariemirp ad omoc áres oãn sam ,mamixorpa es sogimini sueS
+Welcome to tower of gains: where you'll be doing heavy lifting for the<LINE>duration of your stay. I hope you've brought hydration, <USERNAME>!|Bem-vindo(a) à torre dos ganhos: onde você vai levantar peso durante<LINE>toda a sua estadia. Espero que tenha trazido água, <USERNAME>!
+$5 to unlock this description.|R$5 pra desbloquear essa descrição
+egg|ovo
+Seeking love will lead you down the<LINE>beautiful path of heartbreaking wrecks.|A busca pelo amor te levará pelo belo caminho de decepções amorosas.
+How much wood could a wood chuck chuck<LINE>if a wood chuck could chuck wood?|O rato roeu a roupa do Rei de Roma enquanto notíciava que uma Baleia baleou uma Baleia com uma bala... hum?
+Feeling Lucky?<LINE>Try holding your slugcat portrait ;)|Sentindo-se com sorte?<LINE>Experimente segurar seu retrato de slugcat ;)
+Did you know:<LINE>Meadow was released this Friday|Você sabia?:<LINE>Meadow lançou essa sexta, a 2 ou 3 anos atrás
+Did you know:<LINE>You're bad at Arena|Você sabia?<LINE>Você é ruim na Arena
+Did you know:<LINE>There's more "Did you know"s.|Você sabia?<LINE>Existem mais mensagens de "Você sabia?".
+Did you know:<LINE>This is the only "Did you know".|Você sabia?<LINE>Esta é a única mensagem de "Você sabia?".
+You will lose this round<LINE>Your body will not be found<LINE>6 feet underground|Você perderá esta rodada.<LINE>Seu corpo não será encontrado a 8 palmos de profundidade
+"<USERNAME>, youre gonna get us both killed"|"<USERNAME>, você vai acabar nos matando."
+"no srsly wheres my egg"|"Não, sério, cadê meu ovo?" (lá ele)
+"u dont need 2 be alone, bby."|"Cê não preciza fica sozinha, baby."
+"sometimes i wake up with a friend ive never met b4"|"Às vezes acordo com um amigo que nunca conheci antes."
+"i luv u <3"|"Eu amo tu <3"
+WHY DID IT HAVE TO BE A VARIABLE<LINE>num2 IS LITERALLY 0|POR QUE TINHA QUE SER UMA VARIÁVEL?<LINE>num2 É LITERALMENTE 0
+Don't Care<LINE>Nuh<LINE>Yuh|Não me importo<LINE>Nuh<LINE>yuh
+Suddenly, the result rectangle failed to appear, you are softlocked.<LINE>What the hell.<LINE>I thought that glitch was fixed a while ago...|De repente, o retângulo de resultado não apareceu, você está travado.<LINE>Que droga.<LINE>Pensei que esse bug já tivesse sido corrigido há algum tempo...
+Ever thought about contributing to<LINE>https://github.com/henpemaz/Rain-Meadow?|Já pensou em contribuir para <LINE>https://github.com/henpemaz/Rain-Meadow?
+Be careful when selecting the Fartificer|Tenha cuidado ao selecionar Peidafice
+am getting "among us potion at 3 am" vibes<LINE>add that /lh|Estou sentindo uma vibe de "poção Among Us às 3 da manhã" <LINE>adicione isso /lh
+Playtesters<LINE>Are<LINE>Replaceable|Os testadores de jogos são substituíveis
+There's enough inv descriptions.<LINE>DOESNT FILL MY EMPTY STOMACH|Há descrições suficientes.<LINE>NÃO MATA MEU ESTÔMAGO VAZIO
+"hiiii!"|"oiiiii"
+"i'm ded"|"to moto"
+bleh|bleh
+inv? like invalidunits?|inv? tipo invalidualidades?
+Press and hold something on screen to spin the slots / Hope you brought green|Pressione e segure algo na tela para girar os caça-níqueis / Espero que você tenha trazido verde
+One, two three of a kind / Somewhere on this page you will find|Um, dois, três iguais / Em algum lugar nesta página você encontrará
+A joke started from the Meadow Discord / Makes all players broke, and none can afford|Uma piada que começou no Discord do Meadow / Deixa todos os jogadores sem dinheiro, e ninguém consegue pagar
+SCUGSLOTS|LES-PREMIOS
+LET'S ROLL!|BORA APOSTAR!
+Oops, better luck next time!|Oops, mais sorte na próxima vez!
+Try your luck again!|Tente sua sorte de novo!
+99% of gamblers quit before they win big|99% dos jogadores desistem antes de ganharem um grande prêmio
+So Close! Keep trying!|Tão Perto! Continue tentando!
+Almost there!|Quase lá!
+Congratulations! You have achieved the ultimate gamble skill!!!|habilidosamentecicimo!!!
+Gahh?? Impossible?!|Gahh?? Impossível?!
+You got a <SLUGCATNAME>!|Você conseguiu um <SLUGCATNAME>!
+Press '|Pressione '
+' to chat, press '|' pro chat, pressione '
+' to toggle the chat log|pra trocar o log do chat
+joined the game.|entrou no jogo.
+tried to join the game but was kicked.|tentou entrar no jogo mas foi kickado.
+left the game.|saiu do jogo
+died.|morreu
+was crushed by the rain.|foi esmagado pela chuva.
+fell into the abyss.|caiu no abismo.
+drowned.|se afogou
+hit the ground too hard.|caiu com força no chão.
+was killed through unknown means.|foi assassinado por causas desconhecidas.
+tried to swim in burning liquid.|tentou nadar em líquido borbulhante.
+spontaneously combusted.|teve uma combustão espontânea.
+froze to death.|congelou até a morte.
+was swallowed by the grass.|foi engolido pela grama.
+was swallowed by the walls.|foi engolido pela parede.
+was electrocuted.|foi eletrocutado.
+licked the power.|lambeu o poder.
+was consumed by the swarm.|foi devorado pelo enxame.
+was electrocuted in the water.|foi eletrocutado na água.
+was obliterated by the sandstorm.|foi obliterado por uma tempestade de areia.
+died from poison.|morreu pelo veneno.
+was struck by lightning.|foi atingido por um raio.
+was consumed by locusts.|foi consumido por gafanhotos.
+swam with the ripples.|Nadou com as ondulações.
+experienced the force of fresh fruit.|experimentou a força da fruta fresca.
+was burnt to a crisp.|ficou completamente queimado.
+was taken into the abyss by|foi jogado no abismo por
+was drowned by|foi afogado por
+was slain by|foi morto por
+was ascended by|foi ascendido por
+was blown up by|foi explodido por
+was zapped by a|foi eletrocutado por uma
+was ambushed by a|foi emboscado por um
+was taken by a|foi tirada por um
+was slain by a|foi morto por um
+blew up.|Explodiu.
+Pink Lizard|Lagarto Roza
+Green Lizard|Lagarto Verde
+Blue Lizard|Lagarto Azul
+Yellow Lizard|Lagarto Amarelo
+White Lizard|Lagarto Branco
+Red Lizard|Lagarto Vermelho
+Black Lizard|Lagarto Preto
+Salamander|Salamandra
+Cyan Lizard|Lagarto Ciano
+Leech|Sanguessuga Vermelha
+Sea Leech|Sanguessuga do Mar
+Snail|Caracol
+Vulture|Abutre
+Garbage Worm|Verme do Lixo
+Lantern Mouse|Rato Reluzente
+Cicada A|Cigarra-lula Branca
+Cicada B|Cigarra-lula Preta
+Jet Fish|Água-Jatos
+Big Eel|Leviatã
+Deer|Rena chuva
+Tube Worm|Verme Pegajoso
+Daddy Long Legs|Papai Pernas Longas
+Brother Long Legs|Irmão Pernas Longas
+Tentacle Plant|Alga Monstro
+Pole Mimic|Planta ┃
+Miros Bird|Pássaros Miró
+Temple Guard|Guardião
+Centipede|Centopeia
+Red Centipede|Centopeia Vermelha
+Scavenger|Catador
+Centiwing|Centopeia Alada
+Small Centipede|Centopeia Pequena
+Overseer|Supervisor
+Vulture Grub|Larva de Abutre
+Big Spider|Aranha Grande
+Spitter Spider|Aranha cuspideira
+Egg Bug|Ovinseto
+Small Needle|Moscarrão Bebê
+Big Needle|Moscarrão Adulto
+Drop Bug|Tesourinha
+King Vulture|Abutre Rei
+Hazer|Enevoador
+Miros Vulture|Abutre Miró
+Caramel Lizard|Lagarto Caramelo
+Eel|Lagarto Enguia
+Strawberry|Morango
+Mother Spider|Mãe Aranha
+Terror Long Legs|Mamãe Pernas Longas
+Aquapede|Aquapeia
+Stowaway Bug|Inseto Clandestino
+Elite Scavenger|Catador de Elite
+Inspector|Inspetor
+Yeek|Yeek
+Big Jellyfish|Água-viva Gigante
+Jungle Leech|Sanguessuga da Selva
+Hell Bug|Inseto Explosivo
+King Scavenger|Cacique Catador
+Slugpup|Lesgatinho
+Train Lizard|Lagarto Trem
+Barnacle|Craca
+DrillCrab|Caranguejo Broca
+SandGrub|Larva de Areia
+BigSandGrub|Larva de Areia Grande
+BigMoth|Mariposa Grande
+SmallMoth|Mariposa Pequena
+Box Worm|Verme-Caixa
+Fire Sprite|Espírito de Fogo
+Rattler|Chocalheiro
+SkyWhale|Baleia do Céu
+ScavengerTemplar|Catador Templário
+ScavengerDisciple|Catador Discípulo
+Loach|Bótia
+Rot Behemoth|Colosso da Podridão
+Blizzard Lizard|Lagarto Nevasca
+Basilisk Lizard|Lagarto Basilisco
+Indigo Lizard|Lagarto Índico
+Rat|Rato
+Frog|Sapo
+Tardigrade|Tardígrado
+Direct Connection...|Conexão Direta...
+Password:|Senha:
+Invalid Address, IP Address format should be xxx.xxx.xxx.xxx:port|Endereço inválido. O formato correto do endereço IP é xxx.xxx.xxx.xxx:porta
+This address is possibly not local to your current network.|Este endereço pode não ser local para a sua rede atual.
+If so, This is very unstable and will most likely NOT work|Se for esse o caso, isso é muito instável e provavelmente NÃO funcionará
+Are you SURE you know what you're doing?|Tem certeza de que sabe o que está fazendo?
+LAN Lobby|Lobby LAN
+Nobody|Ninguém
+Your network interface(s) are|Suas interface(s) de rede são
+<NAME> network interface is|A interface de rede <NOME> é
+You are the owner of the lobby.|Você é o proprietário do saguão.
+This player is the owner of the lobby.|Este jogador é o dono do lobby.
+Players can “Direct Connect” to this lobby through your interface(s).|Os jogadores podem se conectar diretamente a este lobby através de suas interfaces.
+Players can “Direct Connect” to this lobby through their interface(s).|Os jogadores podem se conectar diretamente a este lobby através de suas interfaces.
+You cannot use this feature here.|Você não pode usar esse recurso aqui.
+Error loading mods!|Erro ao carregar mods!
+A restart is required to finish applying the mod changes.|É necessário reiniciar para terminar de aplicar as mudanças dos mods.
+Restarting now...|Reiniciando agora...
+Mod Mismatch!|Mod incompatível!
+Mods that have to be enabled:|Mods que tem que ser ativados:
+Mods that have to be disabled:|Mods que tem que ser desativados:
+Mods that have to be installed:|Mods que tem que ser instalados:
+Apply these changes now?|Aplicar essas mudanças agora?
+A restart may take place to sync game objects|Pode ser necessário reiniciar para sincronizar os objetos do jogo
+Warning: Differing Mod Load Orders!|Aviso: Ordem diferente de carregamento de mods!
+This may cause unstable play.|Isso pode causar um instabilidade na jogatina.
+Reorder your mods now?|Reordenar seus mods agora?
+Cannot join due to missing DLC!|Não pode entrar por faltar DLC!
+Missing DLC Mods that have to be enabled:|Mods de DLC faltando uqe precisam ser ativados:
+Note: These inputs are not used in Meadow mode|Nota: esses inputs não são usados no modo Meadow
+Global Mute|Mutar Golbalmente
+Show usernames|Mostrar nome de usuários
+Username Toggle|Alternar nome de usuário
+Replace holding with toggling|Substituir manter pressionado por alternar
+Key used for toggling spectator mode|Tecla usada para ativar/desativar o modo espectador
+Stop Inputs While Spectating|Parar inputs enquanto estiver assistindo
+Pointing Key|Tecla para Apontar
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within.|Controle quais mods são permitidos nos clientes editando os arquivos abaixo.<LINE>Instruções incluídas.
+Edit High-Impact Mods|Editar Mods de Auto-Impacto
+Edit Banned Mods|Edutar Mods Banidos
+Chat Log Toggle|Alternar Registro de Chat
+Chat Talk Button|Botão de Falar no Chat
+Chat Background Opacity|Opacidade do Fundo do Chat
+Chat Inactivity Opacity|Opacidade do Chat em Inatividade
+Chat Inactivity Timer|Tempo de Inatividade do Chat
+Show Ping|Mostrar Ping
+Playtesting Gift|Playtestar Presente
+Anniversary Gift|Presente de Aniversário
+Chat Log On/Off|Registro On/Offi do Chat
+Sound on Mention|Som em uma Menção
+Introroll|Introdução
+Vanilla|Base
+Downpour|Downpour
+Watcher|Vigia
+Lobby Music|Música do Lobby
+Downpour DLC is not activated, vanilla intro will be used instead|A DLC Downpour não está ativado, a intro original será usada no lugar
+Watcher DLC is not activated, vanilla intro will be used instead|A DLC Watcher não está ativado, a intro original será usada no lugar
+Player Menu Scroll Speed for Spectate, Story menu, Arena results.  Default: 5|Velocidade de rolagem do menu do jogador para os modos Espectador, História e Resultados da Arena. Padrão: 5
+Disable Pause Menu Animation|Desabilitar Animações do Menu de Pausa
+If selected, disables the sway animation in the pause menu|Se selecionado, desativa a animação de oscilação no menu de pausa
+Input “cheats” to access cheats|Coloque "cheats" para ter acesso às trapaças
+Just make sure not to ruin the fun for yourself...|Só tome cuidado para não estragar a diversão para você mesmo...
+Emote and skin unlocks will affect the currently selected character|Os emotes e desbloqueios de skins afetarão o personagem selecionado no momento
+Unlock Emote|Desbloquear Emote
+Unlock Skin|Desbloquear skin
+Unlock Character|Desbloquear Personagem
+Reset all progression|Resetar todo o progresso
+Match settings have been relocated to the arena lobby menu.<LINE>The remaining options just enable easter eggs.|As configurações da partida foram realocadas para o menu do lobby da arena.<LINE>As opções restantes apenas habilitam easter eggs.
+The following option may contain spoilers for Saint's campaign.|A opção a seguir pode conter spoilers da campanha do Santo.
+OKIE DOKIE|VAMO NESSA
+Slugpup: Rubicon background in select menu|Lesgatinhos: Fundo Rubicon no menu de seleção
+Ready to shelter/gate|Pronto para abrigo/portão
+If selected, usernames and icons will allways appear onscreen for slugcats in a gate or shelter.|Se selecionada, a opção exibirá sempre na tela os nomes de usuário e ícones dos lesgatos que estiverem em um portão ou abrigo.
+[Experimental Features]|[Recursos Experimentais]
+WARNING: Experimental features may cause data corruption, back up your saves|AVISO: Recursos experimentais podem causar corrupção de dados. Faça backup dos seus jogos salvos
+Custom Story Slugcat:|Lesgato de história customizada
+If selected, hosts can choose slugcat campaigns that are unstable.|Se selecionada, a opção permite que os anfitriões escolham campanhas de lesgatos que sejam instáveis.
+Steal items from other players in Story mode|Roubar itens de outros jogadores no Modo História
+Gain achievements online|Ganhar conquistas online
+Gameplay|Jogabilidade
+Streamer Mode|Modo Streamer
+Me|Eu
+Profanity Filter|Filtro de Profundidade
+Player Menu Scroll Speed for Spectate, Story Menu, Arena results. Default: $10|Velocidade de rolagem do menu do jogador para os modos Espectador, História e Resultados da Arena. Padrão: 10
+Everyone|Todos
+LAN|LAN
+Username|Usuário
+UDP timeout (ms)|Tempo limite UDP (ms)
+UDP heartbeat (ms)|Batimento cardíaco UDP (ms)
+Cape Colors|Cores de Capa
+Default|Padrão
+Log Level|Registro do Level
+Player Menu Scroll Speed for Spectate, Story menu, Arena results.  Default: $10|Velocidade de rolagem do menu do jogador para os modos Espectador, História e Resultados da Arena. Padrão: 10
+Flair|Estilo
+Rain Meadow is a unique multiplayer engine for a unique game. Nothing else would fit. - Henpemaz|Rain Meadow é um motor multijogador único para um jogo único. Nada mais serviria. - Henpemaz
+Meadow is a gamemode inspired by the game of same name from Might&Delight. It's a buggy, barely playable game, that one can fall in love with. Sounds familiar?|Meadow é um modo de jogo inspirado no jogo de mesmo nome da Might&Delight. É um jogo cheio de bugs, quase injogável, mas que pode te conquistar. Parece familiar?
+This mod and all its features were brought to you by really awesome people from the community.|Este mod e todos os seus recursos foram trazidos a você por pessoas realmente incríveis da comunidade.
+Lead Developer|Líder de Desenvolvimento
+Lead Artist|Líder Artístico
+Lead Audio Designer|Líder de Desing de Áudio
+Programming, engine|Programação, motor
+Programming, sound|Programação, som
+UI Design|Desing de UI
+Programming, menus|Programação, menus
+Programming, arena|Programação, arena
+Programming, story|Programação, história
+Programming, modsync|Programação, sincronização de mods
+Programming, story, arena|Programação, história, arena
+Programming, UI, chat|Programação, UI, menus
+Illustration|Ilustração
+Programming, UI, menus|Programação, UI, menu
+Programming, UI, story|Programação, UI, história
+Programming, UI, LAN|Programação UI, LAN
+Programming, gameplay|Programação, jogabilidade
+Arena, story, UI|Arena, história, UI
+Programming, story, UI|Programação, história, UI
+Meadow, story|Meadow, história
+Thank you playtesters from the Rain Meadow discord as well.|Agradecemos também aos jogadores de teste do servidor do Discord de Rain Meadow.
+Players|Jogadores
+CONFIRM|CONFIRMAR
+Leaving Lobby|Saindo do Lobby
+You were removed from the previous online game|Você foi removido da partida online anterior
+This player does not have a profile.|Este jogador não possui um perfil.
+You need to sign in to Steam and own the game to use the full lobby browser.|Você precisa entrar na Steam e possuir o jogo para usar o navegador de lobbies completo.
+Rain Meadow failed to start|Rain Meadow falhou em começar
+Rain Meadow: Please use an external mod to access Inv's campaign.|Rain Meadow: Por favor, utilize um mod externo para acessar a campanha de Inv.
+Sign in to Steam|Faça login na Steam
+Sign in with Steam QR code|Faça login com um Steam QR code
+Sign out of Steam|Deslogar da Steam
+Steam sign-in|Login da Steam
+Steam QR sign-in|Login de Steam QR
+Close|Fechar
+Sign in|Logar
+Steam account name|Nome da conta Steam
+Steam password|Senha da Steam
+Steam Guard code|Código Steam Guard
+Enter account name|Digite o nome da conta
+Enter password|Digite a senha
+Enter Steam Guard code|Digite o código Steam Guard
+Enter code|Digite código
+OKAY|OK
+Enter your account name and password to sign in.|Insira o nome de usuário e a senha para fazer login.
+Restoring saved Steam sign-in…|Restaurando o login salvo da Steam…
+Restoring saved Steam sign-in...|Restaurando o login salvo da Steam…
+Looking up Steam connection servers…|Procurando servidores de conexão da Steam…
+Looking up Steam connection servers...|Procurando servidores de conexão da Steam…
+Connecting to Steam…|Conectando Steam...
+Connecting to Steam...|Conectando Steam...
+Waiting for Steam login…|Esperando pelo login da Steam...
+Waiting for Steam login...|Esperando pelo login da Steam...
+Signed in to Steam.|Entrou na conta Steam.
+Requesting Steam Guard QR code…|Solicitando código Steam QR Guard…
+Steam issued a sign-in QR challenge.|A Steam teve problemas ao logar com QR
+Requesting Steam key and submitting encrypted credentials…|Solicitar chave Steam e enviar credenciais criptografadas…
+Steam accepted the sign-in request. Checking Steam Guard…|A Steam aceitou a solicitação de login. Verificando o Steam Guard…
+Scan this code with Steam Guard on another device.|Escaneie este código com o Steam Guard em outro dispositivo.
+Steam returned no TCP servers.|A Steam não retornou nenhum servidor TCP.
+Steam sign-in cancelled or timed out. Reopen the dialog to retry.|A sua sessão Steam foi cancelada ou expirou. Reabra a janela para tentar novamente.
+Steam ended the active request. Re-enter your password to retry.|A Steam encerrou a solicitação ativa. Digite sua senha novamente para tentar de novo.
+Steam rejected the saved sign-in. Sign in again to continue.|O Steam rejeitou o login salvo. Faça login novamente para continuar.
+Signed in to Steam. Could not save this sign-in.|Logado na Steam. Não foi possível salvar este login.
+Get the current code from Steam Guard, then tap Enter code.|Obtenha o código atual do Steam Guard e toque em Inserir código.
+Code rejected. Get a fresh code from Steam Guard.|Código rejeitado. Obtenha um novo código do Steam Guard.
+Check your email for the Steam Guard code.|Verifique seu e-mail para obter o código do Steam Guard.
+Code rejected. Check the Steam Guard email again.|Código rejeitado. Verifique novamente o e-mail do Steam Guard.
+Approve the sign-in in Steam Mobile, then return here.|Confirme o login no Steam Mobile e retorne aqui.
+Android keyboard unavailable. Enable Android Input Method and restart.|Teclado Android indisponível. Ative o método de entrada do Android e reinicie.
+Sign in and confirm with Steam Guard on this phone|Inicie sessão e confirme com o Steam Guard neste telefone.
+Sign in with Steam Guard on another device|Faça login com o Steam Guard em outro dispositivo.
+Disconnect from Steam and remove the saved sign-in from this device|Desconecte-se da Steam e remova o login salvo deste dispositivo.
+No Lobby Selected|Sem Lobby Selecionado
+Selected Lobby|Lobby Selecionado
+Filters|Filtros
+Lobby Gamemode|Modo de Jogo do Lobby
+Any|Qualquer
+Cheats|Trapaças
+Cheats:|Trapaças:
+JOIN|ENTRAR
+Network|Rede
+<PLAYER_COUNT>/<MAX_PLAYERS> Players|<PLAYER_COUNT>/<MAX_PLAYERS> Jogadores
+Create a new lobby|Criar um novo lobby
+Join selected lobby|Entrar no lobby selecionado
+Refresh lobbies list|Atualizar lista de lobbies
+Search lobbies by name|Procurar lobbies por nome
+Click to view <LOBBY>|Clique para ver <LOBBY>
+Click to join <LOBBY>|Clique pada entrar no <LOBBY>
+Filter for only public lobbies|Filtro para apenas lobbies públicos
+Filter for a maximum lobby size|Filtro para o tamanho máximo do lobby
+Filter for a specific lobby gamemode|Filtro para o modo de jogo específico do lobby
+Filter lobbies for specific mods|Filtrar lobbies por mods específicos
+Fetching announcement...|Anúncio em andamento...
+Network error: failed to fetch the announcement.|Erro de rede: Não foi possível obter o anúncio.
+Artificer|Artífice
+Gourmand|Guloso
+Rivulet|Ribeiro
+Spearmaster|Lanceiro
+Saint|Santo
+Nightcat|Noturgato
+Mods to Install|Mods Para Instalar
+Mods to Enable|Mods Para Habilitar
+Mods to Disable|Mods Para Desabilitar
+Missing DLCs|DLCs Faltando
+Loading announcement images...|Carregando imagens do anúncio...
+If enabled, players will be allowed to use most Dev Tools cheats. Use with caution.|Se ativada, essa opção permitirá que os jogadores usem a maioria das trapaças das Ferramentas de Desenvolvedor. Use com cautela.
+General|Geral
+Chat|Chat
+Dev options|Opções de Desenvolvedor
+Player Menu Scroll Speed for Spectate, Story menu, Arena results. Default: <SCROLLSPEED>|Velocidade de rolagem do menu do jogador para os modos Espectador, História e Resultados da Arena. Padrão: <SCROLLSPEED>
+Use simpler slugcat indicator icons above usernames|Use ícones indicadores do Slugcat mais simples acima dos nomes de usuário
+Nightsky Skin|Skin do Céu Noturno
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within. A non-empty whitelist replaces the banned list.|Controle quais mods são permitidos nos clientes editando os arquivos abaixo.<LINE>Instruções incluídas. Uma whitelist não vazia substitui a lista de banidos.
+Edit Whitelist|Editar Whitelist
+Cosmetic|Cosmético
+Cosmetic Skin|Skin Cosmética
+Cosmetic Color|Cor Cosmética
+Lobby Joining Extra Info|Informações Adicionais Para Participar do Lobby
+Lobby Joining Timeout (seconds)|Tempo Limite de Entrada no Lobby (segundos)
+Enable Meadow Cosmetics|Ativar Cosméticos Meadow
+Toggle Show Score|Alternar Mostrar Pontuação
+Countdown Safety Time (ticks)|Tempo de Segurança de Contagem Regressiva (ticks)
+How long the countdown will wait for everyone to join. Default : 300 ticks (7.5s)|Tempo de espera da contagem regressiva até que todos entrem. Padrão: 300 ticks (7,5s)
+Arena Score Auto-Scroll|Rolagem Automática da Pontuação da Arena
+Custom Chat Username Color|Cor do Nome de Usuário do Chat Personalizado
+Sound On New Message|Som Ativado em Novas Mensagens
+Death Notification|Notificação de Morte
+Join Notification|Notificação de Entrada
+Round Notification|Notificação de Rodada
+Session Notification|Notificação de Sessão
+Enable Chat Logging Toggle|Ativar Registro de Chat
+Enable chat logging toggle (enabled by SHIFT + [CHAT KEY]) to display incoming errors in the chat.|Ative a opção de registro de chat (ativada por SHIFT + [TECLA DE CHAT]) para exibir os erros recebidos no chat.
+Text Downscroll|Rolagem de texto para baixo
+Clear On New Session|Limpar em Nova Sessão
+None|Nada
+solid|sólido
+Installed build:|Build instalada:
+Rain Meadow PE build:|Build do Rain Meadow PE:
+Latest Rain Meadow PE build:|Última build do Rain Meadow PE:
+Latest build:|Última build:
+(current)|(atual)
+(update available!)|(Atualização disponível!)
+(will downgrade!)|(Vai fazer downgrade!)
+(local)|(local)
+Cancel|Cancelar
+(preparing...)|(preparando...)
+Notice #|Notícia #
+Rain Meadow|Rain Meadow
+Rain Meadow PE feedback|Feedback do Rain Meadow PE
+Steam server lookup failed (HTTP {0}).|Falha ao procurar servidores da Steam (HTTP {0}).
+Steam server lookup failed ({0}).|Falha ao procurar servidores da Steam ({0}).
+Steam QR display failed ({0}).|Falha ao exibir o QR da Steam ({0}).
+Steam authentication returned {0}. Re-enter your password to retry.|A autenticação da Steam retornou {0}. Digite sua senha novamente para tentar.
+Steam sign-in failed during this step ({0}).|O login da Steam falhou nesta etapa ({0}).
+Chat Button Position|Posição do botão de chat
+Show at the top of the screen|Mostrar no topo da tela
+Checked: the chat button is drawn at the top of the screen. Unchecked: at the bottom.|Marcado: no topo da tela. Desmarcado: embaixo.
+Chat Button Size (0.2 - 2.5)|Tamanho do botão de chat (0,2 - 2,5)
+Size of the on-screen chat button. 100 = default size.|Tamanho do botão de chat na tela. 100 = tamanho padrão.
+Chat Button Opacity (0 - 100)|Opacidade do botão de chat (0 - 100)
+Opacity of the on-screen chat button. 100 = fully visible, 0 = invisible.|Opacidade do botão de chat na tela. 100 = visível, 0 = invisível.
+Chat Button Toggle Key|Tecla para ocultar o botão de chat
+Key that hides or shows the on-screen chat button.|Tecla que oculta ou mostra o botão de chat.
+Horizontal position of the chat button. 0 = left edge, 50 = center, 100 = right edge.|Posição horizontal do botão de chat. 0 = borda esquerda, 50 = centro, 100 = borda direita.
+Vertical position of the chat button. 0 = bottom of the screen, 100 = top.|Posição vertical do botão de chat. 0 = parte inferior, 100 = topo.
+Fetching friends...|Carregando amigos…
+Online|Online
+friends|amigos
+Away|Ausente
+Snooze|Inativo
+Busy|Ocupado
+Rain World|Rain World
+No friends online|Nenhum amigo online
+Invite|Convidar
+Invite sent|Convite enviado
+Invite failed|Falha no convite
+Steam is not signed in.|Steam não está conectado.
+You are not in a room.|Você não está em uma sala.
+Refresh|Atualizar
+In Rain World|Jogando Rain World
+Not in game|Não está jogando
+Invited|Convidado
+Swipe the list to scroll|Deslize a lista para rolar
+Invite refresh timeout (seconds)|Tempo de atualização (segundos)
+How long to wait for friend presence when refreshing the invite list (2-30 seconds, default 5).|Quantos segundos esperar o status dos amigos ao atualizar (2-30, padrão 5).
+Steam login via WebSocket (443)|Login da Steam via WebSocket (443)
+Off uses the original Steam protocol (TCP 27017). On uses WebSocket over port 443; try this if Steam cannot connect on your network.|Desligado: protocolo original da Steam (TCP 27017). Ligado: WebSocket 443. Ative se a Steam não conectar na sua rede.
+Play silent background audio (keep-alive)|Reproduzir áudio silencioso em segundo plano (manter ativo)
+Keeps the app considered as playing audio so Android is less likely to freeze or kill it in the background. Does not take audio focus.|Faz o sistema considerar o app como reproduzindo áudio, reduzindo a chance de congelar ou encerrar em segundo plano. Não toma o foco de áudio.
+Retry|Tentar novamente
+Try both Steam login protocols|Tentar ambos os protocolos de login da Steam
+When the preferred protocol fails, automatically try the other one (WebSocket 443 <-> original TCP 27017). The checkbox above decides which is tried first.|Se o protocolo preferido falhar, tenta automaticamente o outro (WebSocket 443 <-> TCP 27017 original). A caixa acima decide qual vem primeiro.
+Login protocol|Protocolo de login
+PE Name|Nome
+PE Spectate|Espectador
+Button Settings|Configurações de botões
+Chat Button|Botão de chat
+Name Button|Botão de nome
+Spectate Button|Botão de espectador
+Keys|Teclas
+Position X|Posição X
+Position Y|Posição Y
+Size|Tamanho
+Opacity|Opacidade
+Toggle Key|Atalho mostrar/ocultar
+Reset|Redefinir
+Invites this session|Nesta sessão
+Invite Friend|Amigo
+Invite Time|Hora
+Invite Room|Sala
+Invite Action|Ação
+Friend messages|Mensagens de amigos
+Steam friend messages|Chat com amigos da Steam
+Message notification|Notificação de mensagem
+sent you a message|enviou uma mensagem
+Reply|Responder
+Ignore|Ignorar
+Don't show again|Não mostrar novamente
+Chat with|Chat com
+FriendChatSelf|Eu
+Type reply…|Digite uma resposta…
+Send|Enviar
+Message is empty|Mensagem vazia
+Send failed|Falha ao enviar
+(No messages)|(Sem mensagens)
+No friends|Sem amigos
+Friends|Amigos
+Unread|Não lido
+Offline|Offline
+Refreshing...|Atualizando…
+Loading...|Carregando…
+Back|Voltar
+FriendChatInvitedGame|convidou você para jogar!
+FriendChatPreviewHint|Prévia: digite e pressione OK/Enter; Enviar para enviar. Se quiser enviar diretamente, ajuste isso nas configurações do mod.
+Messages|Mensagens
+InviteGameNotifyLabel|Avisar convites no jogo
+InvitePopupLabel|Mostrar janela de convite
+Chat with {0}|Chat com {0}
+Showing latest 10|Mostrando as últimas 10
+FriendChatEnabledLabel|Receber mensagens de amigos globalmente
+FriendChatPopupLabel|Popup na tela principal
+FriendChatGameNotifyLabel|Avisar mensagens no jogo
+FriendChatHistoryLabel|Salvar histórico de chat
+FriendChatKeyLabel|Tecla para abrir mensagens no jogo
+FriendChatCacheLabel|Armazenar mensagens em cache
+Friend Button|Botão de amigos
+Enable virtual button|Ativar botão virtual
+Pass through to game|Passar para o jogo
+Flicker buttons on press|Ocultar botões ao pressionar (geral)
+Friend|Amigos
+Status|Status
+Level|Nível
+Region|Região
+Member since|Membro desde
+Real name|Nome real
+Bio|Biografia
+SteamID64|SteamID64
+Open profile|Abrir perfil
+Add friend|Adicionar amigo
+Add failed|Falha ao adicionar
+Already friends|Já são amigos
+Request sent|Pedido enviado
+Cannot add self|Não é possível adicionar a si mesmo
+Friend requests|Pedidos de amizade
+No pending friend requests|Nenhum pedido pendente
+Accept|Aceitar
+Decline|Recusar
+Fetching profile...|Carregando perfil…
+Profile is private or unavailable|Perfil privado ou indisponível
+Accepted, confirm in Steam if needed|Aceito; confirme no Steam se necessário
+Declined (ignored on Steam)|Recusado (ignorado no Steam)
+Decline failed|Falha ao recusar
+Met count|Encontros
+Open friends|Abrir amigos
+Avatar download is disabled in settings|O download de avatares está desativado nas configurações
+RecordMetPlayersLabel|Registrar jogadores encontrados
+DownloadPlayerAvatarsLabel|Baixar avatares de jogadores
+Refresh sign-in|Atualizar login
+Downloading avatar...|Baixando avatar…
+Avatar download failed|Falha ao baixar o avatar
+Show fun tips|Mostrar dicas divertidas
+Translation|Tradução
+Enable automatic translation|Ativar tradução automática
+Receive translation target language|Idioma de destino das mensagens recebidas
+Translate my outgoing messages|Traduzir minhas mensagens enviadas
+Outgoing translation target language|Idioma de destino das mensagens enviadas
+Translation display style|Estilo de exibição da tradução
+Translation API URL|URL da API de tradução
+Translation API key|Chave da API de tradução
+Translation model|Modelo de tradução
+Follow game language|Seguir idioma do jogo
+Chinese|Chinês
+English|Inglês
+Japanese|Japonês
+Korean|Coreano
+Russian|Russo
+Spanish|Espanhol
+French|Francês
+Portuguese|Português
+Brackets|Colchetes
+Separator|Separador
+Double send|Envio duplo
+Strong replace|Substituição total
+OpenAI-compatible API URL (base URL or full endpoint)|URL da API compatível com OpenAI (URL base ou endpoint /chat/completions completo)
+API key for translation service|Chave da API do serviço de tradução
+Model name used for translation (e.g. deepseek-chat, gpt-4o-mini)|Nome do modelo usado para tradução (ex.: deepseek-chat, gpt-4o-mini)
+Failed to join lobby:|Falha ao entrar no lobby:
+Something went wrong...|Algo deu errado…
+Steam join timed out or was cancelled.|A entrada no Steam expirou ou foi cancelada.
+Steam lobby creation timed out or was cancelled.|A criação do lobby Steam expirou ou foi cancelada.
+Steam session closed. Sign in again.|A sessão Steam foi encerrada. Faça login novamente.
+Sign in to Steam before joining.|Faça login no Steam antes de entrar.
+Sign in to Steam before creating a lobby.|Faça login no Steam antes de criar um lobby.
+Steam join is unavailable.|Não é possível entrar (Steam indisponível).
+Steam lobby has no remote host.|O lobby não tem anfitrião remoto.
+Cancelled|Cancelado
+Lobby is full|O lobby está cheio
+Test translation|Testar tradução
+Test result: |Resultado: 
+The Steam connection closed.|A conexão Steam foi fechada.
+Steam P2P connection to the host closed.|A conexão P2P Steam com o anfitrião foi fechada.
+Steam P2P could not establish a connection to the host.|O Steam P2P não conseguiu conectar ao anfitrião.
+Steam P2P could not reach the host directly. This build cannot use Steam relay.|O Steam P2P não conseguiu conectar diretamente ao anfitrião. Esta versão não pode usar retransmissão Steam.
+LAN host did not answer.|O anfitrião da LAN não respondeu.
+Failed to join local game...|Falha ao entrar no jogo local…
+Steam did not return your profile name. Please try again.|O Steam não retornou seu nome de perfil. Tente novamente.
+Steam did not return the new lobby ID.|O Steam não retornou o ID do novo lobby.
+Steam did not confirm this account as the new lobby owner.|O Steam não confirmou esta conta como dona do novo lobby.
+Show or hide random fun tips in waiting and profile windows.|Mostrar ou ocultar dicas aleatórias nas janelas de espera e perfis.
+Record players you meet in rooms; shows encounter count on their profile.|Registrar jogadores encontrados em salas e mostrar a contagem de encontros no perfil.
+Download a player's Steam avatar and keep it locally (only when you open their profile).|Baixar e salvar o avatar Steam de um jogador (apenas ao abrir o perfil).
+Enable automatic translation for in-game chat.|Ativar tradução automática do chat do jogo.
+Language for translating received chat messages. Follow game language uses the game's language.|Idioma para traduzir mensagens recebidas. Seguir idioma do jogo usa o idioma atual do jogo.
+Also translate the messages you send (using the outgoing target language below).|Traduzir também suas mensagens enviadas (usando o idioma de destino abaixo).
+Language that your outgoing chat messages are translated into.|Idioma para o qual suas mensagens enviadas são traduzidas.
+How translated messages are displayed or sent.|Como as mensagens traduzidas são exibidas ou enviadas.
+Send a test message to the translation API and show the result.|Enviar uma mensagem de teste à API de tradução e mostrar o resultado.
+Reset this virtual button's position, size, opacity and hotkey to defaults.|Redefinir posição, tamanho, opacidade e tecla deste botão virtual.
+Flicker (hide) the virtual button while it is pressed (applies to all buttons).|Ocultar o botão virtual enquanto pressionado (vale para todos).
+Open meadow-highimpactmods.txt for editing.|Abrir meadow-highimpactmods.txt para edição.
+Open meadow-bannedmods.txt for editing.|Abrir meadow-bannedmods.txt para edição.
+Open meadow-whitelistmods.txt for editing.|Abrir meadow-whitelistmods.txt para edição.
+Could not open the file automatically. Copied to:|Não foi possível abrir o arquivo automaticamente. Copiado para:
+Splice|Colar
+Show translation latency|Mostrar latência da tradução
+Show translation marker|Mostrar marcador de tradução
+Aggressive mode|Modo agressivo
+Translation marker text|Texto do marcador de tradução
+Custom format (%a = original, %b = translation)|Formato personalizado (%a = original, %b = tradução)
+Translation timeout (seconds)|Tempo limite da tradução (segundos)
+Just refreshed. Please wait a moment.|Acabou de atualizar. Aguarde um momento.
+Append the translation latency like (516ms) after translated text.|Adicionar a latência da tradução como (516ms) ao final do texto traduzido.
+Put a marker before translated text.|Colocar um marcador antes do texto traduzido.
+Translate short slang and abbreviations by meaning (e.g. afk).|Traduzir gírias e abreviações curtas pelo significado (ex.: afk).
+Text used as the translation marker (default [翻译]).|Texto usado como marcador de tradução (padrão [翻译]).
+Used when style is Custom. %a = original, %b = translated text (with marker/delay).|Usado no estilo Personalizado: %a = original, %b = tradução (com marcador/latência).
+Discard a translation if it takes longer than this many seconds.|Descartar a tradução se levar mais do que estes segundos.
+Custom format|Formato personalizado
+Persist lobby filters|Salvar filtros de lobby
+Save lobby filter settings (public lobbies only, lobby gamemode, lobby mods) across restarts. Turning this off resets them to defaults and stops saving changes.|Salvar os filtros do lobby (apenas públicos, modo de jogo, mods do lobby) entre reinícios. Ao desativar, eles voltam ao padrão e param de ser salvos.
+Enable startup silent login|Ativar login silencioso na inicialização
+Try silent Steam sign-in when the game menu appears. Failure is silent; the lobby will show the normal sign-in dialog if needed.|Tenta login silencioso no Steam ao aparecer o menu. Se falhar, nada é exibido; o lobby mostrará o diálogo normal se necessário.
+Startup silent login delay (seconds)|Atraso do login silencioso (segundos)
+Delay in seconds after the menu appears before trying silent login (default 1.5).|Atraso em segundos após o menu aparecer antes de tentar o login silencioso (padrão 1,5).
+Edit|Editar
+Chat prefix|Prefixo de mensagem
+Prefix every chat message you send with the text below (default [PE]).|Adicionar o texto abaixo ao início de cada mensagem enviada (padrão [PE]).
+Chat prefix text|Texto do prefixo de mensagem
+Sorry, Steam direct invites are not available on mobile.|Desculpe, os convites diretos do Steam não estão disponíveis no celular.\n- New Game| - Novo jogo
+(Attempt <NUM>)|(Tentativa <NUM>)
+<NAME> network interface is |<NAME> interface de rede é 
+<TEAMNAME> WINS!|<TEAMNAME> GANHA!
+<USERNAME> WINS!|<USERNAME> GANHA!
+[MSC]: Points required to buy an electric spear|[MSC]: Pontos necessários para comprar uma lança elétrica
+[Watcher]: Points required to buy a boomerang|[Observador]: Pontos necessários para comprar um bumerangue
+Aggressive AI:|IA agressiva:
+Android keyboard unavailable.|Teclado Android indisponível.
+April Fool's!|Primeiro de Abril!
+asphyxiated.|asfixiado.
+BACK|VOLTAR
+bee hives and scavenger bombs are disabled|colmeias de abelhas e bombas necrófagas estão desativadas
+Bee hives and scavenger bombs follow vanilla spawn behavior|Colmeias de abelhas e bombas necrófagas seguem o comportamento de desova de baunilha
+CANCEL|CANCELAR
+Cannot join a lobby from this screen. Return to the main menu and try again.|Não é possível entrar em um lobby nesta tela. Volte ao menu principal e tente novamente.
+Cheats are disabled in this lobby.|Cheats estão desativados neste lobby.
+Clear playlist|Limpar lista de reprodução
+Coins remaining:|Moedas restantes:
+COINS:|MOEDAS:
+Could not send chat message.|Não foi possível enviar mensagem de bate-papo.
+Creature limit before waves pause|Limite de criaturas antes da pausa das ondas
+Creatures are vicious and aggressive|As criaturas são cruéis e agressivas
+CREDITS|CRÉDITOS
+Current Campaign: |Campanha atual: 
+Custom colors|Cores personalizadas
+Days remaining|Dias restantes
+Directly connect to a local IP|Conecte-se diretamente a um IP local
+Disabled Error Logging in chat.|Log de erros desativado no bate-papo.
+Drown Settings|Configurações de afogamento
+Eating contest|Concurso de comida
+Enabled Error Logging in chat.|Registro de erros ativado no bate-papo.
+Event days remaining:|Dias restantes do evento:
+Event Gags:|Gags do evento:
+EVERYONE DROWNED!|TODOS SE AFOGAM!
+EVERYONE ESCAPED!|TODOS ESCAPARAM!
+Failed|Falha
+Failed import|Falha na importação
+Failed to restart the game automatically.|Falha ao reiniciar o jogo automaticamente.
+For Steam: Restart your game. If Rain Meadow doesn't update automatically, resubscribe to force an update.<LINE><LINE>For Other Platforms: Visit our GitHub releases page to download the latest release.<LINE><LINE>Updating won't affect your save data.|Para Steam: reinicie o jogo. Se Rain Meadow não atualizar automaticamente, inscreva-se novamente para forçar uma atualização.<LINE><LINE>Para outras plataformas: visite nossa página de lançamentos do GitHub para baixar a versão mais recente.<LINE><LINE>A atualização não afetará seus dados salvos.
+GAME OVER|FIM DO JOGO
+hit the ground too hard thanks to|bateu no chão com muita força graças a
+How many waves before creature cleanup|Quantas ondas antes da limpeza da criatura
+HOW TO UPDATE|COMO ATUALIZAR
+HUE|MATIZ
+IT'S A DRAW!|É UM SORTEIO!
+Kick player from lobby|Expulsar jogador do lobby
+Kill & survive to buy your escape<LINE><LINE>Turn off Spear Hits for Co-Op|Mate e sobreviva para comprar sua fuga<LINE><LINE>Desative Spear Hits para Co-Op
+LIT|ACESO
+LOADING|CARREGANDO
+LOADING...|CARREGANDO...
+Missing DLC Mods that have to be enabled: |Mods DLC ausentes que precisam ser ativados: 
+Mods that have to be disabled: |Mods que devem ser desativados: 
+Mods that have to be enabled: |Mods que devem ser habilitados: 
+Mods that have to be installed: |Mods que precisam ser instalados: 
+MSC|MSC
+MSC + Watcher|MSC + Observador
+Mute player|Silenciar jogador
+NEVER MIND|NUNCA IMPORTA
+No matching Steam rooms|Nenhuma sala Steam correspondente
+No rain|Sem chuva
+Normal den behavior|Comportamento normal da toca
+Normal Rain World AI|IA do mundo da chuva normal
+number|número
+OK|OK
+ok|ok
+Pinned:|Fixado:
+PLAYER|JOGADOR
+Player vs player deathmatch|Deathmatch jogador contra jogador
+Players will rotate through all slugcats|Os jogadores irão rodar por todos os slugcats
+Players: <num_p>|Jogadores: <num_p>
+Please restart it manually to finish applying the mod changes.|Reinicie-o manualmente para terminar de aplicar as alterações do mod.
+Points required to buy a ... rock?|Pontos necessários para comprar uma... pedra?
+Points required to buy a respawn|Pontos necessários para comprar um respawn
+Points required to buy a scav bomb|Pontos necessários para comprar uma bomba scav
+Points required to buy a spear|Pontos necessários para comprar uma lança
+Points required to buy an explosive spear|Pontos necessários para comprar uma lança explosiva
+Points required to open dens|Pontos necessários para abrir tocas
+Press any button to continue|Pressione qualquer botão para continuar
+Rain Meadow Anniversary|Aniversário de Rain Meadow
+Rain Meadow version <NEW_VERSION> is now available.<LINE><LINE>Update to join the newest lobbies and get the latest features & fixes.|A versão Rain Meadow <NEW_VERSION> já está disponível.<LINE><LINE>Atualize para ingressar nos lobbies mais recentes e obter os recursos e correções mais recentes.
+Rain Timer:|Temporizador de chuva:
+Remove level from playlist|Remover nível da playlist
+Requesting Steam lobbies...|Solicitando lobbies do Steam...
+RESTART|REINICIAR
+Restore Default|Restaurar padrão
+ROUND|REDONDA
+SAT|SÁBADO
+SCORE|PONTUAÇÃO
+SESSION ENDED!|SESSÃO TERMINADA!
+Show each player's team total instead of their own score in the results|Mostrar o total da equipe de cada jogador em vez de sua própria pontuação nos resultados
+SOME PLAYERS ESCAPED!|ALGUNS JOGADORES ESCAPARAM!
+Sort by fullest lobby|Classificar por lobby mais completo
+Special event|Evento especial
+Special event:|Evento especial:
+Starting match in|Começando a partida em
+STORE|LOJA
+Store keybind|Armazenar atalho de teclado
+Survive,|Sobreviver,
+Team Totals:|Totais da equipe:
+This address is possibly not local to your current network.<LINE>If so, This is very unstable and will most likely NOT work<LINE>Are you SURE you know what you're doing?|Este endereço possivelmente não é local para sua rede atual.<LINE>Se sim, isso é muito instável e provavelmente NÃO funcionará<LINE>Tem CERTEZA de que sabe o que está fazendo?
+tried to swim in burning liquid to escape|tentei nadar em líquido ardente para escapar
+Unmute player|Ativar som do jogador
+View Rain Meadow credits|Ver créditos de Rain Meadow
+Wait for others to shelter or rescue you or press |Espere que outros o abriguem ou resgatem ou pressione 
+was drowned by a|foi afogado por um
+was swallowed by the walls thanks to|foi engolido pelas paredes graças a
+Wildlife:|Vida Selvagem:
+YES|SIM
+YOU ARE POOR|VOCÊ É POBRE
+You aren't allowed to play as this slugcat|Você não tem permissão para jogar como este slugcat
+You could have saved them.|Você poderia tê-los salvado.
+You just won 1,000 Meadow coins!!|Você acabou de ganhar 1.000 moedas Meadow!!
+Vanilla Settings|Configurações de baunilha
+Scoring|Pontuação
+Dens|Tocas
+Empty Death Score|Pontuação de Morte Vazia
+Import & Export|Importar e Exportar
+Settings:|Configurações:
+Copy|Copiar
+Import|Importar
+Export|Exportar
+Monk Spawns With Fruit|Monge surge com frutas
+Artificer Stun Range Multiplier|Multiplicador de Alcance de Atordoamento do Artífice
+Artificer Parry Range Multiplier|Multiplicador de Alcance de Aparo do Artífice
+Artificer Parry Leniency|Artífice Parry Leniência
+Sort by emptiest lobby|Classificar por lobby mais vazio
+Change Team|Mudar equipe
+The Steam invite feature is currently unstable, and may not work properly. Consider using a public lobby with a password instead.|O recurso de convite do Steam está instável no momento e pode não funcionar corretamente. Considere usar um lobby público com uma senha.
+Gorbo Spawns Egg When Unable to Spear|Gorbo gera ovo quando não consegue lançar
+Drown|Afogar
+Multiplier on how far Artificer can stun other players compared to vanilla range , Default: 0,5|Multiplicador de quão longe o Artífice pode atordoar outros jogadores em comparação com o alcance padrão, Padrão: 0,5
+Load match settings from your clipboard|Carregue as configurações de correspondência da sua área de transferência
+Copy match settings to your clipboard|Copie as configurações de correspondência para sua área de transferência
+PE settings|Configurações de EP
+Info|Informações
+Refresh the lobby list|Atualizar a lista de lobby
+Chinese-style titles|Títulos de estilo chinês
+When enabled, the top titles of Rain Meadow UI screens are drawn in Chinese style.|Quando ativado, os principais títulos das telas da UI do Rain Meadow são desenhados em estilo chinês.
+Artificer Explosion Capacity:|Capacidade de Explosão do Artífice:
+Artificer Parry Leniency:|Leniência do Artífice Parry:
+Artificer Parry Range Multiplier:|Multiplicador de alcance de desvio do artífice:
+Artificer Stun Range Multiplier:|Multiplicador de alcance de atordoamento do artífice:
+Copy the level playlist to your clipboard|Copie a lista de reprodução de níveis para sua área de transferência
+Copy the match settings to your clipboard|Copie as configurações de correspondência para sua área de transferência
+Empty Death Score:|Pontuação de Morte Vazia:
+Gives Artificer more leniency frames in the concussive blast's parry|Dá ao Artífice mais molduras de clemência na defesa da explosão concussiva
+How far Artificer can parry from compared to vanilla range. Default: 0.3|A que distância o Artificer pode aparar em comparação com o alcance vanilla. Padrão: 0,3
+Load a level playlist from your clipboard|Carregue uma lista de reprodução de nível da sua área de transferência
+Monk Spawns With Fruit:|Monge surge com frutas:
+Monk starts each arena round holding a dangle fruit|Monk começa cada rodada na arena segurando uma fruta pendurada
+Multiplier on how far Artificer can stun other players compared to vanilla range. Default: 0.5|Multiplicador de até que ponto o Artífice pode atordoar outros jogadores em comparação com o alcance padrão. Padrão: 0,5
+Points lost from self-inflicted death|Pontos perdidos por morte autoinfligida
+How far Artificer can parry from compared to vanilla range , Default: 0,3|A que distância o Artificer pode aparar em comparação com o alcance vanilla, Padrão: 0,3
+Death|Morte
+System|Sistema
+Warn|Avisar
+Error|Erro
+Debug|Depurar
+Playtime:|Hora de brincar:
+You received an invite from a friend!|Você recebeu um convite de um amigo!
+From friend |De amigo 
+invites you to join |convida você para participar 
+'s |de \nroom | quarto
+If declining, reply:|Se recusar, responda:
+Confirm|Confirmar
+From mobile: |Do celular: 
+View received invites|Ver convites recebidos
+Show all Steam invites received this session|Mostrar todos os convites do Steam recebidos nesta sessão
+Received invites|Convites recebidos
+No invites received yet.|Nenhum convite recebido ainda.
+Go|Vá
+just now|agora mesmo
+{0} minutes ago|{0} minutos atrás
+{0} hours ago|{0} horas atrás
+{0} days ago|{0} dias atrás
+That room no longer exists.|Essa sala não existe mais.
+Room info unavailable|Informações do quarto indisponíveis
+Failed to join lobby.<LINE>Lobby is full|Falha ao entrar no lobby.<LINE>O lobby está cheio
+Failed to join lobby:<LINE>Steam network configuration could not be downloaded.|Falha ao entrar no lobby:<LINE>Não foi possível baixar a configuração da rede Steam.
+Failed to join lobby:<LINE>Steam lobby join returned DoesntExist.|Falha ao entrar no lobby:<LINE>A entrada no lobby do Steam retornou NãoExiste.
+Steam network configuration could not be downloaded.|Não foi possível baixar a configuração da rede Steam.
+Steam lobby join returned DoesntExist.|A entrada no lobby do Steam retornou DoesntExist.
+Failed to join lobby|Falha ao entrar no lobby
+Test result:|Resultado: 
+Update files|Atualizar arquivos
+Local files match the update files!|Os arquivos locais correspondem aos arquivos de atualização!
+Update anyway?|Atualizar mesmo assim?
+Estimated total size: {0}|Tamanho total estimado: {0}
+Overwrite all|Substituir tudo
+Files in this update: {0}, total size {1}|Arquivos nesta atualização: {0}, tamanho total {1}
+Files different from local: {0}, estimated download {1}|Arquivos diferentes do local: {0}, download estimado {1}
+Update all|Atualizar tudo
+Update changed files only|Atualizar apenas arquivos alterados
+Update|Atualizar
+Total download: {0}|Download total: {0}
+Total size: {0}|Tamanho total: {0}
+Files different from local: {0}|Arquivos diferentes do local: {0}
+Estimated download: {0}|Download estimado: {0}
+{0} files|{0} arquivos
+{0} items|{0} itens
+Update ready|Atualização pronta
+Install and quit|Instalar e sair
+Install the verified update, then reopen the game.|Instale a atualização verificada e reabra o jogo.
+Update failed|Falha na atualização
+Full download|Download completo\nto spectate| para assistir\nto spectate, or press PAUSE BUTTON to dismiss message| para assistir, ou pressione PAUSA para fechar a mensagem
+#|#
++More Slugcats Expansion|+Mais expansão de Slugcats
++Rain World Remix|+Rain World Remix
++The Watcher|+The Watcher
+5 Pebbles Stole Christmas|5 Pebbles roubou o Natal
+A failed warp has brought you here.<LINE>You must now fight for your life<LINE>With no difference between friend and foe.|Um salto falho trouxe você até aqui.<LINE>Agora você deve lutar pela vida<LINE>Sem diferença entre amigo e inimigo.
+A new cosmetic color for Playtesters is available in Remix|Uma nova cor cosmética para testadores está disponível no Remix
+ABANDON|ABANDONAR
+ABOUT|SOBRE
+Abandoned, separated from your kin, bound by your fate.<LINE>You've hidden, walked places no others have.<LINE>But now is the time to come out and fight.|Abandonado, separado de seus semelhantes, preso ao seu destino.<LINE>Você se escondeu, andou onde ninguém andou.<LINE>Mas agora é hora de sair e lutar.
+Allow Item Stealing:|Permitir roubo de itens:
+Allow Mid-Game Join:|Permitir entrada no meio da partida:
+Allow Piggyback:|Permitir carregar nas costas:
+Amoeba Lethality Factor:|Fator de letalidade da ameba:
+AndrewFM and Willburd|AndrewFM e Willburd
+Angler|Tamboril
+Apply these changes now?<LINE>A restart may take place to sync game objects|Aplicar estas mudanças agora?<LINE>Pode ocorrer uma reinicialização para sincronizar objetos do jogo
+ArenaCompetitive|Arena Competitiva
+Artificer Explosion Capacity|Capacidade de explosão do Artífice
+Better Hitbox:|Hitbox melhor:
+Block a player|Bloquear um jogador
+Block by Steam ID|Bloquear por Steam ID
+Blocked|Bloqueados
+Blocking a player will prevent them from joining any lobbies you host.|Bloquear um jogador impedirá que ele entre em qualquer sala que você hospedar.
+Boomerang|Bumerangue
+CONSIDER:<LINE>A ripple in silent waters,<LINE>an echo of fear,<LINE>a cycle of violence.|CONSIDERE:<LINE>Uma ondulação em águas silenciosas,<LINE>um eco de medo,<LINE>um ciclo de violência.
+Camo|Camuflagem
+Cape Color|Cor da capa
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within. A non-empty whitelist replaces the other two lists.|Controle quais mods são permitidos nos clientes editando os arquivos abaixo.<LINE>Instruções incluídas. Uma lista branca não vazia substitui as outras duas listas.
+Corpes grab|Agarrar cadáveres
+Direct Connection|Conexão direta
+Direct Connection... |Conexão direta... 
+Distant and marooned amongst the waves.<LINE>Will you weave with the tide or against it?|Distante e abandonado entre as ondas.<LINE>Você vai seguir a maré ou ir contra ela?
+Electric Spear|Lança elétrica
+Enable chat logging toggle (enabled by SHIFT + [CHAT KEY]) to display incoming errors in the chat."|Ative a alternância de log do chat (SHIFT + [TECLA DE CHAT]) para mostrar erros recebidos no chat."
+Events:|Atividades:
+Expedition mod needs to be enabled on remix|O mod Expedition precisa estar ativado no Remix
+Expedition-Players|Jogadores de expedição
+Explosive Spear|Lança explosiva
+Eye Color|Cor dos olhos
+Fight against unforgiving creatues and foes where only the strong survive.|Lute contra criaturas e inimigos implacáveis onde apenas os fortes sobrevivem.
+For Other Platforms: Visit our GitHub releases page to download the latest release.|Outras plataformas: visite nossa página de releases no GitHub para baixar a versão mais recente.
+For Steam: Restart your game, if Rain Meadow doesn't update automatically resubscribe to force an update.|Steam: reinicie o jogo; se o Rain Meadow não atualizar automaticamente, assine novamente para forçar uma atualização.
+Full Invisibility In Ripple Space:|Invisibilidade total no espaço de ondulação:
+GAME IN SESSION|JOGO EM ANDAMENTO
+Game Over! Try again?|Fim de jogo! Tentar novamente?
+Garrakx|Garrakx
+Gold|Dourado
+Good.|Bom.
+Greedy|Ganancioso
+HARD_MODE_WIP-name|Modo difícil (em desenvolvimento)
+Henpemaz - Lead Developer<LINE><LINE>Wolfycatt(Ana) - Lead Artist<LINE><LINE>Intikus - Lead Audio Designer<LINE><LINE>Noircatto - Programming, engine<LINE><LINE>HelloThere - Programming, sound<LINE><LINE>A1iex - UI Design<LINE><LINE>FranklyGD - Programming, engine<LINE><LINE>MC41Games - Programming, menus<LINE><LINE>Silvyger - Programming, arena<LINE><LINE>Vigaro - Programming, menus<LINE><LINE>BitiLope - Programming, story<LINE><LINE>Pudgy Turtle - Programming, story<LINE><LINE>ddemile - Programming, modsync<LINE><LINE>UO - Programming, story, arena<LINE><LINE>Saddest - Programming, UI, chat<LINE><LINE>notchoc - Programming, story<LINE><LINE>phanie_ - Illustration<LINE><LINE>Timbits - Programming, UI, menus<LINE><LINE>Zedreus - Programming, UI, story<LINE><LINE>Persondotexe - Programming, modsync<LINE><LINE>invalidunits - Programming, UI, LAN<LINE><LINE>forthfora - Programming, modsync<LINE><LINE> WillowWisp - Programming, story<LINE><LINE>@None - Programming, gameplay<LINE><LINE>DustyLemmy - Arena, story, UI<LINE><LINE>Elizabeth - Programming, story, UI<LINE><LINE>niacdoial - LAN<LINE><LINE>Capt. Redstone - Meadow, story<LINE><LINE>EdEnStonne - Arena|Henpemaz - Desenvolvedor principal<LINE><LINE>Wolfycatt(Ana) - Artista principal<LINE><LINE>Intikus - Designer de áudio principal<LINE><LINE>Noircatto - Programação, motor<LINE><LINE>HelloThere - Programação, som<LINE><LINE>A1iex - IU Design<LINE><LINE>FranklyGD - Programação, motor<LINE><LINE>MC41Games - Programação, menus<LINE><LINE>Silvyger - Programação, arena<LINE><LINE>Vigaro - Programação, menus<LINE><LINE>BitiLope - Programação, história<LINE><LINE>Pudgy Turtle - Programação, história<LINE><LINE>ddemile - Programação, sincronização de mods<LINE><LINE>UO - Programação, história, arena<LINE><LINE>Saddest - Programação, IU, chat<LINE><LINE>notchoc - Programação, história<LINE><LINE>phanie_ - Ilustração<LINE><LINE>Timbits - Programação, IU, menus<LINE><LINE>Zedreus - Programação, IU, história<LINE><LINE>Persondotexe - Programação, sincronização de mods<LINE><LINE>invalidunits - Programação, IU, LAN<LINE><LINE>forthfora - Programação, sincronização de mods<LINE><LINE> WillowWisp - Programação, história<LINE><LINE>@None - Programação, jogabilidade<LINE><LINE>DustyLemmy - Arena, história, IU<LINE><LINE>Elizabeth - Programação, história, IU<LINE><LINE>niacdoial - LAN<LINE><LINE>Capt. Redstone - Meadow, história<LINE><LINE>EdEnStonne - Arena
+How far Artificer can parry compared to vanilla range. Default: 0.3|Quão longe o Artífice pode aparar em relação ao alcance original. Padrão: 0,3
+How long Wacher's abilities last for. Default: 12s|Quanto tempo duram as habilidades do Observador. Padrão: 12s
+How to Update|Como atualizar
+I heard they were removing capes|Ouvi dizer que estavam removendo as capas
+If enabled, special events & actions will occur in the lobby|Só tem efeito no modo Expedição. Se ativado, atividades e ações especiais ocorrerão na sala.
+It was.|Foi sim.
+Joke Rifle|Rifle de piada
+LOADING :|CARREGANDO:
+LeeMoriya|LeeMoriya
+Listen to the Rain Meadow soundtrack|Ouvir a trilha sonora de Rain Meadow
+Listen to the official Rain Meadow album while waiting for your friends!|Ouça o álbum oficial do Rain Meadow enquanto espera seus amigos!
+Max creatures in level|Máximo de criaturas no nível
+Meadow Coin|Moeda do Prado
+Meadow failed to start|Falha ao iniciar o Meadow
+Meadow is a gamemode inspired by the game of same name from Might & Delight. It's a buggy, barely playable game, that one can fall in love with. Sounds familiar?|Meadow é um modo de jogo inspirado no jogo de mesmo nome da Might & Delight. Um jogo cheio de bugs, mal jogável, pelo qual dá para se apaixonar. Soa familiar?
+Miaosu1097|Miaosu1097
+Moderation|Moderação
+MothGrub|Larva-mariposa
+Msc + Watcher|MSC + Watcher
+Multiplier for amoeba lethality|Multiplicador de letalidade da ameba
+Multiplier for amoeba lethality:|Multiplicador de letalidade da ameba:
+My little shadow, show them your peeping eyes!|Minha pequena sombra, mostre a eles seus olhos espiando!
+Oh, before you go... a gift.<LINE>Perhaps we are not so different after all.|Oh, antes de ir... um presente.<LINE>Talvez não sejamos tão diferentes assim.
+Ok|Ok
+Open Dens|Abrir covis
+Open link?|Abrir link?
+Overseer Spectator do not spawn in-game|Espectador de Supervisor não aparece no jogo
+Peach Lizard|Lagarto-pêssego
+Playlist: |Lista de reprodução: 
+Please disable JollyCoop before playing Online|Desative o JollyCoop antes de jogar Online
+Please work|Por favor, funcione
+Press shift + click to toggle active slugcats|Segure Shift e clique para alternar slugcats ativos
+RAIN MEADOW TEAM|EQUIPE RAIN MEADOW
+RETRY<LINE>EXPEDITION|TENTAR<LINE>EXPEDIÇÃO
+Rain Meadow definitely failed to start|O Rain Meadow definitivamente falhou ao iniciar
+Rain Meadow servers will go offline soon for maintenance|Os servidores do Rain Meadow ficarão offline em breve para manutenção
+Rain Meadow version|Versão do Rain Meadow
+RainWorld_BaseGame-name|Rain World (jogo base)
+Rainbow Cape|Capa arco-íris
+Recently played with|Jogaram recentemente com
+Reduce visual distortions|Reduzir distorções visuais
+Respawn|Renascer
+Rock|Pedra
+Round |Rodada 
+SESSION RESULTS|RESULTADOS DA SESSÃO
+STATS|ESTATÍSTICAS
+Scavenger Bomb|Bomba de Escavador
+Shattered by destiny, exiled to the unknown.<LINE>Step out of your ripple to find answers.<LINE>No matter the cost.|Despedaçado pelo destino, exilado no desconhecido.<LINE>Saia da sua ondulação para encontrar respostas.<LINE>Não importa o custo.
+Silver|Prateado
+Slugcat NPC|NPC Slugcat
+Steam is not currently available. Some features of Rain Meadow have been disabled.|O Steam não está disponível no momento. Alguns recursos do Rain Meadow foram desativados.
+Story lobby is null! Exiting...|A sala de história é nula! Saindo...
+Take ¤10 Meadow Coins|Pegar ¤10 Moedas do Prado
+That crash was probably your fault|Aquele crash provavelmente foi sua culpa
+The Steam invite feature is currently unstable, and may not work properly. <LINE> Consider using a public lobby with a password instead.|O recurso de convite do Steam está instável no momento e pode não funcionar corretamente. <LINE> Considere usar uma sala pública com senha.
+This will open the following page in your browser:|Isso abrirá a seguinte página no seu navegador:
+TowerCrab|Caranguejo-torre
+UNLOCKS|DESBLOQUEIOS
+Update to join the newest lobbies and get the latest features & fixes.|Atualize para entrar nas salas mais recentes e obter os recursos e correções mais novos.
+Updating won't affect your save data.|Atualizar não afetará seus dados salvos.
+Videocult|Videocult
+View post-Game Stats|Ver estatísticas pós-jogo
+Voidkeeper|Guardião do vazio
+Wait for others to shelter or rescue you, press|Espere outros abrigarem ou resgatarem você, pressione
+Wait for others to shelter or rescue you, press |Espere outros abrigarem ou resgatarem você, pressione 
+Watcher will be fully invisible to everyone when in ripple space|O Observador fica totalmente invisível para todos no espaço de ondulação
+Watcher will leave a faint glow at their position when in ripple space. Other Watchers will also be able to see their eyes.|O Observador deixa um brilho fraco em sua posição no espaço de ondulação. Outros Observadores também poderão ver seus olhos.
+Weaver|Tecelão
+What's the secret password?|Qual é a senha secreta?
+Would you like to erase all save progress?|Deseja apagar todo o progresso salvo?
+Yep|Sim
+You have bore witness to unforeseen catastrophes<LINE>Watched as the world crumbles around you<LINE>You have stood in the shadows long enough.|Você testemunhou catástrofes imprevistas<LINE>Viu o mundo desmoronar ao seu redor<LINE>Você já ficou tempo suficiente nas sombras.
+You need more Meadow Coins to play this game|Você precisa de mais Moedas do Prado para jogar este jogo
+You timed out loading the next round and were returned to the lobby.|O tempo de carregamento da próxima rodada esgotou e você voltou para a sala.
+bingo-name|Bingo
+blew up thanks to|explodiu graças a
+cancel|cancelar
+cape|capa
+chatcmd.client-name|Comandos de chat (cliente)
+fade gradient|degradê
+fell into the abyss thanks to|caiu no abismo graças a
+is now available.|está disponível agora.
+mod_menu_apply_mods|Aplicar mods
+number:|número:
+scarf|cachecol
+timed out and was returned to the lobby.|o tempo esgotou e voltou para a sala.
+to spectate, or press PAUSE BUTTON to dismiss message|para assistir, ou pressione PAUSA para fechar a mensagem
+was consummed by the swarm.|foi consumido pelo enxame.
+was poisoned by|foi envenenado por
+was taken into the abyss thanks to|foi levado para o abismo graças a
+wawa|uau
+ - New Game| - Novo jogo
+Expedition|Expedição
+Prev|Anterior
+Next|Próxima
+Play|Tocar
+Pause|Pausar
+RAIN MEADOW PE|RAIN MEADOW PE
+Original port & production: mistake568|Porte e produção originais: mistake568
+Later production, bug fixes, maintenance: Miaosu1097|Produção posterior, correções de bugs e manutenção: Miaosu1097
+Announcement art & illustrations: PP4wuzz, Miaosu1097|Arte de anúncios e ilustrações: PP4wuzz, Miaosu1097
+Brazilian Portuguese translation: huntersyrdem, PP4wuzz|Tradução para português do Brasil: huntersyrdem, PP4wuzz
+Chinese translation: mistake568, Miaosu1097|Tradução para chinês: mistake568, Miaosu1097
+SlugSlots<LINE>Winner!!|SlugSlots<LINE>Vencedor!!
+Complete a variety of quests with your friends filled with tough challenges|Complete uma variedade de missões com seus amigos cheias de desafios difíceis
+Cosmetics|Cosméticos
+Enable Meadow Cosmetics:|Ativar cosméticos do Meadow:
+HARD_MODE_WIP-description|Descrição do modo difícil (em desenvolvimento)
+How long the poison cloud from Nightcat's knife lingers, in seconds. Default: 10s|Duração em segundos da nuvem de veneno da faca da Nightcat. Padrão: 10 s
+If false, Gourmand rolls will not damage slugcats and have greater knockback & heavy stun instead.|Se desativado, as rolagens do Gourmand não causam dano aos slugcats, mas causam maior repulsão e atordoamento.
+If false, stomp and momentum impact will not damage slugcats and have greater knockback & heavy stun instead.|Se desativado, o pisão e o impacto por impulso não causam dano aos slugcats, mas causam maior repulsão e atordoamento.
+If off, play with Vanilla Nightcat|Se desativado, jogue com a Nightcat original
+JOINING...|Entrando...
+Lethal Gourmand Impact|Impacto letal do Gourmand
+Lethal Gourmand Impact:|Impacto letal do Gourmand:
+Lethal Gourmand Roll|Rolagem letal do Gourmand
+Lethal Gourmand Roll:|Rolagem letal do Gourmand:
+Nightcat Abilities|Habilidades da Nightcat
+Nightcat Abilities:|Habilidades da Nightcat:
+Nightcat Knife Cooldown|Recarga da faca da Nightcat
+Nightcat Knife Cooldown:|Recarga da faca da Nightcat:
+Nightcat Poison Duration|Duração do veneno da Nightcat
+Nightcat Poison Duration:|Duração do veneno da Nightcat:
+Nightcat Poison Radius %|Raio do veneno da Nightcat %
+Nightcat Poison Radius %:|Raio do veneno da Nightcat %:
+Seconds after drawing a knife until the next one is ready. Default: 20s|Segundos após sacar uma faca até a próxima ficar pronta. Padrão: 20 s
+Show Meadow cosmetics and flairs in this lobby|Mostrar cosméticos e flairs do Meadow nesta sala
+Size of the poison cloud from Nightcat's knife, in percentage. Default: 100%|Tamanho da nuvem de veneno da faca da Nightcat, em porcentagem. Padrão: 100%
+bingo-description|Mod Bingo
+expedition|Expedição
+milestone|Marco
+Amoeba Lethality Factor|Fator de letalidade da ameba
+Den Ejection|Expulsão do covil
+Den Entry|Entrada no covil
+Disable Mauling|Desativar mordida
+Food Score|Pontuação de comida
+Full Invisibility In Ripple Space|Invisibilidade total no espaço de ondulação
+Game Settings|Configurações do jogo
+Kill Score|Pontuação de abates
+Missing levels|Níveis ausentes
+Monk will also make the dangle fruit automatically face|Monge também fará a fruta suspensa se virar automaticamente
+Saint Ascendance Duration|Duração da ascensão do Saint
+Spear Hit Score|Pontuação de acerto de lança
+Survival Score|Pontuação de sobrevivência
+Unlock Dens|Desbloquear covis
+Voidkeeper Amoeba Duration|Duração da ameba do Voidkeeper
+Watcher Camo Duration|Duração da camuflagem do Observador
+Watcher Ripple Level|Nível de ondulação do Observador
+and can stun other creatures.|e pode atordoar outras criaturas.
+weapons over the fruit.|armas sobre a fruta.
+which can blocks incoming spears.|que pode bloquear lanças recebidas.
+Now playing:|Tocando agora:
+Previous track|Faixa anterior
+Next track|Próxima faixa
+Play or pause the lobby music|Tocar ou pausar a música da sala
+PE description: ported from the PC Rain Meadow mod to Android. Steam sign-in is required for online play; everything else matches the PC version.|Descrição PE: versão adaptada para Android do mod Rain Meadow de PC. É necessário login na Steam para jogar online; o restante é igual à versão de PC.
+Feedback: mc109727981@163.com|Feedback: mc109727981@163.com
+THE SURVIVOR|O Sobrevivente
+THE MONK|O Monge
+THE HUNTER|O Caçador
+THE GOURMAND|O Gourmand
+THE ARTIFICER|O Artífice
+THE SPEARMASTER|O Mestre das Lanças
+THE RIVULET|O Riacho
+THE SAINT|O Santo
+THE WATCHER|O Observador
+They won't forget about you again. Not this time.|Eles não vão esquecer você de novo. Desta vez não.
+Restarting level...|Reiniciando nível...
+Bypass vanilla mod disable check|Ignorar verificação de mods oficiais
+Join lobbies without the official mods (Remix, More Slugcats, Watcher, Expedition, Jolly Co-op) without disabling or restarting; they are masked only inside those lobbies.|Entre em salas sem os mods oficiais (Remix, More Slugcats, Watcher, Expedition, Jolly Co-op) sem desativá-los ou reiniciar; eles ficam ocultos apenas nessa sala.
+Export log files|Exportar arquivos de log
+Export all logs (mod log, crash log, device and network info) to Download/RainMeadowPE/log.zip and open the file manager|Exporta todos os logs (mod, falhas, dispositivo e rede) para Download/RainMeadowPE/log.zip e abre o gerenciador de arquivos
+Logs exported to:|Logs exportados para:
+Could not open the file manager. Open it manually.|Não foi possível abrir o gerenciador de arquivos. Abra-o manualmente.
+Log export failed:|Falha ao exportar logs:
+PE Translate|Traduzir
+Translate Button|Botão Traduzir
+Translation enabled|Tradução ativada
+Translation disabled|Tradução desativada
+No translation API configured. Please configure it in the Mod menu's Translation tab!|Você não configurou a API de tradução. Configure-a na aba Tradução do menu do mod!
+Button configuration|Configuração dos botões
+Virtual buttons|Botões virtuais
+Configure every on-screen virtual button (position, size, opacity, hotkey, on/off) in a separate touch-friendly panel.|Configure cada botão virtual na tela (posição, tamanho, opacidade, tecla de atalho, ligar/desligar) em um painel grande para toque.
+Open button configuration|Abrir configuração dos botões
+Open the big virtual-button configuration panel.|Abre o painel grande de configuração dos botões virtuais.
+Previous|Anterior
+On|Ligado
+Off|Desligado
+Press a key...|Pressione uma tecla...
+Configure every on-screen virtual button in a separate touch-friendly panel.|Configure cada botão virtual na tela em um painel grande para toque.
+(position, size, opacity, hotkey, on/off)|(posição, tamanho, opacidade, atalho, ligar/desligar)
+BTN_DESC_CHAT|Abre a caixa de chat para enviar mensagens.\nTambém há uma tecla de atalho.
+BTN_DESC_NAME|Mostra ou oculta nomes e ícones de status dos jogadores.\nAtivado, você vê nomes e ícones do time no jogo.
+BTN_DESC_TRANSLATE|Liga/desliga a tradução automática do chat.\nSincroniza com o lobby e o menu do mod; avisa se a API faltar.
+BTN_DESC_SPECTATE|Abre/fecha a interface de espectador para observar jogadores.\nFunciona apenas em partidas online que permitem assistir.
+BTN_DESC_FRIEND|Abre ou fecha a lista de amigos e o chat privado.\nPermite ver status, receber mensagens e enviar mensagens.
+2.0这个大版本 我改了100多次|Mudei essa grande versão 2.0 mais de 100 vezes
+我的创意工坊模组被人说是AI产物，只因用了翻译器|Disseram que meu mod da Oficina é produto de IA, só porque usei um tradutor
+原本雨甸PE 有两位作者，现在只剩我了|No começo o Rain Meadow PE tinha dois autores, agora só restou eu
+蛞蝓猫好可爱!|Os caracóis-gatos são tão fofos!
+有任何 bug 请反馈！|Algum bug? Avise-nos!
+我是溪流圣徒派！|Sou do time Rio-Santo!
+感谢你游玩此MOD！|Obrigado por jogar este MOD!
+雨甸官方并不知此MOD|A equipe oficial do Rain Meadow não conhece este MOD
+蛞蝓的内脏变成了外脏|As vísceras do caracol viraram vísceras externas
+67|67
+6767 7891 9969|676778919969
+Sex Seven！！！|Sex Seven！！！
+移动端天堂～|Paraíso mobile ~
+嘿！那是我的蛞蝓猫！|Ei! Esse é o meu caracol-gato!
+溪流好可爱！|Rio é muito fofo!
+圣徒毛茸茸！|Santo é fofinho!
+你需要获取蓝果|Você precisa de uma fruta azul
+Wawa~|Wawa~
+蛞蝓蛞蝓！|Caracol caracol!
+我喜欢他们！|Eu gosto deles!
+在git仓库上支持我们！|Apoie-nos no repositório git!
+圣诞节快乐！|Feliz Natal!
+雨甸二周年快乐！|Feliz 2º aniversário do Rain Meadow!
+漫天飞雪～|Neve caindo por todo o céu~
+圣徒喜欢下雪吗？|O Santo gosta de neve?
+我的礼物呢？|Cadê o meu presente?
+这太酷了！|Isso é demais!
+27年即将到来|2027 está chegando
+我喜欢这里！|Eu amo este lugar!
+*蛞蝓猫尖叫|*Slugcat grita*
+你看见我的红色帽子了吗|Você viu meu chapéu vermelho?
+我感觉我充满了力量|Sinto-me cheio de poder
+这美妙的音乐~|Que música maravilhosa~
+Last input|Última entrada
+Friends' lobbies on top|Lobbies de amigos no topo
+Pin lobbies hosted by Steam friends to the top (other filters still apply)|Fixa no topo os lobbies hospedados por amigos da Steam (outros filtros continuam valendo).
+FriendChatDirectSendLabel|Enviar diretamente no chat de amigos
+In friend private chat, pressing newline, Enter or confirm sends directly without preview|No chat privado com amigos, pressionar Enter/confirmar envia diretamente sem prévia
+(Friend created)|(Criado por amigo)
+(Friend joined)|(Amigo entrou)
+Private Lobbies Only|Apenas lobbies privados
+Filter for only private lobbies|Filtrar apenas lobbies privados
+Persist lobby create settings|Salvar configurações de criação de lobby
+Save the lobby creation settings (mode, max players, visibility, password, cheats) and reuse them next time|Salva as configurações de criação (modo, máximo de jogadores, visibilidade, senha, trapaças) e reutiliza da próxima vez
+Show friend markers|Mostrar marcadores de amigos
+Show the (Friend created) / (Friend joined) markers on lobby cards|Mostra os marcadores "(Criado por amigo)" / "(Amigo entrou)" nos cartões de lobby
+Playtesters|Playtesters
+Contributors|Contributors
+Pictures of the Past|Pictures of the Past
+Proxima|Proxima
+Dustcloud|Dustcloud
+Wormpad|Wormpad
+Silicon|Silicon
+Sparkles|Sparkles
+Past Echoes|Past Echoes
+Phasing|Phasing
+Dark Sus|Dark Sus
+Interest Pad|Interest Pad
+Qanda|Qanda
+Digital Sundown|Digital Sundown
+Reminiscence|Reminiscence
+Drastic FM|Drastic FM
+Dripping Time|Dripping Time
+Glass Arcs|Glass Arcs
+Halcyon Memories|Halcyon Memories
+Crystalline|Crystalline
+New Terra|New Terra
+They Say|They Say
+Speaking Systems|Speaking Systems
+Emotion Thread|Emotion Thread
+Demonic Riser|Demonic Riser
+Energy Circuit|Energy Circuit
+Silent Construct|Silent Construct
+Stargazer|Stargazer
+Flutter|Flutter
+Distance|Distance
+Pulse|Pulse
+Deep Light|Deep Light
+Passages|Passages
+Cracked Earth|Cracked Earth
+Unseen Lands|Unseen Lands
+Random Gods|Random Gods
+Urban Jungle|Urban Jungle
+Rooftops|Rooftops
+Sundown|Sundown
+Mud Pits|Mud Pits
+Noisy|Noisy
+Action Scene|Action Scene
+All Thats Left|All Thats Left
+Old Growth|Old Growth
+The Coast|The Coast
+The Captain|The Captain
+Stone Heads|Stone Heads
+Polybius|Polybius
+Black Moonlight|Black Moonlight
+Train Tunnels|Train Tunnels
+Ferrous Forest|Ferrous Forest
+Lovely Arps|Lovely Arps
+Grey Cloud|Grey Cloud
+Weyuon|Weyuon
+Slaughter|Slaughter
+Garbage City Shuffle|Garbage City Shuffle
+The Wet Moist|The Wet Moist
+Lack of Comfort|Lack of Comfort
+Floes|Floes
+Grumblebum|Grumblebum
+Kayava|Kayava
+Albino|Albino
+Bio Engineering|Bio Engineering
+Deep Energy|Deep Energy
+Lonesound|Lonesound
+Maze of Soil|Maze of Soil
+Wind Chimes|Wind Chimes
+Nest in Metal|Nest in Metal
+Mist Engine|Mist Engine
+Swaying Fronds|Swaying Fronds
+Garbage Worms|Garbage Worms
+Leviathan Cave|Leviathan Cave
+Raindeer Ride|Raindeer Ride
+Sky Sprite|Sky Sprite
+Lantern Mice|Lantern Mice
+Lost City|Lost City
+Bloom|Bloom
+Rain|Rain
+Orange Lizard|Orange Lizard
+Wandering Cut|Wandering Cut
+Daze|Daze
+Garden|Garden
+Metal Canopy|Metal Canopy
+Random Fate|Random Fate
+Wired|Wired
+Ancient|Ancient
+Scapeless Doubt|Scapeless Doubt
+Sparking Pendulum|Sparking Pendulum
+Satellite|Satellite
+Flicker|Flicker
+Aquaphobia|Aquaphobia
+Onto A New Dawn|Onto A New Dawn
+Not Your Rain|Not Your Rain
+Fragile|Fragile
+Obverse of the Old Wind|Obverse of the Old Wind
+Overcast|Overcast
+Frosted Festival|Frosted Festival
+Breathing Hyometer|Breathing Hyometer
+Trusted Component|Trusted Component
+Accidented Condition|Accidented Condition
+Chilblain Grace|Chilblain Grace
+Ascent|Ascent
+The Cycle|The Cycle
+Fading Light|Fading Light
+Flux|Flux
+Vast Unlife|Vast Unlife
+Eyes of Iron|Eyes of Iron
+Sheer Ice Torrent|Sheer Ice Torrent
+Veiled Northstar|Veiled Northstar
+Weathered Steps|Weathered Steps
+Reflection of the Moon|Reflection of the Moon
+Fragments|Fragments
+Open Skies|Open Skies
+Frost Reaper|Frost Reaper
+Another Ending|Another Ending
+Halcyon Memories (Reprise)|Halcyon Memories (Reprise)
+Reclaiming Entropy|Reclaiming Entropy
+room |Sala
+rainbow|Arco-íris
+cosmic|Cósmico
+Prequeue list|Lista de pré-fila
+View queued full rooms, move to top or remove them|Veja salas cheias na fila, mova para o topo ou remova
+Rooms|Salas
+No rooms in prequeue.|Nenhuma sala na pré-fila.
+Order|Ordem
+Room|Sala
+Mode|Modo
+Actions|Ações
+Move to top|Mover ao topo
+Remove|Remover
+Clear all|Limpar tudo
+Joining|Entrando
+Retrying|Tentando novamente
+Prequeue|Pré-fila
+Prequeue full (max 5 rooms).|Pré-fila cheia (máx. 5 salas).
+Added to prequeue|Adicionado à pré-fila
+Auto-join when a slot opens; click the room again to remove it.|Entrar automaticamente quando abrir uma vaga; clique na sala novamente para removê-la.
+Removed from prequeue.|Removido da pré-fila.
+Prequeue cleared.|Pré-fila limpa.
+Full Lobbies Only|Apenas salas cheias
+Filter for only full lobbies (cached full rooms are included)|Filtrar apenas salas cheias (salas cheias em cache incluídas)
+Pay Santa Pebbles|Pagar ao Papai Noel Pebbles
+Santa Pebbles has been paid|O Papai Noel Pebbles foi pago
+Pay Santa Pebbles <paid>/<owed> pearls|Pagar ao Papai Noel Pebbles <paid>/<owed> pérolas
+Spirits of Christmas|Espíritos do Natal
+Meet the spirits of Christmas <n>/<needed>|Encontrar os espíritos do Natal <n>/<needed>
+Sleigh Ride|Passeio de trenó
+Ride Rudolph in Farm Arrays for 10 seconds|Montar em Rudolph em Farm Arrays por 10 segundos
+Naughty or Nice|Malcriado ou Bonzinho
+Naughty or Nice: Avoid violence|Malcriado ou Bonzinho: Evite violência
+Moon's Verdict|Veredito da Moon
+Visit Moon for your verdict|Visite a Moon para seu veredicto
+You again. If you insist on loitering in my chamber, you may at least pay for the season.|Você de novo. Se insiste em vagar pela minha câmara, ao menos pague pela estação.
+One coin from each of you. Drop them. I'll take care of the rest.|Uma moeda de cada um. Soltem-nas. Cuido do resto.
+<paid> of <owed>. Adequate.|<paid> de <owed>. Adequado.
+Fine. It's Christmas. Go and look at the snow, and leave me be.|Tudo bem. É Natal. Vá ver a neve e me deixe em paz.
+Have you been to see Pebbles yet? He says nothing starts until he gets paid.|Já foi ver Pebbles? Ele diz que nada começa até ele ser pago.
+Not yet, little one. <n> of <needed> spirits... <sleigh>. Come back when you are done.|Ainda não, pequenino. <n> de <needed> espíritos... <sleigh>. Volte quando terminar.
+and you've had your sleigh ride|e você já andou de trenó
+and you haven't ridden the red-nosed one|e você ainda não montou no de nariz vermelho
+Little gift... I hear you have been kind. Kinder than most. Something warm is waiting for you.|Pequeno presente... Ouvi dizer que você foi gentil. Mais que a maioria. Algo quente espera por você.
+Oh... I was told what you did out there. Pebbles has asked me to give you this.|Ah... Contaram-me o que você fez lá fora. Pebbles me pediu para te dar isto.
+Ho ho ho! I am the spirit of Christmas Past.|Ho ho ho! Eu sou o espírito do Natal passado.
+Of times long gone, and yet to come. The apex of memory, of comfort and longing, triumph and failure.|De tempos há muito idos, e ainda por vir. O ápice da memória, do conforto e do anseio, do triunfo e do fracasso.
+Little gift, you are like the sides of a snowflake. So unique...|Pequeno presente, você é como as faces de um floco de neve. Tão único...
+...and yet so predictable.|...e ainda assim tão previsível.
+Ho ho ho! I am the spirit of Christmas Present.|Ho ho ho! Eu sou o espírito do Natal presente.
+Of synaptic connections and insatiable gnaw, the firstborn of suffering and architect of the now.|De conexões sinápticas e roer insaciável, o primogênito do sofrimento e arquiteto do agora.
+There is still time to stop what once began and will begin again.|Ainda há tempo para parar o que começou e começará de novo.
+Find contentment in this place, lest you begin again...|Encontre contentamento neste lugar, para não recomeçar...
+...|...
+*The spirit of Christmas Yet to Come gazes at you in silence, then slowly looks to the Moon*|*O espírito do Natal por vir te observa em silêncio e então olha lentamente para a Lua*
+Pebbles has been paid. Christmas has begun!|Pebbles foi pago. O Natal começou!
+A spirit of Christmas has been met (<n>/<needed>).|Um espírito do Natal encontrado (<n>/<needed>).
+You're on the Naughty list.|Você está na lista dos malcriados.
+You're on the Nice list!|Você está na lista dos bonzinhos!
+Search by name / Steam ID|Pesquisar por nome / Steam ID
+Search|Pesquisar
+Search recently played with|Pesquisar com quem jogou recentemente
+Search blocked list|Pesquisar lista de bloqueados
+Outfit PE|Traje PE
+Local outfit rendering|Renderização local do traje
+Santa hat (original)|Chapéu de Papai Noel (original)
+Cape|Capa
+Scarf|Cachecol
+Style|Estilo
+Color|Cor
+Solid|Sólido
+Rainbow|Arco-íris
+Fade gradient|Gradiente
+Cape color style|Estilo de cor da capa
+Scarf color style|Estilo de cor do cachecol
+Cape color|Cor da capa
+Scarf color|Cor do cachecol
+Master switch for PE outfits. Also controls whether whitelisted developers broadcast their enabled outfits to other players.|Interruptor mestre das roupas PE. Também controla se desenvolvedores na lista branca transmitem suas roupas ativadas aos outros jogadores.
+Render the original Santa hat locally. Whitelisted developers with Santa permission also sync it; original earned Santa hat is forced to everyone during the anniversary event.|Mostra o chapéu de Papai Noel original localmente. Desenvolvedores na lista branca com permissão de santa também o sincronizam; o chapéu ganho no evento original é forçado para todos durante o evento de aniversário.
+Render the PE cape locally; whitelisted developers with cape permission sync it to all mobile players.|Mostra a capa PE localmente; desenvolvedores na lista branca com permissão de capa a sincronizam em tempo real para todos os jogadores móveis.
+Render the PE scarf locally; whitelisted developers with scarf permission sync it to all mobile players.|Mostra o cachecol PE localmente; desenvolvedores na lista branca com permissão de cachecol o sincronizam em tempo real para todos os jogadores móveis.
+Check account & outfit|Verificar conta e traje
+Show current Steam account, whitelist owned outfits and visibility of each outfit for other players.|Mostra a conta Steam atual, as roupas da lista branca que você possui e a visibilidade de cada roupa para outros jogadores.
+Account & Outfit Check|Verificação de Conta e Traje
+Steam Account|Conta Steam
+PE developer|Desenvolvedor PE
+Yes|Sim
+No|Não
+Whitelist outfits|Roupas da lista branca
+Whitelist entries loaded|Entradas da lista branca carregadas
+Visibility for other players|Visibilidade para outros jogadores
+Santa hat|Chapéu de Papai Noel
+Anniversary event|Evento de aniversário
+Active|Ativo
+Inactive|Inativo
+Event active: forced visible to everyone (including PC)|Evento ativo: visível à força para todos (incluindo PC)
+Event active: local only (Santa hat not earned)|Evento ativo: apenas local (chapéu não obtido)
+After event: synced to mobile players|Após o evento: sincronizado com jogadores móveis
+After event: only visible to yourself|Após o evento: visível apenas para você
+Visible to all mobile players in real time|Visível para todos os jogadores móveis em tempo real
+Visible only to yourself (not whitelisted or cosmetic not owned)|Visível apenas para você (fora da lista branca ou cosmético não possuído)
+Hidden: local outfit master switch is off|Oculto: interruptor mestre local de roupas desligado
+Hidden: this cosmetic switch is off|Oculto: interruptor deste cosmético desligado
+Show PE lobby markers|Mostrar marcadores PE das salas
+Show mobile-hosted/mobile-present markers on lobby cards and sort pinned groups by priority: friend created > friend joined > PE created > PE joined > full. Turn off to hide PE markers and disable priority sorting.|Mostra marcadores criado/presente no celular nos cartões de sala e ordena grupos fixados por prioridade: amigo criou > amigo entrou > PE criou > PE entrou > cheia. Desligue para ocultar marcadores PE e desativar a ordenação.
+Show [PET] on mobile messages|Mostrar [PET] em mensagens mobile
+Only other mobile players see [PET] before messages sent by mobile players. The sender and PC players never see it. Default off.|Apenas outros jogadores móveis veem [PET] antes de mensagens de jogadores móveis. O remetente e jogadores de PC nunca veem. Padrão desligado.
+(PE room)(Mobile host)|(Sala PE)(Anfitrião móvel)
+(PE present)(Mobile joined)|(PE presente)(Mobile entrou)
+(Full)|(Cheia)
+Snow effect (PE)|Efeito de neve (PE)
+Master switch for the PE snow background effect. When disabled all snow areas are off.|Interruptor mestre do efeito de neve PE. Quando desligado, todas as áreas de neve ficam desativadas.
+Snow on title screen|Neve na tela de título
+Show snow on the initial title/intro screen (replaces the rain background).|Mostra neve na tela inicial de título/intro (substitui o fundo de chuva).
+Snow on main menu|Neve no menu principal
+Show snow on the main menu background.|Mostra neve no fundo do menu principal.
+Snow in lobby list|Neve na lista de salas
+Show snow on the online lobby list background.|Mostra neve no fundo da lista de salas online.
+Snow in waiting rooms|Neve nas salas de espera
+Show snow on the background of in-room waiting screens for all game modes.|Mostra neve no fundo das telas de espera da sala em todos os modos.
+Player count|Número de jogadores
+Arena start countdown (seconds)|Contagem para início da arena (segundos)
+Seconds between pressing Start and entering the arena (0-60, default 5). 0 starts immediately. Only applies when you host.|Segundos entre apertar Iniciar e entrar na arena (0-60, padrão 5). 0 inicia imediatamente. Só vale quando você hospeda.
+Cancel arena result button wait|Cancelar espera dos botões de resultado da arena
+When enabled, the Return to Lobby and Quit buttons on the arena results screen can be pressed as soon as they appear, without waiting for the result animation.|Quando ativado, os botões Voltar ao lobby e Sair da tela de resultados da arena podem ser pressionados assim que aparecem, sem esperar a animação.
+Santa hat visibility (owned)|Visibilidade do chapéu de Papai Noel (quando possuído)
+Limited-time switch: when off, your owned Santa hat is hidden from yourself and others and is not broadcast; other players Santa hats are unaffected.|Interruptor temporário: quando desligado, seu chapéu de Papai Noel possuído fica oculto de você e dos outros e não é transmitido; os chapéus dos outros jogadores não são afetados.
