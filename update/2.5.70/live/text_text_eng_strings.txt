@@ -1,0 +1,1729 @@
+﻿Configure every on-screen virtual button in a separate touch-friendly panel.|Configure every on-screen virtual button in a separate touch-friendly panel.
+(position, size, opacity, hotkey, on/off)|(position, size, opacity, hotkey, on/off)
+BTN_DESC_CHAT|Opens the chat input box to send messages.\nA toggle key is also available for quick chat.
+BTN_DESC_NAME|Toggles showing other players' names and status icons.\nWhen on, teammate names and avatars are visible in-game.
+BTN_DESC_TRANSLATE|Turns chat auto-translation on or off.\nSyncs with the lobby and mod menu; warns if the API is not set.
+BTN_DESC_SPECTATE|Toggles the spectator interface to watch other players.\nOnly works in online matches that allow spectating.
+BTN_DESC_FRIEND|Opens or closes the friend list and private chat panel.\nView friend status and send or receive messages.
+2.0这个大版本 我改了100多次|I changed this big 2.0 version more than 100 times
+我的创意工坊模组被人说是AI产物，只因用了翻译器|People call my Workshop mod an AI product just because I used a translator
+原本雨甸PE 有两位作者，现在只剩我了|Rain Meadow PE originally had two authors, now only I am left
+蛞蝓猫好可爱!|Slugcats are so cute!
+有任何 bug 请反馈！|Found any bugs? Please report them!
+我是溪流圣徒派！|I'm on Team Rivulet-Saint!
+感谢你游玩此MOD！|Thanks for playing this MOD!
+雨甸官方并不知此MOD|The official Rain Meadow team doesn't know about this MOD
+蛞蝓的内脏变成了外脏|The slugcat's innards became outtards
+67|67
+6767 7891 9969|676778919969
+Sex Seven！！！|Sex Seven！！！
+移动端天堂～|Mobile paradise ~
+嘿！那是我的蛞蝓猫！|Hey! That's my slugcat!
+溪流好可爱！|Rivulet is so cute!
+圣徒毛茸茸！|Saint is fluffy!
+你需要获取蓝果|You need to get a blue fruit
+Wawa~|Wawa~
+蛞蝓蛞蝓！|Slugcat slugcat!
+我喜欢他们！|I like them!
+在git仓库上支持我们！|Support us on the git repo!
+圣诞节快乐！|Merry Christmas!
+雨甸二周年快乐！|Happy 2nd anniversary of Rain Meadow!
+漫天飞雪～|Snowflakes filling the sky~
+圣徒喜欢下雪吗？|Does Saint like snow?
+我的礼物呢？|Where's my gift?
+这太酷了！|This is so cool!
+27年即将到来|2027 is coming
+我喜欢这里！|I love it here!
+*蛞蝓猫尖叫|*Slugcat screams*
+你看见我的红色帽子了吗|Have you seen my red hat?
+我感觉我充满了力量|I feel full of power
+这美妙的音乐~|This wonderful music~
+Last input|Last input
+Friends' lobbies on top|Friends' lobbies on top
+Pin lobbies hosted by Steam friends to the top (other filters still apply)|Pin lobbies hosted by Steam friends to the top (other filters still apply)
+FriendChatPreviewHint|Preview: type text and press OK/Enter to show here, then press Send to send If you want to send directly, adjust it in the mod configuration.
+FriendChatDirectSendLabel|Send directly in friend chat
+In friend private chat, pressing newline, Enter or confirm sends directly without preview|In friend private chat, pressing newline, Enter or confirm sends directly without preview
+(Friend created)|(Friend created)
+(Friend joined)|(Friend joined)
+Private Lobbies Only|Private Lobbies Only
+Filter for only private lobbies|Filter for only private lobbies
+Persist lobby create settings|Persist lobby create settings
+Save the lobby creation settings (mode, max players, visibility, password, cheats) and reuse them next time|Save the lobby creation settings (mode, max players, visibility, password, cheats) and reuse them next time
+Show friend markers|Show friend markers
+Show the (Friend created) / (Friend joined) markers on lobby cards|Show the (Friend created) / (Friend joined) markers on lobby cards
+henpemaz_rainmeadow-name|Rain Meadow PE
+Sorry, Steam direct invites are not available on mobile.|Sorry, Steam direct invites are not available on mobile.
+MeadowPE.intro|MeadowPE.intro
+henpemaz_rainmeadow-description|henpemaz_rainmeadow-description
+MEADOW|MEADOW
+Lobby Mode|Lobby Mode
+All|All
+Public Lobbies Only|Public Lobbies Only
+Max Lobby Size|Max Lobby Size
+Lobby Mods|Lobby Mods
+Unfiltered|Unfiltered
+Exact order|Exact order
+Any order|Any order
+Direct Connect|Direct Connect
+Direct Connection is only available in the Local Matchmaker|Direct Connection is only available in the Local Matchmaker
+Lobby Domain|Lobby Domain
+Local|Local
+Router|Router
+Steam|Steam
+Failed to join lobby.<LINE> Lobby is full|Failed to join lobby.<LINE> Lobby is full
+Failed to join lobby.<LINE>|Failed to join lobby.<LINE>
+Password Required|Password Required
+Wrong password!|Wrong password!
+Joining lobby...|Joining lobby...
+Online:|Online:
+Lobbies:|Lobbies:
+Rain Meadow Version:|Rain Meadow Version:
+Credits|Credits
+Search Lobbies|Search Lobbies
+Click to join|Click to join
+<USERNAME>'s Lobby|<USERNAME>'s Lobby
+Private|Private
+max|max
+player|player
+players|players
+Sort by Ping|Sort by Ping
+Sort A to Z|Sort A to Z
+Sort Z to A|Sort Z to A
+Sort by Fullest Lobby|Sort by Fullest Lobby
+Sort by Emptiest Lobby|Sort by Emptiest Lobby
+Unknown Sorting Method|Unknown Sorting Method
+Refresh list|Refresh list
+CREATE!|CREATE!
+Mode:|Mode:
+Meadow|Meadow
+A peaceful mode about exploring around and discovering little secrets, together or on<LINE>your own.|A peaceful mode about exploring around and discovering little secrets, together or on<LINE>your own.
+Story|Story
+Adventure together with friends in the world of Rain World, fight together and die<LINE>together.|Adventure together with friends in the world of Rain World, fight together and die<LINE>together.
+Arena|Arena
+Fight against unforgiving creatures and foes where only the strong survive.|Fight against unforgiving creatures and foes where only the strong survive.
+Visibility:|Visibility:
+Public|Public
+Friends Only|Friends Only
+Invite Only|Invite Only
+Password|Password
+Lobby Password|Lobby Password
+Player max:|Player max:
+Maximum number of players that can be in the lobby (up to 32)|Maximum number of players that can be in the lobby (up to 32)
+Creating lobby...|Creating lobby...
+Timeline:|Timeline:
+Spear|Spear
+Anniversary Gags:|Anniversary Gags:
+Locked|Locked
+ENTER|ENTER
+Tint color|Tint color
+Tint amount|Tint amount
+SKINS|SKINS
+SLUGCAT|SLUGCAT
+Survivor|Survivor
+Monk|Monk
+Hunter|Hunter
+Fluffy|Fluffy
+Night|Night
+LIZARD|LIZARD
+Pink|Pink
+Blue|Blue
+Yellow|Yellow
+Red|Red
+Black|Black
+Axo|Axo
+Sala|Sala
+Cyan|Cyan
+Fluffers|Fluffers
+CICADA|CICADA
+White|White
+Dark|Dark
+SCAVENGER|SCAVENGER
+Twigs|Twigs
+Acorn|Acorn
+Oak|Oak
+Shrub|Shrub
+Branches|Branches
+Sage|Sage
+Cherry|Cherry
+Lavender|Lavender
+Peppermint|Peppermint
+Juniper|Juniper
+NOODLEFLY|NOODLEFLY
+Lily|Lily
+Rose|Rose
+Poppy|Poppy
+Lotus|Lotus
+Lilac|Lilac
+Petunia|Petunia
+Jasmine|Jasmine
+Gardenia|Gardenia
+EGGBUG|EGGBUG
+Citrus|Citrus
+Blueberry|Blueberry
+Kiwi|Kiwi
+Mango|Mango
+Dragonfruit|Dragonfruit
+LANTERN MOUSE|LANTERN MOUSE
+Saphire|Saphire
+Ruby|Ruby
+Acquamarine|Acquamarine
+Citrine|Citrine
+Emerald|Emerald
+Quartz|Quartz
+Amethyst|Amethyst
+Opal|Opal
+Garnet|Garnet
+New character!|New character!
+CLEAR|CLEAR
+CONTINUE|CONTINUE
+Close this menu|Close this menu
+TO HUB|TO HUB
+Teleport to the closest hub|Teleport to the closest hub
+TO OUTSKIRTS|TO OUTSKIRTS
+Teleport to outskirts|Teleport to outskirts
+PASSAGE|PASSAGE
+Passage to another shelter|Passage to another shelter
+UNSTUCK|UNSTUCK
+Teleport to a nearby pipe|Teleport to a nearby pipe
+LOBBY|LOBBY
+Go back to the charater selection screen|Go back to the charater selection screen
+QUIT|QUIT
+Exit back to the main menu|Exit back to the main menu
+Hub zone volume|Hub zone volume
+Display names|Display names
+Collision|Collision
+New character unlocked|New character unlocked
+New emote unlocked|New emote unlocked
+New skin unlocked|New skin unlocked
+Eye color|Eye color
+Selected Slugcat|Selected Slugcat
+Press on the button to open/close the slugcat selection list|Press on the button to open/close the slugcat selection list
+Current Campaign:|Current Campaign:
+- New Game|- New Game
+Unknonw Region|Unknonw Region
+Invite Friends|Invite Friends
+Friendly Fire|Friendly Fire
+Require Campaign Slugcat|Require Campaign Slugcat
+Sync Save|Sync Save
+Restart game|Restart game
+PLAYERS|PLAYERS
+Press again to ban player!|Press again to ban player!
+Wait for others to shelter or rescue you or press|Wait for others to shelter or rescue you or press
+to spectate|to spectate
+READY|READY
+ME|ME
+Got All<LINE>ScugSlots!!|Got All<LINE>ScugSlots!!
+Joining<LINE>soon!|Joining<LINE>soon!
+Ready!|Ready!
+Selecting<LINE>Slugcat|Selecting<LINE>Slugcat
+In Game!|In Game!
+Showing players in thumbnail view|Showing players in thumbnail view
+Showing players in list view|Showing players in list view
+Current Mode:|Current Mode:
+Do some wacky stuff around here!|Do some wacky stuff around here!
+Free For All|Free For All
+Trust no one. Last scug standing wins|Trust no one. Last scug standing wins
+Team Battle|Team Battle
+Choose a faction. Last team standing wins.|Choose a faction. Last team standing wins.
+Challenge|Challenge
+Pit yourself against a series of challenges|Pit yourself against a series of challenges
+Join Team "<TEAMNAME>"|Join Team "<TEAMNAME>"
+POST-GAME STATS|POST-GAME STATS
+WINS|WINS
+KILLS|KILLS
+DEATHS|DEATHS
+RESET|RESET
+This game mode doesnt have any info to give|This game mode doesnt have any info to give
+Ready:|Ready:
+Playlist Progress:|Playlist Progress:
+WAIT FOR OTHERS|WAIT FOR OTHERS
+FORCE READY|FORCE READY
+LOBBY WILL LOCK|LOBBY WILL LOCK
+JOIN?|JOIN?
+QUEUED TO JOIN|QUEUED TO JOIN
+READY?|READY?
+UNREADY|UNREADY
+WAITING|WAITING
+Ready up to join the host when the match begins|Ready up to join the host when the match begins
+START MATCH!|START MATCH!
+Waiting for others...|Waiting for others...
+Waiting for host...|Waiting for host...
+Welcome to Arena Online!<LINE>All players must ready up to begin.|Welcome to Arena Online!<LINE>All players must ready up to begin.
+Exit to Lobby Select|Exit to Lobby Select
+Click to open <TABNAME> tab|Click to open <TABNAME> tab
+Arena Playlist|Arena Playlist
+Search for levels|Search for levels
+Search levels|Search levels
+Match Settings|Match Settings
+Spears Hit:|Spears Hit:
+Overseers Show:|Overseers Show:
+Overseer Spectators spawn in-game|Overseer Spectators spawn in-game
+Overseer Spectators do not spawn in-game|Overseer Spectators do not spawn in-game
+Repeat Rooms:|Repeat Rooms:
+Invite friends|Invite friends
+Item Stealing|Item Stealing
+Players can steal items from each other|Players can steal items from each other
+Players cannot steal items from each other|Players cannot steal items from each other
+Join In Progress|Join In Progress
+Players can join each round|Players can join each round
+Players can only join at the first round|Players can only join at the first round
+Better Hitbox|Better Hitbox
+Thrown weapons are corrected to prevent no-clips|Thrown weapons are corrected to prevent no-clips
+Thrown weapons follow vanilla behaviour|Thrown weapons follow vanilla behaviour
+Piggybacking|Piggybacking
+Players cannot piggyback each other|Players cannot piggyback each other
+Players can piggyback each other|Players can piggyback each other
+Bombs|Bombs
+Scavenger bombs follow vanilla spawn behavior|Scavenger bombs follow vanilla spawn behavior
+No scavenger bombs spawn|No scavenger bombs spawn
+Bees|Bees
+Bee hives follow vanilla spawn behavior|Bee hives follow vanilla spawn behavior
+No beehives spawn|No beehives spawn
+Corpse grab|Corpse grab
+Players can grab dead players|Players can grab dead players
+Players cannot grab dead players|Players cannot grab dead players
+Countdown Timer:|Countdown Timer:
+How long the grace timer at the beginning of rounds lasts for. Default 5s.|How long the grace timer at the beginning of rounds lasts for. Default 5s.
+Arena Game Mode:|Arena Game Mode:
+The game mode for this match|The game mode for this match
+Slugcat Abilities|Slugcat Abilities
+Select Settings|Select Settings
+MSC Settings|MSC Settings
+Watcher Settings|Watcher Settings
+Go to <SETTINGSNAME> Page|Go to <SETTINGSNAME> Page
+Return to Select Settings Page|Return to Select Settings Page
+Watcher Camo Duration:|Watcher Camo Duration:
+How long Watcher's abilities last for. Default: 12s|How long Watcher's abilities last for. Default: 12s
+Watcher Ripple Level:|Watcher Ripple Level:
+Updates Watcher's ripple level. Ranges from 1 to 9. Default: 1|Updates Watcher's ripple level. Ranges from 1 to 9. Default: 1
+Weaver Watcher:|Weaver Watcher:
+Your watcher has synced weaver cosmetics|Your watcher has synced weaver cosmetics
+Your watcher has synced normal cosmetics|Your watcher has synced normal cosmetics
+Voidkeeper:|Voidkeeper:
+Summon amoebas at the cost of your camo timer|Summon amoebas at the cost of your camo timer
+Amoeba summoning is disabled lobby-wide|Amoeba summoning is disabled lobby-wide
+Voidkeeper Amoeba Duration:|Voidkeeper Amoeba Duration:
+Amoeba duration time in seconds|Amoeba duration time in seconds
+Void's Vengeance:|Void's Vengeance:
+Amoeba's direction is influenced by pointing|Amoeba's direction is influenced by pointing
+Amoebas chase targets at-will|Amoebas chase targets at-will
+How many explosions Artificer can use before cooldown|How many explosions Artificer can use before cooldown
+Disable Mauling:|Disable Mauling:
+Prevent Artificer and <PAINCATNAME> from mauling|Prevent Artificer and <PAINCATNAME> from mauling
+Disable Artificer Stun:|Disable Artificer Stun:
+Prevent Artificer from stunning other players|Prevent Artificer from stunning other players
+Sain't:|Sain't:
+Disable Saint ascendance ability, but allow it to throw spears|Disable Saint ascendance ability, but allow it to throw spears
+Saint Ascendance Duration:|Saint Ascendance Duration:
+How long Saint's ascendance ability lasts for. Default: 3s|How long Saint's ascendance ability lasts for. Default: 3s
+<PAINCATNAME> gets egg at 0 throw skill:|<PAINCATNAME> gets egg at 0 throw skill:
+If <PAINCATNAME> spawns with 0 throw skill, also spawn with Eggzer0|If <PAINCATNAME> spawns with 0 throw skill, also spawn with Eggzer0
+<PAINCATNAME> can always throw spears:|<PAINCATNAME> can always throw spears:
+Always allow <PAINCATNAME> to throw spears, even if throw skill is 0|Always allow <PAINCATNAME> to throw spears, even if throw skill is 0
+<PAINCATNAME> sometimes gets a friend:|<PAINCATNAME> sometimes gets a friend:
+Allow <PAINCATNAME> to rarely spawn with a little friend|Allow <PAINCATNAME> to rarely spawn with a little friend
+Arena Settings|Arena Settings
+Food Score:|Food Score:
+Food points multiplier|Food points multiplier
+Spear Hit Score:|Spear Hit Score:
+Points a spear is worth (non-lethal)|Points a spear is worth (non-lethal)
+Kill Score:|Kill Score:
+Points a kill is worth|Points a kill is worth
+Survival Score:|Survival Score:
+Points for surviving inside the shelter|Points for surviving inside the shelter
+Empty Kill Score:|Empty Kill Score:
+Points for other players if someone dies without a killer|Points for other players if someone dies without a killer
+Unlock Dens:|Unlock Dens:
+Points required to unlock dens|Points required to unlock dens
+Den Entry:|Den Entry:
+Den entry behavior|Den entry behavior
+Score|Score
+Standard|Standard
+Always|Always
+Den Ejection:|Den Ejection:
+Dens eject and block players after some time|Dens eject and block players after some time
+Playlist:|Playlist:
+Copy playlist to clipboard|Copy playlist to clipboard
+Copied|Copied
+Import playlist from clipboard|Import playlist from clipboard
+Imported|Imported
+Team Settings|Team Settings
+TEAM|TEAM
+Team Lerp Color:|Team Lerp Color:
+Friendly Fire:|Friendly Fire:
+How much do you want team color to show on players? From 0 to 1|How much do you want team color to show on players? From 0 to 1
+You cant color without Remix on!|You cant color without Remix on!
+Challenge ID|Challenge ID
+Challenge Settings|Challenge Settings
+Waiting|Waiting
+Prepare for combat,|Prepare for combat,
+Prepare for war,|Prepare for war,
+Winner!|Winner!
+<TEAMNAME> WIN!|<TEAMNAME> WIN!
+Unknown user|Unknown user
+TO LOBBY|TO LOBBY
+View Post-Game Stats|View Post-Game Stats
+View Current Mode Info|View Current Mode Info
+Customize your colors|Customize your colors
+Go to Slugcat Selection Page|Go to Slugcat Selection Page
+This user is the lobby host|This user is the lobby host
+Back To Lobby|Back To Lobby
+Go back to main lobby|Go back to main lobby
+You have been unreadied. Switch back to re-ready yourself automatically|You have been unreadied. Switch back to re-ready yourself automatically
+The match is starting in <COUNTDOWN>! Ready up!!|The match is starting in <COUNTDOWN>! Ready up!!
+THE NIGHTCAT|THE NIGHTCAT
+THE FARTIFICER|THE FARTIFICER
+THE SLUGPUP|THE SLUGPUP
+THE UNKNOWN|THE UNKNOWN
+CHOOSE YOUR CHARACTER|CHOOSE YOUR CHARACTER
+Unknown|Unknown
+THE OVERSEER|THE OVERSEER
+Observe without peril|Observe without peril
+Your enemies close in around you, but it won't be like your first time.<LINE>Snatch your spear and rock.|Your enemies close in around you, but it won't be like your first time.<LINE>Snatch your spear and rock.
+Remember: they struck first, so you'll need to hit back harder.|Remember: they struck first, so you'll need to hit back harder.
+Afflicted from the beginning, and a fighter to the end.<LINE>Show them the meaning of suffering.|Afflicted from the beginning, and a fighter to the end.<LINE>Show them the meaning of suffering.
+Observe all weakness - then strike while cloaked in shadows.|Observe all weakness - then strike while cloaked in shadows.
+Your tale of twist and turns is near-complete.<LINE>Crush this one last quest.|Your tale of twist and turns is near-complete.<LINE>Crush this one last quest.
+An explosive personality and unmatched anger.<LINE>Maul and detonate your way to vengeance.|An explosive personality and unmatched anger.<LINE>Maul and detonate your way to vengeance.
+A gnawing hunger grows inside you. Feed it with spears.|A gnawing hunger grows inside you. Feed it with spears.
+In a world lacking purpose, perhaps you've finally found yours.<LINE>Move quickly so it's not lost.|In a world lacking purpose, perhaps you've finally found yours.<LINE>Move quickly so it's not lost.
+The spear is a weak vessel. Shape the world<LINE>from the markings of your mind.|The spear is a weak vessel. Shape the world<LINE>from the markings of your mind.
+The mind is a weak vessel. Show your prowess<LINE>by the spear in your hand.|The mind is a weak vessel. Show your prowess<LINE>by the spear in your hand.
+Desperate. Fearful. Violent.|Desperate. Fearful. Violent.
+Open: Voices. Choice. Burdened.<LINE>Closed: Whispers. Convergence. Drowning.<LINE>Open: Echoes. Clarity. Weightless.|Open: Voices. Choice. Burdened.<LINE>Closed: Whispers. Convergence. Drowning.<LINE>Open: Echoes. Clarity. Weightless.
+Am I Warrior from the past, or a Messiah from the future?|Am I Warrior from the past, or a Messiah from the future?
+Am I Cat Searching for many, or a Mouse searching for one?|Am I Cat Searching for many, or a Mouse searching for one?
+<LINE>Am I a doomed Samaritan, or an Anomaly across time and space?|<LINE>Am I a doomed Samaritan, or an Anomaly across time and space?
+<LINE>Am I doomed a Samaritan, or am I forever stuck in your shadow?|<LINE>Am I doomed a Samaritan, or am I forever stuck in your shadow?
+<LINE>I do not know, for I am not one. I am many.|<LINE>I do not know, for I am not one. I am many.
+Those who walk a single path may find great treasure.<LINE>Those who wander many paths will find great truth.|Those who walk a single path may find great treasure.<LINE>Those who wander many paths will find great truth.
+With no attachments left, withdrawal is the only option.<LINE>Hide and strike with care before that, too, is taken away.|With no attachments left, withdrawal is the only option.<LINE>Hide and strike with care before that, too, is taken away.
+Paincat|Paincat
+PAINCAT|PAINCAT
+Inv|Inv
+INV|INV
+Enot|Enot
+ENOT|ENOT
+Sofanthiel|Sofanthiel
+SOFANTHIEL|SOFANTHIEL
+Gorbo|Gorbo
+GORBO|GORBO
+???|???
+You have been through hell and back, but now, it's<LINE>time to atone for your sins in your past cycles.|You have been through hell and back, but now, it's<LINE>time to atone for your sins in your past cycles.
+...why are you here|...why are you here
+Thanks, Andrew.|Thanks, Andrew.
+.kcor dna raeps ruoy hctanS<LINE>.emit tsrif ruoy ekil eb t'now ti tub ,uoy dnuora ni esolc seimene ruoY|.kcor dna raeps ruoy hctanS<LINE>.emit tsrif ruoy ekil eb t'now ti tub ,uoy dnuora ni esolc seimene ruoY
+Welcome to tower of gains: where you'll be doing heavy lifting for the<LINE>duration of your stay. I hope you've brought hydration, <USERNAME>!|Welcome to tower of gains: where you'll be doing heavy lifting for the<LINE>duration of your stay. I hope you've brought hydration, <USERNAME>!
+$5 to unlock this description.|$5 to unlock this description.
+egg|egg
+Seeking love will lead you down the<LINE>beautiful path of heartbreaking wrecks.|Seeking love will lead you down the<LINE>beautiful path of heartbreaking wrecks.
+How much wood could a wood chuck chuck<LINE>if a wood chuck could chuck wood?|How much wood could a wood chuck chuck<LINE>if a wood chuck could chuck wood?
+Feeling Lucky?<LINE>Try holding your slugcat portrait ;)|Feeling Lucky?<LINE>Try holding your slugcat portrait ;)
+Did you know:<LINE>Meadow was released this Friday|Did you know:<LINE>Meadow was released this Friday
+Did you know:<LINE>You're bad at Arena|Did you know:<LINE>You're bad at Arena
+Did you know:<LINE>There's more "Did you know"s.|Did you know:<LINE>There's more "Did you know"s.
+Did you know:<LINE>This is the only "Did you know".|Did you know:<LINE>This is the only "Did you know".
+You will lose this round<LINE>Your body will not be found<LINE>6 feet underground|You will lose this round<LINE>Your body will not be found<LINE>6 feet underground
+"<USERNAME>, youre gonna get us both killed"|"<USERNAME>, youre gonna get us both killed"
+"no srsly wheres my egg"|"no srsly wheres my egg"
+"u dont need 2 be alone, bby."|"u dont need 2 be alone, bby."
+"sometimes i wake up with a friend ive never met b4"|"sometimes i wake up with a friend ive never met b4"
+"i luv u <3"|"i luv u <3"
+WHY DID IT HAVE TO BE A VARIABLE<LINE>num2 IS LITERALLY 0|WHY DID IT HAVE TO BE A VARIABLE<LINE>num2 IS LITERALLY 0
+Don't Care<LINE>Nuh<LINE>Yuh|Don't Care<LINE>Nuh<LINE>Yuh
+Suddenly, the result rectangle failed to appear, you are softlocked.<LINE>What the hell.<LINE>I thought that glitch was fixed a while ago...|Suddenly, the result rectangle failed to appear, you are softlocked.<LINE>What the hell.<LINE>I thought that glitch was fixed a while ago...
+Ever thought about contributing to<LINE>https://github.com/henpemaz/Rain-Meadow?|Ever thought about contributing to<LINE>https://github.com/henpemaz/Rain-Meadow?
+Be careful when selecting the Fartificer|Be careful when selecting the Fartificer
+am getting "among us potion at 3 am" vibes<LINE>add that /lh|am getting "among us potion at 3 am" vibes<LINE>add that /lh
+Playtesters<LINE>Are<LINE>Replaceable|Playtesters<LINE>Are<LINE>Replaceable
+There's enough inv descriptions.<LINE>DOESNT FILL MY EMPTY STOMACH|There's enough inv descriptions.<LINE>DOESNT FILL MY EMPTY STOMACH
+"hiiii!"|"hiiii!"
+"i'm ded"|"i'm ded"
+bleh|bleh
+inv? like invalidunits?|inv? like invalidunits?
+Press and hold something on screen to spin the slots / Hope you brought green|Press and hold something on screen to spin the slots / Hope you brought green
+One, two three of a kind / Somewhere on this page you will find|One, two three of a kind / Somewhere on this page you will find
+A joke started from the Meadow Discord / Makes all players broke, and none can afford|A joke started from the Meadow Discord / Makes all players broke, and none can afford
+SCUGSLOTS|SCUGSLOTS
+LET'S ROLL!|LET'S ROLL!
+Oops, better luck next time!|Oops, better luck next time!
+Try your luck again!|Try your luck again!
+99% of gamblers quit before they win big|99% of gamblers quit before they win big
+So Close! Keep trying!|So Close! Keep trying!
+Almost there!|Almost there!
+Congratulations! You have achieved the ultimate gamble skill!!!|Congratulations! You have achieved the ultimate gamble skill!!!
+Gahh?? Impossible?!|Gahh?? Impossible?!
+You got a <SLUGCATNAME>!|You got a <SLUGCATNAME>!
+Press '|Press '
+' to chat, press '|' to chat, press '
+' to toggle the chat log|' to toggle the chat log
+joined the game.|joined the game.
+tried to join the game but was kicked.|tried to join the game but was kicked.
+left the game.|left the game.
+died.|died.
+was crushed by the rain.|was crushed by the rain.
+fell into the abyss.|fell into the abyss.
+drowned.|drowned.
+hit the ground too hard.|hit the ground too hard.
+was killed through unknown means.|was killed through unknown means.
+tried to swim in burning liquid.|tried to swim in burning liquid.
+spontaneously combusted.|spontaneously combusted.
+froze to death.|froze to death.
+was swallowed by the grass.|was swallowed by the grass.
+was swallowed by the walls.|was swallowed by the walls.
+was electrocuted.|was electrocuted.
+licked the power.|licked the power.
+was consumed by the swarm.|was consumed by the swarm.
+was electrocuted in the water.|was electrocuted in the water.
+was obliterated by the sandstorm.|was obliterated by the sandstorm.
+died from poison.|died from poison.
+was struck by lightning.|was struck by lightning.
+was consumed by locusts.|was consumed by locusts.
+swam with the ripples.|swam with the ripples.
+experienced the force of fresh fruit.|experienced the force of fresh fruit.
+was burnt to a crisp.|was burnt to a crisp.
+was taken into the abyss by|was taken into the abyss by
+was drowned by|was drowned by
+was slain by|was slain by
+was ascended by|was ascended by
+was blown up by|was blown up by
+was zapped by a|was zapped by a
+was ambushed by a|was ambushed by a
+was taken by a|was taken by a
+was slain by a|was slain by a
+blew up.|blew up.
+Pink Lizard|Pink Lizard
+Green Lizard|Green Lizard
+Blue Lizard|Blue Lizard
+Yellow Lizard|Yellow Lizard
+White Lizard|White Lizard
+Red Lizard|Red Lizard
+Black Lizard|Black Lizard
+Salamander|Salamander
+Cyan Lizard|Cyan Lizard
+Leech|Leech
+Sea Leech|Sea Leech
+Snail|Snail
+Vulture|Vulture
+Garbage Worm|Garbage Worm
+Lantern Mouse|Lantern Mouse
+Cicada A|Cicada A
+Cicada B|Cicada B
+Jet Fish|Jet Fish
+Big Eel|Big Eel
+Deer|Deer
+Tube Worm|Tube Worm
+Daddy Long Legs|Daddy Long Legs
+Brother Long Legs|Brother Long Legs
+Tentacle Plant|Tentacle Plant
+Pole Mimic|Pole Mimic
+Miros Bird|Miros Bird
+Temple Guard|Temple Guard
+Centipede|Centipede
+Red Centipede|Red Centipede
+Scavenger|Scavenger
+Centiwing|Centiwing
+Small Centipede|Small Centipede
+Overseer|Overseer
+Vulture Grub|Vulture Grub
+Big Spider|Big Spider
+Spitter Spider|Spitter Spider
+Egg Bug|Egg Bug
+Small Needle|Small Needle
+Big Needle|Big Needle
+Drop Bug|Drop Bug
+King Vulture|King Vulture
+Hazer|Hazer
+Miros Vulture|Miros Vulture
+Caramel Lizard|Caramel Lizard
+Eel|Eel
+Strawberry|Strawberry
+Mother Spider|Mother Spider
+Terror Long Legs|Terror Long Legs
+Aquapede|Aquapede
+Stowaway Bug|Stowaway Bug
+Elite Scavenger|Elite Scavenger
+Inspector|Inspector
+Yeek|Yeek
+Big Jellyfish|Big Jellyfish
+Jungle Leech|Jungle Leech
+Hell Bug|Hell Bug
+King Scavenger|King Scavenger
+Slugpup|Slugpup
+Train Lizard|Train Lizard
+Barnacle|Barnacle
+DrillCrab|DrillCrab
+SandGrub|SandGrub
+BigSandGrub|BigSandGrub
+BigMoth|BigMoth
+SmallMoth|SmallMoth
+Box Worm|Box Worm
+Fire Sprite|Fire Sprite
+Rattler|Rattler
+SkyWhale|SkyWhale
+ScavengerTemplar|ScavengerTemplar
+ScavengerDisciple|ScavengerDisciple
+Loach|Loach
+Rot Behemoth|Rot Behemoth
+Blizzard Lizard|Blizzard Lizard
+Basilisk Lizard|Basilisk Lizard
+Indigo Lizard|Indigo Lizard
+Rat|Rat
+Frog|Frog
+Tardigrade|Tardigrade
+Direct Connection...|Direct Connection...
+Password:|Password:
+Invalid Address, IP Address format should be xxx.xxx.xxx.xxx:port|Invalid Address, IP Address format should be xxx.xxx.xxx.xxx:port
+This address is possibly not local to your current network.|This address is possibly not local to your current network.
+If so, This is very unstable and will most likely NOT work|If so, This is very unstable and will most likely NOT work
+Are you SURE you know what you're doing?|Are you SURE you know what you're doing?
+LAN Lobby|LAN Lobby
+Nobody|Nobody
+Your network interface(s) are|Your network interface(s) are
+<NAME> network interface is|<NAME> network interface is
+You are the owner of the lobby.|You are the owner of the lobby.
+This player is the owner of the lobby.|This player is the owner of the lobby.
+Players can “Direct Connect” to this lobby through your interface(s).|Players can “Direct Connect” to this lobby through your interface(s).
+Players can “Direct Connect” to this lobby through their interface(s).|Players can “Direct Connect” to this lobby through their interface(s).
+You cannot use this feature here.|You cannot use this feature here.
+Error loading mods!|Error loading mods!
+A restart is required to finish applying the mod changes.|A restart is required to finish applying the mod changes.
+Restarting now...|Restarting now...
+Mod Mismatch!|Mod Mismatch!
+Mods that have to be enabled:|Mods that have to be enabled:
+Mods that have to be disabled:|Mods that have to be disabled:
+Mods that have to be installed:|Mods that have to be installed:
+Apply these changes now?|Apply these changes now?
+A restart may take place to sync game objects|A restart may take place to sync game objects
+Warning: Differing Mod Load Orders!|Warning: Differing Mod Load Orders!
+This may cause unstable play.|This may cause unstable play.
+Reorder your mods now?|Reorder your mods now?
+Cannot join due to missing DLC!|Cannot join due to missing DLC!
+Missing DLC Mods that have to be enabled:|Missing DLC Mods that have to be enabled:
+Note: These inputs are not used in Meadow mode|Note: These inputs are not used in Meadow mode
+Global Mute|Global Mute
+Show usernames|Show usernames
+Username Toggle|Username Toggle
+Replace holding with toggling|Replace holding with toggling
+Key used for toggling spectator mode|Key used for toggling spectator mode
+Stop Inputs While Spectating|Stop Inputs While Spectating
+Pointing Key|Pointing Key
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within.|Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within.
+Edit High-Impact Mods|Edit High-Impact Mods
+Edit Banned Mods|Edit Banned Mods
+Chat Log Toggle|Chat Log Toggle
+Chat Talk Button|Chat Talk Button
+Chat Background Opacity|Chat Background Opacity
+Chat Inactivity Opacity|Chat Inactivity Opacity
+Chat Inactivity Timer|Chat Inactivity Timer
+Show Ping|Show Ping
+Playtesting Gift|Playtesting Gift
+Anniversary Gift|Anniversary Gift
+Chat Log On/Off|Chat Log On/Off
+Sound on Mention|Sound on Mention
+Introroll|Introroll
+Vanilla|Vanilla
+Downpour|Downpour
+Watcher|Watcher
+Lobby Music|Lobby Music
+Downpour DLC is not activated, vanilla intro will be used instead|Downpour DLC is not activated, vanilla intro will be used instead
+Watcher DLC is not activated, vanilla intro will be used instead|Watcher DLC is not activated, vanilla intro will be used instead
+Player Menu Scroll Speed for Spectate, Story menu, Arena results.  Default: 5|Player Menu Scroll Speed for Spectate, Story menu, Arena results.  Default: 5
+Disable Pause Menu Animation|Disable Pause Menu Animation
+If selected, disables the sway animation in the pause menu|If selected, disables the sway animation in the pause menu
+Input “cheats” to access cheats|Input “cheats” to access cheats
+Just make sure not to ruin the fun for yourself...|Just make sure not to ruin the fun for yourself...
+Emote and skin unlocks will affect the currently selected character|Emote and skin unlocks will affect the currently selected character
+Unlock Emote|Unlock Emote
+Unlock Skin|Unlock Skin
+Unlock Character|Unlock Character
+Reset all progression|Reset all progression
+Match settings have been relocated to the arena lobby menu.<LINE>The remaining options just enable easter eggs.|Match settings have been relocated to the arena lobby menu.<LINE>The remaining options just enable easter eggs.
+The following option may contain spoilers for Saint's campaign.|The following option may contain spoilers for Saint's campaign.
+OKIE DOKIE|OKIE DOKIE
+Slugpup: Rubicon background in select menu|Slugpup: Rubicon background in select menu
+Ready to shelter/gate|Ready to shelter/gate
+If selected, usernames and icons will allways appear onscreen for slugcats in a gate or shelter.|If selected, usernames and icons will allways appear onscreen for slugcats in a gate or shelter.
+[Experimental Features]|[Experimental Features]
+WARNING: Experimental features may cause data corruption, back up your saves|WARNING: Experimental features may cause data corruption, back up your saves
+Custom Story Slugcat:|Custom Story Slugcat:
+If selected, hosts can choose slugcat campaigns that are unstable.|If selected, hosts can choose slugcat campaigns that are unstable.
+Steal items from other players in Story mode|Steal items from other players in Story mode
+Gain achievements online|Gain achievements online
+Gameplay|Gameplay
+Streamer Mode|Streamer Mode
+Me|Me
+Profanity Filter|Profanity Filter
+Player Menu Scroll Speed for Spectate, Story Menu, Arena results. Default: $10|Player Menu Scroll Speed for Spectate, Story Menu, Arena results. Default: $10
+Everyone|Everyone
+LAN|LAN
+Username|Username
+UDP timeout (ms)|UDP timeout (ms)
+UDP heartbeat (ms)|UDP heartbeat (ms)
+Cape Colors|Cape Colors
+Default|Default
+Log Level|Log Level
+Player Menu Scroll Speed for Spectate, Story menu, Arena results.  Default: $10|Player Menu Scroll Speed for Spectate, Story menu, Arena results.  Default: $10
+Flair|Flair
+Rain Meadow is a unique multiplayer engine for a unique game. Nothing else would fit. - Henpemaz|Rain Meadow is a unique multiplayer engine for a unique game. Nothing else would fit. - Henpemaz
+Meadow is a gamemode inspired by the game of same name from Might&Delight. It's a buggy, barely playable game, that one can fall in love with. Sounds familiar?|Meadow is a gamemode inspired by the game of same name from Might&Delight. It's a buggy, barely playable game, that one can fall in love with. Sounds familiar?
+This mod and all its features were brought to you by really awesome people from the community.|This mod and all its features were brought to you by really awesome people from the community.
+Lead Developer|Lead Developer
+Lead Artist|Lead Artist
+Lead Audio Designer|Lead Audio Designer
+Programming, engine|Programming, engine
+Programming, sound|Programming, sound
+UI Design|UI Design
+Programming, menus|Programming, menus
+Programming, arena|Programming, arena
+Programming, story|Programming, story
+Programming, modsync|Programming, modsync
+Programming, story, arena|Programming, story, arena
+Programming, UI, chat|Programming, UI, chat
+Illustration|Illustration
+Programming, UI, menus|Programming, UI, menus
+Programming, UI, story|Programming, UI, story
+Programming, UI, LAN|Programming, UI, LAN
+Programming, gameplay|Programming, gameplay
+Arena, story, UI|Arena, story, UI
+Programming, story, UI|Programming, story, UI
+Meadow, story|Meadow, story
+Thank you playtesters from the Rain Meadow discord as well.|Thank you playtesters from the Rain Meadow discord as well.
+Players|Players
+CONFIRM|CONFIRM
+Leaving Lobby|Leaving Lobby
+You were removed from the previous online game|You were removed from the previous online game
+This player does not have a profile.|This player does not have a profile.
+You need to sign in to Steam and own the game to use the full lobby browser.|You need to sign in to Steam and own the game to use the full lobby browser.
+Rain Meadow failed to start|Rain Meadow failed to start
+Rain Meadow: Please use an external mod to access Inv's campaign.|Rain Meadow: Please use an external mod to access Inv's campaign.
+Sign in to Steam|Sign in to Steam
+Sign in with Steam QR code|Sign in with Steam QR code
+Sign out of Steam|Sign out of Steam
+Steam sign-in|Steam sign-in
+Steam QR sign-in|Steam QR sign-in
+Close|Close
+Sign in|Sign in
+Steam account name|Steam account name
+Steam password|Steam password
+Steam Guard code|Steam Guard code
+Enter account name|Enter account name
+Enter password|Enter password
+Enter Steam Guard code|Enter Steam Guard code
+Enter code|Enter code
+OKAY|OKAY
+Enter your account name and password to sign in.|Enter your account name and password to sign in.
+Restoring saved Steam sign-in…|Restoring saved Steam sign-in…
+Restoring saved Steam sign-in...|Restoring saved Steam sign-in...
+Looking up Steam connection servers…|Looking up Steam connection servers…
+Looking up Steam connection servers...|Looking up Steam connection servers...
+Connecting to Steam…|Connecting to Steam…
+Connecting to Steam...|Connecting to Steam...
+Waiting for Steam login…|Waiting for Steam login…
+Waiting for Steam login...|Waiting for Steam login...
+Signed in to Steam.|Signed in to Steam.
+Requesting Steam Guard QR code…|Requesting Steam Guard QR code…
+Steam issued a sign-in QR challenge.|Steam issued a sign-in QR challenge.
+Requesting Steam key and submitting encrypted credentials…|Requesting Steam key and submitting encrypted credentials…
+Steam accepted the sign-in request. Checking Steam Guard…|Steam accepted the sign-in request. Checking Steam Guard…
+Scan this code with Steam Guard on another device.|Scan this code with Steam Guard on another device.
+Steam returned no TCP servers.|Steam returned no TCP servers.
+Steam sign-in cancelled or timed out. Reopen the dialog to retry.|Steam sign-in cancelled or timed out. Reopen the dialog to retry.
+Steam ended the active request. Re-enter your password to retry.|Steam ended the active request. Re-enter your password to retry.
+Steam rejected the saved sign-in. Sign in again to continue.|Steam rejected the saved sign-in. Sign in again to continue.
+Signed in to Steam. Could not save this sign-in.|Signed in to Steam. Could not save this sign-in.
+Get the current code from Steam Guard, then tap Enter code.|Get the current code from Steam Guard, then tap Enter code.
+Code rejected. Get a fresh code from Steam Guard.|Code rejected. Get a fresh code from Steam Guard.
+Check your email for the Steam Guard code.|Check your email for the Steam Guard code.
+Code rejected. Check the Steam Guard email again.|Code rejected. Check the Steam Guard email again.
+Approve the sign-in in Steam Mobile, then return here.|Approve the sign-in in Steam Mobile, then return here.
+Android keyboard unavailable. Enable Android Input Method and restart.|Android keyboard unavailable. Enable Android Input Method and restart.
+Sign in and confirm with Steam Guard on this phone|Sign in and confirm with Steam Guard on this phone
+Sign in with Steam Guard on another device|Sign in with Steam Guard on another device
+Disconnect from Steam and remove the saved sign-in from this device|Disconnect from Steam and remove the saved sign-in from this device
+No Lobby Selected|No Lobby Selected
+Selected Lobby|Selected Lobby
+Filters|Filters
+Lobby Gamemode|Lobby Gamemode
+Any|Any
+Cheats|Cheats
+Cheats:|Cheats:
+JOIN|JOIN
+Network|Network
+<PLAYER_COUNT>/<MAX_PLAYERS> Players|<PLAYER_COUNT>/<MAX_PLAYERS> Players
+Create a new lobby|Create a new lobby
+Join selected lobby|Join selected lobby
+Refresh lobbies list|Refresh lobbies list
+Search lobbies by name|Search lobbies by name
+Click to view <LOBBY>|Click to view <LOBBY>
+Click to join <LOBBY>|Click to join <LOBBY>
+Filter for only public lobbies|Filter for only public lobbies
+Filter for a maximum lobby size|Filter for a maximum lobby size
+Filter for a specific lobby gamemode|Filter for a specific lobby gamemode
+Filter lobbies for specific mods|Filter lobbies for specific mods
+Fetching announcement...|Fetching announcement...
+Network error: failed to fetch the announcement.|Network error: failed to fetch the announcement.
+Artificer|Artificer
+Gourmand|Gourmand
+Rivulet|Rivulet
+Spearmaster|Spearmaster
+Saint|Saint
+Nightcat|Nightcat
+Mods to Install|Mods to Install
+Mods to Enable|Mods to Enable
+Mods to Disable|Mods to Disable
+Missing DLCs|Missing DLCs
+Loading announcement images...|Loading announcement images...
+If enabled, players will be allowed to use most Dev Tools cheats. Use with caution.|If enabled, players will be allowed to use most Dev Tools cheats. Use with caution.
+General|General
+Chat|Chat
+Dev options|Dev options
+Player Menu Scroll Speed for Spectate, Story menu, Arena results. Default: <SCROLLSPEED>|Player Menu Scroll Speed for Spectate, Story menu, Arena results. Default: <SCROLLSPEED>
+Use simpler slugcat indicator icons above usernames|Use simpler slugcat indicator icons above usernames
+Nightsky Skin|Nightsky Skin
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within. A non-empty whitelist replaces the banned list.|Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within. A non-empty whitelist replaces the banned list.
+Edit Whitelist|Edit Whitelist
+Cosmetic|Cosmetic
+Cosmetic Skin|Cosmetic Skin
+Cosmetic Color|Cosmetic Color
+Lobby Joining Extra Info|Lobby Joining Extra Info
+Lobby Joining Timeout (seconds)|Lobby Joining Timeout (seconds)
+Enable Meadow Cosmetics|Enable Meadow Cosmetics
+Toggle Show Score|Toggle Show Score
+Countdown Safety Time (ticks)|Countdown Safety Time (ticks)
+How long the countdown will wait for everyone to join. Default : 300 ticks (7.5s)|How long the countdown will wait for everyone to join. Default : 300 ticks (7.5s)
+Arena Score Auto-Scroll|Arena Score Auto-Scroll
+Custom Chat Username Color|Custom Chat Username Color
+Sound On New Message|Sound On New Message
+Death Notification|Death Notification
+Join Notification|Join Notification
+Round Notification|Round Notification
+Session Notification|Session Notification
+Enable Chat Logging Toggle|Enable Chat Logging Toggle
+Enable chat logging toggle (enabled by SHIFT + [CHAT KEY]) to display incoming errors in the chat.|Enable chat logging toggle (enabled by SHIFT + [CHAT KEY]) to display incoming errors in the chat.
+Text Downscroll|Text Downscroll
+Clear On New Session|Clear On New Session
+None|None
+solid|solid
+(Attempt <NUM>)|(Attempt <NUM>)
+<NAME> network interface is |<NAME> network interface is 
+<TEAMNAME> WINS!|<TEAMNAME> WINS!
+<USERNAME> WINS!|<USERNAME> WINS!
+[MSC]: Points required to buy an electric spear|[MSC]: Points required to buy an electric spear
+[Watcher]: Points required to buy a boomerang|[Watcher]: Points required to buy a boomerang
+Aggressive AI:|Aggressive AI:
+Android keyboard unavailable.|Android keyboard unavailable.
+April Fool's!|April Fool's!
+asphyxiated.|asphyxiated.
+BACK|BACK
+bee hives and scavenger bombs are disabled|bee hives and scavenger bombs are disabled
+Bee hives and scavenger bombs follow vanilla spawn behavior|Bee hives and scavenger bombs follow vanilla spawn behavior
+CANCEL|CANCEL
+Cannot join a lobby from this screen. Return to the main menu and try again.|Cannot join a lobby from this screen. Return to the main menu and try again.
+Cheats are disabled in this lobby.|Cheats are disabled in this lobby.
+Clear playlist|Clear playlist
+Coins remaining:|Coins remaining:
+COINS:|COINS:
+Could not send chat message.|Could not send chat message.
+Creature limit before waves pause|Creature limit before waves pause
+Creatures are vicious and aggressive|Creatures are vicious and aggressive
+CREDITS|CREDITS
+Current Campaign: |Current Campaign: 
+Custom colors|Custom colors
+Days remaining|Days remaining
+Directly connect to a local IP|Directly connect to a local IP
+Disabled Error Logging in chat.|Disabled Error Logging in chat.
+Drown Settings|Drown Settings
+Eating contest|Eating contest
+Enabled Error Logging in chat.|Enabled Error Logging in chat.
+Event days remaining:|Event days remaining:
+Event Gags:|Event Gags:
+EVERYONE DROWNED!|EVERYONE DROWNED!
+EVERYONE ESCAPED!|EVERYONE ESCAPED!
+Failed|Failed
+Failed import|Failed import
+Failed to restart the game automatically.|Failed to restart the game automatically.
+For Steam: Restart your game. If Rain Meadow doesn't update automatically, resubscribe to force an update.<LINE><LINE>For Other Platforms: Visit our GitHub releases page to download the latest release.<LINE><LINE>Updating won't affect your save data.|For Steam: Restart your game. If Rain Meadow doesn't update automatically, resubscribe to force an update.<LINE><LINE>For Other Platforms: Visit our GitHub releases page to download the latest release.<LINE><LINE>Updating won't affect your save data.
+GAME OVER|GAME OVER
+hit the ground too hard thanks to|hit the ground too hard thanks to
+How many waves before creature cleanup|How many waves before creature cleanup
+HOW TO UPDATE|HOW TO UPDATE
+HUE|HUE
+IT'S A DRAW!|IT'S A DRAW!
+Kick player from lobby|Kick player from lobby
+Kill & survive to buy your escape<LINE><LINE>Turn off Spear Hits for Co-Op|Kill & survive to buy your escape<LINE><LINE>Turn off Spear Hits for Co-Op
+LIT|LIT
+LOADING|LOADING
+LOADING...|LOADING...
+Missing DLC Mods that have to be enabled: |Missing DLC Mods that have to be enabled: 
+Mods that have to be disabled: |Mods that have to be disabled: 
+Mods that have to be enabled: |Mods that have to be enabled: 
+Mods that have to be installed: |Mods that have to be installed: 
+MSC|MSC
+MSC + Watcher|MSC + Watcher
+Mute player|Mute player
+NEVER MIND|NEVER MIND
+No matching Steam rooms|No matching Steam rooms
+No rain|No rain
+Normal den behavior|Normal den behavior
+Normal Rain World AI|Normal Rain World AI
+number|number
+OK|OK
+ok|ok
+Pinned:|Pinned:
+PLAYER|PLAYER
+Player vs player deathmatch|Player vs player deathmatch
+Players will rotate through all slugcats|Players will rotate through all slugcats
+Players: <num_p>|Players: <num_p>
+Please restart it manually to finish applying the mod changes.|Please restart it manually to finish applying the mod changes.
+Points required to buy a ... rock?|Points required to buy a ... rock?
+Points required to buy a respawn|Points required to buy a respawn
+Points required to buy a scav bomb|Points required to buy a scav bomb
+Points required to buy a spear|Points required to buy a spear
+Points required to buy an explosive spear|Points required to buy an explosive spear
+Points required to open dens|Points required to open dens
+Press any button to continue|Press any button to continue
+Rain Meadow Anniversary|Rain Meadow Anniversary
+Rain Meadow version <NEW_VERSION> is now available.<LINE><LINE>Update to join the newest lobbies and get the latest features & fixes.|Rain Meadow version <NEW_VERSION> is now available.<LINE><LINE>Update to join the newest lobbies and get the latest features & fixes.
+Rain Timer:|Rain Timer:
+Remove level from playlist|Remove level from playlist
+Requesting Steam lobbies...|Requesting Steam lobbies...
+RESTART|RESTART
+Restore Default|Restore Default
+ROUND|ROUND
+SAT|SAT
+SCORE|SCORE
+SESSION ENDED!|SESSION ENDED!
+Show each player's team total instead of their own score in the results|Show each player's team total instead of their own score in the results
+SOME PLAYERS ESCAPED!|SOME PLAYERS ESCAPED!
+Sort by fullest lobby|Sort by fullest lobby
+Special event|Special event
+Special event:|Special event:
+Starting match in|Starting match in
+STORE|STORE
+Store keybind|Store keybind
+Survive,|Survive,
+Team Totals:|Team Totals:
+This address is possibly not local to your current network.<LINE>If so, This is very unstable and will most likely NOT work<LINE>Are you SURE you know what you're doing?|This address is possibly not local to your current network.<LINE>If so, This is very unstable and will most likely NOT work<LINE>Are you SURE you know what you're doing?
+tried to swim in burning liquid to escape|tried to swim in burning liquid to escape
+Unmute player|Unmute player
+View Rain Meadow credits|View Rain Meadow credits
+Wait for others to shelter or rescue you or press |Wait for others to shelter or rescue you or press 
+was drowned by a|was drowned by a
+was swallowed by the walls thanks to|was swallowed by the walls thanks to
+Wildlife:|Wildlife:
+YES|YES
+YOU ARE POOR|YOU ARE POOR
+You aren't allowed to play as this slugcat|You aren't allowed to play as this slugcat
+You could have saved them.|You could have saved them.
+You just won 1,000 Meadow coins!!|You just won 1,000 Meadow coins!!
+Vanilla Settings|Vanilla Settings
+Scoring|Scoring
+Dens|Dens
+Empty Death Score|Empty Death Score
+Import & Export|Import & Export
+Settings:|Settings:
+Copy|Copy
+Import|Import
+Export|Export
+Reset|Reset
+Monk Spawns With Fruit|Monk Spawns With Fruit
+Artificer Stun Range Multiplier|Artificer Stun Range Multiplier
+Artificer Parry Range Multiplier|Artificer Parry Range Multiplier
+Artificer Parry Leniency|Artificer Parry Leniency
+Sort by emptiest lobby|Sort by emptiest lobby
+Change Team|Change Team
+The Steam invite feature is currently unstable, and may not work properly. Consider using a public lobby with a password instead.|The Steam invite feature is currently unstable, and may not work properly. Consider using a public lobby with a password instead.
+Gorbo Spawns Egg When Unable to Spear|Gorbo Spawns Egg When Unable to Spear
+Drown|Drown
+Multiplier on how far Artificer can stun other players compared to vanilla range , Default: 0,5|Multiplier on how far Artificer can stun other players compared to vanilla range , Default: 0,5
+Load match settings from your clipboard|Load match settings from your clipboard
+Copy match settings to your clipboard|Copy match settings to your clipboard
+PE settings|PE settings
+Info|Info
+Refresh the lobby list|Refresh the lobby list
+Chinese-style titles|Chinese-style titles
+When enabled, the top titles of Rain Meadow UI screens are drawn in Chinese style.|When enabled, the top titles of Rain Meadow UI screens are drawn in Chinese style.
+Artificer Explosion Capacity:|Artificer Explosion Capacity:
+Artificer Parry Leniency:|Artificer Parry Leniency:
+Artificer Parry Range Multiplier:|Artificer Parry Range Multiplier:
+Artificer Stun Range Multiplier:|Artificer Stun Range Multiplier:
+Copy the level playlist to your clipboard|Copy the level playlist to your clipboard
+Copy the match settings to your clipboard|Copy the match settings to your clipboard
+Empty Death Score:|Empty Death Score:
+Gives Artificer more leniency frames in the concussive blast's parry|Gives Artificer more leniency frames in the concussive blast's parry
+How far Artificer can parry from compared to vanilla range. Default: 0.3|How far Artificer can parry from compared to vanilla range. Default: 0.3
+Load a level playlist from your clipboard|Load a level playlist from your clipboard
+Monk Spawns With Fruit:|Monk Spawns With Fruit:
+Monk starts each arena round holding a dangle fruit|Monk starts each arena round holding a dangle fruit
+Multiplier on how far Artificer can stun other players compared to vanilla range. Default: 0.5|Multiplier on how far Artificer can stun other players compared to vanilla range. Default: 0.5
+Points lost from self-inflicted death|Points lost from self-inflicted death
+How far Artificer can parry from compared to vanilla range , Default: 0,3|How far Artificer can parry from compared to vanilla range , Default: 0,3
+Death|Death
+System|System
+Warn|Warn
+Error|Error
+Debug|Debug
+Playtime:|Playtime:
+Chat Button Position|Chat Button Position
+Show at the top of the screen|Show at the top of the screen
+Checked: the chat button is drawn at the top of the screen. Unchecked: at the bottom.|Checked: the chat button is drawn at the top of the screen. Unchecked: at the bottom.
+Chat Button Size (0.2 - 2.5)|Chat Button Size (0.2 - 2.5)
+Size of the on-screen chat button. 100 = default size.|Size of the on-screen chat button. 100 = default size.
+Chat Button Opacity (0 - 100)|Chat Button Opacity (0 - 100)
+Opacity of the on-screen chat button. 100 = fully visible, 0 = invisible.|Opacity of the on-screen chat button. 100 = fully visible, 0 = invisible.
+Chat Button Toggle Key|Chat Button Toggle Key
+Key that hides or shows the on-screen chat button.|Key that hides or shows the on-screen chat button.
+Horizontal position of the chat button. 0 = left edge, 50 = center, 100 = right edge.|Horizontal position of the chat button. 0 = left edge, 50 = center, 100 = right edge.
+Vertical position of the chat button. 0 = bottom of the screen, 100 = top.|Vertical position of the chat button. 0 = bottom of the screen, 100 = top.
+Fetching friends...|Fetching friends...
+Online|Online
+friends|friends
+Away|Away
+Snooze|Snooze
+Busy|Busy
+Rain World|Rain World
+No friends online|No friends online
+Invite|Invite
+Invite sent|Invite sent
+Invite failed|Invite failed
+Steam is not signed in.|Steam is not signed in.
+You are not in a room.|You are not in a room.
+Refresh|Refresh
+In Rain World|In Rain World
+Not in game|Not in game
+Invited|Invited
+Swipe the list to scroll|Swipe the list to scroll
+Invite refresh timeout (seconds)|Invite refresh timeout (seconds)
+How long to wait for friend presence when refreshing the invite list (2-30 seconds, default 5).|How long to wait for friend presence when refreshing the invite list (2-30 seconds, default 5).
+Steam login via WebSocket (443)|Steam login via WebSocket (443)
+Off uses the original Steam protocol (TCP 27017). On uses WebSocket over port 443; try this if Steam cannot connect on your network.|Off uses the original Steam protocol (TCP 27017). On uses WebSocket over port 443; try this if Steam cannot connect on your network.
+Play silent background audio (keep-alive)|Play silent background audio (keep-alive)
+Keeps the app considered as playing audio so Android is less likely to freeze or kill it in the background. Does not take audio focus.|Keeps the app considered as playing audio so Android is less likely to freeze or kill it in the background. Does not take audio focus.
+Retry|Retry
+Try both Steam login protocols|Try both Steam login protocols
+When the preferred protocol fails, automatically try the other one (WebSocket 443 <-> original TCP 27017). The checkbox above decides which is tried first.|When the preferred protocol fails, automatically try the other one (WebSocket 443 <-> original TCP 27017). The checkbox above decides which is tried first.
+Login protocol|Login protocol
+You received an invite from a friend!|You received an invite from a friend!
+From friend |From friend 
+invites you to join |invites you to join 
+'s |'s 
+If declining, reply:|If declining, reply:
+Confirm|Confirm
+Decline|Decline
+From mobile: |From mobile: 
+View received invites|View received invites
+Show all Steam invites received this session|Show all Steam invites received this session
+Received invites|Received invites
+No invites received yet.|No invites received yet.
+Go|Go
+just now|just now
+{0} minutes ago|{0} minutes ago
+{0} hours ago|{0} hours ago
+{0} days ago|{0} days ago
+That room no longer exists.|That room no longer exists.
+Room info unavailable|Room info unavailable
+Type reply…|Type reply…
+Failed to join lobby.<LINE>Lobby is full|Failed to join lobby.<LINE>Lobby is full
+Failed to join lobby:<LINE>Steam network configuration could not be downloaded.|Failed to join lobby:<LINE>Steam network configuration could not be downloaded.
+Failed to join lobby:<LINE>Steam lobby join returned DoesntExist.|Failed to join lobby:<LINE>Steam lobby join returned DoesntExist.
+Steam network configuration could not be downloaded.|Steam network configuration could not be downloaded.
+Steam lobby join returned DoesntExist.|Steam lobby join returned DoesntExist.
+Lobby is full|Lobby is full
+Failed to join lobby|Failed to join lobby
+PE Name|PE Name
+PE Spectate|PE Spectate
+Button Settings|Button Settings
+Chat Button|Chat Button
+Name Button|Name Button
+Spectate Button|Spectate Button
+Keys|Keys
+Position X|Position X
+Position Y|Position Y
+Size|Size
+Opacity|Opacity
+Toggle Key|Toggle Key
+Invites this session|Invites this session
+Invite Friend|Invite Friend
+Invite Time|Invite Time
+Invite Room|Invite Room
+Invite Action|Invite Action
+Friend messages|Friend messages
+Steam friend messages|Steam friend messages
+Message notification|Message notification
+sent you a message|sent you a message
+Reply|Reply
+Ignore|Ignore
+Don't show again|Don't show again
+Chat with|Chat with
+FriendChatSelf|FriendChatSelf
+Send|Send
+Message is empty|Message is empty
+Send failed|Send failed
+(No messages)|(No messages)
+No friends|No friends
+Friends|Friends
+Unread|Unread
+Offline|Offline
+Refreshing...|Refreshing...
+Loading...|Loading...
+Back|Back
+FriendChatInvitedGame|FriendChatInvitedGame
+Messages|Messages
+InviteGameNotifyLabel|InviteGameNotifyLabel
+InvitePopupLabel|InvitePopupLabel
+Chat with {0}|Chat with {0}
+Showing latest 10|Showing latest 10
+FriendChatEnabledLabel|FriendChatEnabledLabel
+FriendChatPopupLabel|FriendChatPopupLabel
+FriendChatGameNotifyLabel|FriendChatGameNotifyLabel
+FriendChatHistoryLabel|FriendChatHistoryLabel
+FriendChatKeyLabel|FriendChatKeyLabel
+FriendChatCacheLabel|FriendChatCacheLabel
+Friend Button|Friend Button
+Enable virtual button|Enable virtual button
+Pass through to game|Pass through to game
+Flicker buttons on press|Flicker buttons on press
+Friend|Friend
+Status|Status
+Level|Level
+Region|Region
+Member since|Member since
+Real name|Real name
+Bio|Bio
+SteamID64|SteamID64
+Open profile|Open profile
+Add friend|Add friend
+Add failed|Add failed
+Already friends|Already friends
+Request sent|Request sent
+Cannot add self|Cannot add self
+Friend requests|Friend requests
+No pending friend requests|No pending friend requests
+Accept|Accept
+Fetching profile...|Fetching profile...
+Profile is private or unavailable|Profile is private or unavailable
+Accepted, confirm in Steam if needed|Accepted, confirm in Steam if needed
+Declined (ignored on Steam)|Declined (ignored on Steam)
+Decline failed|Decline failed
+Met count|Met count
+Open friends|Open friends
+Avatar download is disabled in settings|Avatar download is disabled in settings
+RecordMetPlayersLabel|RecordMetPlayersLabel
+DownloadPlayerAvatarsLabel|DownloadPlayerAvatarsLabel
+Refresh sign-in|Refresh sign-in
+Downloading avatar...|Downloading avatar...
+Avatar download failed|Avatar download failed
+Show fun tips|Show fun tips
+Translation|Translation
+Enable automatic translation|Enable automatic translation
+Receive translation target language|Receive translation target language
+Translate my outgoing messages|Translate my outgoing messages
+Outgoing translation target language|Outgoing translation target language
+Translation display style|Translation display style
+Translation API URL|Translation API URL
+Translation API key|Translation API key
+Translation model|Translation model
+Follow game language|Follow game language
+Chinese|Chinese
+English|English
+Japanese|Japanese
+Korean|Korean
+Russian|Russian
+Spanish|Spanish
+French|French
+Portuguese|Portuguese
+Brackets|Brackets
+Separator|Separator
+Double send|Double send
+Strong replace|Strong replace
+OpenAI-compatible API URL (base URL or full endpoint)|OpenAI-compatible API URL (base URL or full endpoint)
+API key for translation service|API key for translation service
+Model name used for translation (e.g. deepseek-chat, gpt-4o-mini)|Model name used for translation (e.g. deepseek-chat, gpt-4o-mini)
+Failed to join lobby:|Failed to join lobby:
+Something went wrong...|Something went wrong...
+Steam join timed out or was cancelled.|Steam join timed out or was cancelled.
+Steam lobby creation timed out or was cancelled.|Steam lobby creation timed out or was cancelled.
+Steam session closed. Sign in again.|Steam session closed. Sign in again.
+Sign in to Steam before joining.|Sign in to Steam before joining.
+Sign in to Steam before creating a lobby.|Sign in to Steam before creating a lobby.
+Steam join is unavailable.|Steam join is unavailable.
+Steam lobby has no remote host.|Steam lobby has no remote host.
+Cancelled|Cancelled
+Test translation|Test translation
+Test result: |Test result: 
+The Steam connection closed.|The Steam connection closed.
+Steam P2P connection to the host closed.|Steam P2P connection to the host closed.
+Steam P2P could not establish a connection to the host.|Steam P2P could not establish a connection to the host.
+Steam P2P could not reach the host directly. This build cannot use Steam relay.|Steam P2P could not reach the host directly. This build cannot use Steam relay.
+LAN host did not answer.|LAN host did not answer.
+Failed to join local game...|Failed to join local game...
+Steam did not return your profile name. Please try again.|Steam did not return your profile name. Please try again.
+Steam did not return the new lobby ID.|Steam did not return the new lobby ID.
+Steam did not confirm this account as the new lobby owner.|Steam did not confirm this account as the new lobby owner.
+Steam server lookup failed (HTTP {0}).|Steam server lookup failed (HTTP {0}).
+Steam server lookup failed ({0}).|Steam server lookup failed ({0}).
+Steam QR display failed ({0}).|Steam QR display failed ({0}).
+Steam authentication returned {0}. Re-enter your password to retry.|Steam authentication returned {0}. Re-enter your password to retry.
+Steam sign-in failed during this step ({0}).|Steam sign-in failed during this step ({0}).
+Show or hide random fun tips in waiting and profile windows.|Show or hide random fun tips in waiting and profile windows.
+Record players you meet in rooms; shows encounter count on their profile.|Record players you meet in rooms; shows encounter count on their profile.
+Download a player's Steam avatar and keep it locally (only when you open their profile).|Download a player's Steam avatar and keep it locally (only when you open their profile).
+Enable automatic translation for in-game chat.|Enable automatic translation for in-game chat.
+Language for translating received chat messages. Follow game language uses the game's language.|Language for translating received chat messages. Follow game language uses the game's language.
+Also translate the messages you send (using the outgoing target language below).|Also translate the messages you send (using the outgoing target language below).
+Language that your outgoing chat messages are translated into.|Language that your outgoing chat messages are translated into.
+How translated messages are displayed or sent.|How translated messages are displayed or sent.
+Send a test message to the translation API and show the result.|Send a test message to the translation API and show the result.
+Reset this virtual button's position, size, opacity and hotkey to defaults.|Reset this virtual button's position, size, opacity and hotkey to defaults.
+Flicker (hide) the virtual button while it is pressed (applies to all buttons).|Flicker (hide) the virtual button while it is pressed (applies to all buttons).
+Open meadow-highimpactmods.txt for editing.|Open meadow-highimpactmods.txt for editing.
+Open meadow-bannedmods.txt for editing.|Open meadow-bannedmods.txt for editing.
+Open meadow-whitelistmods.txt for editing.|Open meadow-whitelistmods.txt for editing.
+Could not open the file automatically. Copied to:|Could not open the file automatically. Copied to:
+Splice|Splice
+Show translation latency|Show translation latency
+Show translation marker|Show translation marker
+Aggressive mode|Aggressive mode
+Translation marker text|Translation marker text
+Custom format (%a = original, %b = translation)|Custom format (%a = original, %b = translation)
+Translation timeout (seconds)|Translation timeout (seconds)
+Just refreshed. Please wait a moment.|Just refreshed. Please wait a moment.
+Append the translation latency like (516ms) after translated text.|Append the translation latency like (516ms) after translated text.
+Put a marker before translated text.|Put a marker before translated text.
+Translate short slang and abbreviations by meaning (e.g. afk).|Translate short slang and abbreviations by meaning (e.g. afk).
+Text used as the translation marker (default [翻译]).|Text used as the translation marker (default [翻译]).
+Used when style is Custom. %a = original, %b = translated text (with marker/delay).|Used when style is Custom. %a = original, %b = translated text (with marker/delay).
+Discard a translation if it takes longer than this many seconds.|Discard a translation if it takes longer than this many seconds.
+Custom format|Custom format
+Persist lobby filters|Persist lobby filters
+Save lobby filter settings (public lobbies only, lobby gamemode, lobby mods) across restarts. Turning this off resets them to defaults and stops saving changes.|Save lobby filter settings (public lobbies only, lobby gamemode, lobby mods) across restarts. Turning this off resets them to defaults and stops saving changes.
+Enable startup silent login|Enable startup silent login
+Try silent Steam sign-in when the game menu appears. Failure is silent; the lobby will show the normal sign-in dialog if needed.|Try silent Steam sign-in when the game menu appears. Failure is silent; the lobby will show the normal sign-in dialog if needed.
+Startup silent login delay (seconds)|Startup silent login delay (seconds)
+Delay in seconds after the menu appears before trying silent login (default 1.5).|Delay in seconds after the menu appears before trying silent login (default 1.5).
+Edit|Edit
+Chat prefix|Chat prefix
+Prefix every chat message you send with the text below (default [PE]).|Prefix every chat message you send with the text below (default [PE]).
+Chat prefix text|Chat prefix text
+Test result:|Test result:
+Update files|Update files
+Local files match the update files!|Local files match the update files!
+Update anyway?|Update anyway?
+Estimated total size: {0}|Estimated total size: {0}
+Overwrite all|Overwrite all
+Files in this update: {0}, total size {1}|Files in this update: {0}, total size {1}
+Files different from local: {0}, estimated download {1}|Files different from local: {0}, estimated download {1}
+Update all|Update all
+Update changed files only|Update changed files only
+Cancel|Cancel
+Update|Update
+Total download: {0}|Total download: {0}
+Total size: {0}|Total size: {0}
+Files different from local: {0}|Files different from local: {0}
+Estimated download: {0}|Estimated download: {0}
+{0} files|{0} files
+{0} items|{0} items
+Update ready|Update ready
+Install and quit|Install and quit
+Install the verified update, then reopen the game.|Install the verified update, then reopen the game.
+Update failed|Update failed
+Full download|Full download
+ - New Game| - New Game
+Direct Connection... |Direct Connection... 
+Steam is not currently available. Some features of Rain Meadow have been disabled.|Steam is not currently available. Some features of Rain Meadow have been disabled.
+#|#
+(current)|(current)
+(local)|(local)
+(preparing...)|(preparing...)
+(update available!)|(update available!)
+(will downgrade!)|(will downgrade!)
++More Slugcats Expansion|+More Slugcats Expansion
++Rain World Remix|+Rain World Remix
++The Watcher|+The Watcher
+5 Pebbles Stole Christmas|5 Pebbles Stole Christmas
+A failed warp has brought you here.<LINE>You must now fight for your life<LINE>With no difference between friend and foe.|A failed warp has brought you here.<LINE>You must now fight for your life<LINE>With no difference between friend and foe.
+A new cosmetic color for Playtesters is available in Remix|A new cosmetic color for Playtesters is available in Remix
+ABANDON|ABANDON
+ABOUT|ABOUT
+Abandoned, separated from your kin, bound by your fate.<LINE>You've hidden, walked places no others have.<LINE>But now is the time to come out and fight.|Abandoned, separated from your kin, bound by your fate.<LINE>You've hidden, walked places no others have.<LINE>But now is the time to come out and fight.
+Allow Item Stealing:|Allow Item Stealing:
+Allow Mid-Game Join:|Allow Mid-Game Join:
+Allow Piggyback:|Allow Piggyback:
+Amoeba Lethality Factor:|Amoeba Lethality Factor:
+AndrewFM and Willburd|AndrewFM and Willburd
+Angler|Angler
+Apply these changes now?<LINE>A restart may take place to sync game objects|Apply these changes now?<LINE>A restart may take place to sync game objects
+ArenaCompetitive|ArenaCompetitive
+Artificer Explosion Capacity|Artificer Explosion Capacity
+Better Hitbox:|Better Hitbox:
+Block a player|Block a player
+Block by Steam ID|Block by Steam ID
+Blocked|Blocked
+Blocking a player will prevent them from joining any lobbies you host.|Blocking a player will prevent them from joining any lobbies you host.
+Boomerang|Boomerang
+CONSIDER:<LINE>A ripple in silent waters,<LINE>an echo of fear,<LINE>a cycle of violence.|CONSIDER:<LINE>A ripple in silent waters,<LINE>an echo of fear,<LINE>a cycle of violence.
+Camo|Camo
+Cape Color|Cape Color
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within. A non-empty whitelist replaces the other two lists.|Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within. A non-empty whitelist replaces the other two lists.
+Corpes grab|Corpes grab
+Direct Connection|Direct Connection
+Distant and marooned amongst the waves.<LINE>Will you weave with the tide or against it?|Distant and marooned amongst the waves.<LINE>Will you weave with the tide or against it?
+Electric Spear|Electric Spear
+Enable chat logging toggle (enabled by SHIFT + [CHAT KEY]) to display incoming errors in the chat."|Enable chat logging toggle (enabled by SHIFT + [CHAT KEY]) to display incoming errors in the chat."
+Events:|Activities:
+Expedition mod needs to be enabled on remix|Expedition mod needs to be enabled on remix
+Expedition-Players|Expedition-Players
+Explosive Spear|Explosive Spear
+Eye Color|Eye Color
+Fight against unforgiving creatues and foes where only the strong survive.|Fight against unforgiving creatues and foes where only the strong survive.
+For Other Platforms: Visit our GitHub releases page to download the latest release.|For Other Platforms: Visit our GitHub releases page to download the latest release.
+For Steam: Restart your game, if Rain Meadow doesn't update automatically resubscribe to force an update.|For Steam: Restart your game, if Rain Meadow doesn't update automatically resubscribe to force an update.
+Full Invisibility In Ripple Space:|Full Invisibility In Ripple Space:
+GAME IN SESSION|GAME IN SESSION
+Game Over! Try again?|Game Over! Try again?
+Garrakx|Garrakx
+Gold|Gold
+Good.|Good.
+Greedy|Greedy
+HARD_MODE_WIP-name|HARD_MODE_WIP-name
+Henpemaz - Lead Developer<LINE><LINE>Wolfycatt(Ana) - Lead Artist<LINE><LINE>Intikus - Lead Audio Designer<LINE><LINE>Noircatto - Programming, engine<LINE><LINE>HelloThere - Programming, sound<LINE><LINE>A1iex - UI Design<LINE><LINE>FranklyGD - Programming, engine<LINE><LINE>MC41Games - Programming, menus<LINE><LINE>Silvyger - Programming, arena<LINE><LINE>Vigaro - Programming, menus<LINE><LINE>BitiLope - Programming, story<LINE><LINE>Pudgy Turtle - Programming, story<LINE><LINE>ddemile - Programming, modsync<LINE><LINE>UO - Programming, story, arena<LINE><LINE>Saddest - Programming, UI, chat<LINE><LINE>notchoc - Programming, story<LINE><LINE>phanie_ - Illustration<LINE><LINE>Timbits - Programming, UI, menus<LINE><LINE>Zedreus - Programming, UI, story<LINE><LINE>Persondotexe - Programming, modsync<LINE><LINE>invalidunits - Programming, UI, LAN<LINE><LINE>forthfora - Programming, modsync<LINE><LINE> WillowWisp - Programming, story<LINE><LINE>@None - Programming, gameplay<LINE><LINE>DustyLemmy - Arena, story, UI<LINE><LINE>Elizabeth - Programming, story, UI<LINE><LINE>niacdoial - LAN<LINE><LINE>Capt. Redstone - Meadow, story<LINE><LINE>EdEnStonne - Arena|Henpemaz - Lead Developer<LINE><LINE>Wolfycatt(Ana) - Lead Artist<LINE><LINE>Intikus - Lead Audio Designer<LINE><LINE>Noircatto - Programming, engine<LINE><LINE>HelloThere - Programming, sound<LINE><LINE>A1iex - UI Design<LINE><LINE>FranklyGD - Programming, engine<LINE><LINE>MC41Games - Programming, menus<LINE><LINE>Silvyger - Programming, arena<LINE><LINE>Vigaro - Programming, menus<LINE><LINE>BitiLope - Programming, story<LINE><LINE>Pudgy Turtle - Programming, story<LINE><LINE>ddemile - Programming, modsync<LINE><LINE>UO - Programming, story, arena<LINE><LINE>Saddest - Programming, UI, chat<LINE><LINE>notchoc - Programming, story<LINE><LINE>phanie_ - Illustration<LINE><LINE>Timbits - Programming, UI, menus<LINE><LINE>Zedreus - Programming, UI, story<LINE><LINE>Persondotexe - Programming, modsync<LINE><LINE>invalidunits - Programming, UI, LAN<LINE><LINE>forthfora - Programming, modsync<LINE><LINE> WillowWisp - Programming, story<LINE><LINE>@None - Programming, gameplay<LINE><LINE>DustyLemmy - Arena, story, UI<LINE><LINE>Elizabeth - Programming, story, UI<LINE><LINE>niacdoial - LAN<LINE><LINE>Capt. Redstone - Meadow, story<LINE><LINE>EdEnStonne - Arena
+How far Artificer can parry compared to vanilla range. Default: 0.3|How far Artificer can parry compared to vanilla range. Default: 0.3
+How long Wacher's abilities last for. Default: 12s|How long Wacher's abilities last for. Default: 12s
+How to Update|How to Update
+I heard they were removing capes|I heard they were removing capes
+If enabled, special events & actions will occur in the lobby|Only takes effect in Expedition mode. If enabled, special activities and actions will occur in the lobby.
+Installed build:|Installed build:
+It was.|It was.
+Joke Rifle|Joke Rifle
+LOADING :|LOADING :
+Latest Rain Meadow PE build:|Latest Rain Meadow PE build:
+Latest build:|Latest build:
+LeeMoriya|LeeMoriya
+Max creatures in level|Max creatures in level
+Meadow Coin|Meadow Coin
+Meadow failed to start|Meadow failed to start
+Meadow is a gamemode inspired by the game of same name from Might & Delight. It's a buggy, barely playable game, that one can fall in love with. Sounds familiar?|Meadow is a gamemode inspired by the game of same name from Might & Delight. It's a buggy, barely playable game, that one can fall in love with. Sounds familiar?
+Miaosu1097|Miaosu1097
+MothGrub|MothGrub
+Msc + Watcher|Msc + Watcher
+Multiplier for amoeba lethality|Multiplier for amoeba lethality
+Multiplier for amoeba lethality:|Multiplier for amoeba lethality:
+My little shadow, show them your peeping eyes!|My little shadow, show them your peeping eyes!
+Notice #|Notice #
+Oh, before you go... a gift.<LINE>Perhaps we are not so different after all.|Oh, before you go... a gift.<LINE>Perhaps we are not so different after all.
+Ok|Ok
+Open Dens|Open Dens
+Overseer Spectator do not spawn in-game|Overseer Spectator do not spawn in-game
+Peach Lizard|Peach Lizard
+Playlist: |Playlist: 
+Please disable JollyCoop before playing Online|Please disable JollyCoop before playing Online
+Please work|Please work
+Press shift + click to toggle active slugcats|Press shift + click to toggle active slugcats
+RAIN MEADOW TEAM|RAIN MEADOW TEAM
+RETRY<LINE>EXPEDITION|RETRY<LINE>EXPEDITION
+Rain Meadow|Rain Meadow
+Rain Meadow PE build:|Rain Meadow PE build:
+Rain Meadow PE feedback|Rain Meadow PE feedback
+Rain Meadow definitely failed to start|Rain Meadow definitely failed to start
+Rain Meadow servers will go offline soon for maintenance|Rain Meadow servers will go offline soon for maintenance
+Rain Meadow version|Rain Meadow version
+RainWorld_BaseGame-name|RainWorld_BaseGame-name
+Rainbow Cape|Rainbow Cape
+Recently played with|Recently played with
+Reduce visual distortions|Reduce visual distortions
+Respawn|Respawn
+Rock|Rock
+Round |Round 
+SESSION RESULTS|SESSION RESULTS
+STATS|STATS
+Scavenger Bomb|Scavenger Bomb
+Shattered by destiny, exiled to the unknown.<LINE>Step out of your ripple to find answers.<LINE>No matter the cost.|Shattered by destiny, exiled to the unknown.<LINE>Step out of your ripple to find answers.<LINE>No matter the cost.
+Silver|Silver
+SlugSlots<LINE>Winner!!|SlugSlots<LINE>Winner!!
+Slugcat NPC|Slugcat NPC
+Story lobby is null! Exiting...|Story lobby is null! Exiting...
+Take ¤10 Meadow Coins|Take ¤10 Meadow Coins
+That crash was probably your fault|That crash was probably your fault
+The Steam invite feature is currently unstable, and may not work properly. <LINE> Consider using a public lobby with a password instead.|The Steam invite feature is currently unstable, and may not work properly. <LINE> Consider using a public lobby with a password instead.
+TowerCrab|TowerCrab
+UNLOCKS|UNLOCKS
+Update to join the newest lobbies and get the latest features & fixes.|Update to join the newest lobbies and get the latest features & fixes.
+Updating won't affect your save data.|Updating won't affect your save data.
+Videocult|Videocult
+View post-Game Stats|View post-Game Stats
+Voidkeeper|Voidkeeper
+Wait for others to shelter or rescue you, press|Wait for others to shelter or rescue you, press
+Wait for others to shelter or rescue you, press |Wait for others to shelter or rescue you, press 
+Watcher will be fully invisible to everyone when in ripple space|Watcher will be fully invisible to everyone when in ripple space
+Watcher will leave a faint glow at their position when in ripple space. Other Watchers will also be able to see their eyes.|Watcher will leave a faint glow at their position when in ripple space. Other Watchers will also be able to see their eyes.
+Weaver|Weaver
+What's the secret password?|What's the secret password?
+Would you like to erase all save progress?|Would you like to erase all save progress?
+Yep|Yep
+You have bore witness to unforeseen catastrophes<LINE>Watched as the world crumbles around you<LINE>You have stood in the shadows long enough.|You have bore witness to unforeseen catastrophes<LINE>Watched as the world crumbles around you<LINE>You have stood in the shadows long enough.
+You need more Meadow Coins to play this game|You need more Meadow Coins to play this game
+You timed out loading the next round and were returned to the lobby.|You timed out loading the next round and were returned to the lobby.
+bingo-name|bingo-name
+blew up thanks to|blew up thanks to
+cancel|cancel
+cape|cape
+chatcmd.client-name|chatcmd.client-name
+fade gradient|fade gradient
+fell into the abyss thanks to|fell into the abyss thanks to
+is now available.|is now available.
+mod_menu_apply_mods|mod_menu_apply_mods
+number:|number:
+scarf|scarf
+timed out and was returned to the lobby.|timed out and was returned to the lobby.
+to spectate, or press PAUSE BUTTON to dismiss message|to spectate, or press PAUSE BUTTON to dismiss message
+was consummed by the swarm.|was consummed by the swarm.
+was poisoned by|was poisoned by
+was taken into the abyss thanks to|was taken into the abyss thanks to
+wawa|wawa
+Expedition|Expedition
+Prev|Prev
+Next|Next
+Play|Play
+Pause|Pause
+RAIN MEADOW PE|RAIN MEADOW PE
+Original port & production: mistake568|Original port & production: mistake568
+Later production, bug fixes, maintenance: Miaosu1097|Later production, bug fixes, maintenance: Miaosu1097
+Announcement art & illustrations: PP4wuzz, Miaosu1097|Announcement art & illustrations: PP4wuzz, Miaosu1097
+Brazilian Portuguese translation: huntersyrdem, PP4wuzz|Brazilian Portuguese translation: huntersyrdem, PP4wuzz
+Chinese translation: mistake568, Miaosu1097|Chinese translation: mistake568, Miaosu1097
+Listen to the Rain Meadow soundtrack|Listen to the Rain Meadow soundtrack
+Listen to the official Rain Meadow album while waiting for your friends!|Listen to the official Rain Meadow album while waiting for your friends!
+Moderation|Moderation
+Open link?|Open link?
+This will open the following page in your browser:|This will open the following page in your browser:
+Playtesters|Playtesters
+Contributors|Contributors
+Complete a variety of quests with your friends filled with tough challenges|Complete a variety of quests with your friends filled with tough challenges
+Cosmetics|Cosmetics
+Enable Meadow Cosmetics:|Enable Meadow Cosmetics:
+HARD_MODE_WIP-description|HARD_MODE_WIP-description
+How long the poison cloud from Nightcat's knife lingers, in seconds. Default: 10s|How long the poison cloud from Nightcat's knife lingers, in seconds. Default: 10s
+If false, Gourmand rolls will not damage slugcats and have greater knockback & heavy stun instead.|If false, Gourmand rolls will not damage slugcats and have greater knockback & heavy stun instead.
+If false, stomp and momentum impact will not damage slugcats and have greater knockback & heavy stun instead.|If false, stomp and momentum impact will not damage slugcats and have greater knockback & heavy stun instead.
+If off, play with Vanilla Nightcat|If off, play with Vanilla Nightcat
+JOINING...|JOINING...
+Lethal Gourmand Impact|Lethal Gourmand Impact
+Lethal Gourmand Impact:|Lethal Gourmand Impact:
+Lethal Gourmand Roll|Lethal Gourmand Roll
+Lethal Gourmand Roll:|Lethal Gourmand Roll:
+Nightcat Abilities|Nightcat Abilities
+Nightcat Abilities:|Nightcat Abilities:
+Nightcat Knife Cooldown|Nightcat Knife Cooldown
+Nightcat Knife Cooldown:|Nightcat Knife Cooldown:
+Nightcat Poison Duration|Nightcat Poison Duration
+Nightcat Poison Duration:|Nightcat Poison Duration:
+Nightcat Poison Radius %|Nightcat Poison Radius %
+Nightcat Poison Radius %:|Nightcat Poison Radius %:
+Seconds after drawing a knife until the next one is ready. Default: 20s|Seconds after drawing a knife until the next one is ready. Default: 20s
+Show Meadow cosmetics and flairs in this lobby|Show Meadow cosmetics and flairs in this lobby
+Size of the poison cloud from Nightcat's knife, in percentage. Default: 100%|Size of the poison cloud from Nightcat's knife, in percentage. Default: 100%
+bingo-description|bingo-description
+expedition|expedition
+milestone|milestone
+Amoeba Lethality Factor|Amoeba Lethality Factor
+Den Ejection|Den Ejection
+Den Entry|Den Entry
+Disable Mauling|Disable Mauling
+Food Score|Food Score
+Full Invisibility In Ripple Space|Full Invisibility In Ripple Space
+Game Settings|Game Settings
+Kill Score|Kill Score
+Missing levels|Missing levels
+Monk will also make the dangle fruit automatically face|Monk will also make the dangle fruit automatically face
+Saint Ascendance Duration|Saint Ascendance Duration
+Spear Hit Score|Spear Hit Score
+Survival Score|Survival Score
+Unlock Dens|Unlock Dens
+Voidkeeper Amoeba Duration|Voidkeeper Amoeba Duration
+Watcher Camo Duration|Watcher Camo Duration
+Watcher Ripple Level|Watcher Ripple Level
+and can stun other creatures.|and can stun other creatures.
+weapons over the fruit.|weapons over the fruit.
+which can blocks incoming spears.|which can blocks incoming spears.
+Now playing:|Now playing:
+Previous track|Previous track
+Next track|Next track
+Play or pause the lobby music|Play or pause the lobby music
+PE description: ported from the PC Rain Meadow mod to Android. Steam sign-in is required for online play; everything else matches the PC version.|PE description: ported from the PC Rain Meadow mod to Android. Steam sign-in is required for online play; everything else matches the PC version.
+Feedback: mc109727981@163.com|Feedback: mc109727981@163.com
+THE SURVIVOR|THE SURVIVOR
+THE MONK|THE MONK
+THE HUNTER|THE HUNTER
+THE GOURMAND|THE GOURMAND
+THE ARTIFICER|THE ARTIFICER
+THE SPEARMASTER|THE SPEARMASTER
+THE RIVULET|THE RIVULET
+THE SAINT|THE SAINT
+THE WATCHER|THE WATCHER
+They won't forget about you again. Not this time.|They won't forget about you again. Not this time.
+Restarting level...|Restarting level...
+Pictures of the Past|Pictures of the Past
+Proxima|Proxima
+Dustcloud|Dustcloud
+Wormpad|Wormpad
+Silicon|Silicon
+Sparkles|Sparkles
+Past Echoes|Past Echoes
+Phasing|Phasing
+Dark Sus|Dark Sus
+Interest Pad|Interest Pad
+Qanda|Qanda
+Digital Sundown|Digital Sundown
+Reminiscence|Reminiscence
+Drastic FM|Drastic FM
+Dripping Time|Dripping Time
+Glass Arcs|Glass Arcs
+Halcyon Memories|Halcyon Memories
+Crystalline|Crystalline
+New Terra|New Terra
+They Say|They Say
+Speaking Systems|Speaking Systems
+Emotion Thread|Emotion Thread
+Demonic Riser|Demonic Riser
+Energy Circuit|Energy Circuit
+Silent Construct|Silent Construct
+Stargazer|Stargazer
+Flutter|Flutter
+Distance|Distance
+Pulse|Pulse
+Deep Light|Deep Light
+Passages|Passages
+Cracked Earth|Cracked Earth
+Unseen Lands|Unseen Lands
+Random Gods|Random Gods
+Urban Jungle|Urban Jungle
+Rooftops|Rooftops
+Sundown|Sundown
+Mud Pits|Mud Pits
+Noisy|Noisy
+Action Scene|Action Scene
+All Thats Left|All Thats Left
+Old Growth|Old Growth
+The Coast|The Coast
+The Captain|The Captain
+Stone Heads|Stone Heads
+Polybius|Polybius
+Black Moonlight|Black Moonlight
+Train Tunnels|Train Tunnels
+Ferrous Forest|Ferrous Forest
+Lovely Arps|Lovely Arps
+Grey Cloud|Grey Cloud
+Weyuon|Weyuon
+Slaughter|Slaughter
+Garbage City Shuffle|Garbage City Shuffle
+The Wet Moist|The Wet Moist
+Lack of Comfort|Lack of Comfort
+Floes|Floes
+Grumblebum|Grumblebum
+Kayava|Kayava
+Albino|Albino
+Bio Engineering|Bio Engineering
+Deep Energy|Deep Energy
+Lonesound|Lonesound
+Maze of Soil|Maze of Soil
+Wind Chimes|Wind Chimes
+Nest in Metal|Nest in Metal
+Mist Engine|Mist Engine
+Swaying Fronds|Swaying Fronds
+Garbage Worms|Garbage Worms
+Leviathan Cave|Leviathan Cave
+Raindeer Ride|Raindeer Ride
+Sky Sprite|Sky Sprite
+Lantern Mice|Lantern Mice
+Lost City|Lost City
+Bloom|Bloom
+Rain|Rain
+Orange Lizard|Orange Lizard
+Wandering Cut|Wandering Cut
+Daze|Daze
+Garden|Garden
+Metal Canopy|Metal Canopy
+Random Fate|Random Fate
+Wired|Wired
+Ancient|Ancient
+Scapeless Doubt|Scapeless Doubt
+Sparking Pendulum|Sparking Pendulum
+Satellite|Satellite
+Flicker|Flicker
+Aquaphobia|Aquaphobia
+Onto A New Dawn|Onto A New Dawn
+Not Your Rain|Not Your Rain
+Fragile|Fragile
+Obverse of the Old Wind|Obverse of the Old Wind
+Overcast|Overcast
+Frosted Festival|Frosted Festival
+Breathing Hyometer|Breathing Hyometer
+Trusted Component|Trusted Component
+Accidented Condition|Accidented Condition
+Chilblain Grace|Chilblain Grace
+Ascent|Ascent
+The Cycle|The Cycle
+Fading Light|Fading Light
+Flux|Flux
+Vast Unlife|Vast Unlife
+Eyes of Iron|Eyes of Iron
+Sheer Ice Torrent|Sheer Ice Torrent
+Veiled Northstar|Veiled Northstar
+Weathered Steps|Weathered Steps
+Reflection of the Moon|Reflection of the Moon
+Fragments|Fragments
+Open Skies|Open Skies
+Frost Reaper|Frost Reaper
+Another Ending|Another Ending
+Halcyon Memories (Reprise)|Halcyon Memories (Reprise)
+Reclaiming Entropy|Reclaiming Entropy
+Bypass vanilla mod disable check|Bypass vanilla mod disable check
+Join lobbies without the official mods (Remix, More Slugcats, Watcher, Expedition, Jolly Co-op) without disabling or restarting; they are masked only inside those lobbies.|Join lobbies without the official mods (Remix, More Slugcats, Watcher, Expedition, Jolly Co-op) without disabling or restarting; they are masked only inside those lobbies.
+Export log files|Export log files
+Export all logs (mod log, crash log, device and network info) to Download/RainMeadowPE/log.zip and open the file manager|Export all logs (mod log, crash log, device and network info) to Download/RainMeadowPE/log.zip and open the file manager
+Logs exported to:|Logs exported to:
+Could not open the file manager. Open it manually.|Could not open the file manager. Open it manually.
+Log export failed:|Log export failed:
+PE Translate|PE Translate
+Translate Button|Translate Button
+Translation enabled|Translation enabled
+Translation disabled|Translation disabled
+No translation API configured. Please configure it in the Mod menu's Translation tab!|No translation API configured. Please configure it in the Mod menu's Translation tab!
+Button configuration|Button configuration
+Virtual buttons|Virtual buttons
+Configure every on-screen virtual button (position, size, opacity, hotkey, on/off) in a separate touch-friendly panel.|Configure every on-screen virtual button (position, size, opacity, hotkey, on/off) in a separate touch-friendly panel.
+Open button configuration|Open button configuration
+Open the big virtual-button configuration panel.|Open the big virtual-button configuration panel.
+Previous|Previous
+On|On
+Off|Off
+Press a key...|Press a key...
+room |room
+rainbow|rainbow
+cosmic|cosmic
+Prequeue list|Prequeue list
+View queued full rooms, move to top or remove them|View queued full rooms, move to top or remove them
+Rooms|Rooms
+No rooms in prequeue.|No rooms in prequeue.
+Order|Order
+Room|Room
+Mode|Mode
+Actions|Actions
+Move to top|Move to top
+Remove|Remove
+Clear all|Clear all
+Joining|Joining
+Retrying|Retrying
+Prequeue|Prequeue
+Prequeue full (max 5 rooms).|Prequeue full (max 5 rooms).
+Added to prequeue|Added to prequeue
+Auto-join when a slot opens; click the room again to remove it.|Auto-join when a slot opens; click the room again to remove it.
+Removed from prequeue.|Removed from prequeue.
+Prequeue cleared.|Prequeue cleared.
+Full Lobbies Only|Full Lobbies Only
+Filter for only full lobbies (cached full rooms are included)|Filter for only full lobbies (cached full rooms are included)
+Pay Santa Pebbles|Pay Santa Pebbles
+Santa Pebbles has been paid|Santa Pebbles has been paid
+Pay Santa Pebbles <paid>/<owed> pearls|Pay Santa Pebbles <paid>/<owed> pearls
+Spirits of Christmas|Spirits of Christmas
+Meet the spirits of Christmas <n>/<needed>|Meet the spirits of Christmas <n>/<needed>
+Sleigh Ride|Sleigh Ride
+Ride Rudolph in Farm Arrays for 10 seconds|Ride Rudolph in Farm Arrays for 10 seconds
+Naughty or Nice|Naughty or Nice
+Naughty or Nice: Avoid violence|Naughty or Nice: Avoid violence
+Moon's Verdict|Moon's Verdict
+Visit Moon for your verdict|Visit Moon for your verdict
+You again. If you insist on loitering in my chamber, you may at least pay for the season.|You again. If you insist on loitering in my chamber, you may at least pay for the season.
+One coin from each of you. Drop them. I'll take care of the rest.|One coin from each of you. Drop them. I'll take care of the rest.
+<paid> of <owed>. Adequate.|<paid> of <owed>. Adequate.
+Fine. It's Christmas. Go and look at the snow, and leave me be.|Fine. It's Christmas. Go and look at the snow, and leave me be.
+Have you been to see Pebbles yet? He says nothing starts until he gets paid.|Have you been to see Pebbles yet? He says nothing starts until he gets paid.
+Not yet, little one. <n> of <needed> spirits... <sleigh>. Come back when you are done.|Not yet, little one. <n> of <needed> spirits... <sleigh>. Come back when you are done.
+and you've had your sleigh ride|and you've had your sleigh ride
+and you haven't ridden the red-nosed one|and you haven't ridden the red-nosed one
+Little gift... I hear you have been kind. Kinder than most. Something warm is waiting for you.|Little gift... I hear you have been kind. Kinder than most. Something warm is waiting for you.
+Oh... I was told what you did out there. Pebbles has asked me to give you this.|Oh... I was told what you did out there. Pebbles has asked me to give you this.
+Ho ho ho! I am the spirit of Christmas Past.|Ho ho ho! I am the spirit of Christmas Past.
+Of times long gone, and yet to come. The apex of memory, of comfort and longing, triumph and failure.|Of times long gone, and yet to come. The apex of memory, of comfort and longing, triumph and failure.
+Little gift, you are like the sides of a snowflake. So unique...|Little gift, you are like the sides of a snowflake. So unique...
+...and yet so predictable.|...and yet so predictable.
+Ho ho ho! I am the spirit of Christmas Present.|Ho ho ho! I am the spirit of Christmas Present.
+Of synaptic connections and insatiable gnaw, the firstborn of suffering and architect of the now.|Of synaptic connections and insatiable gnaw, the firstborn of suffering and architect of the now.
+There is still time to stop what once began and will begin again.|There is still time to stop what once began and will begin again.
+Find contentment in this place, lest you begin again...|Find contentment in this place, lest you begin again...
+...|...
+*The spirit of Christmas Yet to Come gazes at you in silence, then slowly looks to the Moon*|*The spirit of Christmas Yet to Come gazes at you in silence, then slowly looks to the Moon*
+Pebbles has been paid. Christmas has begun!|Pebbles has been paid. Christmas has begun!
+A spirit of Christmas has been met (<n>/<needed>).|A spirit of Christmas has been met (<n>/<needed>).
+You're on the Naughty list.|You're on the Naughty list.
+You're on the Nice list!|You're on the Nice list!
+Search by name / Steam ID|Search by name / Steam ID
+Search|Search
+Search recently played with|Search recently played with
+Search blocked list|Search blocked list
+Outfit PE|Outfit PE
+Local outfit rendering|Local outfit rendering
+Santa hat (original)|Santa hat (original)
+Cape|Cape
+Scarf|Scarf
+Style|Style
+Color|Color
+Solid|Solid
+Rainbow|Rainbow
+Fade gradient|Fade gradient
+Cape color style|Cape color style
+Scarf color style|Scarf color style
+Cape color|Cape color
+Scarf color|Scarf color
+Master switch for PE outfits. Also controls whether whitelisted developers broadcast their enabled outfits to other players.|Master switch for PE outfits. Also controls whether whitelisted developers broadcast their enabled outfits to other players.
+Render the original Santa hat locally. Whitelisted developers with Santa permission also sync it; original earned Santa hat is forced to everyone during the anniversary event.|Render the original Santa hat locally. Whitelisted developers with Santa permission also sync it; original earned Santa hat is forced to everyone during the anniversary event.
+Render the PE cape locally; whitelisted developers with cape permission sync it to all mobile players.|Render the PE cape locally; whitelisted developers with cape permission sync it to all mobile players.
+Render the PE scarf locally; whitelisted developers with scarf permission sync it to all mobile players.|Render the PE scarf locally; whitelisted developers with scarf permission sync it to all mobile players.
+Check account & outfit|Check account & outfit
+Show current Steam account, whitelist owned outfits and visibility of each outfit for other players.|Show current Steam account, whitelist owned outfits and visibility of each outfit for other players.
+Account & Outfit Check|Account & Outfit Check
+Steam Account|Steam Account
+PE developer|PE developer
+Yes|Yes
+No|No
+Whitelist outfits|Whitelist outfits
+Whitelist entries loaded|Whitelist entries loaded
+Visibility for other players|Visibility for other players
+Santa hat|Santa hat
+Anniversary event|Anniversary event
+Active|Active
+Inactive|Inactive
+Event active: forced visible to everyone (including PC)|Event active: forced visible to everyone (including PC)
+Event active: local only (Santa hat not earned)|Event active: local only (Santa hat not earned)
+After event: synced to mobile players|After event: synced to mobile players
+After event: only visible to yourself|After event: only visible to yourself
+Visible to all mobile players in real time|Visible to all mobile players in real time
+Visible only to yourself (not whitelisted or cosmetic not owned)|Visible only to yourself (not whitelisted or cosmetic not owned)
+Hidden: local outfit master switch is off|Hidden: local outfit master switch is off
+Hidden: this cosmetic switch is off|Hidden: this cosmetic switch is off
+Show PE lobby markers|Show PE lobby markers
+Show mobile-hosted/mobile-present markers on lobby cards and sort pinned groups by priority: friend created > friend joined > PE created > PE joined > full. Turn off to hide PE markers and disable priority sorting.|Show mobile-hosted/mobile-present markers on lobby cards and sort pinned groups by priority: friend created > friend joined > PE created > PE joined > full. Turn off to hide PE markers and disable priority sorting.
+Show [PET] on mobile messages|Show [PET] on mobile messages
+Only other mobile players see [PET] before messages sent by mobile players. The sender and PC players never see it. Default off.|Only other mobile players see [PET] before messages sent by mobile players. The sender and PC players never see it. Default off.
+(PE room)(Mobile host)|(PE room)(Mobile host)
+(PE present)(Mobile joined)|(PE present)(Mobile joined)
+(Full)|(Full)
+Snow effect (PE)|Snow effect (PE)
+Master switch for the PE snow background effect. When disabled all snow areas are off.|Master switch for the PE snow background effect. When disabled all snow areas are off.
+Snow on title screen|Snow on title screen
+Show snow on the initial title/intro screen (replaces the rain background).|Show snow on the initial title/intro screen (replaces the rain background).
+Snow on main menu|Snow on main menu
+Show snow on the main menu background.|Show snow on the main menu background.
+Snow in lobby list|Snow in lobby list
+Show snow on the online lobby list background.|Show snow on the online lobby list background.
+Snow in waiting rooms|Snow in waiting rooms
+Show snow on the background of in-room waiting screens for all game modes.|Show snow on the background of in-room waiting screens for all game modes.
+Player count|Player count
+Arena start countdown (seconds)|Arena start countdown (seconds)
+Seconds between pressing Start and entering the arena (0-60, default 5). 0 starts immediately. Only applies when you host.|Seconds between pressing Start and entering the arena (0-60, default 5). 0 starts immediately. Only applies when you host.
+Cancel arena result button wait|Cancel arena result button wait
+When enabled, the Return to Lobby and Quit buttons on the arena results screen can be pressed as soon as they appear, without waiting for the result animation.|When enabled, the Return to Lobby and Quit buttons on the arena results screen can be pressed as soon as they appear, without waiting for the result animation.
+Santa hat visibility (owned)|Santa hat visibility (owned)
+Limited-time switch: when off, your owned Santa hat is hidden from yourself and others and is not broadcast; other players Santa hats are unaffected.|Limited-time switch: when off, your owned Santa hat is hidden from yourself and others and is not broadcast; other players' Santa hats are unaffected.
