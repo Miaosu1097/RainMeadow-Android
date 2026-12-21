@@ -1,0 +1,1729 @@
+﻿henpemaz_rainmeadow-name|레인 메드우 PE
+MeadowPE.intro|Rain Meadow PE는 PC용 「Rain Meadow」 모드를 모바일로 이식해 멀티플레이를 제공하는 프로젝트입니다!<LINE>사용법은 PC판과 동일하며, 이식판에서는 원거리 온라인 접속을 위해 Steam 계정 로그인이 필요합니다.<LINE><LINE>Rain Meadow PE는 다음 플레이어들이 만들었습니다<LINE>Rain Meadow PE 크레딧:<LINE>-최초 이식 및 제작: mistake568<LINE>-이후 제작, 버그 수정, 업데이트: Miaosu1097<LINE>-공지 그림 및 아트: PP4wuzz, Miaosu1097<LINE>-브라질 포르투갈어 번역: huntersyrdem, PP4wuzz<LINE>-중국어 번역: mistake568, Miaosu1097<LINE><LINE>「Rain Meadow PE」를 플레이하다 버그나 오류를 발견하면 제보해 주세요!<LINE>이메일: mc109727981@163.com<LINE><LINE>
+henpemaz_rainmeadow-description|모바일용으로 이식된 Rain Meadow 멀티플레이 프로젝트입니다. Steam 계정으로 로그인하면 원거리 온라인 플레이가 가능합니다.
+MEADOW|Meadow
+Lobby Mode|로비 모드
+All|전부
+Public Lobbies Only|공개 로비만
+Max Lobby Size|로비 최대 인원
+Lobby Mods|로비 모드
+Unfiltered|없음
+Exact order|전부 일치
+Any order|부분 일치
+Direct Connect|직접 연결
+Direct Connection is only available in the Local Matchmaker|직접 연결하는 방법은 로컬 연결에서만 사용할 수 있습니다
+Lobby Domain|도메인 명
+Local|로컬
+Router|라우터
+Steam|스팀
+Failed to join lobby.<LINE> Lobby is full|로비 연결에 실패했습니다. <LINE>로비 인원이 가득찼습니다.
+Failed to join lobby.<LINE>|로비에 참여하지 못했습니다.<LINE>
+Password Required|비밀번호를 입력하세요.
+Wrong password!|비밀번호가 일치하지 않습니다!
+Joining lobby...|로비에 참가하는 중...
+Online:|온라인:
+Lobbies:|로비:
+Rain Meadow Version:|레인 메도우의 버전:
+Credits|크레딧
+Search Lobbies|로비 검색
+Click to join|클릭해 참가:
+<USERNAME>'s Lobby|<USERNAME>의 로비
+Private|비공개
+max|최대
+player|명
+players|명
+Sort by Ping|통신 속도
+Sort A to Z|오름차순
+Sort Z to A|내림차순
+Sort by Fullest Lobby|최대 인원별 정렬
+Sort by Emptiest Lobby|비어있는 로비별 정렬
+Unknown Sorting Method|미지의 정렬 방법
+Refresh list|로비 리스트 갱신
+CREATE!|만들기!
+Mode:|모드:
+Meadow|메도우
+A peaceful mode about exploring around and discovering little secrets, together or on<LINE>your own.|맵을 탐색하며 작은 비밀을 발견할 수 있는 평화로운 모드. 혼자서도, 함께여도 즐길 수 있습니다.
+Story|스토리
+Adventure together with friends in the world of Rain World, fight together and die<LINE>together.|레인월드 세계에서 친구와 함께 모험하고, 함께 전투하고, 함께 죽습니다…
+Arena|아레나
+Fight against unforgiving creatures and foes where only the strong survive.|강자만이 살아남는 세계에서, 가차 없는 생물과 적과 싸워보세요.
+Visibility:|공개 범위:
+Public|공개
+Friends Only|친구만
+Invite Only|초대 전용
+Password|비밀번호
+Lobby Password|로비 비밀번호
+Player max:|최대 인원:
+Maximum number of players that can be in the lobby (up to 32)|로비에 참여할 수 있는 최대 인원 (최대 32명)
+Creating lobby...|로비를 생성하는 중...
+Timeline:|타임라인:
+Spear|창
+Anniversary Gags:|기념일 개그:
+Locked|잠금
+ENTER|입장
+Tint color|색깔
+Tint amount|불투명도
+SKINS|스킨
+SLUGCAT|슬러그캣
+Survivor|생존자
+Monk|수도승
+Hunter|사냥꾼
+Fluffy|스트림
+Night|나이트
+LIZARD|도마뱀
+Pink|분홍
+Blue|파랑
+Yellow|노랑
+Red|빨강
+Black|검정
+Axo|도롱뇽
+Sala|도롱뇽
+Cyan|시안
+Fluffers|플러퍼
+CICADA|오징어 매미
+White|하양
+Dark|검정
+SCAVENGER|스캐빈저
+Twigs|잔가지
+Acorn|도토리
+Oak|오크
+Shrub|관목
+Branches|나뭇가지
+Sage|현자
+Cherry|체리
+Lavender|라벤더
+Peppermint|박하
+Juniper|주니퍼
+NOODLEFLY|국수 파리
+Lily|백합
+Rose|장미
+Poppy|양귀비
+Lotus|연꽃
+Lilac|라일락
+Petunia|페튜니아
+Jasmine|재스민
+Gardenia|치자나무
+EGGBUG|알벌레
+Citrus|시트라스
+Blueberry|블루베리
+Kiwi|키위
+Mango|망고
+Dragonfruit|용과
+LANTERN MOUSE|등불 쥐
+Saphire|사파이어
+Ruby|루비
+Acquamarine|아쿠아마린
+Citrine|황수정
+Emerald|에메랄드
+Quartz|석영
+Amethyst|자수정
+Opal|오팔
+Garnet|가넷
+New character!|새로운 캐릭터!
+CLEAR|선택 취소
+CONTINUE|계속하기
+Close this menu|이 메뉴를 닫는다
+TO HUB|피난처로
+Teleport to the closest hub|가장 가까운 피난처로 텔레포트한다
+TO OUTSKIRTS|교외로 텔레포트
+Teleport to outskirts|교외로 텔레포트
+PASSAGE|통행권
+Passage to another shelter|피난처 안에서 알고 있는 다른 피난처 장소로 이동합니다
+UNSTUCK|갇힘 해소
+Teleport to a nearby pipe|가장 가까운 파이프로 워프해 움직일 수 없는 현상을 해소합니다
+LOBBY|로비
+Go back to the charater selection screen|캐릭터 선택 화면으로 돌아갑니다
+QUIT|종료
+Exit back to the main menu|메인 메뉴로 이동합니다
+Hub zone volume|허브 구역 볼륨
+Display names|이름 표시
+Collision|충돌
+New character unlocked|새로운 캐릭터 잠금 해제
+New emote unlocked|새로운 이모티콘 잠금 해제
+New skin unlocked|새로운 스킨 잠금 해제
+Eye color|눈동자 색상
+Selected Slugcat|슬러그캣 선택
+Press on the button to open/close the slugcat selection list|클릭하면 슬러그캣 선택 리스트를 엽니다
+Current Campaign:|현재 진행 중인 캠페인:
+- New Game| - 새 게임
+Unknonw Region|불분명한 지역
+Invite Friends|친구 초대
+Friendly Fire| 팀킬 적용
+Require Campaign Slugcat|               슬러그캣 고정
+Sync Save|매치 저장
+Restart game|개임을 재시작
+PLAYERS|플레이어
+Press again to ban player!|차단할 플레이어를 다시 선택해 주세요!
+Wait for others to shelter or rescue you or press|다른 사람이 당신을 보호하거나 구조할 때까지 기다리거나 다음을 누르세요.
+to spectate|관전하기
+READY|준비
+ME|자신
+Got All<LINE>ScugSlots!!|슬롯이<LINE>가득 찼습니다!!
+Joining<LINE>soon!|참가 대기 중!
+Ready!|준비!
+Selecting<LINE>Slugcat|캐릭터를<LINE>선택하는 중
+In Game!|플레이 중!
+Showing players in thumbnail view|썸네일 표시
+Showing players in list view|리스트 표시
+Current Mode:|현재 모드:
+Do some wacky stuff around here!|여기서 조금 이상한 걸 해봐!
+Free For All|자유 참여
+Trust no one. Last scug standing wins|아무도 믿지 마세요. 마지막까지 살아있는 팀이 승리합니다.
+Team Battle|팀 배틀
+Choose a faction. Last team standing wins.|팀을 선택합니다. 마지막까지 살아있는 팀이 승리합니다.
+Challenge|챌린지
+Pit yourself against a series of challenges|일련의 도전에 맞서 싸우세요
+Join Team "<TEAMNAME>"|"<TEAMNAME>"에 참여
+POST-GAME STATS|아레나 통계
+WINS|승리
+KILLS|킬
+DEATHS|죽음
+RESET|리셋
+This game mode doesnt have any info to give|이 게임 모드에는 설정 항목이 없습니다
+Ready:|준비 완료:
+Playlist Progress:|진행 상황:
+WAIT FOR OTHERS|다른 플레이어를 기다리는 중...
+FORCE READY|강제 준비
+LOBBY WILL LOCK|로비가 잠겨 있습니다.
+JOIN?|참여?
+QUEUED TO JOIN|가입 대기 중입니다
+READY?|준비?
+UNREADY|준비 취소
+WAITING|대기 중
+Ready up to join the host when the match begins|경기가 시작되면 호스트에 합류합니다
+START MATCH!|매칭 시작!
+Waiting for others...|다른 플레이어를 대기 중...
+Waiting for host...|호스트 대기 중...
+Welcome to Arena Online!<LINE>All players must ready up to begin.|아레나 온라인에 오신 것을 환영합니다, <LINE> 모든 플레이어가 준비가 완료될 때까지 시작되지 않습니다
+Exit to Lobby Select|로비 선택 화면으로 돌아간다
+Click to open <TABNAME> tab|<TABNAME> 탭을 클릭해 선택
+Arena Playlist|아레나 리스트
+Search for levels|레벨을 검색
+Search levels|레벨 검색
+Match Settings|매칭 설정
+Spears Hit:|창 적중:
+Overseers Show:|오버시어 표시:
+Overseer Spectators spawn in-game|오버시어 플레이어를 인게임에 표시함
+Overseer Spectators do not spawn in-game|오버시어 플레이어를 인게임에 표시하지 않음
+Repeat Rooms:|반복 횟수:
+Invite friends|친구 초대
+Item Stealing|날치기
+Players can steal items from each other|플레이어들은 서로 아이템을 훔칠 수 있음
+Players cannot steal items from each other|현재 플레이어들은 서로 아이템을 훔칠 수 없음
+Join In Progress|라운드마다 참여
+Players can join each round|플레이어들은 각 라운드마다 참여할 수 있음
+Players can only join at the first round|현재 플레이어들은 모든 라운드가 끝날 때까지 참여할 수 없음
+Better Hitbox|히트박스 개선
+Thrown weapons are corrected to prevent no-clips|투척 무기가 충돌 판정을 방해하게 됨
+Thrown weapons follow vanilla behaviour|투척 무기가 바닐라와 같은 동작을 함
+Piggybacking|등에 업기
+Players cannot piggyback each other|플레이어들은 아무도 등에 기대지 못함
+Players can piggyback each other|플레이어들은 서로를 등에 업을 수 있음
+Bombs|폭탄
+Scavenger bombs follow vanilla spawn behavior|스캐빈저 폭탄은 바닐라 스폰 규칙을 따라 스폰 됨
+No scavenger bombs spawn|스캐빈저 폭탄이 생성되지 않음
+Bees|벌집
+Bee hives follow vanilla spawn behavior|벌집은 바닐라 스폰 규칙을 따라 스폰 됨
+No beehives spawn|벌집이 생성되지 않음
+Corpse grab|시체 잡기
+Players can grab dead players|플레이어가 다른 플레이어의 시체를 잡을 수 있음
+Players cannot grab dead players|플레이어가 다른 플레이어의 시체를 잡을 수 없음
+Countdown Timer:|카운트 다운 (초):
+How long the grace timer at the beginning of rounds lasts for. Default 5s.|라운드 시작 전 여유 시간을 설정합니다. (기본값: 5초)
+Arena Game Mode:|아레나 게임 모드:
+The game mode for this match|현재 매치의 게임 모드
+Slugcat Abilities|어빌리티
+Select Settings|DLC 설정
+MSC Settings|더 많은 슬러그캣 확장 설정
+Watcher Settings|관찰자 설정
+Go to <SETTINGSNAME> Page|<SETTINGSNAME>페이지로 이동
+Return to Select Settings Page|DLC 설정으로 돌아간다
+Watcher Camo Duration:|관찰자의 은신 지속시간 (초):
+How long Watcher's abilities last for. Default: 12s|관찰자의 “은신” 지속 시간을 설정 (기본값: 12초)
+Watcher Ripple Level:|관찰자의 잔물결 레벨:
+Updates Watcher's ripple level. Ranges from 1 to 9. Default: 1|관찰자의 잔물결 레벨을 1~9 범위 내에서 설정 (기본값: 1)
+Weaver Watcher:|엮는 이 관찰자:
+Your watcher has synced weaver cosmetics|당신의 관찰자 형태를 엮는 이의 모습으로 교체했다
+Your watcher has synced normal cosmetics|당신의 관찰자 형태를 일반 모습으로 교체했다
+Voidkeeper:|공허의 수호자:
+Summon amoebas at the cost of your camo timer|은신 타이머를 소모하여 아메바를 소환할 수 있음
+Amoeba summoning is disabled lobby-wide|로비 전체에서 아메바 소환이 비활성화 됨
+Voidkeeper Amoeba Duration:|공허의 수호자 아메바 지속 시간:
+Amoeba duration time in seconds|아메바의 지속 시간 (초)
+Void's Vengeance:|공허의 복수:
+Amoeba's direction is influenced by pointing|아메바의 이동 방향은 포인팅 방향에 영향 받음
+Amoebas chase targets at-will|아메바가 대상들을 자유롭게 추격 함
+How many explosions Artificer can use before cooldown|기술병이 죽지 않고 사용할 수 있는 폭발 횟수
+Disable Mauling:|깨물기 무효:
+Prevent Artificer and <PAINCATNAME> from mauling|<PAINCATNAME>와 기술병의 깨물기를 무효화 함
+Disable Artificer Stun:|기술병 스턴 무효:
+Prevent Artificer from stunning other players|기술병의 스턴이 다른 플레이어에게 영향을 미치지 않음
+Sain't:|살육자:
+Disable Saint ascendance ability, but allow it to throw spears|성자의 ‘승천’ 능력을 무효화하고, 투척 스킬을 부여
+Saint Ascendance Duration:|성자 ‘승천’ 지속시간 (초):
+How long Saint's ascendance ability lasts for. Default: 3s|성자의 ‘승천’ 지속 시간 (기본값: 3초)
+<PAINCATNAME> gets egg at 0 throw skill:|<PAINCATNAME>의 투척 스킬이 0이라면 알을 생성:
+If <PAINCATNAME> spawns with 0 throw skill, also spawn with Eggzer0|<PAINCATNAME>가 투척 스킬 제로 상태로 스폰한다면, 알도 함께 생성 됨
+<PAINCATNAME> can always throw spears:|<PAINCATNAME>이 항상 창을 던짐:
+Always allow <PAINCATNAME> to throw spears, even if throw skill is 0|투척 스킬이 0이라 하더라도, <PAINCATNAME> 창 투척을 항상 허용
+<PAINCATNAME> sometimes gets a friend:|드물게 <PAINCATNAME>의 친구 소환:
+Allow <PAINCATNAME> to rarely spawn with a little friend|낮은 확률로 <PAINCATNAME> 작은 친구를 생성
+Arena Settings|아레나 설정
+Food Score:|음식 스코어:
+Food points multiplier|음식 점수 배율
+Spear Hit Score:|창 명중 점수:
+Points a spear is worth (non-lethal)|창으로 적을 공격했을 때 얻는 점수 (치명타 아닌 경우)
+Kill Score:|처치 점수:
+Points a kill is worth|적을 처치했을 때 얻는 점수
+Survival Score:|생존 점수:
+Points for surviving inside the shelter|대피소 내로 피난에 성공했을 때 얻는 점수
+Empty Kill Score:|무인 처치 점수:
+Points for other players if someone dies without a killer|살인자가 없는 상태에서 다른 플레이어가 사망했을 때 얻는 점수
+Unlock Dens:|굴 요구 점수:
+Points required to unlock dens|굴을 잠금 해제 필요 포인트
+Den Entry:|굴 진입:
+Den entry behavior|굴 진입 방식
+Score|스코어
+Standard|표준
+Always|항상
+Den Ejection:|굴 퇴출:
+Dens eject and block players after some time|일정 시간이 지나면 덴에서 플레이어를 퇴출하고 차단함
+Playlist:|플레이 리스트:
+Copy playlist to clipboard|리스트를 클립보드에 복사
+Copied|복사 완료
+Import playlist from clipboard|클립보드 리스트 가져오기
+Imported|성공함
+Team Settings|팀 설정
+TEAM|팀
+Team Lerp Color:|팀 색깔:
+Friendly Fire:|아군 사격:
+How much do you want team color to show on players? From 0 to 1|플레이어를 표시할 팀 색상 지정 (0 혹은 1로 지정)
+You cant color without Remix on!|레인월드 Remix가 활성화되지 않으면 변경할 수 없습니다!
+Challenge ID|챌린지 ID
+Challenge Settings|챌린지 설정
+Waiting|대기
+Prepare for combat,|전투에 대비해, 
+Prepare for war,|전쟁에 대비해, 
+Winner!|승리!
+<TEAMNAME> WIN!|<TEAMNAME>의 승리!
+Unknown user|알 수 없는 유저
+TO LOBBY|로비로
+View Post-Game Stats|게임 후 통계 보기
+View Current Mode Info|현재 모드 정보 보기
+Customize your colors|색 커스터마이징
+Go to Slugcat Selection Page|슬러그캣 선택 페이지로 이동
+This user is the lobby host|이 플레이어가 로비의 주인입니다
+Back To Lobby|돌아간다
+Go back to main lobby|메인 로비로
+You have been unreadied. Switch back to re-ready yourself automatically|준비가 해제되었습니다. 자동으로 다시 준비하려면 전환하세요.
+The match is starting in <COUNTDOWN>! Ready up!!|매칭 시작까지 <COUNTDOWN>초! 준비하세요!
+THE NIGHTCAT|밤 고양이
+THE FARTIFICER|???
+THE SLUGPUP|아기 슬러그캣
+THE UNKNOWN|불명
+CHOOSE YOUR CHARACTER|슬러그캣 선택
+Unknown|불명
+THE OVERSEER|감시자
+Observe without peril|위험 없이 관찰한다
+Your enemies close in around you, but it won't be like your first time.<LINE>Snatch your spear and rock.|적이 당신을 둘러싸지만, 처음 때처럼 되지는 않을것이다. <LINE> 창과 돌을 손에 들고 싸워야만 한다.
+Remember: they struck first, so you'll need to hit back harder.|기억해 두자: 그들이 먼저 공격했으니, 그보다 더 강하게 반격해야 한다
+Afflicted from the beginning, and a fighter to the end.<LINE>Show them the meaning of suffering.|처음부터 고통받으며 끝까지 싸우는 자.<LINE> 그들에게 고통의 의미를 보여주어야 한다.
+Observe all weakness - then strike while cloaked in shadows.|모든 약점을 관찰하고, 그림자에 숨어 공격하라.
+Your tale of twist and turns is near-complete.<LINE>Crush this one last quest.|당신의 파란만장한 이야기가 거의 끝을 맞이하고 있다. <LINE> 마지막 임무를 수행해라.
+An explosive personality and unmatched anger.<LINE>Maul and detonate your way to vengeance.|폭발적인 성격과 비할 데 없는 분노. <LINE> 복수를 위해 부수고, 폭파해
+A gnawing hunger grows inside you. Feed it with spears.|자신의 안에서 욱신거리는 듯한 허기가 열매를 맺는다. <LINE> 그 창으로 허기를 채워라.
+In a world lacking purpose, perhaps you've finally found yours.<LINE>Move quickly so it's not lost.|목적 없는 세계에서, 마침내 자신의 목적을 찾은 것일지도 모른다. <LINE> 지금 바로 행동하고, 그것을 잃지 않도록 반드시 지켜야만 한다.
+The spear is a weak vessel. Shape the world<LINE>from the markings of your mind.|창은 약한 그릇일 뿐, <LINE> 당신의 승천의 표시로 세상을 만들어라.
+The mind is a weak vessel. Show your prowess<LINE>by the spear in your hand.|승천은 약한 그릇일 뿐, <LINE> 손에 쥔 창으로 실력을 보여라.
+Desperate. Fearful. Violent.|필사. 공포. 폭력.
+Open: Voices. Choice. Burdened.<LINE>Closed: Whispers. Convergence. Drowning.<LINE>Open: Echoes. Clarity. Weightless.|열기: 목소리. 선택. 무거운 짐. <LINE> 닫기: 속삭임. 융합. 빠져들다. <LINE> 열기: 반응. 명료함. 무중력.
+Am I Warrior from the past, or a Messiah from the future?|나는 과거의 전사일까, 아니면 미래에서 온 구세주일까?
+Am I Cat Searching for many, or a Mouse searching for one?|나는 ‘많은 것’을 찾는 고양이일까, 아니면 ‘하나’를 찾는 쥐일까?
+<LINE>Am I a doomed Samaritan, or an Anomaly across time and space?|<LINE>나는 운명에 걸린 사마리아인일까, 아니면 시공을 초월한 이상한 자?
+<LINE>Am I doomed a Samaritan, or am I forever stuck in your shadow?|<LINE>나는 사마리아인으로 운명 지어진 걸까, 아니면 영원히 당신의 그림자에 묶여 있는 걸까?
+<LINE>I do not know, for I am not one. I am many.|<LINE>모르겠어, 나는 그렇지 않아. 나는 많은 것을 아는 슬러그캣이다.
+Those who walk a single path may find great treasure.<LINE>Those who wander many paths will find great truth.|한 길을 걷는 사람은 큰 보물을 찾을지도 모른다. <LINE> 많은 길을 헤매는 사람은 큰 진실을 찾을 것이다.
+With no attachments left, withdrawal is the only option.<LINE>Hide and strike with care before that, too, is taken away.|남은 부착물이 없으므로 철수가 유일한 선택지입니다. 그 기회마저 사라지기 전에 신중하게 숨어 있다가 공격하세요.
+Paincat|페인캣
+PAINCAT|페인캣
+Inv|인벤토리
+INV|INV
+Enot|에놋
+ENOT|ENOT
+Sofanthiel|소판티엘
+SOFANTHIEL|소판티엘
+Gorbo|고르보
+GORBO|고르보
+???|???
+You have been through hell and back, but now, it's<LINE>time to atone for your sins in your past cycles.|당신은 지옥에서 탈출했으며, 이제 과거 주기에서 지은 죄를 속죄할 때입니다.
+...why are you here|...왜 여기에
+Thanks, Andrew.|감사합니다. Andrew.
+.kcor dna raeps ruoy hctanS<LINE>.emit tsrif ruoy ekil eb t'now ti tub ,uoy dnuora ni esolc seimene ruoY|.요세꾸바 를위바 과창 .다니입것 닐아 은럼처음처 ,<LINE>만지있 이까가 에위주 신당 이들적
+Welcome to tower of gains: where you'll be doing heavy lifting for the<LINE>duration of your stay. I hope you've brought hydration, <USERNAME>!|이익의 탑에 오신 것을 환영합니다: 체류하는 동안 항상 고통을을 겪게 됩니다. <LINE> 물을 잊지 말고 챙겨오길 바랄게요, <USERNAME>!
+$5 to unlock this description.|5달러로 이 설명을 잠금 해제
+egg|알.
+Seeking love will lead you down the<LINE>beautiful path of heartbreaking wrecks.|사랑을 구하는 것은 마음을 부수는 비극적인 아름다운 길로 이끌 것이다.
+How much wood could a wood chuck chuck<LINE>if a wood chuck could chuck wood?|나무 척이 나무를 척할 수 있다면,<LINE>나무 척이 얼마나 많은 나무를 척할 수 있을까요?
+Feeling Lucky?<LINE>Try holding your slugcat portrait ;)|운을 시험해볼까? 슬러그캣 사진을 가져와 줘 ;)
+Did you know:<LINE>Meadow was released this Friday|그거 아시나요? <LINE> 레인메도우는 금요일에 출시되었습니다.
+Did you know:<LINE>You're bad at Arena|아시나요? :<LINE> 아레나에서는 당신이 안 되겠네요.
+Did you know:<LINE>There's more "Did you know"s.|아시나요? :<LINE> 여기에는 또 ‘아시나요?’ 시리즈가 있습니다.
+Did you know:<LINE>This is the only "Did you know".|이것이 마지막 ‘아시나요?’입니다.
+You will lose this round<LINE>Your body will not be found<LINE>6 feet underground|당신은 이 라운드에서 질 겁니다.<LINE>당신의 몸은 찾을 수 없을 겁니다.<LINE>6피트 아래 지하로 갈거야.
+"<USERNAME>, youre gonna get us both killed"|「<USERNAME>、네 덕에 우리 둘 다 죽게 될 거야.」
+"no srsly wheres my egg"|「卵は一体どこ?」
+"u dont need 2 be alone, bby."|「혼자 있을 필요 없어, 베이비.」
+"sometimes i wake up with a friend ive never met b4"|「가끔 모르는 친구와 함께 깨어나는 경우가 있어」
+"i luv u <3"|「정말 조아해 <3」
+WHY DID IT HAVE TO BE A VARIABLE<LINE>num2 IS LITERALLY 0|왜 “num2”가 변수여야만 했는지, 문자 그대로 “0”인데도
+Don't Care<LINE>Nuh<LINE>Yuh|신경 안 써.<LINE> 응<LINE> 응.
+Suddenly, the result rectangle failed to appear, you are softlocked.<LINE>What the hell.<LINE>I thought that glitch was fixed a while ago...|갑자기 결과가 직사각형으로 표시되지 않게 되고, 소프트 락 상태가 되었습니다. <LINE> 대체 뭐야. 그 버그는 얼마 전에 고쳐진 줄 알았는데…
+Ever thought about contributing to<LINE>https://github.com/henpemaz/Rain-Meadow?|기여에 대해 생각해 본 적이 있나요?<LINE>https://github.com/henpemaz/Rain-Meadow?
+Be careful when selecting the Fartificer|그 녀석을 선택하실 때는 주의해 주세요.
+am getting "among us potion at 3 am" vibes<LINE>add that /lh|새벽 3시에 “Among Us 포션”을 얻을 것 같은 느낌이 들어. <LINE> 그걸 추가해 줘. (농담)
+Playtesters<LINE>Are<LINE>Replaceable|테스트 플레이어 <LINE>들은 <LINE> 교환 가능
+There's enough inv descriptions.<LINE>DOESNT FILL MY EMPTY STOMACH|inv에 대해 충분히 설명할 수 있는 말이야. <LINE> 배 가 채 워 지 지 않 아 .
+"hiiii!"|「완뇽!!!!」
+"i'm ded"|「죽음.」
+bleh|에휴.
+inv? like invalidunits?|inv?「invalidunits」같은건가?
+Press and hold something on screen to spin the slots / Hope you brought green|화면 어딘가를 길게 눌러 슬롯을 돌리세요 / 초록색이길 바랍니다.
+One, two three of a kind / Somewhere on this page you will find|1, 2, 3이 모두 모인 모습 / 이 페이지 어딘가에서 찾을 수 있을 겁니다
+A joke started from the Meadow Discord / Makes all players broke, and none can afford|메도우의 디스코드에서 시작된 농담 / 모든 플레이어가 파산하고, 아무도 돈을 낼 수 없게 되다.
+SCUGSLOTS|스커글슬롯
+LET'S ROLL!|롤링!
+Oops, better luck next time!|앗, 다음엔 운이 좋았으면 좋겠네요!
+Try your luck again!|다시 한 번 네 운을 시험해 봐!
+99% of gamblers quit before they win big|99%의 도박꾼은 대승을 거두기 전에 그만두어 버린다
+So Close! Keep trying!|아까워! 다시 시도해 봐!
+Almost there!|이제 정말 곧 이야!
+Congratulations! You have achieved the ultimate gamble skill!!!|축하해! 너는 궁극의 도박 스킬을 달성했어!!!!!!!
+Gahh?? Impossible?!|하아~?! 말도 안 돼?!
+You got a <SLUGCATNAME>!|<SLUGCATNAME>을 획득했다!
+Press '|「
+' to chat, press '|」로 채팅,「
+' to toggle the chat log|」로 채팅 로그를 확인
+joined the game.|님이 참여했습니다.
+tried to join the game but was kicked.|님이 참가하려 했지만 추방 당했습니다.
+left the game.|님이 게임에서 나갔습니다.
+died.|님이 죽었습니다.
+was crushed by the rain.|님이 비에 짖눌렸습니다.
+fell into the abyss.|님이 추락했습니다.
+drowned.|님이 익사했습니다.
+hit the ground too hard.|님이 바닥에 곤두박질 쳤습니다.
+was killed through unknown means.|님이 원인 불명으로 살해당했습니다.
+tried to swim in burning liquid.|님이 산성 액체에 몸을 맏겼습니다.
+spontaneously combusted.|님은 자연 발화 했습니다.
+froze to death.|님이 추위에 의해 사망했습니다.
+was swallowed by the grass.|님이 잔디에 짓눌렸습니다.
+was swallowed by the walls.|님이 벽에 삼켜졌습니다.
+was electrocuted.|님이 감전됐습니다.
+licked the power.|님이 운동 에너지를 경험했습니다.
+was consumed by the swarm.|님이 무리에 의해 소비되었습니다.
+was electrocuted in the water.|님이 물속에서 감전되었습니다.
+was obliterated by the sandstorm.|님이 모래 폭풍에 의해 사라졌습니다.
+died from poison.|님이 독에 중독되었습니다.
+was struck by lightning.|님이 번개에 직격으로 맞았습니다.
+was consumed by locusts.|님은 메뚜기에게 물어뜯겼습니다.
+swam with the ripples.|님이 잔물견 안을 해엄쳤습니다.
+experienced the force of fresh fruit.|님은 신선한 과일의 힘을 체험했습니다.
+was burnt to a crisp.|님은 노릇하게 구워졌습니다.
+was taken into the abyss by|님이 추락했습니다. 
+was drowned by|님이 물에 빠졌습니다. 처치한 이:
+was slain by|님이 살해당했습니다. 처치한 이:
+was ascended by|님이 승천했습니다. 처치한 이:
+was blown up by|폭파시킨 사람:
+was zapped by a|님이 감전되었습니다. 처치한 이:
+was ambushed by a|님이 매복당했습니다. 처치한 이:
+was taken by a|님이 납치되었습니다 처치한 이:
+was slain by a|님이 살해되었습니다. 처치한 이:
+blew up.|폭발했습니다.
+Pink Lizard|분홍 도마뱀
+Green Lizard|초록 도마뱀
+Blue Lizard|파랑 도마뱀
+Yellow Lizard|노랑 도마뱀
+White Lizard|하양 도마뱀
+Red Lizard|빨강 도마뱀
+Black Lizard|검정 도마뱀
+Salamander|도롱뇽
+Cyan Lizard|하늘 도마뱀
+Leech|거머리
+Sea Leech|바다 거머리
+Snail|달팽이
+Vulture|독수리
+Garbage Worm|쓰레기 벌레
+Lantern Mouse|등불 쥐
+Cicada A|오징어 매미 A
+Cicada B|오징어 매미 B
+Jet Fish|제트 물고기
+Big Eel|레비아탄
+Deer|사슴
+Tube Worm|끈끈이 벌레
+Daddy Long Legs|대디 롱 레그
+Brother Long Legs|브라더 롱 레그
+Tentacle Plant|괴물 해초
+Pole Mimic|장대 식물
+Miros Bird|가위새
+Temple Guard|守護者
+Centipede|지네
+Red Centipede|빨간 지네
+Scavenger|스캐빈저
+Centiwing|날개 지네
+Small Centipede|작은 지네
+Overseer|감시자
+Vulture Grub|독수리 애벌레
+Big Spider|늑대 거미
+Spitter Spider|스피터 거미
+Egg Bug|알벌레
+Small Needle|아기 국수파리
+Big Needle|국수파리 어미
+Drop Bug|집게 벌레
+King Vulture|왕벌쳐
+Hazer|오징어
+Miros Vulture|가위 독수리
+Caramel Lizard|카라멜 도마뱀
+Eel|장어 도마뱀
+Strawberry|딸기 도마뱀
+Mother Spider|어미 거미
+Terror Long Legs|마더 롱 레그
+Aquapede|물지네
+Stowaway Bug|빈디 벌레
+Elite Scavenger|엘리트 스캐빈저
+Inspector|감독관
+Yeek|이크
+Big Jellyfish|거대 해파리
+Jungle Leech|정글 거머리
+Hell Bug|불벌레
+King Scavenger|스캐빈저 족장
+Slugpup|아기 슬러그캣
+Train Lizard|기차 도마뱀
+Barnacle|따개비
+DrillCrab|드릴 게
+SandGrub|모래 벌레 유충
+BigSandGrub|모래 벌레
+BigMoth|큰 나방
+SmallMoth|나방
+Box Worm|박스 벌레
+Fire Sprite|불 요정
+Rattler|뼈덜컹이
+SkyWhale|하늘 고래
+ScavengerTemplar|스캐빈저 기사
+ScavengerDisciple|스캐빈저 제자
+Loach|수염바퀴
+Rot Behemoth|부패 수염바퀴
+Blizzard Lizard|블리자드 도마뱀
+Basilisk Lizard|바실리스크 도마뱀
+Indigo Lizard|인디고 도마뱀
+Rat|쥐
+Frog|개구리
+Tardigrade|물곰
+Direct Connection...|직접 연결 중...
+Password:|パスワード:
+Invalid Address, IP Address format should be xxx.xxx.xxx.xxx:port|유효하지 않은 주소. <LINE> IP 주소는 "xxx.xxx.xxx.xxx:port " 형태여야 합니다.
+This address is possibly not local to your current network.|주소가 현재 네트워크 상에서는 로컬 IP가 아닐 수도 있습니다.
+If so, This is very unstable and will most likely NOT work|만약에 참이라면, 매우 불안정해 제대로 동작하지 않을 가능성이 높습니다.
+Are you SURE you know what you're doing?|정말로 실행하겠습니까?
+LAN Lobby|랜선 로비
+Nobody|누구나
+Your network interface(s) are|당신의 네트워크 인터페이스는
+<NAME> network interface is|<NAME>님의 네트워크 인터페이스는
+You are the owner of the lobby.|당신이 로비의 주인입니다.
+This player is the owner of the lobby.|이 플레이어가 로비의 주인입니다.
+Players can “Direct Connect” to this lobby through your interface(s).|당신의 네트워크 인터페이스를 통해 플레이어는 ‘직접 연결’할 수 있습니다.
+Players can “Direct Connect” to this lobby through their interface(s).|그들의 네트워크 인터페이스를 통해 플레이어는 직접 연결할 수 있습니다.
+You cannot use this feature here.|이 기능을 사용할 수 없습니다.
+Error loading mods!|모드 로드 에러!
+A restart is required to finish applying the mod changes.|Mod의 변경 사항을 저장하려면 게임을 재시작해야 합니다.
+Restarting now...|재시작 중...
+Mod Mismatch!|모드가 일치하지 않습니다!
+Mods that have to be enabled:|요구 모드:
+Mods that have to be disabled:|비 활성화 되야하는 모드:
+Mods that have to be installed:|도입이 필요한 모드:
+Apply these changes now?|변경 사항을 바로 적용하시겠습니까?
+A restart may take place to sync game objects|게임 오브젝트를 동기화하기 위해 재시작이 이루어질 수 있습니다.
+Warning: Differing Mod Load Orders!|!경고! 다른 모드 로더를 사용하고 있습니다!
+This may cause unstable play.|플레이가 불안정해질 가능성이 있습니다.
+Reorder your mods now?|다시 모드를 요청하시겠습니까?
+Cannot join due to missing DLC!|필요한 DLC가 없어서 참여할 수 없습니다!
+Missing DLC Mods that have to be enabled:|활성화해야 하는 모드 혹은 DLC:
+Note: These inputs are not used in Meadow mode|주의: 이 입력 설정은 메도우 모드에서는 사용되지 않습니다
+Global Mute|전체 음소거
+Show usernames|사용자 이름 표시
+Username Toggle|사용자 이름·전환
+Replace holding with toggling|홀드를 전환으로 변경한다
+Key used for toggling spectator mode|관전 모드 전환 키
+Stop Inputs While Spectating|관전 모드 중에는 입력을 비활성화
+Pointing Key|포인트 키
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within.|아래 버튼을 클릭하여 클라이언트 측에서 허용되는 모드를 조정해 주세요. <LINE> 절차는 파일 내에서 확인해 주세요.
+Edit High-Impact Mods|동기화 필수 모드를 편집
+Edit Banned Mods|거부 모드를 편집
+Chat Log Toggle|로그 전환
+Chat Talk Button|채팅 키
+Chat Background Opacity|채팅의 불투명도 설정
+Chat Inactivity Opacity|채팅 비활성 시 투명도
+Chat Inactivity Timer|채팅 비활성 타이머
+Show Ping|네트워크 지연 표시
+Playtesting Gift|테스터 기프트
+Anniversary Gift|기념일 선물
+Chat Log On/Off|로그 활성화
+Sound on Mention|멘션 시 사운드
+Introroll|타이틀 화면
+Vanilla|바닐라
+Downpour|다운푸어
+Watcher|관찰자
+Lobby Music|로비 음악
+Downpour DLC is not activated, vanilla intro will be used instead|「더 많은 슬러그캣 확장」이 비활성화 되어있습니다. 바닐라의 타이틀 화면으로 교체합니다.
+Watcher DLC is not activated, vanilla intro will be used instead|「관찰자」가 비활성화 되어있습니다. 바닐라의 타이틀 화면으로 교체합니다.
+Player Menu Scroll Speed for Spectate, Story menu, Arena results.  Default: 5|관전 모드, 스토리, 아레나 메뉴의 크롤 속도. 기본값: 5
+Disable Pause Menu Animation|일시정지 중 애니메이션을 비활성화
+If selected, disables the sway animation in the pause menu|활성화하면 일시정지 중 파도 애니메이션이 사라집니다.
+Input “cheats” to access cheats|치트에 접근하려면 “cheats”를 입력하세요.
+Just make sure not to ruin the fun for yourself...|즐거움을 스스로 망치지 않도록 조심하세요…
+Emote and skin unlocks will affect the currently selected character|이모트와 스킨을 모두 해제하면 현재 선택한 캐릭터에 영향을 줍니다
+Unlock Emote|이모트 잠금 해제
+Unlock Skin|스킨 잠금 해제
+Unlock Character|캐릭터 잠금 해제
+Reset all progression|진행 상황을 초기화한다
+Match settings have been relocated to the arena lobby menu.<LINE>The remaining options just enable easter eggs.|매치 설정이 아레나 메뉴로 이동했습니다.<LINE>남은 설정은 이스터 에그뿐입니다.
+The following option may contain spoilers for Saint's campaign.|이 설정에는 성자 캠페인의 스포일러가 포함되어 있습니다.
+OKIE DOKIE|오키 도키
+Slugpup: Rubicon background in select menu|아기 슬러그캣: 선택 화면에 루비콘 배경 허용
+Ready to shelter/gate|게이트·우비 피난처 아이콘
+If selected, usernames and icons will allways appear onscreen for slugcats in a gate or shelter.|참이라면 게이트와 피난처에 있는 슬러그캣의 사용자명과<LINE>아이콘이 항상 표시됩니다.
+[Experimental Features]|[시험적 기능] 
+WARNING: Experimental features may cause data corruption, back up your saves|!경고! 시험 기능은 데이터가 손상될 가능성이 있습니다. 백업을 잊지 마세요!
+Custom Story Slugcat:|커스텀 스토리:
+If selected, hosts can choose slugcat campaigns that are unstable.|활성화하면 호스트가 검증되지 않은 슬러그캣의 커스텀 캠페인을 <LINE>선택할 수 있게 됩니다.
+Steal items from other players in Story mode|스토리 모드에서 플레이어에게서 창을 스틸
+Gain achievements online|실적 획득을 온라인 플레이에서 유효하게 만듭니다
+Gameplay|게임 플레이
+Streamer Mode|스트리머 모드
+Me|나
+Profanity Filter|욕설 필터
+Player Menu Scroll Speed for Spectate, Story Menu, Arena results. Default: $10|관전, 스토리 메뉴, 아레나 결과에 대한 플레이어 메뉴 스크롤 속도. 기본값: $10
+Everyone|모두
+LAN|LAN
+Username|유저 이름
+UDP timeout (ms)|UDP 연결 타임아웃 (ms)
+UDP heartbeat (ms)|UDP 연결 하트 비트 (ms)
+Cape Colors|망토 색상
+Default|기본값
+Log Level|로그 레벨
+Player Menu Scroll Speed for Spectate, Story menu, Arena results.  Default: $10|관전, 스토리 메뉴, 아레나 결과에 대한 플레이어 메뉴 스크롤 속도.  기본값: $10
+Flair|플레어
+Rain Meadow is a unique multiplayer engine for a unique game. Nothing else would fit. - Henpemaz|는 독특한 게임을 위한 독특한 멀티플레이어 엔진입니다. 다른 제품은 전혀 맞지 않았습니다. - Henpemaz
+Meadow is a gamemode inspired by the game of same name from Might&Delight. It's a buggy, barely playable game, that one can fall in love with. Sounds familiar?|『Meadow』는 Might & Delight의 동명 게임에 영감을 받은 게임 모드입니다. 버그가 많아 거의 플레이할 수 없는 게임이지만, <LINE> 빠져들게 하는 매력이 있습니다. 어디선가 들어본 적 있나요?
+This mod and all its features were brought to you by really awesome people from the community.|이 모드와 모든 기능은 커뮤니티의 정말 훌륭한 사람들에 의해 제공되었습니다.
+Lead Developer|메인 개발자
+Lead Artist|메인 아티스트
+Lead Audio Designer|메인 사운드 디자이너
+Programming, engine|프로그래밍 - 엔진
+Programming, sound|프로그래밍 - 사운드
+UI Design|UI 구축
+Programming, menus|프로그래밍 - 메뉴
+Programming, arena|프로그래밍 - 아레나
+Programming, story|프로그래밍 - 스토리
+Programming, modsync|프로그래밍 - Modsync
+Programming, story, arena|프로그래밍 - 스토리, 아레나
+Programming, UI, chat|프로그래밍 - UI、채팅
+Illustration|일러스트
+Programming, UI, menus|프로그래밍 - UI、메뉴
+Programming, UI, story|프로그래밍 - UI、스토리
+Programming, UI, LAN|프로그래밍 - UI、LAN
+Programming, gameplay|프로그래밍, 게임플레이
+Arena, story, UI|아레나, 스토리, UI
+Programming, story, UI|프로그래밍, 스토리, UI
+Meadow, story|메도우, 스토리
+Thank you playtesters from the Rain Meadow discord as well.|레인메도우 디스코드 플레이 테스터 여러분께도 정말 감사드립니다.
+Players|플레이어
+CONFIRM|적용
+Leaving Lobby|로비에서 퇴장
+You were removed from the previous online game|지난번 온라인 플레이에서 제외되었습니다.
+This player does not have a profile.|이 플레이어는 프로필을 가지고 있지 않습니다.
+You need to sign in to Steam and own the game to use the full lobby browser.|Steam에 로그인하고 게임을 소유해야 전체 로바 목록 기능을 사용할 수 있습니다.
+Rain Meadow failed to start|레인메도우 시작에 실패했습니다.
+Rain Meadow: Please use an external mod to access Inv's campaign.|레인메도우: Inv 캠페인에 접근하려면 외부 MOD를 사용해 주세요.
+Sign in to Steam|Steam에 로그인하기
+Sign in with Steam QR code|Steam QR 코드로 로그인
+Sign out of Steam|Steam에서 로그아웃
+Steam sign-in|Steam 로그인
+Steam QR sign-in|Steam QR 로그인
+Close|닫기
+Sign in|로그인
+Steam account name|Steam 계정 이름
+Steam password|Steam 비밀번호
+Steam Guard code|Steam Guard 코드
+Enter account name|계정 이름 입력
+Enter password|비밀번호 입력
+Enter Steam Guard code|Steam Guard 코드 입력
+Enter code|코드 입력
+OKAY|확인
+Enter your account name and password to sign in.|로그인하려면 계정 이름과 비밀번호를 입력하세요.
+Restoring saved Steam sign-in…|저장된 Steam 로그인 정보 복원 중...
+Restoring saved Steam sign-in...|저장된 Steam 로그인 정보 복원 중...
+Looking up Steam connection servers…|Steam 연결 서버를 찾고 있습니다...
+Looking up Steam connection servers...|Steam 연결 서버를 찾고 있습니다...
+Connecting to Steam…|Steam에 연결 중...
+Connecting to Steam...|Steam에 연결 중...
+Waiting for Steam login…|Steam 로그인 대기 중...
+Waiting for Steam login...|Steam 로그인 대기 중...
+Signed in to Steam.|Steam에 로그인했습니다.
+Requesting Steam Guard QR code…|Steam Guard QR 코드 요청 중…
+Steam issued a sign-in QR challenge.|Steam에서 로그인 QR 인증을 요청했습니다.
+Requesting Steam key and submitting encrypted credentials…|Steam 키를 요청하고 암호화된 자격 증명을 제출하는 중…
+Steam accepted the sign-in request. Checking Steam Guard…|Steam이 로그인 요청을 수락했습니다. Steam Guard를 확인하는 중...
+Scan this code with Steam Guard on another device.|다른 기기에서 Steam Guard로 이 코드를 스캔하세요.
+Steam returned no TCP servers.|Steam이 TCP 서버를 반환하지 않았습니다.
+Steam sign-in cancelled or timed out. Reopen the dialog to retry.|Steam 로그인이 취소되었거나 시간이 초과되었습니다. 다시 시도하려면 대화 상자를 다시 여세요.
+Steam ended the active request. Re-enter your password to retry.|Steam이 활성 요청을 종료했습니다. 다시 시도하려면 비밀번호를 다시 입력하세요.
+Steam rejected the saved sign-in. Sign in again to continue.|Steam에서 저장된 로그인을 거부했습니다. 계속하려면 다시 로그인하세요.
+Signed in to Steam. Could not save this sign-in.|Steam에 로그인했습니다. 이 로그인을 저장할 수 없습니다.
+Get the current code from Steam Guard, then tap Enter code.|Steam Guard에서 현재 코드를 받은 다음 '코드 입력'을 누르세요.
+Code rejected. Get a fresh code from Steam Guard.|코드가 거부되었습니다. Steam Guard에서 새 코드를 받으세요.
+Check your email for the Steam Guard code.|이메일에서 Steam Guard 코드를 확인하세요.
+Code rejected. Check the Steam Guard email again.|코드가 거부되었습니다. Steam Guard 이메일을 다시 확인하세요.
+Approve the sign-in in Steam Mobile, then return here.|Steam Mobile에서 로그인을 승인한 다음 여기로 돌아오세요.
+Android keyboard unavailable. Enable Android Input Method and restart.|Android 키보드를 사용할 수 없습니다. Android 입력 방법을 활성화하고 다시 시작하세요.
+Sign in and confirm with Steam Guard on this phone|이 휴대폰에서 Steam Guard로 로그인하고 확인하세요.
+Sign in with Steam Guard on another device|다른 기기에서 Steam Guard로 로그인하기
+Disconnect from Steam and remove the saved sign-in from this device|Steam에서 연결을 해제하고 이 기기에서 저장된 로그인을 제거하세요.
+No Lobby Selected|선택한 로비 없음
+Selected Lobby|선택한 로비
+Filters|필터
+Lobby Gamemode|로비 게임 모드
+Any|모두
+Cheats|치트
+Cheats:|치트:
+JOIN|참여
+Network|네트워크
+<PLAYER_COUNT>/<MAX_PLAYERS> Players|<PLAYER_COUNT>/<MAX_PLAYERS>플레이어
+Create a new lobby|새로운 로비 생성
+Join selected lobby|선택한 로비에 참여
+Refresh lobbies list|로비 목록 새로 고침
+Search lobbies by name|이름으로 로비 검색
+Click to view <LOBBY>|클릭하여 보기 <LOBBY>
+Click to join <LOBBY>|클릭하여 참여하기 <LOBBY>
+Filter for only public lobbies|공개 로비만 필터링
+Filter for a maximum lobby size|최대 로비 크기로 필터링
+Filter for a specific lobby gamemode|특정 로비 게임 모드로 필터링
+Filter lobbies for specific mods|특정 모드가 있는 로비 필터링
+Fetching announcement...|공지 사항 가져오는 중...
+Network error: failed to fetch the announcement.|네트워크 오류: 공지를 가져오지 못했습니다.
+Artificer|기술자
+Gourmand|미식가
+Rivulet|시냇물
+Spearmaster|창술사
+Saint|성인
+Nightcat|나이트캣
+Mods to Install|설치할 모드
+Mods to Enable|활성화할 모드
+Mods to Disable|비활성화할 모드
+Missing DLCs|누락된 DLC
+Loading announcement images...|공지 이미지 로드 중...
+If enabled, players will be allowed to use most Dev Tools cheats. Use with caution.|이 기능을 활성화하면 플레이어가 대부분의 개발자 도구 치트를 사용할 수 있습니다. 신중하게 사용하세요.
+General|일반
+Chat|채팅
+Dev options|개발자 옵션
+Player Menu Scroll Speed for Spectate, Story menu, Arena results. Default: <SCROLLSPEED>|관전, 스토리 메뉴, 아레나 결과에 대한 플레이어 메뉴 스크롤 속도. 기본값: <SCROLLSPEED>
+Use simpler slugcat indicator icons above usernames|사용자 이름 위에 더 단순한 슬러그캣 표시 아이콘 사용
+Nightsky Skin|밤하늘 스킨
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within. A non-empty whitelist replaces the banned list.|아래 파일을 편집하여 클라이언트에서 허용되는 모드를 제어하세요. 내부에 지침이 포함되어 있습니다. 비어 있지 않은 화이트리스트는 금지 목록을 대체합니다.
+Edit Whitelist|화이트리스트 편집
+Cosmetic|외관
+Cosmetic Skin|외관 스킨
+Cosmetic Color|외관 색상
+Lobby Joining Extra Info|로비 참여 추가 정보
+Lobby Joining Timeout (seconds)|로비 참여 시간 초과(초)
+Enable Meadow Cosmetics|초원 꾸미기 활성화
+Toggle Show Score|스코어 표시 전환
+Countdown Safety Time (ticks)|카운트다운 안전 시간(틱)
+How long the countdown will wait for everyone to join. Default : 300 ticks (7.5s)|모든 플레이어가 참여할 때까지 카운트다운이 대기하는 시간입니다. 기본값: 300틱(7.5초)
+Arena Score Auto-Scroll|아레나 점수 자동 스크롤
+Custom Chat Username Color|맞춤 채팅 사용자 이름 색상
+Sound On New Message|새 메시지 알림음
+Death Notification|사망 알림
+Join Notification|참여 알림
+Round Notification|라운드 알림
+Session Notification|세션 알림
+Enable Chat Logging Toggle|채팅 기록 활성화 토글
+Enable chat logging toggle (enabled by SHIFT + [CHAT KEY]) to display incoming errors in the chat.|채팅에 수신되는 오류를 표시하려면 채팅 기록 토글(SHIFT + [채팅 키]로 활성화)을 활성화하세요.
+Text Downscroll|텍스트 아래로 스크롤
+Clear On New Session|새 세션에서 지우기
+None|없음
+solid|단색
+Installed build:|설치된 빌드:
+Rain Meadow PE build:|레인 메도우 PE 빌드:
+Latest Rain Meadow PE build:|최신 Rain Meadow PE 빌드:
+Latest build:|최신 빌드:
+(current)|(현재)
+(update available!)|(업데이트 가능!)
+(will downgrade!)|(다운그레이드 예정!)
+(local)|(로컬)
+Cancel|취소
+(preparing...)|(준비 중...)
+Notice #|공지 #
+Rain Meadow|레인 메도우
+Rain Meadow PE feedback|Rain Meadow PE 피드백
+Steam server lookup failed (HTTP {0}).|Steam 서버 조회가 실패했습니다(HTTP {0}).
+Steam server lookup failed ({0}).|Steam 서버 조회가 실패했습니다({0}).
+Steam QR display failed ({0}).|Steam QR 코드 표시 실패({0}).
+Steam authentication returned {0}. Re-enter your password to retry.|Steam 인증이 {0}을(를) 반환했습니다. 다시 시도하려면 비밀번호를 다시 입력하세요.
+Steam sign-in failed during this step ({0}).|이 단계({0})에서 Steam 로그인이 실패했습니다.
+Sorry, Steam direct invites are not available on mobile.|Steam 직접 초대는 모바일에서 사용할 수 없습니다.
+Wait for others to shelter or rescue you, press|다른 플레이어가 당신을 구출하거나 비를 피할 곳에 도착하기를 기다리는 동안「
+to spectate, or press PAUSE BUTTON to dismiss message|」키를 눌러 다른 플레이어를 관전할 수 있습니다. 「일시정지」키로 이 메시지를 숨기기
+Allow Item Stealing:|날치기 허용:
+Corpes grab|시체 잡기
+Allow Mid-Game Join:|중도 참여 허용:
+Allow Piggyback:|등에 업히기:
+Better Hitbox:|충돌 판정 수정:
+Normal den behavior|일반적인 굴 동작
+Distant and marooned amongst the waves.<LINE>Will you weave with the tide or against it?|파도 속에 홀로 고립되어 멀리 떨어져 있다.<LINE>당신은 조류와 함께 흘러갈 것인가, 아니면 거슬러 올라갈 것인가?
+Failed|실패함
+View post-Game Stats|게임 통계 표시
+The Steam invite feature is currently unstable, and may not work properly. <LINE> Consider using a public lobby with a password instead.|스팀의 초대 기능이 현재 불안정하여 제대로 작동하지 않을 수 있습니다.<LINE>대신 비밀번호가 있는 공개 로비를 사용하는 것을 고려해 보세요.
+PE settings|PE 설정
+Chinese-style titles|중국어 스타일 제목
+When enabled, the top titles of Rain Meadow UI screens are drawn in Chinese style.|켜면 일부 Rain Meadow 화면 상단 제목이 중국어 스타일로 표시됩니다.
+Playtime:|플레이 시간:
+Chat Button Position|채팅 버튼 위치
+Show at the top of the screen|화면 상단에 표시
+Checked: the chat button is drawn at the top of the screen. Unchecked: at the bottom.|켜면 화면 상단, 끄면 하단에 표시됩니다.
+Chat Button Size (0.2 - 2.5)|채팅 버튼 크기 (0.2 - 2.5)
+Size of the on-screen chat button. 100 = default size.|화면 채팅 버튼 크기입니다. 100 = 기본 크기.
+Chat Button Opacity (0 - 100)|채팅 버튼 불투명도 (0 - 100)
+Opacity of the on-screen chat button. 100 = fully visible, 0 = invisible.|화면 채팅 버튼 불투명도입니다. 100 = 완전 표시, 0 = 투명.
+Chat Button Toggle Key|채팅 버튼 표시 전환 키
+Key that hides or shows the on-screen chat button.|화면 채팅 버튼을 숨기거나 표시하는 키입니다.
+Horizontal position of the chat button. 0 = left edge, 50 = center, 100 = right edge.|채팅 버튼의 가로 위치입니다. 0 = 왼쪽 끝, 50 = 가운데, 100 = 오른쪽 끝.
+Vertical position of the chat button. 0 = bottom of the screen, 100 = top.|채팅 버튼의 세로 위치입니다. 0 = 화면 맨 아래, 100 = 맨 위.
+Fetching friends...|친구 불러오는 중…
+Online|온라인
+friends|명
+Away|자리 비움
+Snooze|잠수
+Busy|바쁨
+Rain World|Rain World
+No friends online|온라인 친구가 없습니다
+Invite|초대
+Invite sent|초대함
+Invite failed|초대 실패
+Steam is not signed in.|Steam에 로그인하지 않았습니다.
+You are not in a room.|현재 방에 있지 않습니다.
+Refresh|새로고침
+In Rain World|레인월드 플레이 중
+Not in game|게임 중 아님
+Invited|초대됨
+Swipe the list to scroll|목록을 위아래로 밀어 스크롤
+Invite refresh timeout (seconds)|초대 새로고침 대기 초(초)
+How long to wait for friend presence when refreshing the invite list (2-30 seconds, default 5).|친구 목록 새로고침 시 대기하는 초(2~30초, 기본 5).
+Steam login via WebSocket (443)|Steam 로그인에 WebSocket (443) 사용
+Off uses the original Steam protocol (TCP 27017). On uses WebSocket over port 443; try this if Steam cannot connect on your network.|끄기: 원래 Steam 프로토콜(TCP 27017). 켜기: WebSocket 443. Steam에 연결되지 않으면 켜 보세요.
+Play silent background audio (keep-alive)|백그라운드 무음 오디오 재생(유지)
+Keeps the app considered as playing audio so Android is less likely to freeze or kill it in the background. Does not take audio focus.|앱이 오디오를 재생 중으로 인식되어 백그라운드에서 얼거나 종료될 확률이 줄어듭니다. 오디오 포커스는 사용하지 않습니다.
+Retry|재시도
+Try both Steam login protocols|Steam 로그인 두 프로토콜 모두 시도
+When the preferred protocol fails, automatically try the other one (WebSocket 443 <-> original TCP 27017). The checkbox above decides which is tried first.|우선 프로토콜이 실패하면 다른 프로토콜을 자동으로 시도합니다(WebSocket 443 <-> 원래 TCP 27017). 어느 것을 먼저 시도할지는 위의 체크박스로 정합니다.
+Login protocol|로그인 프로토콜
+PE Name|이름
+PE Spectate|관전
+Button Settings|버튼 설정
+Chat Button|채팅 버튼
+Name Button|이름 버튼
+Spectate Button|관전 버튼
+Keys|키
+Position X|가로 위치
+Position Y|세로 위치
+Size|크기
+Opacity|불투명도
+Toggle Key|표시/숨김 단축키
+Reset|초기화
+Invites this session|이번 실행 누적
+Invite Friend|친구
+Invite Time|시간
+Invite Room|방
+Invite Action|작업
+Friend messages|친구 메시지
+Steam friend messages|Steam 친구 채팅
+Message notification|메시지 알림
+sent you a message|님이 메시지를 보냈습니다
+Reply|답장
+Ignore|이번엔 무시
+Don't show again|다시 알리지 않음
+Chat with|…와의 대화
+FriendChatSelf|나
+Type reply…|답장 입력…
+Send|보내기
+Message is empty|메시지가 비었습니다
+Send failed|전송 실패
+(No messages)|(메시지 없음)
+No friends|친구 없음
+Friends|친구
+Unread|읽지 않음
+Offline|오프라인
+Refreshing...|새로 고침 중…
+Loading...|불러오는 중…
+Back|뒤로
+FriendChatInvitedGame|게임에 초대했습니다!
+FriendChatPreviewHint|미리보기: 텍스트 입력 후 확인/Enter로 여기 표시, 보내기로 전송. 바로 전송하려면 모드 설정에서 조정하세요.
+Messages|메시지
+InviteGameNotifyLabel|게임 내 초대 알림
+InvitePopupLabel|초대 팝업 표시
+Chat with {0}|{0}와의 대화
+Showing latest 10|최근 10개만 표시
+FriendChatEnabledLabel|친구 메시지 전역 수신
+FriendChatPopupLabel|메인 화면 팝업 알림
+FriendChatGameNotifyLabel|게임 내 메시지 알림
+FriendChatHistoryLabel|채팅 기록 보관
+FriendChatKeyLabel|게임 내 메시지 패널 키
+FriendChatCacheLabel|친구 메시지 캐시
+Friend Button|친구 버튼
+Enable virtual button|가상 버튼 사용
+Pass through to game|게임으로 통과
+Flicker buttons on press|누르면 버튼 숨김(공통)
+Friend|친구
+Status|상태
+Level|레벨
+Region|지역
+Member since|가입일
+Real name|실명
+Bio|소개
+SteamID64|SteamID64
+Open profile|프로필 열기
+Add friend|친구 추가
+Add failed|추가 실패
+Already friends|이미 친구입니다
+Request sent|친구 요청을 보냈습니다
+Cannot add self|자신은 추가할 수 없습니다
+Friend requests|친구 요청
+No pending friend requests|대기 중인 친구 요청이 없습니다
+Accept|수락
+Decline|거절
+Fetching profile...|프로필을 불러오는 중…
+Profile is private or unavailable|프로필이 비공개이거나 불러올 수 없습니다
+Accepted, confirm in Steam if needed|수락했습니다. 반영되지 않으면 Steam에서 확인하세요
+Declined (ignored on Steam)|거절했습니다(Steam에서 무시됨)
+Decline failed|거절 실패
+Met count|만난 횟수
+Open friends|친구 목록 열기
+Avatar download is disabled in settings|설정에서 플레이어 아바타 다운로드가 꺼져 있습니다
+RecordMetPlayersLabel|만난 플레이어 기록
+DownloadPlayerAvatarsLabel|플레이어 아바타 다운로드
+Refresh sign-in|로그인 상태 새로고침
+Downloading avatar...|아바타 다운로드 중…
+Avatar download failed|아바타 다운로드 실패
+Show fun tips|재미있는 팁 표시
+Translation|번역
+Enable automatic translation|자동 번역 사용
+Receive translation target language|받은 메시지 번역 대상 언어
+Translate my outgoing messages|내가 보내는 메시지 번역
+Outgoing translation target language|보내는 메시지 번역 대상 언어
+Translation display style|번역 표시 스타일
+Translation API URL|번역 API URL
+Translation API key|번역 API 키
+Translation model|번역 모델
+Follow game language|게임 언어 따르기
+Chinese|중국어
+English|영어
+Japanese|일본어
+Korean|한국어
+Russian|러시아어
+Spanish|스페인어
+French|프랑스어
+Portuguese|포르투갈어
+Brackets|괄호
+Separator|구분자
+Double send|이중 전송
+Strong replace|강제 교체
+OpenAI-compatible API URL (base URL or full endpoint)|OpenAI 호환 API URL(기본 URL 또는 전체 /chat/completions 주소)
+API key for translation service|번역 서비스 API 키
+Model name used for translation (e.g. deepseek-chat, gpt-4o-mini)|번역에 사용할 모델 이름(예: deepseek-chat, gpt-4o-mini)
+Failed to join lobby:|로비 참가 실패:
+Something went wrong...|문제가 발생했습니다…
+Steam join timed out or was cancelled.|Steam 로비 참가가 시간 초과되었거나 취소되었습니다.
+Steam lobby creation timed out or was cancelled.|Steam 로비 생성이 시간 초과되었거나 취소되었습니다.
+Steam session closed. Sign in again.|Steam 세션이 끊어졌습니다. 다시 로그인하세요.
+Sign in to Steam before joining.|참가하기 전에 Steam에 로그인하세요.
+Sign in to Steam before creating a lobby.|로비를 만들기 전에 Steam에 로그인하세요.
+Steam join is unavailable.|참가할 수 없습니다(Steam 사용 불가).
+Steam lobby has no remote host.|로비에 원격 호스트가 없습니다.
+Cancelled|취소됨
+Lobby is full|로비가 가득 찼습니다
+Test translation|번역 테스트
+Test result: |테스트 결과: 
+The Steam connection closed.|Steam 연결이 끊어졌습니다.
+Steam P2P connection to the host closed.|호스트와의 Steam P2P 연결이 끊어졌습니다.
+Steam P2P could not establish a connection to the host.|Steam P2P로 호스트에 연결할 수 없습니다.
+Steam P2P could not reach the host directly. This build cannot use Steam relay.|Steam P2P로 호스트에 직접 연결할 수 없습니다. 이 빌드는 Steam 릴레이를 사용할 수 없습니다.
+LAN host did not answer.|LAN 호스트가 응답하지 않습니다.
+Failed to join local game...|로컬 게임 참가 실패…
+Steam did not return your profile name. Please try again.|Steam이 프로필 이름을 반환하지 않았습니다. 다시 시도하세요.
+Steam did not return the new lobby ID.|Steam이 새 로비 ID를 반환하지 않았습니다.
+Steam did not confirm this account as the new lobby owner.|Steam이 이 계정을 새 로비 소유자로 확인하지 않았습니다.
+Show or hide random fun tips in waiting and profile windows.|대기 창과 프로필 창에 무작위 재미있는 팁을 표시할지 여부.
+Record players you meet in rooms; shows encounter count on their profile.|방에서 만난 플레이어를 기록하고 프로필에 만난 횟수를 표시합니다.
+Download a player's Steam avatar and keep it locally (only when you open their profile).|플레이어의 Steam 아바타를 다운로드해 로컬에 저장합니다(프로필을 열 때만).
+Enable automatic translation for in-game chat.|게임 내 채팅 자동 번역을 켭니다.
+Language for translating received chat messages. Follow game language uses the game's language.|받은 채팅을 번역할 언어. 게임 언어 따르기는 게임의 현재 언어를 사용합니다.
+Also translate the messages you send (using the outgoing target language below).|내가 보내는 메시지도 번역합니다(아래 발신 대상 언어 사용).
+Language that your outgoing chat messages are translated into.|내가 보내는 채팅을 번역할 대상 언어.
+How translated messages are displayed or sent.|번역된 메시지의 표시/전송 방식.
+Send a test message to the translation API and show the result.|번역 API에 테스트 메시지를 보내고 결과를 표시합니다.
+Reset this virtual button's position, size, opacity and hotkey to defaults.|이 가상 버튼의 위치, 크기, 투명도, 단축키를 기본값으로 되돌립니다.
+Flicker (hide) the virtual button while it is pressed (applies to all buttons).|누르는 동안 가상 버튼을 숨깁니다(모든 버튼 공통).
+Open meadow-highimpactmods.txt for editing.|meadow-highimpactmods.txt를 열어 편집합니다.
+Open meadow-bannedmods.txt for editing.|meadow-bannedmods.txt를 열어 편집합니다.
+Open meadow-whitelistmods.txt for editing.|meadow-whitelistmods.txt를 열어 편집합니다.
+Could not open the file automatically. Copied to:|파일을 자동으로 열 수 없습니다. 복사 위치:
+Splice|이어붙이기
+Show translation latency|번역 지연 표시
+Show translation marker|번역 표시 표시
+Aggressive mode|적극 모드
+Translation marker text|번역 표시 텍스트
+Custom format (%a = original, %b = translation)|사용자 지정 형식(%a=원문, %b=번역문)
+Translation timeout (seconds)|번역 시간 초과(초)
+Just refreshed. Please wait a moment.|방금 새로고침했습니다. 잠시 후 다시 시도하세요.
+Append the translation latency like (516ms) after translated text.|번역문 끝에 (516ms) 같은 번역 지연을 붙입니다.
+Put a marker before translated text.|번역문 앞에 번역 표시를 붙입니다.
+Translate short slang and abbreviations by meaning (e.g. afk).|짧은 은어/약어를 의미에 맞게 번역합니다(예: afk).
+Text used as the translation marker (default [翻译]).|번역 표시로 사용할 텍스트(기본 [翻译]).
+Used when style is Custom. %a = original, %b = translated text (with marker/delay).|사용자 지정 형식에서 사용: %a=원문, %b=번역문(표시/지연 포함).
+Discard a translation if it takes longer than this many seconds.|이 시간(초)을 초과한 번역은 버립니다.
+Custom format|사용자 지정 형식
+Persist lobby filters|로비 설정 영구 저장
+Save lobby filter settings (public lobbies only, lobby gamemode, lobby mods) across restarts. Turning this off resets them to defaults and stops saving changes.|로비 필터 설정(공개 로비만, 게임 모드, 로비 모드)을 재시작 후에도 저장합니다. 끄면 기본값으로 초기화되고 저장을 멈춥니다.
+Enable startup silent login|시작 시 자동 로그인 사용
+Try silent Steam sign-in when the game menu appears. Failure is silent; the lobby will show the normal sign-in dialog if needed.|게임 메뉴가 나타나면 Steam 자동 로그인을 시도합니다. 실패해도 알리지 않으며, 로비에서 필요 시 일반 로그인 창을 표시합니다.
+Startup silent login delay (seconds)|시작 자동 로그인 지연(초)
+Delay in seconds after the menu appears before trying silent login (default 1.5).|메뉴 표시 후 자동 로그인을 시도하기까지 기다리는 시간(초, 기본 1.5).
+Edit|편집
+Chat prefix|발언 접두어
+Prefix every chat message you send with the text below (default [PE]).|보내는 모든 채팅 메시지 앞에 아래 텍스트를 붙입니다(기본 [PE]).
+Chat prefix text|발언 접두어 텍스트\n- New Game| - 새로운 게임
+(Attempt <NUM>)|(<NUM> 시도)
+<NAME> network interface is |<NAME> 네트워크 인터페이스는 
+<TEAMNAME> WINS!|<TEAMNAME> 승리!
+<USERNAME> WINS!|<USERNAME> 승리!
+[MSC]: Points required to buy an electric spear|[MSC] : 전기창 구매에 필요한 포인트
+[Watcher]: Points required to buy a boomerang|[왓처] : 부메랑 구매에 필요한 포인트
+Aggressive AI:|공격적인 AI:
+Android keyboard unavailable.|안드로이드 키보드를 사용할 수 없습니다.
+April Fool's!|만우절!
+asphyxiated.|질식.
+BACK|뒤로
+bee hives and scavenger bombs are disabled|벌통과 청소용 폭탄은 비활성화됩니다.
+Bee hives and scavenger bombs follow vanilla spawn behavior|벌통과 청소부 폭탄은 바닐라 생성 동작을 따릅니다.
+CANCEL|취소
+Cannot join a lobby from this screen. Return to the main menu and try again.|이 화면에서는 로비에 참가할 수 없습니다. 기본 메뉴로 돌아가서 다시 시도하세요.
+Cheats are disabled in this lobby.|이 로비에서는 치트가 비활성화되어 있습니다.
+Clear playlist|재생목록 지우기
+Coins remaining:|남은 코인:
+COINS:|동전:
+Could not send chat message.|채팅 메시지를 보낼 수 없습니다.
+Creature limit before waves pause|웨이브가 일시 중지되기 전의 생물 제한
+Creatures are vicious and aggressive|생물은 사악하고 공격적입니다.
+CREDITS|크레딧
+Current Campaign: |현재 캠페인: 
+Custom colors|맞춤 색상
+Days remaining|남은 일수
+Directly connect to a local IP|로컬 IP에 직접 연결
+Disabled Error Logging in chat.|채팅에서 오류 로깅을 비활성화했습니다.
+Drown Settings|익사 설정
+Eating contest|먹기대회
+Enabled Error Logging in chat.|채팅에서 오류 로깅을 활성화했습니다.
+Event days remaining:|남은 이벤트 일수:
+Event Gags:|이벤트 개그:
+EVERYONE DROWNED!|모두 익사했습니다!
+EVERYONE ESCAPED!|모두 탈출했어요!
+Failed import|가져오기 실패
+Failed to restart the game automatically.|게임을 자동으로 다시 시작하지 못했습니다.
+For Steam: Restart your game. If Rain Meadow doesn't update automatically, resubscribe to force an update.<LINE><LINE>For Other Platforms: Visit our GitHub releases page to download the latest release.<LINE><LINE>Updating won't affect your save data.|Steam의 경우: 게임을 다시 시작하세요. Rain Meadow가 자동으로 업데이트되지 않으면 다시 구독하여 강제로 업데이트하세요.<LINE><LINE>기타 플랫폼의 경우: GitHub 릴리스 페이지를 방문하여 최신 릴리스를 다운로드하세요.<LINE><LINE>업데이트는 저장 데이터에 영향을 미치지 않습니다.
+GAME OVER|게임 종료
+hit the ground too hard thanks to|덕분에 땅에 너무 세게 부딪혔어요
+How many waves before creature cleanup|생물 정리 전 웨이브 수
+HOW TO UPDATE|업데이트 방법
+HUE|색조
+IT'S A DRAW!|무승부입니다!
+Kick player from lobby|로비에서 플레이어 추방
+Kill & survive to buy your escape<LINE><LINE>Turn off Spear Hits for Co-Op|죽이고 살아남아 탈출을 구매하세요<LINE><LINE>협동을 위해 창 히트 기능을 끄세요
+LIT|조명
+LOADING|로딩 중
+LOADING...|로드 중...
+Missing DLC Mods that have to be enabled: |활성화해야 할 누락된 DLC 모드: 
+Mods that have to be disabled: |비활성화해야 하는 모드: 
+Mods that have to be enabled: |활성화해야 하는 모드: 
+Mods that have to be installed: |설치해야 하는 모드: 
+MSC|MSC
+MSC + Watcher|MSC + 감시자
+Mute player|플레이어 음소거
+NEVER MIND|신경쓰지 마세요
+No matching Steam rooms|일치하는 스팀룸이 없습니다.
+No rain|비 없음
+Normal Rain World AI|일반 비 월드 AI
+number|번호
+OK|알았어
+ok|알았어
+Pinned:|고정됨:
+PLAYER|플레이어
+Player vs player deathmatch|플레이어 대 플레이어 데스매치
+Players will rotate through all slugcats|플레이어는 모든 슬러그캣을 순환합니다.
+Players: <num_p>|플레이어: <num_p>
+Please restart it manually to finish applying the mod changes.|모드 변경 사항 적용을 완료하려면 수동으로 다시 시작하세요.
+Points required to buy a ... rock?|... 바위를 구입하는 데 필요한 포인트는?
+Points required to buy a respawn|리스폰 구매에 필요한 포인트
+Points required to buy a scav bomb|스캐브 폭탄 구매에 필요한 포인트
+Points required to buy a spear|창 구입에 필요한 포인트
+Points required to buy an explosive spear|폭발성 창 구매에 필요한 포인트
+Points required to open dens|굴 오픈에 필요한 포인트
+Press any button to continue|계속하려면 아무 버튼이나 누르세요.
+Rain Meadow Anniversary|비 초원 기념일
+Rain Meadow version <NEW_VERSION> is now available.<LINE><LINE>Update to join the newest lobbies and get the latest features & fixes.|이제 Rain Meadow 버전 <NEW_VERSION>을(를) 사용할 수 있습니다.<LINE><LINE>업데이트하여 최신 로비에 참여하고 최신 기능 및 수정 사항을 받으세요.
+Rain Timer:|레인 타이머:
+Remove level from playlist|재생목록에서 레벨 삭제
+Requesting Steam lobbies...|Steam 로비 요청 중...
+RESTART|다시 시작
+Restore Default|기본값 복원
+ROUND|라운드
+SAT|토
+SCORE|점수
+SESSION ENDED!|세션이 종료되었습니다!
+Show each player's team total instead of their own score in the results|결과에 자신의 점수 대신 각 플레이어의 팀 합계 표시
+SOME PLAYERS ESCAPED!|일부 플레이어가 탈출했습니다!
+Sort by fullest lobby|가장 많은 로비를 기준으로 정렬
+Special event|특별 이벤트
+Special event:|특별 이벤트:
+Starting match in|경기 시작 시간
+STORE|스토어
+Store keybind|키 바인딩 저장
+Survive,|살아남다,
+Team Totals:|팀 총계:
+This address is possibly not local to your current network.<LINE>If so, This is very unstable and will most likely NOT work<LINE>Are you SURE you know what you're doing?|이 주소는 현재 네트워크의 로컬 주소가 아닐 수 있습니다.<LINE>그렇다면 매우 불안정하며 작동하지 않을 가능성이 높습니다.<LINE>무슨 일을 하고 있는지 확실히 알고 계십니까?
+tried to swim in burning liquid to escape|탈출하기 위해 불타는 액체 속에서 수영을 시도했습니다.
+Unmute player|플레이어 음소거 해제
+View Rain Meadow credits|Rain Meadow 크레딧 보기
+Wait for others to shelter or rescue you or press |다른 사람들이 당신을 보호하거나 구해줄 때까지 기다리거나 누르십시오. 
+was drowned by a|익사했다
+was swallowed by the walls thanks to|덕분에 벽에 삼켜졌어
+Wildlife:|야생동물:
+YES|예
+YOU ARE POOR|당신은 가난하다
+You aren't allowed to play as this slugcat|당신은 이 슬러그캣으로 플레이할 수 없습니다
+You could have saved them.|당신은 그들을 구할 수도 있었습니다.
+You just won 1,000 Meadow coins!!|방금 메도우 코인 1,000개를 획득하셨습니다!!
+Vanilla Settings|바닐라 설정
+Scoring|채점
+Dens|굴
+Empty Death Score|빈 사망 점수
+Import & Export|가져오기 및 내보내기
+Settings:|설정:
+Copy|복사
+Import|가져오기
+Export|수출
+Monk Spawns With Fruit|수도사가 과일을 가지고 산란하다
+Artificer Stun Range Multiplier|기술병 기절 범위 배수
+Artificer Parry Range Multiplier|기술병 패리 범위 승수
+Artificer Parry Leniency|기술병 패리 관대함
+Sort by emptiest lobby|가장 비어 있는 로비를 기준으로 정렬
+Change Team|팀 변경
+The Steam invite feature is currently unstable, and may not work properly. Consider using a public lobby with a password instead.|Steam 초대 기능은 현재 불안정하여 제대로 작동하지 않을 수 있습니다. 대신 비밀번호가 있는 공공 로비를 이용하는 것을 고려해 보세요.
+Gorbo Spawns Egg When Unable to Spear|고르보는 창을 낼 수 없을 때 알을 생성합니다.
+Drown|익사
+Multiplier on how far Artificer can stun other players compared to vanilla range , Default: 0,5|Artificer가 바닐라 범위와 비교하여 다른 플레이어를 기절시킬 수 있는 거리에 대한 배율, 기본값: 0,5
+Load match settings from your clipboard|클립보드에서 경기 설정 로드
+Copy match settings to your clipboard|경기 설정을 클립보드에 복사
+Info|정보
+Refresh the lobby list|로비 목록 새로 고침
+Artificer Explosion Capacity:|기술병 폭발 용량:
+Artificer Parry Leniency:|기술병 패리 관대함:
+Artificer Parry Range Multiplier:|기술병 패리 범위 승수:
+Artificer Stun Range Multiplier:|기술병 기절 범위 배수:
+Copy the level playlist to your clipboard|레벨 재생 목록을 클립보드에 복사하세요
+Copy the match settings to your clipboard|매치 설정을 클립보드에 복사하세요
+Empty Death Score:|빈 사망 점수:
+Gives Artificer more leniency frames in the concussive blast's parry|뇌진탕 폭발의 패리에서 Artificer에게 더 많은 관대함 프레임을 제공합니다.
+How far Artificer can parry from compared to vanilla range. Default: 0.3|바닐라 범위와 비교하여 Artificer가 얼마나 멀리 막을 수 있는지입니다. 기본값: 0.3
+Load a level playlist from your clipboard|클립보드에서 레벨 재생 목록을 로드하세요
+Monk Spawns With Fruit:|수도사가 과일을 가지고 산란:
+Monk starts each arena round holding a dangle fruit|수도사는 매달린 과일을 들고 각 경기장 라운드를 시작합니다.
+Multiplier on how far Artificer can stun other players compared to vanilla range. Default: 0.5|바닐라 범위와 비교하여 Artificer가 다른 플레이어를 얼마나 멀리 기절시킬 수 있는지에 대한 승수입니다. 기본값: 0.5
+Points lost from self-inflicted death|자해로 인해 손실된 포인트
+How far Artificer can parry from compared to vanilla range , Default: 0,3|Artificer가 바닐라 범위와 비교하여 얼마나 멀리 막을 수 있는지, 기본값: 0,3
+Death|죽음
+System|시스템
+Warn|경고
+Error|오류
+Debug|디버그
+You received an invite from a friend!|친구로부터 초대를 받았습니다!
+From friend |친구로부터 
+invites you to join |당신을 초대합니다 
+'s |의 \nroom | 방
+If declining, reply:|거절하는 경우 다음과 같이 답장하세요.
+Confirm|확인
+From mobile: |모바일에서: 
+View received invites|받은 초대 보기
+Show all Steam invites received this session|이 세션에서 받은 모든 Steam 초대 표시
+Received invites|초대를 받았습니다
+No invites received yet.|아직 받은 초대가 없습니다.
+Go|이동
+just now|지금 막
+{0} minutes ago|{0}분 전
+{0} hours ago|{0}시간 전
+{0} days ago|{0}일 전
+That room no longer exists.|그 방은 더 이상 존재하지 않습니다.
+Room info unavailable|객실 정보를 이용할 수 없습니다
+Failed to join lobby.<LINE>Lobby is full|로비에 참가하지 못했습니다.<LINE>로비가 가득 찼습니다.
+Failed to join lobby:<LINE>Steam network configuration could not be downloaded.|로비에 참여하지 못했습니다:<LINE>Steam 네트워크 구성을 다운로드할 수 없습니다.
+Failed to join lobby:<LINE>Steam lobby join returned DoesntExist.|로비에 참가하지 못했습니다:<LINE>Steam 로비 참가가 DoesntExist를 반환했습니다.
+Steam network configuration could not be downloaded.|Steam 네트워크 구성을 다운로드할 수 없습니다.
+Steam lobby join returned DoesntExist.|Steam 로비 참여가 DoesntExist를 반환했습니다.
+Failed to join lobby|로비에 참여하지 못했습니다.
+Test result:|테스트 결과: 
+Update files|파일 업데이트
+Local files match the update files!|로컬 파일이 업데이트 파일과 일치합니다!
+Update anyway?|그래도 업데이트하시겠습니까?
+Estimated total size: {0}|예상 총 크기: {0}
+Overwrite all|모두 덮어쓰기
+Files in this update: {0}, total size {1}|이 업데이트의 파일: {0}, 총 크기 {1}
+Files different from local: {0}, estimated download {1}|로컬과 다른 파일: {0}, 예상 다운로드 {1}
+Update all|모두 업데이트
+Update changed files only|변경된 파일만 업데이트
+Update|업데이트
+Total download: {0}|총 다운로드 수: {0}
+Total size: {0}|총 크기: {0}
+Files different from local: {0}|로컬과 다른 파일: {0}
+Estimated download: {0}|예상 다운로드: {0}
+{0} files|{0} 파일
+{0} items|{0} 항목
+Update ready|업데이트 준비됨
+Install and quit|설치 및 종료
+Install the verified update, then reopen the game.|확인된 업데이트를 설치한 다음 게임을 다시 엽니다.
+Update failed|업데이트 실패
+Full download|전체 다운로드
+Wait for others to shelter or rescue you, press |다른 플레이어가 당신을 구출하거나 비를 피할 곳에 도착하기를 기다리는 동안「\nto spectate, or press PAUSE BUTTON to dismiss message|」키를 눌러 다른 플레이어를 관전할 수 있습니다. 「일시정지」키로 이 메시지를 숨기기
+Playlist: |플레이 리스트:
+Direct Connection... |직접 연결 중...
+Steam is not currently available. Some features of Rain Meadow have been disabled.|Steam은 현재 비활성화되어 있습니다. 레인메도우의 몇몇 기능이 비활성화되었습니다.\nto spectate| 관전
+#|#
++More Slugcats Expansion|+모어 슬러그캣 확장
++Rain World Remix|+레인 월드 리믹스
++The Watcher|+왓처
+5 Pebbles Stole Christmas|페블즈가 크리스마스를 훔쳤다
+A failed warp has brought you here.<LINE>You must now fight for your life<LINE>With no difference between friend and foe.|실패한 워프가 당신을 이곳으로 데려왔다.<LINE>이제 목숨을 걸고 싸워야 한다<LINE>적과 아군의 구분은 없다.
+A new cosmetic color for Playtesters is available in Remix|Remix에서 플레이테스터용 새 코스메틱 색상이 추가되었습니다
+ABANDON|포기
+ABOUT|정보
+Abandoned, separated from your kin, bound by your fate.<LINE>You've hidden, walked places no others have.<LINE>But now is the time to come out and fight.|버림받고 동족과 떨어져 운명에 묶여 있다.<LINE>숨어 지내며 아무도 가지 않은 길을 걸었다.<LINE>이제 나서서 싸울 때다.
+Amoeba Lethality Factor:|아메바 치명도 계수:
+AndrewFM and Willburd|AndrewFM 및 Willburd
+Angler|아귀
+Apply these changes now?<LINE>A restart may take place to sync game objects|지금 변경 사항을 적용할까요?<LINE>게임 오브젝트 동기화를 위해 재시작될 수 있습니다
+ArenaCompetitive|아레나 경쟁
+Artificer Explosion Capacity|장인 폭발 용량
+Block a player|플레이어 차단
+Block by Steam ID|Steam ID로 차단
+Blocked|차단됨
+Blocking a player will prevent them from joining any lobbies you host.|플레이어를 차단하면 당신이 만든 로비에 참가할 수 없게 됩니다.
+Boomerang|부메랑
+CONSIDER:<LINE>A ripple in silent waters,<LINE>an echo of fear,<LINE>a cycle of violence.|고찰:<LINE>잔잔한 물결의 파문,<LINE>두려움의 메아리,<LINE>폭력의 순환.
+Camo|위장
+Cape Color|망토 색상
+Control which mods are permitted on clients by editing the files below.<LINE>Instructions included within. A non-empty whitelist replaces the other two lists.|아래 파일을 편집하여 클라이언트에 허용되는 모드를 제어하세요.<LINE>파일 안에 설명이 있습니다. 화이트리스트가 비어 있지 않으면 다른 두 목록을 대체합니다.
+Direct Connection|직접 연결
+Electric Spear|전기 창
+Enable chat logging toggle (enabled by SHIFT + [CHAT KEY]) to display incoming errors in the chat."|채팅 로그 토글을 활성화(Shift + [채팅 키])하여 들어오는 오류를 채팅에 표시합니다."
+Events:|활동:
+Expedition mod needs to be enabled on remix|Remix에서 Expedition 모드를 활성화해야 합니다
+Expedition-Players|원정 플레이어 수
+Explosive Spear|폭발 창
+Eye Color|눈 색상
+Fight against unforgiving creatues and foes where only the strong survive.|강자만이 살아남는 곳에서 가혹한 생물과 적에 맞서 싸우세요.
+For Other Platforms: Visit our GitHub releases page to download the latest release.|다른 플랫폼: GitHub 릴리스 페이지에서 최신 버전을 다운로드하세요.
+For Steam: Restart your game, if Rain Meadow doesn't update automatically resubscribe to force an update.|Steam: 게임을 재시작하세요. Rain Meadow가 자동 업데이트되지 않으면 재구독하여 강제 업데이트하세요.
+Full Invisibility In Ripple Space:|리플 공간에서 완전 은신:
+GAME IN SESSION|게임 진행 중
+Game Over! Try again?|게임 오버! 다시 시도할까요?
+Garrakx|Garrakx
+Gold|금색
+Good.|좋아.
+Greedy|탐욕
+HARD_MODE_WIP-name|하드 모드(제작 중)
+Henpemaz - Lead Developer<LINE><LINE>Wolfycatt(Ana) - Lead Artist<LINE><LINE>Intikus - Lead Audio Designer<LINE><LINE>Noircatto - Programming, engine<LINE><LINE>HelloThere - Programming, sound<LINE><LINE>A1iex - UI Design<LINE><LINE>FranklyGD - Programming, engine<LINE><LINE>MC41Games - Programming, menus<LINE><LINE>Silvyger - Programming, arena<LINE><LINE>Vigaro - Programming, menus<LINE><LINE>BitiLope - Programming, story<LINE><LINE>Pudgy Turtle - Programming, story<LINE><LINE>ddemile - Programming, modsync<LINE><LINE>UO - Programming, story, arena<LINE><LINE>Saddest - Programming, UI, chat<LINE><LINE>notchoc - Programming, story<LINE><LINE>phanie_ - Illustration<LINE><LINE>Timbits - Programming, UI, menus<LINE><LINE>Zedreus - Programming, UI, story<LINE><LINE>Persondotexe - Programming, modsync<LINE><LINE>invalidunits - Programming, UI, LAN<LINE><LINE>forthfora - Programming, modsync<LINE><LINE> WillowWisp - Programming, story<LINE><LINE>@None - Programming, gameplay<LINE><LINE>DustyLemmy - Arena, story, UI<LINE><LINE>Elizabeth - Programming, story, UI<LINE><LINE>niacdoial - LAN<LINE><LINE>Capt. Redstone - Meadow, story<LINE><LINE>EdEnStonne - Arena|Henpemaz - 총괄 개발<LINE><LINE>Wolfycatt(Ana) - 총괄 아트<LINE><LINE>Intikus - 총괄 오디오<LINE><LINE>Noircatto - 프로그래밍, 엔진<LINE><LINE>HelloThere - 프로그래밍, 사운드<LINE><LINE>A1iex - UI Design<LINE><LINE>FranklyGD - 프로그래밍, 엔진<LINE><LINE>MC41Games - 프로그래밍, 메뉴<LINE><LINE>Silvyger - 프로그래밍, arena<LINE><LINE>Vigaro - 프로그래밍, 메뉴<LINE><LINE>BitiLope - 프로그래밍, 스토리<LINE><LINE>Pudgy Turtle - 프로그래밍, 스토리<LINE><LINE>ddemile - 프로그래밍, 모드 동기화<LINE><LINE>UO - 프로그래밍, 스토리, arena<LINE><LINE>Saddest - 프로그래밍, UI, 채팅<LINE><LINE>notchoc - 프로그래밍, 스토리<LINE><LINE>phanie_ - 일러스트<LINE><LINE>Timbits - 프로그래밍, UI, 메뉴<LINE><LINE>Zedreus - 프로그래밍, UI, 스토리<LINE><LINE>Persondotexe - 프로그래밍, 모드 동기화<LINE><LINE>invalidunits - 프로그래밍, UI, LAN<LINE><LINE>forthfora - 프로그래밍, 모드 동기화<LINE><LINE> WillowWisp - 프로그래밍, 스토리<LINE><LINE>@None - 프로그래밍, 게임플레이<LINE><LINE>DustyLemmy - 아레나, 스토리, UI<LINE><LINE>Elizabeth - 프로그래밍, 스토리, UI<LINE><LINE>niacdoial - LAN<LINE><LINE>Capt. Redstone - 메도우, 스토리<LINE><LINE>EdEnStonne - 아레나
+How far Artificer can parry compared to vanilla range. Default: 0.3|장인의 패링 거리가 바닐라 범위에 비해 얼마나 되는지. 기본값: 0.3
+How long Wacher's abilities last for. Default: 12s|왓처 능력의 지속 시간. 기본값: 12초
+How to Update|업데이트 방법
+I heard they were removing capes|망토가 제거된다고 들었어
+If enabled, special events & actions will occur in the lobby|탐험 모드에서만 적용됩니다. 활성화하면 로비에서 특별 활동과 행동이 발생합니다.
+It was.|그랬다.
+Joke Rifle|농담 소총
+LOADING :|불러오는 중:
+LeeMoriya|LeeMoriya
+Listen to the Rain Meadow soundtrack|Rain Meadow 사운드트랙 듣기
+Listen to the official Rain Meadow album while waiting for your friends!|친구를 기다리는 동안 공식 Rain Meadow 앨범을 들어보세요!
+Max creatures in level|레벨 내 최대 생물 수
+Meadow Coin|메도우 코인
+Meadow failed to start|Meadow 시작 실패
+Meadow is a gamemode inspired by the game of same name from Might & Delight. It's a buggy, barely playable game, that one can fall in love with. Sounds familiar?|Meadow는 Might & Delight의 동명 게임에서 영감을 받은 모드입니다. 버그투성이에 간신히 돌아가지만 빠져들 수밖에 없죠. 익숙한 얘기 아닌가요?
+Miaosu1097|Miaosu1097
+Moderation|모더레이션
+MothGrub|나방유충
+Msc + Watcher|MSC + 왓처
+Multiplier for amoeba lethality|아메바 치명도 배율
+Multiplier for amoeba lethality:|아메바 치명도 배율:
+My little shadow, show them your peeping eyes!|내 작은 그림자여, 엿보는 눈을 보여 주렴!
+Oh, before you go... a gift.<LINE>Perhaps we are not so different after all.|아, 가기 전에… 선물이야.<LINE>어쩌면 우리는 그렇게 다르지 않을지도 몰라.
+Ok|확인
+Open Dens|굴 열기
+Open link?|링크를 열까요?
+Overseer Spectator do not spawn in-game|감시자 관전자는 게임 내에 스폰되지 않음
+Peach Lizard|복숭아 도마뱀
+Please disable JollyCoop before playing Online|온라인 플레이 전에 JollyCoop을 비활성화하세요
+Please work|제발 작동해라
+Press shift + click to toggle active slugcats|Shift + 클릭으로 활성 슬러그캣 전환
+RAIN MEADOW TEAM|RAIN MEADOW 팀
+RETRY<LINE>EXPEDITION|재시도<LINE>원정
+Rain Meadow definitely failed to start|Rain Meadow가 확실히 시작에 실패했습니다
+Rain Meadow servers will go offline soon for maintenance|Rain Meadow 서버가 곧 점검을 위해 오프라인됩니다
+Rain Meadow version|Rain Meadow 버전
+RainWorld_BaseGame-name|Rain World (본편)
+Rainbow Cape|무지개 망토
+Recently played with|최근 함께 플레이한 플레이어
+Reduce visual distortions|시각적 왜곡 줄이기
+Respawn|리스폰
+Rock|돌
+Round |라운드 
+SESSION RESULTS|세션 결과
+STATS|통계
+Scavenger Bomb|청소부 폭탄
+Shattered by destiny, exiled to the unknown.<LINE>Step out of your ripple to find answers.<LINE>No matter the cost.|운명에 부서져 미지로 추방되었다.<LINE>답을 찾아 너의 파문 밖으로 나와라.<LINE>무슨 대가를 치르더라도.
+Silver|은색
+SlugSlots<LINE>Winner!!|SlugSlots<LINE>승자!!
+Slugcat NPC|슬러그캣 NPC
+Story lobby is null! Exiting...|스토리 로비가 비어 있습니다! 종료 중...
+Take ¤10 Meadow Coins|¤10 메도우 코인 받기
+That crash was probably your fault|그 크래시는 아마 당신 탓입니다
+This will open the following page in your browser:|브라우저에서 다음 페이지를 엽니다:
+TowerCrab|탑 크랩
+UNLOCKS|해금
+Update to join the newest lobbies and get the latest features & fixes.|업데이트하여 최신 로비에 참여하고 최신 기능과 수정 사항을 받으세요.
+Updating won't affect your save data.|업데이트해도 저장 데이터에는 영향이 없습니다.
+Videocult|Videocult
+Voidkeeper|공허지기
+Watcher will be fully invisible to everyone when in ripple space|왓처는 리플 공간에서 모두에게 완전히 투명해집니다
+Watcher will leave a faint glow at their position when in ripple space. Other Watchers will also be able to see their eyes.|왓처는 리플 공간에서 자신의 위치에 희미한 빛을 남깁니다. 다른 왓처들은 그들의 눈도 볼 수 있습니다.
+Weaver|방직자
+What's the secret password?|암호가 뭐죠?
+Would you like to erase all save progress?|모든 저장 진행을 삭제할까요?
+Yep|예
+You have bore witness to unforeseen catastrophes<LINE>Watched as the world crumbles around you<LINE>You have stood in the shadows long enough.|예상치 못한 재앙을 목격했다<LINE>세상이 무너지는 걸 지켜봤다<LINE>이제 그만 그림자 속에서 벗어날 때다.
+You need more Meadow Coins to play this game|이 게임을 하려면 메도우 코인이 더 필요합니다
+You timed out loading the next round and were returned to the lobby.|다음 라운드 로딩 시간이 초과되어 로비로 돌아왔습니다.
+bingo-name|빙고
+blew up thanks to|폭발했다, 덕분에
+cancel|취소
+cape|망토
+chatcmd.client-name|채팅 명령(클라이언트)
+fade gradient|페이드 그라데이션
+fell into the abyss thanks to|심연에 떨어졌다, 덕분에
+is now available.|이제 사용할 수 있습니다.
+mod_menu_apply_mods|모드 적용
+number:|번호:
+scarf|스카프
+timed out and was returned to the lobby.|시간이 초과되어 로비로 돌아왔습니다.
+was consummed by the swarm.|무리에 삼켜졌다.
+was poisoned by|독살당했다:
+was taken into the abyss thanks to|심연으로 끌려갔다, 덕분에
+wawa|와와
+ - New Game| - 새 게임
+Expedition|원정
+Prev|이전
+Next|다음
+Play|재생
+Pause|일시정지
+RAIN MEADOW PE|레인 메도우 PE
+Original port & production: mistake568|원 포팅 및 제작: mistake568
+Later production, bug fixes, maintenance: Miaosu1097|후속 제작, 버그 수정, 유지보수: Miaosu1097
+Announcement art & illustrations: PP4wuzz, Miaosu1097|공지 아트 및 일러스트: PP4wuzz, Miaosu1097
+Brazilian Portuguese translation: huntersyrdem, PP4wuzz|브라질 포르투갈어 번역: huntersyrdem, PP4wuzz
+Chinese translation: mistake568, Miaosu1097|중국어 번역: mistake568, Miaosu1097
+Complete a variety of quests with your friends filled with tough challenges|친구와 함께 도전 과제가 가득한 다양한 퀘스트를 완료하세요
+Cosmetics|코스메틱
+Enable Meadow Cosmetics:|메도우 코스메틱 활성화:
+HARD_MODE_WIP-description|하드 모드(제작 중) 설명
+How long the poison cloud from Nightcat's knife lingers, in seconds. Default: 10s|나이트캣 나이프의 독구름 지속 시간(초). 기본값: 10초
+If false, Gourmand rolls will not damage slugcats and have greater knockback & heavy stun instead.|끄면 구르망의 구르기가 슬러그캣에게 피해를 주지 않고 더 강한 넉백과 큰 스턴을 가합니다.
+If false, stomp and momentum impact will not damage slugcats and have greater knockback & heavy stun instead.|끄면 밟기와 관성 충격이 슬러그캣에게 피해를 주지 않고 더 강한 넉백과 큰 스턴을 가합니다.
+If off, play with Vanilla Nightcat|끄면 바닐라 나이트캣으로 플레이
+JOINING...|참가 중...
+Lethal Gourmand Impact|구르망 치명적 충격
+Lethal Gourmand Impact:|구르망 치명적 충격:
+Lethal Gourmand Roll|구르망 치명적 구르기
+Lethal Gourmand Roll:|구르망 치명적 구르기:
+Nightcat Abilities|나이트캣 능력
+Nightcat Abilities:|나이트캣 능력:
+Nightcat Knife Cooldown|나이트캣 나이프 재사용 대기시간
+Nightcat Knife Cooldown:|나이트캣 나이프 재사용 대기시간:
+Nightcat Poison Duration|나이트캣 독 지속 시간
+Nightcat Poison Duration:|나이트캣 독 지속 시간:
+Nightcat Poison Radius %|나이트캣 독 반지름 %
+Nightcat Poison Radius %:|나이트캣 독 반지름 %:
+Seconds after drawing a knife until the next one is ready. Default: 20s|나이프를 뽑은 뒤 다음 나이프가 준비될 때까지의 초. 기본값: 20초
+Show Meadow cosmetics and flairs in this lobby|이 로비에서 메도우 코스메틱과 플레어 표시
+Size of the poison cloud from Nightcat's knife, in percentage. Default: 100%|나이트캣 나이프 독구름 크기(%). 기본값: 100%
+bingo-description|빙고 모드
+expedition|원정
+milestone|마일스톤
+Amoeba Lethality Factor|아메바 치명도 계수
+Den Ejection|굴에서 추방
+Den Entry|굴 입장
+Disable Mauling|물기 비활성화
+Food Score|음식 점수
+Full Invisibility In Ripple Space|리플 공간 완전 은신
+Game Settings|게임 설정
+Kill Score|처치 점수
+Missing levels|누락된 레벨
+Monk will also make the dangle fruit automatically face|몽크는 매달린 열매도 자동으로 향하게
+Saint Ascendance Duration|세인트 승천 지속 시간
+Spear Hit Score|창 명중 점수
+Survival Score|생존 점수
+Unlock Dens|굴 해금
+Voidkeeper Amoeba Duration|보이드키퍼 아메바 지속 시간
+Watcher Camo Duration|왓처 위장 지속 시간
+Watcher Ripple Level|왓처 리플 레벨
+and can stun other creatures.|다른 생물을 기절시킬 수 있습니다.
+weapons over the fruit.|과일 위로 무기를.
+which can blocks incoming spears.|날아오는 창을 막을 수 있습니다.
+Now playing:|현재 재생:
+Previous track|이전 곡
+Next track|다음 곡
+Play or pause the lobby music|로비 음악 재생/일시정지
+PE description: ported from the PC Rain Meadow mod to Android. Steam sign-in is required for online play; everything else matches the PC version.|PE 설명: PC용 Rain Meadow를 안드로이드로 포팅한 버전입니다. 온라인 플레이에는 Steam 로그인이 필요하며, 그 외 플레이는 PC판과 동일합니다.
+Feedback: mc109727981@163.com|피드백: mc109727981@163.com
+THE SURVIVOR|생존자
+THE MONK|몽크
+THE HUNTER|사냥꾼
+THE GOURMAND|구르망
+THE ARTIFICER|장인
+THE SPEARMASTER|창술사
+THE RIVULET|리볼렛
+THE SAINT|세인트
+THE WATCHER|왓처
+They won't forget about you again. Not this time.|그들은 다시는 당신을 잊지 않을 것이다. 이번에는 다르다.
+Restarting level...|레벨 재시작 중...
+Bypass vanilla mod disable check|공식 모드 비활성화 검사 우회
+Join lobbies without the official mods (Remix, More Slugcats, Watcher, Expedition, Jolly Co-op) without disabling or restarting; they are masked only inside those lobbies.|공식 모드(Remix, More Slugcats, Watcher, Expedition, Jolly Co-op)를 비활성화한 방에도 끄거나 재시작하지 않고 들어갈 수 있으며, 해당 방에서만 임시로 가려집니다.
+Export log files|로그 파일 내보내기
+Export all logs (mod log, crash log, device and network info) to Download/RainMeadowPE/log.zip and open the file manager|모든 로그(모드, 크래시, 기기·네트워크 정보)를 Download/RainMeadowPE/log.zip으로 내보내고 파일 관리자를 엽니다
+Logs exported to:|로그 내보내기 위치:
+Could not open the file manager. Open it manually.|파일 관리자를 열 수 없습니다. 직접 열어 주세요.
+Log export failed:|로그 내보내기 실패:
+PE Translate|번역
+Translate Button|번역 버튼
+Translation enabled|번역 켜짐
+Translation disabled|번역 꺼짐
+No translation API configured. Please configure it in the Mod menu's Translation tab!|번역 API가 설정되지 않았습니다. 모드 메뉴의 번역 탭에서 설정해 주세요!
+Button configuration|버튼 설정
+Virtual buttons|가상 버튼
+Configure every on-screen virtual button (position, size, opacity, hotkey, on/off) in a separate touch-friendly panel.|모든 화면 가상 버튼(위치, 크기, 투명도, 단축키, 켜기/끄기)을 큰 터치용 패널에서 설정합니다.
+Open button configuration|버튼 설정 열기
+Open the big virtual-button configuration panel.|가상 버튼 설정 패널을 엽니다.
+Previous|이전
+On|켬
+Off|끔
+Press a key...|키를 누르세요...
+Configure every on-screen virtual button in a separate touch-friendly panel.|모든 화면 가상 버튼을 큰 터치용 패널에서 설정합니다.
+(position, size, opacity, hotkey, on/off)|(위치, 크기, 투명도, 단축키, 켜기/끄기)
+BTN_DESC_CHAT|채팅 입력창을 열어 메시지를 보냅니다.\n단축키로도 전환할 수 있습니다.
+BTN_DESC_NAME|다른 플레이어의 이름과 상태 아이콘 표시를 전환합니다.\n켜면 게임 중 팀원의 이름과 아이콘이 보입니다.
+BTN_DESC_TRANSLATE|채팅 자동 번역 켜기/끄기를 전환합니다.\n로비 및 모드 메뉴와 동기화되며 API 미설정 시 경고합니다.
+BTN_DESC_SPECTATE|관전자 화면을 전환하여 다른 플레이어를 관찰합니다.\n관전이 허용된 온라인 대전에서만 작동합니다.
+BTN_DESC_FRIEND|친구 목록과 개인 채팅 패널을 열거나 닫습니다.\n친구 상태 확인과 메시지 수신/발신을 할 수 있습니다.
+2.0这个大版本 我改了100多次|2.0 이 큰 버전, 100번 넘게 고쳤다
+我的创意工坊模组被人说是AI产物，只因用了翻译器|내 창작마당 모드가 AI 산물이라고들 한다, 번역기를 썼다는 이유만으로
+原本雨甸PE 有两位作者，现在只剩我了|원래 레인미도우 PE는 제작자가 둘이었는데 이제 나만 남았다
+蛞蝓猫好可爱!|달팽이 고양이 너무 귀여워!
+有任何 bug 请反馈！|버그가 있으면 제보해 주세요!
+我是溪流圣徒派！|나는 리버리트 성도파!
+感谢你游玩此MOD！|이 MOD를 플레이해 주셔서 감사합니다!
+雨甸官方并不知此MOD|레인미도우 공식은 이 MOD를 모른다
+蛞蝓的内脏变成了外脏|달팽이의 내장이 외장이 되었다
+67|67
+6767 7891 9969|676778919969
+Sex Seven！！！|Sex Seven！！！
+移动端天堂～|모바일 천국~
+嘿！那是我的蛞蝓猫！|야! 그건 내 달팽이 고양이야!
+溪流好可爱！|리버리트 너무 귀여워!
+圣徒毛茸茸！|생텀은 복슬복슬!
+你需要获取蓝果|파란 열매가 필요하다
+Wawa~|Wawa~
+蛞蝓蛞蝓！|달팽이 달팽이!
+我喜欢他们！|다들 좋아!
+在git仓库上支持我们！|git 저장소에서 응원해 주세요!
+圣诞节快乐！|메리 크리스마스!
+雨甸二周年快乐！|Rain Meadow 2주년 축하해!
+漫天飞雪～|하늘 가득 내리는 눈~
+圣徒喜欢下雪吗？|생텀은 눈을 좋아할까?
+我的礼物呢？|내 선물은 어디에?
+这太酷了！|이거 너무 멋져!
+27年即将到来|27년이 다가온다
+我喜欢这里！|여기 좋아!
+*蛞蝓猫尖叫|*달팽이 고양이 비명*
+你看见我的红色帽子了吗|내 빨간 모자 봤어?
+我感觉我充满了力量|힘이 넘쳐나는 기분이야
+这美妙的音乐~|이 아름다운 음악~
+Last input|최근 입력
+Friends' lobbies on top|친구 로비 상단 고정
+Pin lobbies hosted by Steam friends to the top (other filters still apply)|Steam 친구가 만든 로비를 맨 위에 고정합니다 (다른 필터는 그대로 적용).
+FriendChatDirectSendLabel|친구 채팅에서 바로 보내기
+In friend private chat, pressing newline, Enter or confirm sends directly without preview|친구 개인 채팅에서 줄바꿈·Enter·확인 키를 누르면 미리보기 없이 바로 전송합니다
+(Friend created)|(친구가 생성)
+(Friend joined)|(친구가 참가)
+Private Lobbies Only|비공개 로비만
+Filter for only private lobbies|비공개 로비만 표시
+Persist lobby create settings|로비 생성 설정 유지
+Save the lobby creation settings (mode, max players, visibility, password, cheats) and reuse them next time|로비 생성 설정(모드, 최대 인원, 공개 여부, 비밀번호, 치트)을 저장하고 다음에 자동으로 불러옵니다
+Show friend markers|친구 표시 보기
+Show the (Friend created) / (Friend joined) markers on lobby cards|로비 카드에 "(친구가 생성)" / "(친구가 참가)" 표시를 표시합니다
+Playtesters|Playtesters
+Contributors|Contributors
+Pictures of the Past|Pictures of the Past
+Proxima|Proxima
+Dustcloud|Dustcloud
+Wormpad|Wormpad
+Silicon|Silicon
+Sparkles|Sparkles
+Past Echoes|Past Echoes
+Phasing|Phasing
+Dark Sus|Dark Sus
+Interest Pad|Interest Pad
+Qanda|Qanda
+Digital Sundown|Digital Sundown
+Reminiscence|Reminiscence
+Drastic FM|Drastic FM
+Dripping Time|Dripping Time
+Glass Arcs|Glass Arcs
+Halcyon Memories|Halcyon Memories
+Crystalline|Crystalline
+New Terra|New Terra
+They Say|They Say
+Speaking Systems|Speaking Systems
+Emotion Thread|Emotion Thread
+Demonic Riser|Demonic Riser
+Energy Circuit|Energy Circuit
+Silent Construct|Silent Construct
+Stargazer|Stargazer
+Flutter|Flutter
+Distance|Distance
+Pulse|Pulse
+Deep Light|Deep Light
+Passages|Passages
+Cracked Earth|Cracked Earth
+Unseen Lands|Unseen Lands
+Random Gods|Random Gods
+Urban Jungle|Urban Jungle
+Rooftops|Rooftops
+Sundown|Sundown
+Mud Pits|Mud Pits
+Noisy|Noisy
+Action Scene|Action Scene
+All Thats Left|All Thats Left
+Old Growth|Old Growth
+The Coast|The Coast
+The Captain|The Captain
+Stone Heads|Stone Heads
+Polybius|Polybius
+Black Moonlight|Black Moonlight
+Train Tunnels|Train Tunnels
+Ferrous Forest|Ferrous Forest
+Lovely Arps|Lovely Arps
+Grey Cloud|Grey Cloud
+Weyuon|Weyuon
+Slaughter|Slaughter
+Garbage City Shuffle|Garbage City Shuffle
+The Wet Moist|The Wet Moist
+Lack of Comfort|Lack of Comfort
+Floes|Floes
+Grumblebum|Grumblebum
+Kayava|Kayava
+Albino|Albino
+Bio Engineering|Bio Engineering
+Deep Energy|Deep Energy
+Lonesound|Lonesound
+Maze of Soil|Maze of Soil
+Wind Chimes|Wind Chimes
+Nest in Metal|Nest in Metal
+Mist Engine|Mist Engine
+Swaying Fronds|Swaying Fronds
+Garbage Worms|Garbage Worms
+Leviathan Cave|Leviathan Cave
+Raindeer Ride|Raindeer Ride
+Sky Sprite|Sky Sprite
+Lantern Mice|Lantern Mice
+Lost City|Lost City
+Bloom|Bloom
+Rain|Rain
+Orange Lizard|Orange Lizard
+Wandering Cut|Wandering Cut
+Daze|Daze
+Garden|Garden
+Metal Canopy|Metal Canopy
+Random Fate|Random Fate
+Wired|Wired
+Ancient|Ancient
+Scapeless Doubt|Scapeless Doubt
+Sparking Pendulum|Sparking Pendulum
+Satellite|Satellite
+Flicker|Flicker
+Aquaphobia|Aquaphobia
+Onto A New Dawn|Onto A New Dawn
+Not Your Rain|Not Your Rain
+Fragile|Fragile
+Obverse of the Old Wind|Obverse of the Old Wind
+Overcast|Overcast
+Frosted Festival|Frosted Festival
+Breathing Hyometer|Breathing Hyometer
+Trusted Component|Trusted Component
+Accidented Condition|Accidented Condition
+Chilblain Grace|Chilblain Grace
+Ascent|Ascent
+The Cycle|The Cycle
+Fading Light|Fading Light
+Flux|Flux
+Vast Unlife|Vast Unlife
+Eyes of Iron|Eyes of Iron
+Sheer Ice Torrent|Sheer Ice Torrent
+Veiled Northstar|Veiled Northstar
+Weathered Steps|Weathered Steps
+Reflection of the Moon|Reflection of the Moon
+Fragments|Fragments
+Open Skies|Open Skies
+Frost Reaper|Frost Reaper
+Another Ending|Another Ending
+Halcyon Memories (Reprise)|Halcyon Memories (Reprise)
+Reclaiming Entropy|Reclaiming Entropy
+room |방
+rainbow|무지개
+cosmic|코스믹
+Prequeue list|사전 대기 목록
+View queued full rooms, move to top or remove them|대기 중인 만원 방을 보고 맨 위로 이동하거나 제거합니다
+Rooms|방 수
+No rooms in prequeue.|사전 대기 중인 방이 없습니다.
+Order|순서
+Room|방
+Mode|모드
+Actions|작업
+Move to top|맨 위로
+Remove|제거
+Clear all|모두 지우기
+Joining|참가 중
+Retrying|재시도 중
+Prequeue|사전 대기
+Prequeue full (max 5 rooms).|사전 대기가 가득 찼습니다(최대 5개 방).
+Added to prequeue|사전 대기에 추가됨
+Auto-join when a slot opens; click the room again to remove it.|자리가 나면 자동으로 참가하며, 방을 다시 클릭하면 제거됩니다.
+Removed from prequeue.|사전 대기에서 제거됨.
+Prequeue cleared.|사전 대기를 비웠습니다.
+Full Lobbies Only|만원 방만
+Filter for only full lobbies (cached full rooms are included)|만원 방만 필터링(캐시된 만원 방 포함)
+Pay Santa Pebbles|산타 페블스에게 지불
+Santa Pebbles has been paid|산타 페블스에게 지불 완료
+Pay Santa Pebbles <paid>/<owed> pearls|산타 페블스에게 진주 지불 <paid>/<owed>
+Spirits of Christmas|크리스마스의 정령
+Meet the spirits of Christmas <n>/<needed>|크리스마스 정령 만나기 <n>/<needed>
+Sleigh Ride|썰매 타기
+Ride Rudolph in Farm Arrays for 10 seconds|팜 어레이에서 루돌프를 10초간 타기
+Naughty or Nice|착한 아이 나쁜 아이
+Naughty or Nice: Avoid violence|착한 아이 나쁜 아이: 폭력 피하기
+Moon's Verdict|문의 심판
+Visit Moon for your verdict|판정을 받으러 문 방문
+You again. If you insist on loitering in my chamber, you may at least pay for the season.|또 너구나. 내 방 주위를 배회할 작정이라면 적어도 이 계절만큼은 값을 치러야 해.
+One coin from each of you. Drop them. I'll take care of the rest.|한 사람당 동전 하나씩 내려놓아라. 나머지는 내가 처리한다.
+<paid> of <owed>. Adequate.|<paid>/<owed>. 적당하군.
+Fine. It's Christmas. Go and look at the snow, and leave me be.|좋아. 크리스마스잖아. 가서 눈이나 보고 날 그만 귀찮게 해.
+Have you been to see Pebbles yet? He says nothing starts until he gets paid.|페블스를 만나러 갔나? 돈을 내기 전에는 아무것도 시작되지 않는다고 한다.
+Not yet, little one. <n> of <needed> spirits... <sleigh>. Come back when you are done.|아직이야, 작은 것. 정령 <n>/<needed>… <sleigh>. 다 끝나면 다시 오렴.
+and you've had your sleigh ride|그리고 썰매도 탔다
+and you haven't ridden the red-nosed one|그리고 빨간 코 루돌프는 아직 안 탔다
+Little gift... I hear you have been kind. Kinder than most. Something warm is waiting for you.|작은 선물아… 너는 착했다고 들었어. 대부분보다 더. 따뜻한 것이 너를 기다리고 있어.
+Oh... I was told what you did out there. Pebbles has asked me to give you this.|아… 밖에서 네가 한 일을 들었어. 페블스가 이걸 주라고 했어.
+Ho ho ho! I am the spirit of Christmas Past.|호호호! 나는 크리스마스 과거의 정령이다.
+Of times long gone, and yet to come. The apex of memory, of comfort and longing, triumph and failure.|오래전 사라졌지만 아직 올 시간. 기억과 위안, 갈망과 승리, 실패의 정점.
+Little gift, you are like the sides of a snowflake. So unique...|작은 선물아, 너는 눈송이의 면과 같구나. 너무도 독특해…
+...and yet so predictable.|…그러면서도 너무 예측 가능하지.
+Ho ho ho! I am the spirit of Christmas Present.|호호호! 나는 크리스마스 현재의 정령이다.
+Of synaptic connections and insatiable gnaw, the firstborn of suffering and architect of the now.|시냅스 연결과 끝없는 갉아먹음, 고통의 맏아들이자 현재의 설계자.
+There is still time to stop what once began and will begin again.|한 번 시작되어 다시 시작될 것을 멈출 시간은 아직 있다.
+Find contentment in this place, lest you begin again...|이곳에서 만족을 찾아라, 그렇지 않으면 다시 시작될 것이다…
+...|...
+*The spirit of Christmas Yet to Come gazes at you in silence, then slowly looks to the Moon*|*크리스마스 미래의 정령이 말없이 너를 바라보다 천천히 달을 본다*
+Pebbles has been paid. Christmas has begun!|페블스에게 지불 완료. 크리스마스가 시작되었다!
+A spirit of Christmas has been met (<n>/<needed>).|크리스마스 정령을 만났습니다(<n>/<needed>).
+You're on the Naughty list.|너는 나쁜 아이 명단에 올랐다.
+You're on the Nice list!|너는 착한 아이 명단에 올랐다!
+Search by name / Steam ID|이름 / Steam ID로 검색
+Search|검색
+Search recently played with|최근 함께 플레이한 사람 검색
+Search blocked list|차단 목록 검색
+Outfit PE|PE 의상
+Local outfit rendering|로컬 의상 렌더링
+Santa hat (original)|산타 모자(원본)
+Cape|망토
+Scarf|목도리
+Style|스타일
+Color|색상
+Solid|단색
+Rainbow|무지개
+Fade gradient|그라데이션
+Cape color style|망토 색상 스타일
+Scarf color style|목도리 색상 스타일
+Cape color|망토 색상
+Scarf color|목도리 색상
+Master switch for PE outfits. Also controls whether whitelisted developers broadcast their enabled outfits to other players.|PE 의상 마스터 스위치. 화이트리스트 개발자가 활성화한 의상을 다른 플레이어에게 전송할지도 제어합니다.
+Render the original Santa hat locally. Whitelisted developers with Santa permission also sync it; original earned Santa hat is forced to everyone during the anniversary event.|원본 산타 모자를 로컬에서 렌더링합니다. 산타 권한이 있는 화이트리스트 개발자도 동기화하며, 기념일 이벤트 기간에는 원본 이벤트로 획득한 산타 모자가 모두에게 강제 표시됩니다.
+Render the PE cape locally; whitelisted developers with cape permission sync it to all mobile players.|PE 망토를 로컬에서 렌더링하며, 망토 권한이 있는 화이트리스트 개발자는 모든 모바일 플레이어에게 실시간 동기화합니다.
+Render the PE scarf locally; whitelisted developers with scarf permission sync it to all mobile players.|PE 목도리를 로컬에서 렌더링하며, 목도리 권한이 있는 화이트리스트 개발자는 모든 모바일 플레이어에게 실시간 동기화합니다.
+Check account & outfit|계정 및 의상 확인
+Show current Steam account, whitelist owned outfits and visibility of each outfit for other players.|현재 Steam 계정, 화이트리스트 보유 의상, 각 의상의 다른 플레이어 표시 여부를 표시합니다.
+Account & Outfit Check|계정 및 의상 확인
+Steam Account|Steam 계정
+PE developer|PE 개발자
+Yes|예
+No|아니요
+Whitelist outfits|화이트리스트 의상
+Whitelist entries loaded|화이트리스트 항목 로드됨
+Visibility for other players|다른 플레이어 표시 여부
+Santa hat|산타 모자
+Anniversary event|기념일 이벤트
+Active|활성
+Inactive|비활성
+Event active: forced visible to everyone (including PC)|이벤트 진행 중: 모두에게 강제 표시(PC 포함)
+Event active: local only (Santa hat not earned)|이벤트 진행 중: 로컬만(산타 모자 미획득)
+After event: synced to mobile players|이벤트 후: 모바일 플레이어에게 동기화
+After event: only visible to yourself|이벤트 후: 자신에게만 표시
+Visible to all mobile players in real time|모든 모바일 플레이어에게 실시간 표시
+Visible only to yourself (not whitelisted or cosmetic not owned)|자신에게만 표시(화이트리스트 아님 또는 미보유)
+Hidden: local outfit master switch is off|숨김: 로컬 의상 마스터 스위치 꺼짐
+Hidden: this cosmetic switch is off|숨김: 이 의상 스위치 꺼짐
+Show PE lobby markers|방 PE 표시 표시
+Show mobile-hosted/mobile-present markers on lobby cards and sort pinned groups by priority: friend created > friend joined > PE created > PE joined > full. Turn off to hide PE markers and disable priority sorting.|방 카드에 모바일 생성/참가 표시를 표시하고 고정 그룹을 우선순위로 정렬: 친구 생성 > 친구 참가 > PE 생성 > PE 참가 > 만원. 끄면 PE 표시를 숨기고 우선 정렬도 비활성화.
+Show [PET] on mobile messages|모바일 메시지에 [PET] 표시
+Only other mobile players see [PET] before messages sent by mobile players. The sender and PC players never see it. Default off.|다른 모바일 플레이어만 모바일 발신 메시지 앞의 [PET]를 볼 수 있습니다. 발신자 자신과 PC 플레이어에게는 보이지 않습니다. 기본값 꺼짐.
+(PE room)(Mobile host)|(PE 방)(모바일 호스트)
+(PE present)(Mobile joined)|(PE 참가)(모바일 참여)
+(Full)|(만원)
+Snow effect (PE)|눈 효과(PE)
+Master switch for the PE snow background effect. When disabled all snow areas are off.|PE 눈 배경 효과 마스터 스위치. 끄면 모든 구역의 눈이 꺼집니다.
+Snow on title screen|타이틀 화면 눈
+Show snow on the initial title/intro screen (replaces the rain background).|초기 타이틀/인트로 화면에 눈을 표시합니다(비 배경 대체).
+Snow on main menu|메인 메뉴 눈
+Show snow on the main menu background.|메인 메뉴 배경에 눈을 표시합니다.
+Snow in lobby list|방 목록 눈
+Show snow on the online lobby list background.|온라인 방 목록 배경에 눈을 표시합니다.
+Snow in waiting rooms|대기실 눈
+Show snow on the background of in-room waiting screens for all game modes.|모든 게임 모드의 방 대기 화면 배경에 눈을 표시합니다.
+Player count|플레이어 수
+Arena start countdown (seconds)|아레나 시작 카운트다운(초)
+Seconds between pressing Start and entering the arena (0-60, default 5). 0 starts immediately. Only applies when you host.|시작을 누른 뒤 아레나에 들어가기까지의 초(0-60, 기본 5). 0이면 즉시 시작. 방장일 때만 적용.
+Cancel arena result button wait|아레나 결과 버튼 대기 취소
+When enabled, the Return to Lobby and Quit buttons on the arena results screen can be pressed as soon as they appear, without waiting for the result animation.|활성화하면 아레나 결과 화면의 '로비로 돌아가기'와 '종료' 버튼을 결과 애니메이션을 기다리지 않고 나타나자마자 누를 수 있습니다.
+Santa hat visibility (owned)|산타 모자 표시(보유 시)
+Limited-time switch: when off, your owned Santa hat is hidden from yourself and others and is not broadcast; other players Santa hats are unaffected.|한시적 스위치: 끄면 보유한 산타 모자가 자신과 다른 사람 모두에게 보이지 않고 브로드캐스트되지 않습니다. 다른 플레이어의 산타 모자에는 영향 없음.
