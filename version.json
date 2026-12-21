@@ -1,13 +1,13 @@
 {
   "notice": {
-    "version": "28",
-    "title": "雨甸 1.17.2 PE 2.4.2 更新！",
-    "title_en": "Rain Meadow 1.17.2 PE 2.4.2 Update!",
-    "updated": "2026-12-20 10:42",
+    "version": "29",
+    "title": "雨甸 1.17.2 PE 2.5.70 更新！",
+    "title_en": "Rain Meadow 1.17.2 PE 2.5.70 Update!",
+    "updated": "2026-12-21 17:40",
     "fps": 8,
-    "message": "【2.4.2 部分】\n1. 更新雨甸版本到 1.17.2\n2. 同步官方 1.17.2：远征模式（Expedition）多项关键错误修复\n3. 同步官方 1.17.2：修复故事模式非房主本地存档被清空、通关结算/通行点同步\n4. 同步官方 1.17.2：竞技场、远征、故事若干细节修复与优化\n【2.4.1 部分】\n5. 修复名称/翻译/旁观/好友/聊天按钮隐藏后，下一局重新显示的问题：隐藏状态会持久保存，直到再次按对应热键显示\n6. 修复点击屏幕空白处会让已隐藏的聊天按钮重新显示的问题\n【2.4.0 部分】\n7. 更新雨甸版本到 1.17.1\n8. 修复无法进入主界面的 Bug\n9. 修复暂停界面闪退问题\n10. 修复主界面黑名单无法点击或卡崩问题\n11. 探险模式暂停界面左上角显示任务\n12. 新增绕过原版模组检测开关\n13. 优化按键绑定整体 UI\n14. 加强按键重置功能\n15. 修复小描述无法正常显示的 Bug\n16. 同步官方热补丁功能\n17. 优化性能，修复夜猫相关 Bug\n18. 新增“翻译”按键，可在游戏内开关\n19. 将联机翻译还原为 Meadow 原版\n20. 更新同步所有翻译\n21. 新增导出日志功能，绕过权限问题\n22. 日志等级默认设为调试，方便排查\n23. 回退官方部分热补丁\n24. 修复进入原版探险破坏大厅音乐的问题\n25. 为按键绑定每个按钮添加详细描述\n26. 密码弹窗持久保存上次输入\n27. 房间过滤选项卡添加更多可选项\n28. 创建房间配置可持久化保存\n29. 更新显示好友创建/加入房间提示（可配置）\n30. 添加配置私聊可直接发送文本\n31. 修复黑名单“遇见玩家”永远为空的问题\n32. 修复回到主界面再进去会重置大厅音乐的问题\n33. 优化输入密码界面\n34. 优化触屏模式下的滑条触摸范围\n35. 优化黑名单系统中的点击和滑条模式\n36. 修复回到主界面再回大厅会卡音乐的 Bug\n37. 修复输入密码界面关闭得按两下才能关闭\n38. 修复部分会导致闪退或者永久卡顿的 Bug\n39. 修复其他语言无法显示中文问题\n40. 修复紫色蜥蜴无法显示图片的问题\n\n【2.3.4 部分】\n41. 更新雨甸版本到 1.17\n42. 同步所有更新内容、新翻译、新机制、新模式\n43. 调整反馈 Bug 按钮位置\n44. 房间列表主页黑名单按钮常亮\n45. 大厅音乐新增音乐按键功能列表\n46. 探险模式基础界面不打断大厅音乐\n47. 修复自动翻译吞文本 Bug\n48. 修复进入探险模式卡顿崩溃问题\n49. 更新中文标题文件\n50. 跳过结算等待动画，可直接点击按钮\n\n【2.1.0 部分】\n51. 登录状态持久化，切后台不掉线\n52. 房间刷新提速，新增缓存机制\n53. 优化登录接口（含开关），防特殊网络登录失败\n54. 新增防后台杀进程（通知+静默音频双通道，可配）\n55. 支持房内直邀 Steam 好友\n56. 新增在线好友拉取（间隔可配）\n57. 新增 Steam 房间邀请接收（局内外通用，含专属 UI 与高自定义）\n58. 新增双登录协议配置（网络页，默认 443）\n59. 支持失败直连重登；主界面新增刷新登录键\n60. 优化配置菜单布局，预留扩展空间\n61. 房间列表新增设置选项卡\n62. 新增游戏内 Steam 好友纯文本收发（可配）\n63. 房间列表配置持久化保存\n64. 新增观战、显示玩家名/好友按钮（高自定义）\n65. 补全遗漏的标题图\n66. 更新全量翻译\n67. 优化进/创房逻辑，防网络卡顿\n68. 悬浮窗新增趣味提示（可配）\n69. 升级版本号，预备适配雨甸 1.17\n70. 优化公告寻址，修复获取/下载失败\n71. 整合并新增所有按键配置至单选项卡（高自定义）\n72. 修复资料卡：支持查看/跳转/加 Steam 好友，本地缓存信息\n73. 优化下载：指纹比对，仅下差异文件\n74. 新增遇人记录补丁（可配）\n75. 新增自动翻译系统（跟游戏或自选，需配 API，高自定义）\n76. 修复模组信息编辑的三个失效按钮\n77. 新增启动静默登录（可配），免重复登录\n78. 修复房主加载异常导致客户端闪退\n79. 美化部分 UI\n80. 新增聊天自定义前缀\n81. 优化性能",
-    "message_en": "[2.4.2]\n1. Updated Rain Meadow to 1.17.2\n2. Synced 1.17.2: multiple critical fixes for Expedition\n3. Synced 1.17.2: fixed Story non-host local save wipe and win-screen / passage synchronization\n4. Synced 1.17.2: assorted Arena / Expedition / Story fixes\n[2.4.1]\n5. Fixed hidden HUD buttons (Name / Translate / Spectate / Friend / Chat) reappearing in the next match - the hidden state is now persisted until the hotkey is pressed again\n6. Fixed the hidden chat button reappearing after tapping empty screen space\n[2.4.0]\n7. Updated Rain Meadow to 1.17.1\n8. Fixed a bug preventing entry into the main menu\n9. Fixed crashes on the pause screen\n10. Fixed the main-menu blocklist being unclickable or freezing/crashing\n11. Expedition pause screen now shows the current mission in the top-left corner\n12. Added a toggle to bypass the vanilla mod check\n13. Improved the overall key-binding UI\n14. Enhanced key-binding reset behavior\n15. Fixed the bug where fun facts/descriptions failed to display properly\n16. Synced official hotfix features\n17. Improved performance and fixed Nightcat-related bugs\n18. Added a Translate button that can be toggled in-game\n19. Restored multiplayer chat translation to the original Meadow implementation\n20. Updated and synchronized all translations\n21. Added log export that avoids storage permission issues\n22. Set default log level to Debug for easier troubleshooting\n23. Reverted some official hotfixes\n24. Fixed entering vanilla Expedition disrupting lobby music\n25. Added detailed descriptions for each button in key bindings\n26. Password dialogs now remember the last input\n27. Added more options to the lobby filter tab\n28. Lobby creation settings can now be persisted\n29. Updated friend-created/joined lobby indicators (configurable)\n30. Added an option to send friend private-chat messages directly\n31. Fixed the Recently played with list in Moderation always being empty\n32. Fixed lobby music resetting after returning to the main menu and re-entering\n33. Improved the password input dialog\n34. Improved slider touch hitboxes in touch mode\n35. Improved clicking and scrolling in the Moderation dialog\n36. Fixed music getting stuck after returning to the main menu and then the lobby\n37. Fixed the password dialog close button requiring two taps\n38. Fixed several bugs that could cause crashes or permanent freezes\n39. Fixed Chinese characters not displaying in other languages\n40. Fixed missing images for the Purple Lizard\n\n[2.3.4]\n41. Updated Rain Meadow to 1.17\n42. Synced all updates, new translations, mechanics, and game modes\n43. Adjusted the position of the Report Bug button\n44. Kept the blocklist button on the lobby list home always enabled\n45. Added music control buttons to the lobby music feature\n46. Expedition base menu no longer interrupts lobby music\n47. Fixed auto-translation swallowing text\n48. Fixed lag and crashes when entering Expedition mode\n49. Updated Chinese title assets\n50. Skipped the results wait animation so buttons can be clicked immediately\n\n[2.1.0]\n51. Persistent login stays connected when switching to background\n52. Faster lobby refresh with a new cache mechanism\n53. Improved login endpoint (with toggle) to prevent sign-in failures on unusual networks\n54. Added background keep-alive (notification + silent audio dual channel, configurable)\n55. Added direct Steam friend invites from inside a lobby\n56. Added online friend fetching with configurable interval\n57. Added Steam lobby invite receiving (in-game and in menus, with dedicated UI and high configurability)\n58. Added dual login protocol settings (Network tab, default 443)\n59. Added direct reconnect retry and a Refresh Sign-in button on the main menu\n60. Improved config menu layout with space reserved for future options\n61. Added a Settings tab to the lobby list\n62. Added in-game plain-text Steam friend chat (configurable)\n63. Persisted lobby list settings\n64. Added Spectate, Show Player Names and Friends buttons (highly customizable)\n65. Added missing title artwork\n66. Updated all translations\n67. Improved join/create lobby logic to prevent network stalls\n68. Added fun tips to waiting dialogs (configurable)\n69. Bumped version in preparation for Rain Meadow 1.17\n70. Improved announcement addressing and fixed fetch/download failures\n71. Consolidated and added all keybind settings into a single tab (highly customizable)\n72. Fixed profile cards: view/open/add Steam friend, with local caching\n73. Improved downloads: fingerprint comparison and differential downloads only\n74. Added met-player record patch (configurable)\n75. Added auto-translation system (follow game language or choose manually, requires API, highly customizable)\n76. Fixed three broken buttons in mod info editing\n77. Added startup silent sign-in (configurable) to avoid repeated sign-in\n78. Fixed client crashes when the host loads abnormally\n79. Polished some UI elements\n80. Added custom chat prefixes\n81. Performance optimizations",
-    "image": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/assets/notice-v20.png",
+    "message": "【PE 2.5.70 更新】\n1. 官方雨甸2周年开始，庆祝雨甸2周年！\n（小提示：PE版一周年的时候也会有独特的活动，可以拿手机版独有全服可见的装扮！日期27年11月24日~12月1日）\n2. 优化日志导出功能\n3. 优化过滤系统\n4. 尝试添加防踢功能(不符合设计理念，我将它移除了)\n5. 给新出的活动进行了翻译\n6. 优化进入房间之后彻底卡死问题\n7. 新增本地装扮PE配置，圣诞帽也在里面！\n8. 部分页面的聊天按钮显示到可点击位置\n9. 进入房间后可直接在好友列表界面进行邀请，不需要再进入游戏内\n10. 初步适配DMS，但仍需继续\n11. 更新选择所有房间选项(已满房间)\n12. 修复探险模式的部分 BUG\n13. 黑名单增加过滤搜索框\n14. 准备为全球 PVP 排行榜进行初步适配\n15. 添加手机版专用标志(聊天、房间显示) 可配置\n16. 过滤房间时显示具体过滤数量\n17. 为今后添加 PE 版专属音频预留接口，进行初步优化，添加了专属圣诞歌(为公开版权的歌曲)，并将其设为了默认。\n18. 现在大厅音乐会提前到游戏标题界面就开始播放了\n19. 重新优化了 UI，更新了标题！\n20. 添加下雪效果！可单独对每个界面进行关闭，在模组配置PE中\n21. 房间网络新增圣诞帽可见性，可进行开关\n22. 修复披风围巾显示问题\n23. 修复进出联机房间后返回大厅，大厅音乐错乱问题\n24. 同步所有语言为最新\n25. 竞技场结算的时候两个按钮无需等待即刻点击 ，并且支持自定义快速开始\n26. 隐藏聊天记录滚动条残留\n27. 新增12条趣味小提示 并适配全语言\n28. 将部分模式的左下角聊天按钮 调整到右上角和增大， 以便手机能够点击\n29. 所有 PE 的设置选项卡中 配置按键全部紧凑化的处理，优化 UI\n30. 移除了herobrine",
+    "message_en": "[Rain Meadow PE 2.5.70 Update]\n1. The official Rain Meadow 2nd anniversary has begun — celebrate Rain Meadow's 2nd anniversary!\n(Tip: Rain Meadow PE's 1st anniversary will also feature a unique event where you can obtain mobile-exclusive outfits visible to all players! Dates: Nov 24 – Dec 1, 2027)\n2. Improved log export.\n3. Improved the filtering system.\n4. Tried adding an anti-kick feature (it did not fit the design philosophy, so it was removed).\n5. Added translations for the new events.\n6. Improved the issue where the game could completely freeze after entering a room.\n7. Added local Outfit PE settings, including the Santa hat!\n8. Moved chat buttons on some screens to positions that can be tapped.\n9. You can now invite directly from the friend list after entering a room, without entering the game.\n10. Preliminary DMS adaptation (still needs further work).\n11. Updated the Show All Lobbies option (full lobbies).\n12. Fixed some Expedition mode bugs.\n13. Added a filter search box to the blocklist.\n14. Preparing preliminary support for the global PvP leaderboard.\n15. Added mobile-only markers (chat and lobby display), configurable.\n16. Shows the exact number of filtered lobbies when filtering rooms.\n17. Reserved an interface for future PE-exclusive audio and performed preliminary optimization; added an exclusive Christmas song (public-domain song) and set it as default.\n18. Lobby music now starts playing earlier, from the game title screen.\n19. Reworked the UI and updated the titles!\n20. Added snow effects! Each screen can be toggled individually in Mod Config → PE.\n21. Added a Santa hat visibility toggle to the lobby network tab.\n22. Fixed cape and scarf rendering.\n23. Fixed lobby music getting mixed up after entering/leaving an online room and returning to the lobby.\n24. Synced all languages to the latest version.\n25. The two buttons on the arena results screen can now be clicked immediately without waiting, and custom quick start is supported.\n26. Removed the leftover chat log scrollbar.\n27. Added 12 new fun tips and localized them into all languages.\n28. Moved the bottom-left chat button to the upper-right and enlarged it on some modes so it can be tapped on mobile.\n29. Compacted all key-binding settings in PE option tabs and improved the UI.\n30. Removed Herobrine.",
+    "image": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/assets/notice-2.5.70.png",
     "buttons": [
       {
         "text": "永久忽略",
@@ -25,7 +25,7 @@
         "action": "update"
       }
     ],
-    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.2/live/RainMeadow-android-2.4.2.dll",
+    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/RainMeadow-android-2.5.70.dll",
     "targets": [
       {
         "path": "illustrations/rainmeadowtitle/shadow_english.png",
@@ -41,9 +41,9 @@
       },
       {
         "path": "illustrations/rainmeadow introroll/titleandground.png",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live/titleandground-2.2.9.png",
-        "sha256": "b0a609fd0d8d4d7cf776eb9b858cf5c60e562cfa5f441905a58b71d5e1640c16",
-        "size": 170761
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/illustrations_rainmeadow_introroll_titleandground.png",
+        "sha256": "e7fc787c9cf54f3a83b6f7fc31118cf92385ff3d1dfa1ec0e7fb1f1035855424",
+        "size": 191806
       },
       {
         "path": "illustrations/rainmeadow introroll/baked.png",
@@ -197,9 +197,9 @@
       },
       {
         "path": "plugins/Rain Meadow.dll",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.2/live/RainMeadow-android-2.4.2.dll",
-        "sha256": "d06f2672a7f346ff6f44d24cbdf1a4fdb419d9c1ae68cfdd7ac6fbd8803f4f5b",
-        "size": 2807296
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/RainMeadow-android-2.5.70.dll",
+        "sha256": "3aeb16b45c81caf05aa67eb87274a233a55c89fd8c9d1fee18332fb510e581cd",
+        "size": 2880512
       },
       {
         "path": "text/credits/01 - meadow contributors.txt",
@@ -215,45 +215,45 @@
       },
       {
         "path": "text/text_chi/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.0/live/text_text_chi_strings.txt",
-        "sha256": "9d71a23733ea3b59e28de918d1273e3f31add55d35e09eaf256dac34125584af",
-        "size": 87226
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/text_text_chi_strings.txt",
+        "sha256": "216ffe953509f07b673ff47fa230675b6c13a6904fd874ae31b0571e619a1308",
+        "size": 97965
       },
       {
         "path": "text/text_fre/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.0/live/text_text_fre_strings.txt",
-        "sha256": "bfe8b18baacdb6fea8b18e59ff648324e56a165067c66d65e1bbf5e1f867a42f",
-        "size": 99584
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/text_text_fre_strings.txt",
+        "sha256": "2b8fb99f6ba07c72220a161bd9ed75609214cb3707575a25957fe1224554a2ce",
+        "size": 111337
       },
       {
         "path": "text/text_jap/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.0/live/text_text_jap_strings.txt",
-        "sha256": "537f30a28274caa88cb18b5cbd40feedbd670c2161bd5492394157b87ef84ed2",
-        "size": 108924
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/text_text_jap_strings.txt",
+        "sha256": "01d6d5d90a2deab5e1a677812e28f70ae1567c447c255d41f914686d0fbb9cf5",
+        "size": 121255
       },
       {
         "path": "text/text_kor/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.0/live/text_text_kor_strings.txt",
-        "sha256": "339ee17fc44dc2822b547f2e8f596b0bfc3abc736feec88056fa07d833b4b1a9",
-        "size": 101652
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/text_text_kor_strings.txt",
+        "sha256": "330b12022ae18dd27200a770fc1f061e702b5707c98ba1e69dea91a0672afb6f",
+        "size": 113377
       },
       {
         "path": "text/text_por/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.0/live/text_text_por_strings.txt",
-        "sha256": "1a50e3866d63282f54425dafa3bcf696da0772e50627cfe075a7d52782d2bba3",
-        "size": 96504
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/text_text_por_strings.txt",
+        "sha256": "59c76d5c5d829fb2e5882d8d24f653a8fbdbabf4f2db356b8964001d4c190573",
+        "size": 107818
       },
       {
         "path": "text/text_rus/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.0/live/text_text_rus_strings.txt",
-        "sha256": "aed9d3cff8e25a5d840bdc260e8798a70f9aa1b2b0956a8f2028ce0d432714c3",
-        "size": 129864
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/text_text_rus_strings.txt",
+        "sha256": "5dd5244a8e5bfc2fe60594216830c9db1bf855d701e532d299452b726376b8a2",
+        "size": 145013
       },
       {
         "path": "text/text_spa/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.0/live/text_text_spa_strings.txt",
-        "sha256": "41d75dbae41090e7c8c99e8213dab237e03045f98c56bf40f0e9e5d9823c79aa",
-        "size": 98030
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/text_text_spa_strings.txt",
+        "sha256": "779c585fceda78a81487a1317592e2ef3ac73bfb0eeb2f6eb8c910d005a41411",
+        "size": 109506
       },
       {
         "path": "world/dm/meadowPlaylist.txt",
@@ -335,22 +335,58 @@
       },
       {
         "path": "text/text_eng/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.0/live/text_text_eng_strings.txt",
-        "sha256": "989d5fee137294dd5dabc4d6d105c7a31e90d6adec3dab58a6d029a0f99dc392",
-        "size": 88307
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/text_text_eng_strings.txt",
+        "sha256": "f567ead233a3044b3707e94636679c31b422236a01fcef6710db3f7d0b6af16d",
+        "size": 98922
+      },
+      {
+        "path": "illustrations/rainmeadow introroll/akupara.png",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/illustrations_rainmeadow_introroll_akupara.png",
+        "sha256": "4c08d6fc3594850d3b5646c48b9b0df99d4c3d1efb1015527fad5fdb00d7afa6",
+        "size": 44693
+      },
+      {
+        "path": "illustrations/rainmeadow introroll/videocult.png",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/illustrations_rainmeadow_introroll_videocult.png",
+        "sha256": "d1357742f01f9b05c31f337218bae3af212f0054dc011d6cb169c6f540a5e569",
+        "size": 49177
+      },
+      {
+        "path": "illustrations/pe_album_christmas.png",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/illustrations_pe_album_christmas.png",
+        "sha256": "aac0f5dbec73ad53cdb7e4fec7e3c7aa2199e49a96c79af5a02d2f120db8e8bd",
+        "size": 228097
+      },
+      {
+        "path": "music/songs/lkson - christmas.ogg",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/music_songs_lkson_christmas.ogg",
+        "sha256": "52f89b00c30ee86476c410323cf5ab01422e3a309a96197859418786a9d5df66",
+        "size": 2428762
+      },
+      {
+        "path": "pe_capes.txt",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/pe_capes.txt",
+        "sha256": "104e0a7f5c8c9b7187673728ed86f6065fb4f3b55a15c6ebbe1736c301d5064d",
+        "size": 210
+      },
+      {
+        "path": "pe_outfits.txt",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/pe_outfits.txt",
+        "sha256": "5677893329d1bda74a170eda0c17ec95a3228ba773c9b20fb58596b4e998d95b",
+        "size": 349
       }
     ],
-    "pe_version": "2.4.2"
+    "pe_version": "2.5.70"
   },
   "release": {
     "latest": "0.1.17.2",
-    "noticeVersion": 28,
+    "noticeVersion": 29,
     "force": false,
-    "title": "雨甸 1.17.2 PE 2.4.2 更新！",
-    "title_en": "Rain Meadow 1.17.2 PE 2.4.2 Update!",
-    "notes": "【2.4.2 部分】\n1. 更新雨甸版本到 1.17.2\n2. 同步官方 1.17.2：远征模式（Expedition）多项关键错误修复\n3. 同步官方 1.17.2：修复故事模式非房主本地存档被清空、通关结算/通行点同步\n4. 同步官方 1.17.2：竞技场、远征、故事若干细节修复与优化\n【2.4.1 部分】\n5. 修复名称/翻译/旁观/好友/聊天按钮隐藏后，下一局重新显示的问题：隐藏状态会持久保存，直到再次按对应热键显示\n6. 修复点击屏幕空白处会让已隐藏的聊天按钮重新显示的问题\n【2.4.0 部分】\n7. 更新雨甸版本到 1.17.1\n8. 修复无法进入主界面的 Bug\n9. 修复暂停界面闪退问题\n10. 修复主界面黑名单无法点击或卡崩问题\n11. 探险模式暂停界面左上角显示任务\n12. 新增绕过原版模组检测开关\n13. 优化按键绑定整体 UI\n14. 加强按键重置功能\n15. 修复小描述无法正常显示的 Bug\n16. 同步官方热补丁功能\n17. 优化性能，修复夜猫相关 Bug\n18. 新增“翻译”按键，可在游戏内开关\n19. 将联机翻译还原为 Meadow 原版\n20. 更新同步所有翻译\n21. 新增导出日志功能，绕过权限问题\n22. 日志等级默认设为调试，方便排查\n23. 回退官方部分热补丁\n24. 修复进入原版探险破坏大厅音乐的问题\n25. 为按键绑定每个按钮添加详细描述\n26. 密码弹窗持久保存上次输入\n27. 房间过滤选项卡添加更多可选项\n28. 创建房间配置可持久化保存\n29. 更新显示好友创建/加入房间提示（可配置）\n30. 添加配置私聊可直接发送文本\n31. 修复黑名单“遇见玩家”永远为空的问题\n32. 修复回到主界面再进去会重置大厅音乐的问题\n33. 优化输入密码界面\n34. 优化触屏模式下的滑条触摸范围\n35. 优化黑名单系统中的点击和滑条模式\n36. 修复回到主界面再回大厅会卡音乐的 Bug\n37. 修复输入密码界面关闭得按两下才能关闭\n38. 修复部分会导致闪退或者永久卡顿的 Bug\n39. 修复其他语言无法显示中文问题\n40. 修复紫色蜥蜴无法显示图片的问题\n\n【2.3.4 部分】\n41. 更新雨甸版本到 1.17\n42. 同步所有更新内容、新翻译、新机制、新模式\n43. 调整反馈 Bug 按钮位置\n44. 房间列表主页黑名单按钮常亮\n45. 大厅音乐新增音乐按键功能列表\n46. 探险模式基础界面不打断大厅音乐\n47. 修复自动翻译吞文本 Bug\n48. 修复进入探险模式卡顿崩溃问题\n49. 更新中文标题文件\n50. 跳过结算等待动画，可直接点击按钮\n\n【2.1.0 部分】\n51. 登录状态持久化，切后台不掉线\n52. 房间刷新提速，新增缓存机制\n53. 优化登录接口（含开关），防特殊网络登录失败\n54. 新增防后台杀进程（通知+静默音频双通道，可配）\n55. 支持房内直邀 Steam 好友\n56. 新增在线好友拉取（间隔可配）\n57. 新增 Steam 房间邀请接收（局内外通用，含专属 UI 与高自定义）\n58. 新增双登录协议配置（网络页，默认 443）\n59. 支持失败直连重登；主界面新增刷新登录键\n60. 优化配置菜单布局，预留扩展空间\n61. 房间列表新增设置选项卡\n62. 新增游戏内 Steam 好友纯文本收发（可配）\n63. 房间列表配置持久化保存\n64. 新增观战、显示玩家名/好友按钮（高自定义）\n65. 补全遗漏的标题图\n66. 更新全量翻译\n67. 优化进/创房逻辑，防网络卡顿\n68. 悬浮窗新增趣味提示（可配）\n69. 升级版本号，预备适配雨甸 1.17\n70. 优化公告寻址，修复获取/下载失败\n71. 整合并新增所有按键配置至单选项卡（高自定义）\n72. 修复资料卡：支持查看/跳转/加 Steam 好友，本地缓存信息\n73. 优化下载：指纹比对，仅下差异文件\n74. 新增遇人记录补丁（可配）\n75. 新增自动翻译系统（跟游戏或自选，需配 API，高自定义）\n76. 修复模组信息编辑的三个失效按钮\n77. 新增启动静默登录（可配），免重复登录\n78. 修复房主加载异常导致客户端闪退\n79. 美化部分 UI\n80. 新增聊天自定义前缀\n81. 优化性能",
-    "notes_en": "[2.4.2]\n1. Updated Rain Meadow to 1.17.2\n2. Synced 1.17.2: multiple critical fixes for Expedition\n3. Synced 1.17.2: fixed Story non-host local save wipe and win-screen / passage synchronization\n4. Synced 1.17.2: assorted Arena / Expedition / Story fixes\n[2.4.1]\n5. Fixed hidden HUD buttons (Name / Translate / Spectate / Friend / Chat) reappearing in the next match - the hidden state is now persisted until the hotkey is pressed again\n6. Fixed the hidden chat button reappearing after tapping empty screen space\n[2.4.0]\n7. Updated Rain Meadow to 1.17.1\n8. Fixed a bug preventing entry into the main menu\n9. Fixed crashes on the pause screen\n10. Fixed the main-menu blocklist being unclickable or freezing/crashing\n11. Expedition pause screen now shows the current mission in the top-left corner\n12. Added a toggle to bypass the vanilla mod check\n13. Improved the overall key-binding UI\n14. Enhanced key-binding reset behavior\n15. Fixed the bug where fun facts/descriptions failed to display properly\n16. Synced official hotfix features\n17. Improved performance and fixed Nightcat-related bugs\n18. Added a Translate button that can be toggled in-game\n19. Restored multiplayer chat translation to the original Meadow implementation\n20. Updated and synchronized all translations\n21. Added log export that avoids storage permission issues\n22. Set default log level to Debug for easier troubleshooting\n23. Reverted some official hotfixes\n24. Fixed entering vanilla Expedition disrupting lobby music\n25. Added detailed descriptions for each button in key bindings\n26. Password dialogs now remember the last input\n27. Added more options to the lobby filter tab\n28. Lobby creation settings can now be persisted\n29. Updated friend-created/joined lobby indicators (configurable)\n30. Added an option to send friend private-chat messages directly\n31. Fixed the Recently played with list in Moderation always being empty\n32. Fixed lobby music resetting after returning to the main menu and re-entering\n33. Improved the password input dialog\n34. Improved slider touch hitboxes in touch mode\n35. Improved clicking and scrolling in the Moderation dialog\n36. Fixed music getting stuck after returning to the main menu and then the lobby\n37. Fixed the password dialog close button requiring two taps\n38. Fixed several bugs that could cause crashes or permanent freezes\n39. Fixed Chinese characters not displaying in other languages\n40. Fixed missing images for the Purple Lizard\n\n[2.3.4]\n41. Updated Rain Meadow to 1.17\n42. Synced all updates, new translations, mechanics, and game modes\n43. Adjusted the position of the Report Bug button\n44. Kept the blocklist button on the lobby list home always enabled\n45. Added music control buttons to the lobby music feature\n46. Expedition base menu no longer interrupts lobby music\n47. Fixed auto-translation swallowing text\n48. Fixed lag and crashes when entering Expedition mode\n49. Updated Chinese title assets\n50. Skipped the results wait animation so buttons can be clicked immediately\n\n[2.1.0]\n51. Persistent login stays connected when switching to background\n52. Faster lobby refresh with a new cache mechanism\n53. Improved login endpoint (with toggle) to prevent sign-in failures on unusual networks\n54. Added background keep-alive (notification + silent audio dual channel, configurable)\n55. Added direct Steam friend invites from inside a lobby\n56. Added online friend fetching with configurable interval\n57. Added Steam lobby invite receiving (in-game and in menus, with dedicated UI and high configurability)\n58. Added dual login protocol settings (Network tab, default 443)\n59. Added direct reconnect retry and a Refresh Sign-in button on the main menu\n60. Improved config menu layout with space reserved for future options\n61. Added a Settings tab to the lobby list\n62. Added in-game plain-text Steam friend chat (configurable)\n63. Persisted lobby list settings\n64. Added Spectate, Show Player Names and Friends buttons (highly customizable)\n65. Added missing title artwork\n66. Updated all translations\n67. Improved join/create lobby logic to prevent network stalls\n68. Added fun tips to waiting dialogs (configurable)\n69. Bumped version in preparation for Rain Meadow 1.17\n70. Improved announcement addressing and fixed fetch/download failures\n71. Consolidated and added all keybind settings into a single tab (highly customizable)\n72. Fixed profile cards: view/open/add Steam friend, with local caching\n73. Improved downloads: fingerprint comparison and differential downloads only\n74. Added met-player record patch (configurable)\n75. Added auto-translation system (follow game language or choose manually, requires API, highly customizable)\n76. Fixed three broken buttons in mod info editing\n77. Added startup silent sign-in (configurable) to avoid repeated sign-in\n78. Fixed client crashes when the host loads abnormally\n79. Polished some UI elements\n80. Added custom chat prefixes\n81. Performance optimizations",
-    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.2/live/RainMeadow-android-2.4.2.dll",
+    "title": "雨甸 1.17.2 PE 2.5.70 更新！",
+    "title_en": "Rain Meadow 1.17.2 PE 2.5.70 Update!",
+    "notes": "【PE 2.5.70 更新】\n1. 官方雨甸2周年开始，庆祝雨甸2周年！\n（小提示：PE版一周年的时候也会有独特的活动，可以拿手机版独有全服可见的装扮！日期27年11月24日~12月1日）\n2. 优化日志导出功能\n3. 优化过滤系统\n4. 尝试添加防踢功能(不符合设计理念，我将它移除了)\n5. 给新出的活动进行了翻译\n6. 优化进入房间之后彻底卡死问题\n7. 新增本地装扮PE配置，圣诞帽也在里面！\n8. 部分页面的聊天按钮显示到可点击位置\n9. 进入房间后可直接在好友列表界面进行邀请，不需要再进入游戏内\n10. 初步适配DMS，但仍需继续\n11. 更新选择所有房间选项(已满房间)\n12. 修复探险模式的部分 BUG\n13. 黑名单增加过滤搜索框\n14. 准备为全球 PVP 排行榜进行初步适配\n15. 添加手机版专用标志(聊天、房间显示) 可配置\n16. 过滤房间时显示具体过滤数量\n17. 为今后添加 PE 版专属音频预留接口，进行初步优化，添加了专属圣诞歌(为公开版权的歌曲)，并将其设为了默认。\n18. 现在大厅音乐会提前到游戏标题界面就开始播放了\n19. 重新优化了 UI，更新了标题！\n20. 添加下雪效果！可单独对每个界面进行关闭，在模组配置PE中\n21. 房间网络新增圣诞帽可见性，可进行开关\n22. 修复披风围巾显示问题\n23. 修复进出联机房间后返回大厅，大厅音乐错乱问题\n24. 同步所有语言为最新\n25. 竞技场结算的时候两个按钮无需等待即刻点击 ，并且支持自定义快速开始\n26. 隐藏聊天记录滚动条残留\n27. 新增12条趣味小提示 并适配全语言\n28. 将部分模式的左下角聊天按钮 调整到右上角和增大， 以便手机能够点击\n29. 所有 PE 的设置选项卡中 配置按键全部紧凑化的处理，优化 UI\n30. 移除了herobrine",
+    "notes_en": "[Rain Meadow PE 2.5.70 Update]\n1. The official Rain Meadow 2nd anniversary has begun — celebrate Rain Meadow's 2nd anniversary!\n(Tip: Rain Meadow PE's 1st anniversary will also feature a unique event where you can obtain mobile-exclusive outfits visible to all players! Dates: Nov 24 – Dec 1, 2027)\n2. Improved log export.\n3. Improved the filtering system.\n4. Tried adding an anti-kick feature (it did not fit the design philosophy, so it was removed).\n5. Added translations for the new events.\n6. Improved the issue where the game could completely freeze after entering a room.\n7. Added local Outfit PE settings, including the Santa hat!\n8. Moved chat buttons on some screens to positions that can be tapped.\n9. You can now invite directly from the friend list after entering a room, without entering the game.\n10. Preliminary DMS adaptation (still needs further work).\n11. Updated the Show All Lobbies option (full lobbies).\n12. Fixed some Expedition mode bugs.\n13. Added a filter search box to the blocklist.\n14. Preparing preliminary support for the global PvP leaderboard.\n15. Added mobile-only markers (chat and lobby display), configurable.\n16. Shows the exact number of filtered lobbies when filtering rooms.\n17. Reserved an interface for future PE-exclusive audio and performed preliminary optimization; added an exclusive Christmas song (public-domain song) and set it as default.\n18. Lobby music now starts playing earlier, from the game title screen.\n19. Reworked the UI and updated the titles!\n20. Added snow effects! Each screen can be toggled individually in Mod Config → PE.\n21. Added a Santa hat visibility toggle to the lobby network tab.\n22. Fixed cape and scarf rendering.\n23. Fixed lobby music getting mixed up after entering/leaving an online room and returning to the lobby.\n24. Synced all languages to the latest version.\n25. The two buttons on the arena results screen can now be clicked immediately without waiting, and custom quick start is supported.\n26. Removed the leftover chat log scrollbar.\n27. Added 12 new fun tips and localized them into all languages.\n28. Moved the bottom-left chat button to the upper-right and enlarged it on some modes so it can be tapped on mobile.\n29. Compacted all key-binding settings in PE option tabs and improved the UI.\n30. Removed Herobrine.",
+    "download": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/RainMeadow-android-2.5.70.dll",
     "targets": [
       {
         "path": "illustrations/rainmeadowtitle/shadow_english.png",
@@ -366,9 +402,9 @@
       },
       {
         "path": "illustrations/rainmeadow introroll/titleandground.png",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.2.9/live/titleandground-2.2.9.png",
-        "sha256": "b0a609fd0d8d4d7cf776eb9b858cf5c60e562cfa5f441905a58b71d5e1640c16",
-        "size": 170761
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/illustrations_rainmeadow_introroll_titleandground.png",
+        "sha256": "e7fc787c9cf54f3a83b6f7fc31118cf92385ff3d1dfa1ec0e7fb1f1035855424",
+        "size": 191806
       },
       {
         "path": "illustrations/rainmeadow introroll/baked.png",
@@ -522,9 +558,9 @@
       },
       {
         "path": "plugins/Rain Meadow.dll",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.2/live/RainMeadow-android-2.4.2.dll",
-        "sha256": "d06f2672a7f346ff6f44d24cbdf1a4fdb419d9c1ae68cfdd7ac6fbd8803f4f5b",
-        "size": 2807296
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/RainMeadow-android-2.5.70.dll",
+        "sha256": "3aeb16b45c81caf05aa67eb87274a233a55c89fd8c9d1fee18332fb510e581cd",
+        "size": 2880512
       },
       {
         "path": "text/credits/01 - meadow contributors.txt",
@@ -540,45 +576,45 @@
       },
       {
         "path": "text/text_chi/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.0/live/text_text_chi_strings.txt",
-        "sha256": "9d71a23733ea3b59e28de918d1273e3f31add55d35e09eaf256dac34125584af",
-        "size": 87226
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/text_text_chi_strings.txt",
+        "sha256": "216ffe953509f07b673ff47fa230675b6c13a6904fd874ae31b0571e619a1308",
+        "size": 97965
       },
       {
         "path": "text/text_fre/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.0/live/text_text_fre_strings.txt",
-        "sha256": "bfe8b18baacdb6fea8b18e59ff648324e56a165067c66d65e1bbf5e1f867a42f",
-        "size": 99584
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/text_text_fre_strings.txt",
+        "sha256": "2b8fb99f6ba07c72220a161bd9ed75609214cb3707575a25957fe1224554a2ce",
+        "size": 111337
       },
       {
         "path": "text/text_jap/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.0/live/text_text_jap_strings.txt",
-        "sha256": "537f30a28274caa88cb18b5cbd40feedbd670c2161bd5492394157b87ef84ed2",
-        "size": 108924
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/text_text_jap_strings.txt",
+        "sha256": "01d6d5d90a2deab5e1a677812e28f70ae1567c447c255d41f914686d0fbb9cf5",
+        "size": 121255
       },
       {
         "path": "text/text_kor/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.0/live/text_text_kor_strings.txt",
-        "sha256": "339ee17fc44dc2822b547f2e8f596b0bfc3abc736feec88056fa07d833b4b1a9",
-        "size": 101652
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/text_text_kor_strings.txt",
+        "sha256": "330b12022ae18dd27200a770fc1f061e702b5707c98ba1e69dea91a0672afb6f",
+        "size": 113377
       },
       {
         "path": "text/text_por/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.0/live/text_text_por_strings.txt",
-        "sha256": "1a50e3866d63282f54425dafa3bcf696da0772e50627cfe075a7d52782d2bba3",
-        "size": 96504
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/text_text_por_strings.txt",
+        "sha256": "59c76d5c5d829fb2e5882d8d24f653a8fbdbabf4f2db356b8964001d4c190573",
+        "size": 107818
       },
       {
         "path": "text/text_rus/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.0/live/text_text_rus_strings.txt",
-        "sha256": "aed9d3cff8e25a5d840bdc260e8798a70f9aa1b2b0956a8f2028ce0d432714c3",
-        "size": 129864
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/text_text_rus_strings.txt",
+        "sha256": "5dd5244a8e5bfc2fe60594216830c9db1bf855d701e532d299452b726376b8a2",
+        "size": 145013
       },
       {
         "path": "text/text_spa/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.0/live/text_text_spa_strings.txt",
-        "sha256": "41d75dbae41090e7c8c99e8213dab237e03045f98c56bf40f0e9e5d9823c79aa",
-        "size": 98030
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/text_text_spa_strings.txt",
+        "sha256": "779c585fceda78a81487a1317592e2ef3ac73bfb0eeb2f6eb8c910d005a41411",
+        "size": 109506
       },
       {
         "path": "world/dm/meadowPlaylist.txt",
@@ -660,9 +696,45 @@
       },
       {
         "path": "text/text_eng/strings.txt",
-        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.4.0/live/text_text_eng_strings.txt",
-        "sha256": "989d5fee137294dd5dabc4d6d105c7a31e90d6adec3dab58a6d029a0f99dc392",
-        "size": 88307
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/text_text_eng_strings.txt",
+        "sha256": "f567ead233a3044b3707e94636679c31b422236a01fcef6710db3f7d0b6af16d",
+        "size": 98922
+      },
+      {
+        "path": "illustrations/rainmeadow introroll/akupara.png",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/illustrations_rainmeadow_introroll_akupara.png",
+        "sha256": "4c08d6fc3594850d3b5646c48b9b0df99d4c3d1efb1015527fad5fdb00d7afa6",
+        "size": 44693
+      },
+      {
+        "path": "illustrations/rainmeadow introroll/videocult.png",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/illustrations_rainmeadow_introroll_videocult.png",
+        "sha256": "d1357742f01f9b05c31f337218bae3af212f0054dc011d6cb169c6f540a5e569",
+        "size": 49177
+      },
+      {
+        "path": "illustrations/pe_album_christmas.png",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/illustrations_pe_album_christmas.png",
+        "sha256": "aac0f5dbec73ad53cdb7e4fec7e3c7aa2199e49a96c79af5a02d2f120db8e8bd",
+        "size": 228097
+      },
+      {
+        "path": "music/songs/lkson - christmas.ogg",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/music_songs_lkson_christmas.ogg",
+        "sha256": "52f89b00c30ee86476c410323cf5ab01422e3a309a96197859418786a9d5df66",
+        "size": 2428762
+      },
+      {
+        "path": "pe_capes.txt",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/pe_capes.txt",
+        "sha256": "104e0a7f5c8c9b7187673728ed86f6065fb4f3b55a15c6ebbe1736c301d5064d",
+        "size": 210
+      },
+      {
+        "path": "pe_outfits.txt",
+        "url": "https://raw.githubusercontent.com/Miaosu1097/RainMeadow-Android/main/update/2.5.70/live/pe_outfits.txt",
+        "sha256": "5677893329d1bda74a170eda0c17ec95a3228ba773c9b20fb58596b4e998d95b",
+        "size": 349
       }
     ]
   }
